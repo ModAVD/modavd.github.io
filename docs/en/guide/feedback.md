@@ -56,3 +56,13 @@ When **Fetch components** fails, attaching `logs\fetch-components.log` is enough
 ## Tell us when it works, too
 
 If a game works on your computer (or a round of daily tasks runs through), click **Copy configuration info** under **Settings → Components and problem reports** in the manager, or run `tools\modavd.exe report-config`. The configuration info is copied to the clipboard and shown on screen. Open an issue in the [ModAVD repository](https://github.com/ModAVD/ModAVD/issues) and paste it. Fill in the last two lines and add a sentence saying whether it works. This output has no user name, computer name, full paths or game accounts, so you can post it publicly as it is. See [Testing on real games and compatibility reports](../develop/testing).
+
+## Community
+
+Not sure whether it is a bug, or have a usage question? Ask in the community first:
+
+- QQ group: [1121101737](https://qm.qq.com/q/LhFTP5ii4w) (mostly in Chinese)
+- Discord: <https://discord.gg/jauZQgGBH2>
+- [GitHub Discussions](https://github.com/ModAVD/ModAVD/discussions)
+
+Report confirmed bugs in Issues as described above; messages in the community are not tracked.
