@@ -60,6 +60,7 @@ ModAVD 0.36.0 起包里带两个管理程序，源码在 [ModAVDManager](https:/
 - 命令行：`start <i> --launch <包名>`。
 - MCP：`start_instance` 的 `launch` 参数。
 - 也可以写成 `包名/Activity`，直接打开那个 Activity。应用没装或打不开时，实例照常开着，只在结果里报出来。
+- 命令行这时的退出码不是 0：没装是 3（`app_not_installed`），打不开（没有桌面启动入口、`am start` 报错）是 7（`app_launch_failed`），30 秒没到前台是 6（`timeout`）。`--json` 的信封里 `ok` 仍是 `true`，应用的结果在 `data.app`：`ok` 是 `false`，`code` 是上面那几个之一。`ModAVD.exe --start` 的退出码不反映这一项，只在管理器里那条开机任务的结果里看。
 
 ### 从 MuMu 或雷电导入游戏
 

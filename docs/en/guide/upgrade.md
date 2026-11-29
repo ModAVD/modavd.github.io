@@ -25,7 +25,7 @@ From 0.36.0 the package root also has `ModAVD.exe` (the manager), `tools\` has `
 2. Download the new Release package. Since 0.32.1 the zip has no outer folder, so `sdk\`, `tools\` and the rest sit directly at the root of the zip.
 3. (Optional) To clear old files that the new version dropped, first delete `sdk\emulator\` in the old root folder. Delete only that one folder. Do not touch `avd\` or the other folders under `sdk\`.
 4. Extract the whole new package into the old root folder and replace every file with the same name. Extract All creates a new folder named like the zip by default, so change the destination to the old root folder. In 7-Zip, also choose the old root folder as the destination, and do not use `Extract to <package name>\`. If overwriting reports that a file is in use, the emulator's helper processes have not exited yet. Wait a little and try again.
-5. Open `sdk\emulator\source.properties` and check that `Pkg.BuildId` is the new version (for example `mas-36`).
+5. Open `sdk\emulator\source.properties` and check that `Pkg.BuildId` is the new version (for example `0.44.0`).
 6. You do not need to download the components again or add anything again in AUTO-MAS. Start the instances as usual. After an upgrade to 0.44.0, the first time the manager or the CLI starts an instance with the execution bridge, it installs the new system installer and updates the bridge if needed, with one extra cold boot.
 
 ## Upgrading from a beta package
@@ -51,10 +51,11 @@ AUTO-MAS checks the emulator's version number (`Pkg.BuildId`). If it is too old,
 
 ## How to read the version number
 
-Since `0.32.1` the version number is written as `0.<build number>.<repackage count>`:
+Since `0.32.1` the version number is written as `0.<Y>.<Z>`:
 
 - 0 means it is still in the beta stage;
-- the build number is the mas-N in `Pkg.BuildId`, for example `0.36.0` is mas-36;
-- the last number counts how many times the package was repackaged without recompiling.
+- the middle number Y goes up only when the emulator is rebuilt;
+- the last number Z goes up when only components such as the manager or the capture library change and the emulator is not rebuilt;
+- from 0.42.0, `Pkg.BuildId` holds the version of the emulator rebuild, `0.<Y>.0`: for example it is `0.44.0` in 0.44.0, and stays `0.44.0` in later `0.44.x` releases that only change components.
 
 The emulator in `0.32.1` is the same as the earlier release `37.2.10-mas32`, only in the new package format.
