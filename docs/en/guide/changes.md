@@ -1,6 +1,6 @@
 # How ModAVD differs from the official emulator
 
-Below are the changes that affect users in the current version (`0.36.0`, build mas-36, based on Google's AOSP Android Emulator 37.2.10). For the individual patches, see [`patches/`](https://github.com/ModAVD/ModAVD/tree/main/patches) in the ModAVD repository. For the changes in each version, see the [Release notes](https://github.com/ModAVD/ModAVD/releases).
+Below are the changes in ModAVD (based on Google's AOSP Android Emulator 37.2.10) that affect users. For the individual patches, see [`patches/`](https://github.com/ModAVD/ModAVD/tree/main/patches) in the ModAVD repository. For the changes in each version, see the [Release notes](https://github.com/ModAVD/ModAVD/releases).
 
 ## Nothing is sent out
 
@@ -48,9 +48,26 @@ For details see [Privacy](./privacy).
 - Fixed render threads contending for the OpenGL context. Before, when a game switched videos, the YUV conversion shader could fail to compile and the whole emulator would exit.
 - When a program in Android adds extension structures that the host does not recognize (ray tracing, mesh shaders and so on) to a Vulkan query, the emulator no longer exits. *Arknights: Endfield* used to make the emulator exit as soon as it created a Vulkan device.
 - Fixed some compatibility problems in Vulkan descriptor template updates and OpenGL ES compute shaders, and a crash and several video memory leaks in the hardware video decoding (CUDA) path.
-- Added two environment variable switches, both off by default:
-  - `ANDROID_EMU_VK_HIDE_REBAR=1`: reports the host's "video memory and host-visible" memory (NVIDIA ReBAR) to Android as video memory only;
-  - `ANDROID_EMU_VK_ASTC_BC3=1`: when emulating ASTC textures, decompresses them to BC3 (experimental).
+- From 0.44.0, the ASTC textures used by Vulkan games (such as *Honkai: Star Rail* and *Arknights: Endfield*) are by default converted on the GPU into BC3, a compressed format the GPU supports directly, instead of all being decoded into uncompressed RGBA8. This saves about 0.2–0.4 GB of memory and video memory. Only the textures that are safe to convert are converted (2D, single-layer, plainly sampled SRGB colour textures); the rest are handled as before. The GPU is checked at startup, and GPUs that do not support it are left on the old path automatically.
+- From 0.44.0, the graphics notification optimization for OpenGL ES games (such as *Arknights* and *Onmyoji*) is on by default: when the host thread that reads graphics commands finds none left, it waits a moment (200 microseconds by default) before sleeping, so the graphics thread in Android does not have to keep sending notifications to wake it, and uses less CPU inside Android.
+- Environment variable switches:
+  - `ANDROID_EMU_VK_HIDE_REBAR=1` (off by default): reports the host's "video memory and host-visible" memory (NVIDIA ReBAR) to Android as video memory only;
+  - `ANDROID_EMU_VK_ASTC_BC3`: unset means the default described above; `0` turns it off, decoding all ASTC textures into RGBA8 (the default in 0.43.0 and earlier); `1` converts every ASTC texture into BC3 (experimental);
+  - `ANDROID_EMU_ASG_AWAKE_SPIN_US`: unset means 200; `0` turns the graphics notification optimization off.
+
+### Going back to the old behaviour when graphics or performance look wrong
+
+The two items above are on by default from 0.44.0. If you suspect one of them (for example, broken textures or wrong colours in a Vulkan game, or an OpenGL ES game that got slower), turn it off to compare:
+
+1. Shut down all instances and exit the manager (from the tray too). If you start instances with AUTO-MAS, close AUTO-MAS as well.
+2. In Windows, open “Edit environment variables for your account” and add a user variable:
+   - for graphics problems in a Vulkan game: `ANDROID_EMU_VK_ASTC_BC3` with the value `0`;
+   - for problems in an OpenGL ES game: `ANDROID_EMU_ASG_AWAKE_SPIN_US` with the value `0`.
+3. Open the manager (or AUTO-MAS) again, then start the instance. The variable has to be set before the manager starts; programs that are already running do not see the new value.
+4. Check that it took effect in `logs\mas_<index>-<time>.log` in the root folder (that instance's emulator log):
+   - `MAS: GPU ASTC emulation, ASTC BC3 mode 0 (off), from ANDROID_EMU_VK_ASTC_BC3=0`
+   - `asg-awake: spin_us=0 (ANDROID_EMU_ASG_AWAKE_SPIN_US=0), off`
+5. If the problem goes away with the switch off, please [report it](./feedback) and say which switch you turned off. When you are done testing, delete the variable and restart the manager and the instance.
 
 ## Interface and logs
 

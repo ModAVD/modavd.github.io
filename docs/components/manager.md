@@ -15,6 +15,10 @@ ModAVD 0.36.0 起包里带两个管理程序，源码在 [ModAVDManager](https:/
 
 - 功能：实例卡片（在线时有画面缩略图）、开关机（带进度）、新建、设置、删除、电脑检查、[组件与问题反馈](#组件与问题反馈)（管理器 0.3.0 起）、活动面板、画面查看（点击即点按，返回 / 主页 / 最近任务）、日志、安装 APK、打开目录；浅色 / 深色 / 跟随系统。管理器 0.4.0 起还有[按应用走代理](./app-proxy)。
 - 管理器开机一律带窗口。无头只从命令行开（`start <i>` 默认无头，MCP 的 `start_instance` 也是），给 AUTO-MAS 这类自动化用；管理器里不提供无头开机。无头运行的实例在卡片上标「无头」，也能在这里关机。
+- **开机画面**（0.44.0 起，只有 Windows）：带窗口开机时，模拟器窗口一出来就盖上一层开机画面，显示进度和正在做哪一步，开机后的设置做完才撤。这期间模拟器的画面和工具栏点不到，键盘也进不了；窗口照样能挪、能缩放、能用老板键藏起来。无头开机没有这层画面。
+- **「运行中」**（0.44.0 起）：安卓开完、开机后的设置也做完，卡片才显示「运行中」，设置期间是「开机中」。设置最多等 60 秒，到点也算「运行中」，设置接着做完。命令行和 MCP 的状态也是这样（`online` / `starting`）。
+- 装了 [Google Play 商店](../guide/playstore)的实例（0.44.0 起），卡片上名字后面有一个购物袋图标，悬停显示「已装 Google Play 商店」；命令行 `list` 的「备注」一栏也写这一句。
+- 实例默认关掉安卓的通知提示音（0.44.0 起），通知照常显示。每台实例只关一次，之后在安卓设置里改回的不会再被关掉。
 - 一个根目录只开一个服务，再双击只是把窗口重新打开；日志在 `<根>\logs\modavd-ui.log`。
 - 关掉窗口后，等正在跑的任务做完再退出。管理器 0.8.0 起的 Windows 版改成留在托盘，见下。
 
@@ -39,6 +43,74 @@ ModAVD 0.36.0 起包里带两个管理程序，源码在 [ModAVDManager](https:/
   - 左键点图标，把藏着的窗口都叫回来。
   - 右键菜单有「打开管理器」「退出」。退出前先把藏着的窗口都显示出来，有任务在跑就等它做完。
   - 老板键由管理器注册，所以只用 AUTO-MAS、从来不开管理器的，没有老板键。开一次管理器，让它留在托盘就有了。
+
+### 应用保活
+
+0.44.0 起，实例「设置」里有「应用保活」开关，下次开机生效。
+
+- 默认关：第三方应用离开前台满 60 秒，ModAVD 就把它结束；中途切回前台就取消计时。桌面、当前输入法、系统应用和谷歌服务不受影响。
+- 打开：后台的应用一直留着。要让游戏在后台接着下载、接着跑，就打开它。
+- 命令行是 `set <i> --app-keepalive on|off`，MCP 的 `update_instance` 用 `app_keepalive`。
+
+### 开机时打开应用
+
+0.44.0 起，开机可以带一个应用的包名，开完机就打开它，适合做「开机直接进游戏」的桌面快捷方式。
+
+- 管理器：`ModAVD.exe --start <编号> --launch <包名>`，带窗口开这台实例，开好后打开应用。管理器已经开着时，交给开着的那个去做。
+- 命令行：`start <i> --launch <包名>`。
+- MCP：`start_instance` 的 `launch` 参数。
+- 也可以写成 `包名/Activity`，直接打开那个 Activity。应用没装或打不开时，实例照常开着，只在结果里报出来。
+
+### 从 MuMu 或雷电导入游戏
+
+0.44.0 起，只有 Windows。
+
+1. 先把要导入到的 ModAVD 实例开机（没有就先新建一台）。
+2. 在这台实例的「更多操作」里点「从模拟器导入游戏…」，选 MuMu 或雷电的源实例和游戏。源实例没开时会按需开起来。
+3. 勾选游戏，会复制安装包（包括所有拆分 APK）和 OBB。要带上已经下好的资源，展开 Android/data，勾资源文件或目录；账号、存档和设置不要勾。
+4. 导入期间两边都别开着这个游戏。做完可以自己关掉源实例。
+
+- 游戏可能还要补下一部分资源；登录要在 ModAVD 里的游戏中重新登。
+- 雷电同时装了 14 和 9 时，先读 14。
+- 命令行：`game-sources` 列出 MuMu、雷电实例，`game-apps <类型> <源>`、`game-files <类型> <源> <包名> [路径]` 看应用和资源，`import-game <类型> <源> <目标> <包名> [--data 路径]` 导入。类型是 `mumu` 或 `ldplayer`，`--data` 可以写多次。比如把雷电 1 号实例里《明日方舟》下好的资源导入已开机的 ModAVD 2 号实例：`modavd import-game ldplayer 1 2 com.hypergryph.arknights --data files/Bundles`。
+
+### 开着带反作弊的游戏时开不了机
+
+Windows 拒绝创建虚拟机时（模拟器日志里是 `WHPX: Failed to setup partition, hr=80070005`），0.44.0 起开机的报错会说明原因：多半是电脑上开着带内核级反作弊的游戏（比如用 EA AntiCheat 的），或者安全软件在拦。
+
+- 先退出这个游戏，它的反作弊后台服务还在的话也关掉，再开机，不用重启电脑。
+- 没开这类游戏的，看看安全软件有没有拦着虚拟化。
+- 命令行 `--json` 的错误里，`details.reason` 是 `hypervisor_access_denied`。
+
+## KernelSU（实验） {#kernelsu}
+
+0.44.0 起。KernelSU 让安卓里的应用拿到 root，还能装 KernelSU 模块。ModAVD 只给你选的那一台实例启用：给它单独生成一份带 KernelSU 的启动镜像（ramdisk），不改全局的系统镜像，别的实例不受影响。只支持 Windows x86_64 上的 Android 14（API 34）镜像。
+
+### 启用
+
+1. 补全组件：在管理器「电脑检查」的「KernelSU 组件（实验）」一项点「下载 KernelSU 组件」，或运行 `tools\modavd.exe components fetch --kernelsu`。
+   - 下的是五个文件：内核模块 `kernelsu.ko`，以及 `ksuinit`、`ksud`、`KernelSU.apk`、`meta-overlayfs.zip`，每个都按写死的大小和 SHA-256 核对，放在根目录的 `sdk\kernelsu\`。
+   - 已经有这五个文件的，点「导入 KernelSU 文件…」，或运行 `components import-ksu <文件或文件夹>…`。自己编的 `kernelsu.ko` 还要带 `--lkm-sha256 <SHA-256>`，并且要和内核版本完全对上。
+2. 在实例的「更多操作」里点「启用 KernelSU（实验）…」。确认后管理器把这台实例冷启动两次，激活模块系统；第一次启用时可能先用原版镜像检查一次客体数据。实例原来关着的，做完再关上。命令行是 `ksu <i> install`，`ksu <i> status` 看状态。
+3. 导入模块：在「更多操作」里点「导入 KernelSU 模块…」，可以一次选几个 `.zip`，按依赖顺序装好，冷启动一次生效。命令行是 `ksu <i> module install <zip>… [--no-reboot]`，`ksu <i> modules` 列出已装的，`ksu <i> module remove <id> [--no-reboot]` 移除。
+
+### 风险
+
+- 模块在安卓里以 root 运行，只用可信来源的。
+- 启用以后，客体原有的 root 痕迹还在，还会多出 KernelSU 管理器应用、内核模块等痕迹。游戏和应用可能检测到，有的游戏会因此拒绝运行或处罚账号。
+
+### 已知问题
+
+- 启用的实例每次关机会多等几秒（安卓关机时 `/data` 卸载超时），下次开机会多做一遍磁盘检查。验证时没有看到丢数据，原因还在查，见 [ModAVD/ModAVD#309](https://github.com/ModAVD/ModAVD/issues/309)。
+- 启用以后系统调用变慢（每次慢约 12–25%），这台实例的性能比不启用时低一些，对游戏帧率的影响还没量，见 [ModAVD/ModAVD#311](https://github.com/ModAVD/ModAVD/issues/311)。量性能、跑分时用没启用 KernelSU 的实例。
+
+### 移除
+
+- 在「更多操作」里点「移除 KernelSU…」，或运行 `ksu <i> uninstall`，恢复原版启动。默认留着客体里的应用和数据。
+- 要连 KernelSU 专用的数据和应用一起清掉，勾上「同时清理管理器安装的 KernelSU 数据和应用（保留共享模块目录）」，或运行 `ksu <i> uninstall --purge --yes`。
+- 启用后开不了机时，先关机，再照上面移除。
+
+内核模块来自 [ModAVD/ModAVDKernelSU](https://github.com/ModAVD/ModAVDKernelSU/releases) 的正式发布，按 ModAVD 系统镜像的内核编译；另外四个文件取自 KernelSU 和 meta-overlayfs 的正式发布。这五个文件都不在整包里，用到时才下载。许可证见[许可证与源码](../guide/license#third-party-apps)。
 
 ## 组件与问题反馈
 
@@ -68,14 +140,17 @@ modavd [--root <目录>] [--json] [--quiet] [--verbose] <命令> [参数]
 | `list` | 全部实例和状态 |
 | `info <i>` / `status <i>` | 一台实例的详细信息 / 状态 |
 | `create [--index N] [--title T] [--memory 6G] [--cpu N] [--data-gb N] [--fps 30\|60] [--resolution 1080\|720] [--no-bridge]` | 新建。默认带 arm64 执行桥，第一次开机时装上 |
-| `set <i> [--title T] [--memory M] [--cpu N] [--fps F] [--resolution 1080\|720] [--data-gb N] [--boss-key 组合\|none]` | 修改，下次开机生效。`--data-gb` 只能改大，游戏数据不动。`--boss-key` 是[老板键](#老板键和托盘)，马上生效 |
+| `set <i> [--title T] [--memory M] [--cpu N] [--fps F] [--resolution 1080\|720] [--data-gb N] [--app-keepalive on\|off] [--boss-key 组合\|none]` | 修改，下次开机生效。`--data-gb` 只能改大，游戏数据不动。`--app-keepalive`（0.44.0 起）是[应用保活](#应用保活)。`--boss-key` 是[老板键](#老板键和托盘)，马上生效 |
 | `delete <i> --yes` | 删除已关机的实例，连同游戏数据 |
-| `start <i> [--window \| --headless] [--timeout 300] [--no-bridge]` | 开机，默认无头；`--window` 带窗口，`--headless` 明确要求无头。等开完并做完开机后的设置 |
+| `start <i> [--window \| --headless] [--timeout 300] [--no-bridge] [--launch 包名[/Activity]]` | 开机，默认无头；`--window` 带窗口，`--headless` 明确要求无头。等开完并做完开机后的设置。`--launch`（0.44.0 起）开好后[打开这个应用](#开机时打开应用) |
 | `stop <i> [--force]`、`stop --all` | 关机：先让安卓正常关机，不成再 sync + kill；`--force` 是 sync + 强杀 |
 | `bridge <i> install\|uninstall\|verify` | 装、卸、检查 arm64 执行桥 |
 | `proxy <i> [on\|off\|test] [--server URL\|auto] [--add 包名] [--remove 包名] [--apps 包名]` | 管理器 0.4.0 起：[按应用走代理](./app-proxy)，名单里的应用走代理，其余直连 |
 | `check [--memory M]` | 开机前的电脑检查 |
 | `components [status]`、`components source [auto\|googledownloads_cn\|tencent\|google]`、`components fetch [--accept-license] [--keep-downloads]` | 管理器 0.3.0 起：查看组件状态、选下载源、补全 Google 组件。`fetch` 先显示许可协议，输入 `y` 才下载；`--json` 时必须带 `--accept-license`。只有 Windows 有组件清单，其他系统返回 `unsupported` |
+| `components fetch --kernelsu`、`components import-ksu <文件或文件夹>… [--lkm-sha256 S]` | 0.44.0 起：下载或导入 [KernelSU](#kernelsu) 的五个组件文件 |
+| `ksu <i> install\|uninstall [--purge --yes]\|status\|modules`、`ksu <i> module install <zip>… [--no-reboot]`、`ksu <i> module remove <id> [--no-reboot]` | 0.44.0 起：给这台实例启用、移除、查看 [KernelSU](#kernelsu)，导入、移除模块 |
+| `game-sources`、`game-apps <类型> <源>`、`game-files <类型> <源> <包名> [路径]`、`import-game <类型> <源> <目标> <包名> [--data 路径]` | 0.44.0 起：[从 MuMu 或雷电导入游戏](#从-mumu-或雷电导入游戏) |
 | `collect-info [--out-dir D] [--no-explorer]` | 管理器 0.3.0 起：收集问题信息，生成 zip，默认放桌面并在资源管理器里选中 |
 | `report-config [--no-clipboard]` | 管理器 0.3.0 起：复制配置信息，默认复制到剪贴板 |
 | `window <i> show\|hide` | 显示 / 隐藏带窗口开机的实例；无头实例没有窗口。管理器里用[老板键](#老板键和托盘) |
@@ -100,7 +175,7 @@ AUTO-MAS 的两档配套见 [AUTO-MAS#1837](https://github.com/AUTO-MAS-Project/
 modavd mcp --root D:\ModAVD
 ```
 
-工具：`list_instances`、`get_instance`、`check_host`、`create_instance`、`update_instance`、`delete_instance`、`start_instance`（带进度）、`stop_instance`、`set_window_visible`、`shell`、`install_apk`。管理器 0.4.0 起还有 `get_app_proxy`、`set_app_proxy`（[按应用走代理](./app-proxy)）。
+工具：`list_instances`、`get_instance`、`check_host`、`create_instance`、`update_instance`、`delete_instance`、`start_instance`（带进度）、`stop_instance`、`set_window_visible`、`shell`、`install_apk`。管理器 0.4.0 起还有 `get_app_proxy`、`set_app_proxy`（[按应用走代理](./app-proxy)）。0.44.0 起 `start_instance` 多了可选参数 `launch`（[开机时打开应用](#开机时打开应用)），`update_instance` 多了 `app_keepalive`（[应用保活](#应用保活)）。
 
 在 Claude Code 里注册（PowerShell 里 `--` 要加引号，否则会被吞掉）：
 

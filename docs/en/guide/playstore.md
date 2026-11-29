@@ -20,6 +20,7 @@ The instance needs the execution bridge (any instance created without `--no-brid
 4. Open "Play Store" from the app list in the instance's window and tap "Sign in". If you reach Google's sign-in page, the store is installed. Read [Register the device](#register-the-device) before you sign in.
 
 - Once it is installed, the instance's "More actions" menu shows "Remove Google Play Store…" and "Copy GSF ID".
+- From 0.44.0, the card of an instance with the store shows a shopping bag icon after its name; hovering shows "Google Play Store installed". The "Notes" column of `list` on the command line says the same.
 - Once the instance is online, the store updates itself and Play services to the latest versions, which downloads a few hundred MB. The store closes itself when that update is installed; open it again a minute or two later.
 
 ## With the command line
