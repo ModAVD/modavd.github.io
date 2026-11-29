@@ -178,7 +178,11 @@ export default defineConfig({
 
   themeConfig: {
     logo: '/images/logo.png',
-    socialLinks: [{ icon: 'github', link: 'https://github.com/ModAVD' }],
+    socialLinks: [
+      { icon: 'github', link: 'https://github.com/ModAVD' },
+      { icon: 'discord', link: 'https://discord.gg/jauZQgGBH2' },
+      { icon: 'tencentqq', link: 'https://qm.qq.com/q/LhFTP5ii4w', ariaLabel: 'QQ' },
+    ],
 
     search: {
       provider: 'local',
