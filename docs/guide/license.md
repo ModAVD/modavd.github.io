@@ -33,6 +33,16 @@
 
 含有 QEMU（GPL-2.0）、FFmpeg（GPL-2.0 或更新版本，静态链接）、Qt 6.5.3（LGPL-3.0）、GLib 和 libusb（LGPL-2.1）等第三方组件。`qemu-system` 等程序整体按 GPL-2.0 发布。每个组件的许可证见包里的 `LICENSES\NOTICE.txt`，摘要见 [THIRD_PARTY.md](https://github.com/ModAVD/ModAVD/blob/main/THIRD_PARTY.md)。
 
+## 第三方应用和按需下载的组件 {#third-party-apps}
+
+| 组件 | 版本 | 许可证 | 来源 |
+|---|---|---|---|
+| [InstallerX-Revived](https://github.com/wxxsfxyzm/InstallerX-Revived)（`components\installerx-revived.apk`，0.44.0 起） | 26.09 | GPL-3.0-only | 随包，上游 Release 原包，没有改动；装进有执行桥的实例作系统安装器（见 [arm64 执行桥](../components/bridge#系统安装器换成-installerx-revived)）。对应源码 `InstallerX-Revived-26.09-816ea54141c4.tar.xz` 在同一个 Release 的源码包里 |
+| KernelSU 内核模块 `kernelsu.ko`（0.44.0 起） | KernelSU 3.3.1 | GPL-2.0-only | 不随包，用到时从 [ModAVD/ModAVDKernelSU](https://github.com/ModAVD/ModAVDKernelSU/releases) 的 Release 下载。对应源码和补丁见那个仓库的 THIRD_PARTY.md |
+| `ksuinit`、`ksud`、`KernelSU.apk`、`meta-overlayfs.zip`（0.44.0 起） | KernelSU 3.3.1、meta-overlayfs 1.3.1 | `ksuinit`、`ksud`、`KernelSU.apk`：GPL-3.0-or-later（KernelSU 仓库里 `kernel` 目录以外的部分都是它）；`meta-overlayfs.zip`：GPL-3.0（它的仓库只写了 GPL-3.0，没写是 only 还是 or-later） | 不随包，用到时从 [KernelSU](https://github.com/tiann/KernelSU) 和 [meta-overlayfs](https://github.com/KernelSU-Modules-Repo/meta-overlayfs) 的 Release 下载 |
+
+KernelSU 的用法见[管理器和命令行](../components/manager#kernelsu)。
+
 ## 源码
 
 同一个 Release 的源码包（`ModAVD-<版本>-sources.zip`）里有完整的对应源码：

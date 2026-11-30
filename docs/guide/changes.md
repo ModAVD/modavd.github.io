@@ -1,6 +1,6 @@
 # 和官方模拟器有什么不同
 
-下面是当前版本（`0.36.0`，构建号 mas-36，基于 Google AOSP Android Emulator 37.2.10）里对使用者有影响的改动。逐个补丁见 ModAVD 仓库的 [`patches/`](https://github.com/ModAVD/ModAVD/tree/main/patches)，每一版的改动见 [Release 说明](https://github.com/ModAVD/ModAVD/releases)。
+下面是 ModAVD（基于 Google AOSP Android Emulator 37.2.10）里对使用者有影响的改动。逐个补丁见 ModAVD 仓库的 [`patches/`](https://github.com/ModAVD/ModAVD/tree/main/patches)，每一版的改动见 [Release 说明](https://github.com/ModAVD/ModAVD/releases)。
 
 ## 不往外发东西
 
@@ -48,9 +48,26 @@
 - 修了渲染线程争用 OpenGL 上下文的问题。原来游戏切换视频时，可能因为 YUV 转换着色器编译失败，整个模拟器直接退出。
 - 安卓里的程序在 Vulkan 查询里带上电脑这边不认识的扩展结构（光线追踪、网格着色器等）时，不再直接退出。《明日方舟：终末地》原来一建 Vulkan 设备，模拟器就退出。
 - 修了几处 Vulkan 描述符模板更新和 OpenGL ES 计算着色器的兼容问题，以及视频硬解（CUDA）路径的一处崩溃和几处显存泄漏。
-- 加了两个默认关闭的环境变量开关：
-  - `ANDROID_EMU_VK_HIDE_REBAR=1`：把电脑上「显存且主机可见」的内存（NVIDIA ReBAR）对安卓只报成显存；
-  - `ANDROID_EMU_VK_ASTC_BC3=1`：在模拟 ASTC 纹理时解压成 BC3（实验性）。
+- 把电脑上「显存且主机可见」的内存（NVIDIA ReBAR）对安卓只报成显存：经管理器或命令行开机时总会给模拟器带上 `ANDROID_EMU_VK_HIDE_REBAR=1`（macOS 上是 `0`），自己设的同名变量不起作用。
+- 0.44.0 起，Vulkan 游戏（星铁、终末地等）用的 ASTC 纹理，默认在显卡上转成显卡直接支持的 BC3 压缩格式，不再全部解成不压缩的 RGBA8，少占约 0.2–0.4 GB 内存和显存。只转能放心转的那部分（2D、单层、普通采样的 SRGB 颜色纹理），其余照旧。开机时先检查显卡，不支持的显卡自动不用。
+- 0.44.0 起，OpenGL ES 游戏（明日方舟、阴阳师等）的图形通知优化默认打开：电脑这边读图形指令的线程，在指令读空时先等一小会儿（默认 200 微秒）再睡，安卓里的图形线程就不用一次次发通知叫醒它，在安卓里占的 CPU 更少。
+- 环境变量开关：
+  - `ANDROID_EMU_VK_ASTC_BC3`：不设就是上面的默认做法；`0` 关掉，ASTC 纹理全部解成 RGBA8（0.43.0 及更早的默认）；`1` 把所有 ASTC 纹理都转成 BC3（实验性）；
+  - `ANDROID_EMU_ASG_AWAKE_SPIN_US`：不设是 200；`0` 关掉图形通知优化。
+
+### 画面或性能有问题时退回旧做法
+
+上面两项 0.44.0 起默认打开。怀疑是它们引起的（比如 Vulkan 游戏里贴图花了、颜色不对，或 OpenGL ES 游戏变卡），可以关掉对比：
+
+1. 关掉所有实例，退出管理器（托盘里的也退出）。用 AUTO-MAS 开实例的，把 AUTO-MAS 也关掉。
+2. 在 Windows 的「编辑账户的环境变量」里加一个用户变量：
+   - Vulkan 游戏画面有问题：`ANDROID_EMU_VK_ASTC_BC3`，值 `0`；
+   - OpenGL ES 游戏有问题：`ANDROID_EMU_ASG_AWAKE_SPIN_US`，值 `0`。
+3. 重新打开管理器（或 AUTO-MAS），再开实例。环境变量要在管理器启动前设好，已经开着的程序读不到新设的值。
+4. 在根目录 `logs\mas_<编号>-<时间>.log`（这台实例的模拟器日志）里确认生效：
+   - `MAS: GPU ASTC emulation, ASTC BC3 mode 0 (off), from ANDROID_EMU_VK_ASTC_BC3=0`
+   - `asg-awake: spin_us=0 (ANDROID_EMU_ASG_AWAKE_SPIN_US=0), off`
+5. 关掉以后问题没了，请[反馈](./feedback)，说明关的是哪个开关。测完把环境变量删掉，再重开管理器和实例。
 
 ## 界面与日志
 

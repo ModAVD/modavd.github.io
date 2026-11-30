@@ -23,6 +23,17 @@ A game's hardening library redirects the entry points of some functions in the s
 - Once it is installed, start instances as usual (from the manager, the CLI or AUTO-MAS); the bridge stays in place.
 - An instance that has only ever been started by AUTO-MAS and never by the manager is not installed automatically in this version: start it once with the manager.
 - The bridge is installed in the instance's own system / vendor overlay and does not touch Google's original image.
+- After a package upgrade, if the bridge files differ from the ones in the new package, the bridge is updated automatically the next time the manager or the CLI starts the instance, with one extra cold boot.
+- 0.44.0 fixed the occasional hang or crash of a child process started by a game that only has an arm64 build.
+
+## The system installer is replaced by InstallerX-Revived
+
+From 0.44.0, instances with the execution bridge replace Android's own package installer with [InstallerX-Revived](https://github.com/wxxsfxyzm/InstallerX-Revived) (26.09, the unmodified upstream build; `components\installerx-revived.apk` in the package), installed in the bridge's writable system overlay. The stock installer showed only a class name and the default icon in its dialog after an app update; with the replacement this shows correctly.
+
+- New instances get it in the same cold boot that installs the bridge, with no extra boot.
+- Existing instances get it the first time the manager or the CLI starts them after the upgrade to 0.44.0, with one extra cold boot; a bridge update, if needed, happens in that same boot.
+- It is the only installer in the system, so its “Disable” button in Android's settings is greyed out: if it were disabled, Android would not start on the next cold boot.
+- Instances without the bridge (`--no-bridge`) keep Android's own installer.
 
 ## If you do not want the bridge
 

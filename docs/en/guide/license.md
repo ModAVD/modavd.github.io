@@ -33,6 +33,16 @@ Each patch is published under the license of the file it changes, consistent wit
 
 They contain third-party components such as QEMU (GPL-2.0), FFmpeg (GPL-2.0 or later, statically linked), Qt 6.5.3 (LGPL-3.0), and GLib and libusb (LGPL-2.1). Programs such as `qemu-system` as a whole are published under GPL-2.0. The license of each component is in `LICENSES\NOTICE.txt` in the package, and a summary is in [THIRD_PARTY.md](https://github.com/ModAVD/ModAVD/blob/main/THIRD_PARTY.md).
 
+## Third-party apps and components downloaded on demand {#third-party-apps}
+
+| Component | Version | License | Where it comes from |
+|---|---|---|---|
+| [InstallerX-Revived](https://github.com/wxxsfxyzm/InstallerX-Revived) (`components\installerx-revived.apk`, from 0.44.0) | 26.09 | GPL-3.0-only | In the package: the unmodified upstream Release build, installed as the system installer on instances with the execution bridge (see [the arm64 execution bridge](../components/bridge#the-system-installer-is-replaced-by-installerx-revived)). The corresponding source `InstallerX-Revived-26.09-816ea54141c4.tar.xz` is in the source bundle of the same Release |
+| The KernelSU kernel module `kernelsu.ko` (from 0.44.0) | KernelSU 3.3.1 | GPL-2.0-only | Not in the package; downloaded from the Releases of [ModAVD/ModAVDKernelSU](https://github.com/ModAVD/ModAVDKernelSU/releases) when you use it. For its corresponding source and patches, see THIRD_PARTY.md in that repository |
+| `ksuinit`, `ksud`, `KernelSU.apk`, `meta-overlayfs.zip` (from 0.44.0) | KernelSU 3.3.1, meta-overlayfs 1.3.1 | `ksuinit`, `ksud`, `KernelSU.apk`: GPL-3.0-or-later (everything in the KernelSU repository outside the `kernel` folder); `meta-overlayfs.zip`: GPL-3.0 (its repository says just GPL-3.0, without -only or -or-later) | Not in the package; downloaded from the Releases of [KernelSU](https://github.com/tiann/KernelSU) and [meta-overlayfs](https://github.com/KernelSU-Modules-Repo/meta-overlayfs) when you use it |
+
+For how to use KernelSU, see [The manager and CLI](../components/manager#kernelsu).
+
 ## Source code
 
 The source bundle of the same Release (`ModAVD-<version>-sources.zip`) holds the complete corresponding source:
