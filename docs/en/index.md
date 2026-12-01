@@ -25,13 +25,10 @@ hero:
 features:
   - title: Clone instances
     details: A cloned instance comes with the original instance's games, sign-in state, and settings.
-    icon: { src: /images/home/clone.png, alt: '', width: 128, height: 80 }
   - title: Display settings per instance
     details: Choose a resolution and a landscape or portrait orientation for each instance.
-    icon: { src: /images/home/display.png, alt: '', width: 128, height: 80 }
   - title: Keep your instances when you update
     details: Updating ModAVD keeps your existing instances, games, and sign-in state.
-    icon: { src: /images/home/retain.png, alt: '', width: 128, height: 80 }
   - title: Windowed or headless
     details: Start an instance in a window from the manager, or run it without a window from the command line.
   - title: Use your Windows input method

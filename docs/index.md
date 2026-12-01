@@ -25,13 +25,10 @@ hero:
 features:
   - title: 复制实例
     details: 复制出来的实例也带着原来的游戏、登录状态和设置。
-    icon: { src: /images/home/clone.png, alt: '', width: 128, height: 80 }
   - title: 每台实例的显示设置
     details: 每台实例都可以单独选择分辨率和横竖屏方向。
-    icon: { src: /images/home/display.png, alt: '', width: 128, height: 80 }
   - title: 更新后接着用
     details: 更新 ModAVD 时会保留已有的实例、游戏和登录状态。
-    icon: { src: /images/home/retain.png, alt: '', width: 128, height: 80 }
   - title: 带窗口或无窗口运行
     details: 用管理器带窗口启动，或用命令行无窗口运行。
   - title: 用电脑的输入法
