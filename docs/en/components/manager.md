@@ -128,7 +128,7 @@ The manager's top bar has three entries, from left to right: **Components**, **P
 | In the dialog | CLI | What it does |
 | --- | --- | --- |
 | **System check** | `check` | The check before starting. Each item that did not pass or needs a look has its own row, saying what was found and what to do; the rest are folded into one row, “The other N passed”, which you can unfold. **Check again** at the bottom runs it again |
-| **Required components** (a row of System check) | `components status` | Whether adb and the system image are installed. The row unfolds by itself when components are missing |
+| **Required components** (a row of System check) | `components status` | Whether the emulator, adb and the system image are installed, one row each when unfolded. The row unfolds by itself when components are missing |
 | **Fetch components** (the last row of the unfolded **Required components**, only when components are missing) | `components fetch` | Since manager 0.3.0. Downloads adb and the system image from the official source: pick a download source, read Google's license, and only after you agree does it download; shows progress and a Cancel button |
 | **Optional components** | `components fetch --play-store`, `components fetch --kernelsu` and others | One row each for **Google Play Store service** and **KernelSU components (experimental)**. Unfolded, a row explains it and has two buttons, **Download…** and **Use my own files…**; see [Google Play Store](../guide/playstore) and [KernelSU](#kernelsu) |
 
@@ -136,7 +136,7 @@ The manager's top bar has three entries, from left to right: **Components**, **P
 
 | In the dialog | CLI | What it does |
 | --- | --- | --- |
-| **Export logs** | `collect-info` | A line under the buttons says which instances will be included (running and recently started ones are ticked by default); unfold it to change the ticks. The list shows the instances' names. Click **Export logs** to pack logs, configuration and computer info into one zip on the desktop, then it shows the path and a privacy note (read-only; no network, no upload). With no instance ticked it still exports the computer and component info |
+| **Export logs** | `collect-info` | A line under the buttons says which instances will be included (running ones and those started in the last 7 days are ticked by default); unfold it to change the ticks. The list shows the instances' names. Click **Export logs** to pack logs, configuration and computer info into one zip on the desktop, then it shows the path and a privacy note (read-only; no network, no upload). With no instance ticked it still exports the computer and component info |
 | **Copy configuration info** (the button next to **Export logs**) | `report-config` | Puts the computer's configuration and the games installed in running instances into one block of text, copies it to the clipboard and shows it (read-only) |
 | **Recent tasks and messages** | none | Tasks that are running or just finished (creating, starting, shutting down, installing APKs, disk jobs, fetching components, exporting logs and so on); a failed one shows the reason and the advice. Below them are the manager's messages. They are still there when you close and reopen the dialog |
 
