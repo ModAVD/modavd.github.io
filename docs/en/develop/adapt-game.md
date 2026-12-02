@@ -19,7 +19,7 @@ To get a game that currently will not start or runs badly working on ModAVD, wor
 
 - Before launching, run `logcat -c`, then `logcat -b all -v threadtime > 启动.txt`, then launch the game, and stop once it reproduces.
 - If it crashed, take the newest file in `/data/tombstones/`: `shell su 0 ls -t /data/tombstones`.
-- The emulator logs are in `logs\` in the root folder. **Collect problem info** packs the logs together.
+- The emulator logs are in `logs\` in the root folder. **Export logs** packs the logs together.
 - Look mainly at these:
   - `Fatal signal`: which library and which thread it crashed in;
   - `FATAL EXCEPTION`;

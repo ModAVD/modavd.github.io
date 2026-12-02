@@ -13,7 +13,7 @@ Instance files and `mas-avd.json` are written the same way as in AUTO-MAS, so in
 
 Double-click `ModAVD.exe` in the package root. It starts a local server that listens only on 127.0.0.1, then opens a window in Edge app mode (Edge comes with Windows 10 / 11); if Edge is not found, it uses the default browser. The page is embedded in the program and does not use the network.
 
-- Features: instance cards (with a screen thumbnail when the instance is online), start and stop (with progress), create, settings, delete, System check, [components and feedback](#components-and-feedback) (since manager 0.3.0), activity panel, screen view (a click is a tap; Back / Home / Recents), logs, install APK, open folder; light / dark / follow system. Since manager 0.4.0 there is also the [per-app proxy](./app-proxy).
+- Features: instance cards (with a screen thumbnail when the instance is online), start and stop (with progress), create, settings, delete, [problem reports](#problem-reports-and-settings) (export logs, System check, recent tasks and messages; since manager 0.3.0), Settings (update, optional components, language and root folder), screen view (a click is a tap; Back / Home / Recents), logs, install APK, open folder; light / dark / follow system. Since manager 0.4.0 there is also the [per-app proxy](./app-proxy).
 - The manager always starts instances with a window. Headless starts are only on the command line (`start <i>` is headless by default, and so is MCP's `start_instance`), for automation such as AUTO-MAS; the manager has no headless start. A headless instance is marked “headless” on its card and can also be shut down here.
 - **Boot screen** (from 0.44.0, Windows only): on a start with a window, a boot screen covers the emulator window as soon as it appears. It shows the progress and the current step, and stays until the post-boot setup is done. Meanwhile the emulator's screen and toolbar cannot be clicked and keyboard input does not reach it; the window can still be moved, resized and hidden with the boss key. A headless start has no boot screen.
 - **“Running”** (from 0.44.0): the card shows “Running” only once Android has booted and the post-boot setup is done; during the setup it shows “Starting”. The setup is waited for at most 60 seconds; after that the instance counts as running and the setup carries on. The status in the CLI and MCP works the same way (`online` / `starting`).
@@ -89,7 +89,7 @@ From 0.44.0. KernelSU gives apps in Android root access and can install KernelSU
 
 ### Enabling it
 
-1. Get the components: in the manager's “System check”, click “Download KernelSU components” in the “KernelSU components (experimental)” item, or run `tools\modavd.exe components fetch --kernelsu`.
+1. Get the components: in the manager's “Settings” → “Optional components”, click “Download KernelSU components” under “KernelSU components (experimental)”, or run `tools\modavd.exe components fetch --kernelsu`.
    - It downloads five files: the kernel module `kernelsu.ko`, plus `ksuinit`, `ksud`, `KernelSU.apk` and `meta-overlayfs.zip`. Each one is checked against a built-in size and SHA-256, and they go into `sdk\kernelsu\` in the root folder.
    - If you already have the five files, click “Import KernelSU files…” or run `components import-ksu <file or folder>…`. A `kernelsu.ko` you built yourself also needs `--lkm-sha256 <SHA-256>` and must match the full kernel version.
 2. In the instance's “More actions”, click “Enable KernelSU (experimental)…”. After you confirm, the manager cold-boots the instance twice to activate the module system; the first time it may first check the guest data with the stock image. An instance that was shut down is shut down again afterwards. On the command line it is `ksu <i> install`, and `ksu <i> status` shows the state.
@@ -113,22 +113,33 @@ From 0.44.0. KernelSU gives apps in Android root access and can install KernelSU
 
 The kernel module comes from the official releases of [ModAVD/ModAVDKernelSU](https://github.com/ModAVD/ModAVDKernelSU/releases), built for the kernel of ModAVD's system image; the other four files come from the official releases of KernelSU and meta-overlayfs. None of the five files is in the package; they are downloaded only when you use the feature. For licenses, see [Licenses and source code](../guide/license#third-party-apps).
 
-## Components and feedback
+## Problem reports and settings
 
 A note on version numbers: "since manager 0.3.0" below is the version of ModAVDManager itself (the manager and the CLI share one version number). It is a different numbering from the ModAVD package version (such as 0.38.2); the package's release notes say which manager version it contains.
 
-**Settings → Components and problem reports** in the manager puts three jobs in one panel, and the CLI has matching commands:
+The manager's top bar has two entries, and the CLI has matching commands.
 
-| In the panel | CLI | What it does |
+**Problem reports** is a dialog with three blocks, top to bottom:
+
+| In the dialog | CLI | What it does |
 | --- | --- | --- |
-| Component status | `components status` | Shows whether adb and the system image are installed, and whether the optional Google Play Store services are present (read-only) |
-| **Fetch components** | `components fetch` | Downloads adb and the system image from the official source: pick a download source, read Google's license, and only after you agree does it download; shows progress and a Cancel button |
-| **Collect problem info** | `collect-info` | Packs logs, configuration and computer info into one zip on the desktop, then shows its path and a privacy note (read-only; no network, no upload) |
-| **Copy configuration info** | `report-config` | Puts the computer's configuration and the games installed in running instances into one block of text, copies it to the clipboard and shows it (read-only) |
+| **Export logs** | `collect-info` | Tick the instances to export (running instances are ticked by default; opened from an instance card's menu, only that instance is ticked). Packs logs, configuration and computer info into one zip on the desktop, then shows its path and a privacy note (read-only; no network, no upload). With no instance ticked it still exports the computer and component info |
+| **Copy configuration info** (the other button in Export logs) | `report-config` | Puts the computer's configuration and the games installed in running instances into one block of text, copies it to the clipboard and shows it (read-only) |
+| **System check** (with **Required components**) | `check`, `components status` | The check before starting, listing the items that did not pass; **Required components** shows whether adb and the system image are installed |
+| **Fetch components** (under the **Components** item of System check when it did not pass) | `components fetch` | Downloads adb and the system image from the official source: pick a download source, read Google's license, and only after you agree does it download; shows progress and a Cancel button |
+| **Recent tasks and messages** | none | Tasks that are running or just finished (downloads, exports, creating instances and so on) and the manager's messages; they are still there when you close and reopen the dialog |
 
-- The component status in the panel is display-only. When components are missing, the home page shows a banner with a **Fetch components** button, and the same button is under the failed **Components** item of **System check**. For the full steps, download sources and error handling, see [Install](../guide/install#_2-fetch-the-google-components).
+**Settings** is also a dialog, with three blocks:
+
+- **Update**: the update source and the update itself; see [Upgrade](../guide/upgrade).
+- **Optional components**: the Google Play Store service (see [Google Play Store](../guide/playstore)), downloading and importing KernelSU, and whether the other optional components are installed.
+- **General**: the interface language, the path of the root folder and **Open folder**.
+
+Also:
+
+- When required components are missing, the home page shows a banner with a **Fetch components** button; that button and the one in System check do the same. For the full steps, download sources and error handling, see [Install](../guide/install#_2-fetch-the-google-components).
 - For what is collected and what is safe to post publicly, see [Reporting problems](../guide/feedback) and [Privacy](../guide/privacy).
-- In packages 0.38.1 and earlier these three jobs were three `.bat` files in the package root; from 0.38.2 they are gone and the manager and CLI do them.
+- In packages 0.38.1 and earlier these jobs were three `.bat` files in the package root; from 0.38.2 they are gone and the manager and CLI do them.
 
 ## The CLI
 
@@ -152,7 +163,7 @@ modavd [--root <dir>] [--json] [--quiet] [--verbose] <command> [args]
 | `components fetch --kernelsu`, `components import-ksu <file or folder>… [--lkm-sha256 S]` | From 0.44.0: download or import the five component files of [KernelSU](#kernelsu) |
 | `ksu <i> install\|uninstall [--purge --yes]\|status\|modules`, `ksu <i> module install <zip>… [--no-reboot]`, `ksu <i> module remove <id> [--no-reboot]` | From 0.44.0: enable, remove or check [KernelSU](#kernelsu) on this instance, and import or remove modules |
 | `game-sources`, `game-apps <type> <source>`, `game-files <type> <source> <package> [path]`, `import-game <type> <source> <target> <package> [--data path]` | From 0.44.0: [import games from MuMu or LDPlayer](#importing-games-from-mumu-or-ldplayer) |
-| `collect-info [--out-dir D] [--no-explorer]` | Since manager 0.3.0: collect a problem report as a zip, placed on the desktop and selected in File Explorer by default |
+| `collect-info [--out-dir D] [--no-explorer]` | Since manager 0.3.0: export logs (collect a problem report) as a zip, placed on the desktop and selected in File Explorer by default |
 | `report-config [--no-clipboard]` | Since manager 0.3.0: copy the configuration info, to the clipboard by default |
 | `window <i> show\|hide` | Show or hide the window of an instance started with one; headless instances have no window. In the manager, use the [boss key](#boss-keys-and-the-tray) |
 | `install <i> <apk>`, `shell <i> <command>`, `adb <i> -- <args>` | Install an APK, guest command, adb passthrough |

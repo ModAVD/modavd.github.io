@@ -20,7 +20,7 @@ A Release package is made of several parts, each developed in its own repository
 | The emulator itself (the patched AOSP Emulator) | `sdk\emulator\` | `patches/` in [ModAVD](https://github.com/ModAVD/ModAVD) |
 | The arm64 execution bridge | `sdk\emulator\resources\modavd\` | `bridge/` in ModAVD |
 | The script that installs the bridge | `tools\modavd-bridge.ps1` | `package/` in ModAVD |
-| The manager and the CLI (including fetching the components, collecting a problem report and copying the configuration info) | `ModAVD.exe`, `tools\modavd.exe` | [ModAVDManager](https://github.com/ModAVD/ModAVDManager) |
+| The manager and the CLI (including fetching the components, exporting logs and copying the configuration info) | `ModAVD.exe`, `tools\modavd.exe` | [ModAVDManager](https://github.com/ModAVD/ModAVDManager) |
 | The host IME | `components\modavd-ime.apk` | [ModAVDHostIME](https://github.com/ModAVD/ModAVDHostIME) |
 
 - The manager and the host IME have their own version numbers and are released separately from their own repositories. A ModAVD package release includes the versions that are current at the time.

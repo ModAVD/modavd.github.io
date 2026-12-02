@@ -28,7 +28,7 @@ The extracted folder contains:
 | Path | Contents |
 |---|---|
 | `sdk\emulator\` | The emulator itself; `resources\modavd\` holds the arm64 execution bridge |
-| `ModAVD.exe` | The manager (from 0.36.0). Fetching the components, collecting a problem report and copying the configuration info are done here too |
+| `ModAVD.exe` | The manager (from 0.36.0). Fetching the components, exporting logs and copying the configuration info are done here too |
 | `tools\` | The CLI `modavd.exe`, and `modavd-bridge.ps1` for installing the bridge (from 0.36.0) |
 | `components\` | The package of µLauncher, a lightweight home screen; from 0.36.0 also the host IME `modavd-ime.apk` |
 | `LICENSES\` | Licenses and third-party component notices |
@@ -40,7 +40,7 @@ Packages 0.38.1 and earlier also have `补全组件.bat`, `收集问题信息.ba
 
 adb and the system image are downloaded on your computer from the official channels. There are two ways, and both download the same things:
 
-- **In the manager**: double-click `ModAVD.exe`. When components are missing, the home page shows a banner with a **Fetch components** button. You can also click **System check** in the top bar and click **Fetch components** under the **Components** item that did not pass.
+- **In the manager**: double-click `ModAVD.exe`. When components are missing, the home page shows a banner with a **Fetch components** button. You can also click **Problem reports** in the top bar and click **Fetch components** under the **Components** item of **System check**, or under the **Components** item that did not pass.
 - **On the command line**: type `cmd` in the folder's address bar, press Enter, and run `tools\modavd.exe components fetch`.
 
 In packages 0.38.1 and earlier this was `补全组件.bat` in the package root. From 0.38.2 that file is gone.
@@ -50,7 +50,7 @@ The steps below are the same for both ways. Only the interface differs.
 1. Choose the download source: automatic (tries googledownloads_cn → tencent → google in order), only one of them, or a custom address.
    - In the manager, choose it in the dialog. The choice is saved when you click **Agree and download**.
    - On the command line: if no source has been saved yet and you run it in a console, it asks once with a numbered list; press Enter for automatic. It does not ask when its input comes from a pipe or a file, or with `--json` or `--accept-license`.
-   - Once saved, the choice is reused and not asked again. To change it, choose **Component download source** in **Settings** in the manager, next to the update source (it saves as soon as you choose), or run `tools\modavd.exe components source [auto|googledownloads_cn|tencent|google]`. Without an argument it shows the current one.
+   - Once saved, the choice is reused and not asked again. To change it, click **Fetch components** and choose the download source again in the dialog (it is saved when you click **Agree and download**), or run `tools\modavd.exe components source [auto|googledownloads_cn|tencent|google]`. Without an argument it shows the current one.
 2. It gets the full text of Google's Android Software Development Kit License Agreement from the chosen source and shows it. It also saves a copy to `downloads\android-sdk-license.txt`.
    - Manager: the full text is shown in the dialog. After reading it, click **Agree and download**. If you click **Disagree** or close the dialog, nothing is downloaded.
    - Command line: type `y` and press Enter to agree. If you just press Enter or type anything else, it exits without downloading anything.

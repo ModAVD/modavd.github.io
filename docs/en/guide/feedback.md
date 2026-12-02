@@ -5,11 +5,11 @@ Open an issue in the [Issues](https://github.com/ModAVD/ModAVD/issues) of the Mo
 - For problems with AUTO-MAS's interface, tasks or scheduling, please go to [AUTO-MAS](https://github.com/AUTO-MAS-Project/AUTO-MAS/issues).
 - Do not post security problems publicly. Send an email to qiyinxi@foxmail.com.
 
-## 1. Collect a problem report
+## 1. Export the logs
 
 1. **Do not shut down the emulator after something goes wrong.** If the instance is still running, the collection also records the screen and state at that moment.
 2. Generate the report, in one of two ways:
-   - In the manager: open `ModAVD.exe`, click **Settings**, then **Components and problem reports**, then **Collect problem info**. The report also goes to your desktop. When it finishes, it shows its path, a button **Show in File Explorer** that opens its folder, and a privacy note.
+   - In the manager: open `ModAVD.exe`, click **Problem reports** in the top bar, tick the instances that had the problem in **Export logs** (running instances are ticked by default), then click **Export logs**. The report also goes to your desktop. When it finishes, it shows its path, a button **Show in File Explorer** that opens its folder, and a privacy note.
    - On the command line: run `tools\modavd.exe collect-info`. After about a minute, a `ModAVD-问题信息-<time>.zip` (问题信息 means "problem info") appears on the desktop and is selected in File Explorer automatically (add `--no-explorer` to skip that).
 
 In packages 0.38.1 and earlier this was `收集问题信息.bat` in the package root. From 0.38.2 that file is gone.
@@ -55,7 +55,7 @@ When **Fetch components** fails, attaching `logs\fetch-components.log` is enough
 
 ## Tell us when it works, too
 
-If a game works on your computer (or a round of daily tasks runs through), click **Copy configuration info** under **Settings → Components and problem reports** in the manager, or run `tools\modavd.exe report-config`. The configuration info is copied to the clipboard and shown on screen. Open an issue in the [ModAVD repository](https://github.com/ModAVD/ModAVD/issues) and paste it. Fill in the last two lines and add a sentence saying whether it works. This output has no user name, computer name, full paths or game accounts, so you can post it publicly as it is. See [Testing on real games and compatibility reports](../develop/testing).
+If a game works on your computer (or a round of daily tasks runs through), click **Copy configuration info** under **Problem reports** in the manager, or run `tools\modavd.exe report-config`. The configuration info is copied to the clipboard and shown on screen. Open an issue in the [ModAVD repository](https://github.com/ModAVD/ModAVD/issues) and paste it. Fill in the last two lines and add a sentence saying whether it works. This output has no user name, computer name, full paths or game accounts, so you can post it publicly as it is. See [Testing on real games and compatibility reports](../develop/testing).
 
 ## Community
 
