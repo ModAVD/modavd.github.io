@@ -1,0 +1,356 @@
+# Test results
+
+Before each ModAVD release, a regression run is done on a test machine: upgrade, start and shut down, the suites, game smoke tests, frame rate and resource use. This page records the results of every release, newest first, with performance data in the foreground.
+
+## How to read this page
+
+- **Test machine**: a desktop PC with an AMD Ryzen 9 7950X3D (16 cores, 32 threads), an NVIDIA GeForce RTX 4070 SUPER, 63 GB of memory and Windows 11 25H2. All tests were done on this machine; the configuration was not recorded release by release for the earliest releases. Other programs were also running on it; each section states the load that was known at the time.
+- **Instance configuration**: from 2026-11-29 the permanent test instances are 720p, 60 Hz, with the in-game frame-rate limit set to 60; instance A has 6 GB of memory and 6 cores, instance B has 4 GB and 4 cores. Earlier releases differ (1080p, 45 Hz, a 30 fps limit and so on); each section says so at the top.
+- **Criterion**: two runs under the same conditions that differ by 5% or less count as the same.
+- **Numbers from different conditions are not compared directly**: resolution, refresh rate, in-game limit, graphics quality, one instance or several running at once, and the task that was run. If any of these differs, no conclusion is drawn between the numbers.
+- **Metrics**: frame rate is the game's frame rate sampled every 30 seconds; P10 is the 10th percentile of those samples; 1% low is the 1% low inside each sample, then the median of those. Under "resource use", qemu cores is the CPU use of the emulator process expressed in cores, and private commit is the memory it holds.
+- **Not kept**: for the early releases only part of the data survived. What cannot be found is marked "not kept", and nothing is estimated.
+
+## What data each release has
+
+| Release | Date | Frame rate | Resource use | Notes |
+|---|---|---|---|---|
+| 0.45.0 | 2026-12-02 | Yes | Yes | The game part is a shortened version |
+| 0.44.1 | 2026-11-30 | Yes | Yes | Same emulator as 0.44.0; the host froze during the run |
+| 0.44.0 | 2026-11-29 | Yes | Yes | Plus a single-instance rerun on 11-30 |
+| 0.43.0 | 2026-11-21 | Yes (some tasks) | Partly | Measured during rebuilds; order of magnitude only |
+| 0.42.0 | 2026-11-17 | Yes (some tasks) | Not kept | |
+| 0.41.1 | 2026-11-16 | Only the Star Rail title screen frame interval | Not kept | |
+| 0.41.0 | 2026-11-15 | Short samples of menu screens | Not kept | |
+| 0.40.3 | 2026-11-14 | None | None | Functional regression only |
+| 0.40.2 | 2026-11-13 | None | None | Functional regression only |
+| 0.40.1 | 2026-11-12 | None | None | Functional regression only |
+| 0.40.0 | 2026-11-12 | Short samples of menu screens | Not kept | |
+| 0.39.1 | 2026-11-10 | Short samples of menu screens | Not kept | |
+| 0.39.0 | 2026-11-08 | Short samples of menu screens | Not kept | |
+| 0.38.2 | 2026-11-06 | None | None | Functional regression only |
+| 0.38.1 | 2026-11-05 | None | None | Functional regression only |
+| 0.38.0 | 2026-11-05 | Yes (summary values) | Partly | No P10 |
+
+## 0.45.0 (2026-12-02)
+
+**Conditions**: 720p, 60 Hz, in-game limit 60. Instance A 6 GB / 6 cores, instance B 4 GB / 4 cores. Except where marked "single instance", instances A and B were running at the same time, and one more everyday-use instance was running on the machine. Graphics quality: Star Rail "Custom" (resolution "High", frame rate 60, shadows and so on "High", effects "Medium"), Arknights "Medium"; not checked for the other games. The game part of this release is a shortened version: game smoke tests plus two frame-rate runs (Star Rail daily, Arknights daily), followed by one extra single-instance Star Rail Simulated Universe run.
+
+| Game · task | Run mode | Frame rate median | P10 | 1% low | Samples | Compared with 0.44.x |
+|---|---|---|---|---|---|---|
+| Star Rail · daily, 15 min | Two instances at once | 48.9 | 37.4 | 15.2 | 17 | No comparable data (see below) |
+| Star Rail · Simulated Universe, 15 min | Single instance | 53.2 | Not kept | Not kept | 30 | 0.44.x was 54.1, 1.7% lower, counts as the same |
+| Arknights · daily | Two instances at once | 59.7 | 46.4 | 30.3 | 29 | 0.44.0 was 58.1, 2.7% higher, counts as the same |
+| Endfield · smoke test, 10 min (only as far as auto-sell, no Protocol Space combat) | Two instances at once | 47.8 | 30.7 | 17.6 | Not kept | Different task, not comparable |
+| 1999 · smoke test, 10 min | Two instances at once | 53.2 | 29.2 | 15.2 | 19 | Different task mix, not comparable |
+| Onmyoji · courtyard / 3 battles | Two instances at once | 41.6 / 53.1, 55.0, 57.7 | Not kept | Not kept | Not kept | In 0.44.0 the game was locked to 30; in this release battles are no longer locked to 30 |
+
+The Star Rail daily figure of 48.9 was measured with two instances running, and there is no comparable single-instance figure: in the extra single-instance rerun the stamina was already used up, so there was no Dungeon segment, only 6 samples with a median of 42.9, a different scene from the Star Rail daily of 0.44.x (mostly Dungeon). So this item is recorded as it is, with no "worse" or "the same" conclusion. In the same run the Dungeon segment had a median of 48.0 (P10 41.8), no runs of frames over 100 ms, and no restarts or stutter.
+
+**Resource use** (measured on the host; guest available memory is inside Android):
+
+| Task | qemu cores (median / max) | qemu private commit (median / max) | GPU 3D | Whole-machine CPU (median / max) | Guest available memory (min / median) |
+|---|---|---|---|---|---|
+| Star Rail · daily (two instances) | 2.53 / 2.88 | 10.05 / 10.12 GB | 9.8% | 27% / 37% | 1450 / 1529 MB |
+| Star Rail · Simulated Universe (single) | 2.58 / 2.92 | 10.2 / 11.0 GB | 11.3% | 15% (median) | 759 / 1039 MB |
+| Arknights · daily (two instances) | 1.1 / 1.92 | 6.14 / 6.41 GB | 1.2% | 27% / 43% | 740 / 826 MB |
+
+In the Simulated Universe run guest available memory was lower than in 0.44.x (1379 / 1541 MB); there was no stutter or ANR, so it is only noted. Endfield smoke test: qemu 2.84 / 4.23 cores, private commit 9.75 / 9.91 GB, guest available memory minimum 1139 MB. 1999 smoke test: private commit 7.03 / 8.02 GB, guest available memory minimum 1204 MB. Onmyoji: private commit 5.9–6.4 GB. There were no USB enclosure resets on the E: drive during the whole regression.
+
+::: details Simulated Universe segments and other details
+
+- Star Rail Simulated Universe (single instance, median / P10 / 1% low): starting the game 57.3 / 29.2 / 30.3, the rest 54.3 / 49.8 / 15.2, combat 51.8 / 48.7 / 15.7.
+- Star Rail daily (two instances, median / P10 / 1% low): starting the game 50.7 / 25.7 / 20.0, Dungeon 48.0 / 41.8 / 14.3, BattlePass 55.1 (few samples). Guest thread snapshot (Dungeon segment): total use 216 / 600%, UnityMain 96%, UnityGfxDeviceW 36%.
+- Arknights segments (few samples, for reference only): Fight 57.6 / 46.4 / 42.9 (6 samples), Infrast 60.5 / 57.7 / 30.3 (16 samples).
+- Onmyoji: cold start to the login page 172 seconds (171 seconds in 0.44.0); slowest frame during battles 179 / 226 / 125 ms.
+- During the single-instance Simulated Universe run, instance B and the other test instances were off, and only one idle instance was open; the lowest free host memory was 21.3 GB.
+
+:::
+
+::: details Functional regression that passed
+
+- Whole-package upgrade 0.44.1 → 0.45.0: 304 files in the manifest with 0 mismatches, instance data and config.ini unchanged; the first boot after the upgrade did not trigger an extra cold start.
+- Suites: upgrade, host IME (official signature, all 20 channel checks passed), execution bridge (on by default, install and remove), data disk (grow, shrinking refused), data verification (1 GiB, 0 wrong bytes).
+- Game smoke tests: Star Rail daily, Arknights daily, 1999 and Onmyoji passed; in the Endfield smoke test one MaaEnd item (`DijiangRewards`) failed, which is a node failure of the automation tool; the emulator log has no errors. Game restarts, crashes, ANRs and Vulkan errors were all 0, and every shutdown was a normal shutdown.
+- Emulator log of every boot: no FATAL, no false hang-detection reports, no VK_ERROR or DEVICE_LOST; no new crash dumps.
+- Disk reclaim: after the guest wrote and deleted data, the overlay's use fell lower than before the write; automatic reclaim after boot; normal shutdown.
+- Hang detection gave no false reports; `adb root` / `unroot` succeeded 3 times each.
+- Portrait instances: an app that declares landscape only turns the window to landscape; boot screen, window and screenshot orientation are correct.
+- The title bar follows the theme; buttons are greyed out between boot and ready, and usable once ready.
+- KernelSU start and stop: shutdown with the module takes 4.5–5.1 seconds and is normal, and the disk check at the next boot is clean.
+- A new instance's language and time zone follow the host, and values changed by hand afterwards are not changed back; an old instance keeps its time zone after the upgrade.
+- App installer: Play Store install, in-game update, interruption recovery and keeping the stock installer all passed.
+- Manager: the three header entries, problem reports, the components dialog, the three sound modes, the English UI and narrow windows passed.
+
+Not run: the suite item that downloads the whole package (about 1.5 GB over the network), the full task chains for Star Rail and Endfield, and items that need a real mouse and keyboard or human ears (tray icon, title bar hover colours, actual sound).
+
+:::
+
+::: details Known issues that do not block the release
+
+- [#416](https://github.com/ModAVD/ModAVD/issues/416): when the execution bridge update restarts the instance, a window on a second monitor first jumps to the main monitor and ends up not in its original place.
+- [#417](https://github.com/ModAVD/ModAVD/issues/417): the next boot after removing KernelSU (`uninstall --purge`) runs a disk check and replays the journal.
+- [#418](https://github.com/ModAVD/ModAVD/issues/418): when the installer is pending recovery, the guest cannot come back after its own `reboot`.
+- [#419](https://github.com/ModAVD/ModAVD/issues/419): shutting down through the manager API during the execution bridge restart does not return "busy", and when adb is offline it waits about 22 seconds before falling back to a forced shutdown.
+- [#420](https://github.com/ModAVD/ModAVD/issues/420): the host time zone W. Europe Standard Time is mapped to Europe/Berlin instead of Europe/Stockholm.
+- [#421](https://github.com/ModAVD/ModAVD/issues/421): the window of a portrait instance is landscape at boot and only turns to portrait after about 17 seconds.
+- [#422](https://github.com/ModAVD/ModAVD/issues/422): after "Exit" from the tray, the manager window stays open and shows "the background service is not responding".
+- [#423](https://github.com/ModAVD/ModAVD/issues/423): five small problems in the regression suite itself (tool issues, no effect on the product).
+
+:::
+
+## 0.44.1 (2026-11-30)
+
+The emulator was not rebuilt for this release; it is byte for byte the same as 0.44.0, and only the manager, the IME, the capture library and the KernelSU module changed. The game items did not have to be run; below are the ones that were run.
+
+**Conditions**: instance A, 720p, 60 Hz, in-game limit 60, 6 GB / 6 cores. Graphics quality is taken from the single-instance rerun that morning (Star Rail "High", Endfield "Medium"); it was not checked again in this run. **The host froze twice during the regression (the everyday-use instance and the test instances hung at the same time, unrelated to this release)**, and whole-machine CPU was also high (median 75–77%), so these two items are for reference only; the 0.44.x baseline is the single-instance rerun of the morning of 11-30 in the 0.44.0 section.
+
+| Game · task | Frame rate median | P10 | 1% low | Samples |
+|---|---|---|---|---|
+| Star Rail · daily | 48.0 | 26.9 | 15.2 | 13 |
+| Endfield · daily (14 MaaEnd items) | 44.5 | 32.5 | 18.5 | 42 |
+
+The Star Rail Simulated Universe and Arknights daily runs were interrupted by the host freeze and do not count; 1999 and Onmyoji were not run.
+
+**Resource use**:
+
+| Task | qemu cores (median / max) | qemu private commit (median / max) | GPU 3D | Whole-machine CPU (median / max) | Guest available memory (min / median) |
+|---|---|---|---|---|---|
+| Star Rail · daily | 2.70 / 3.00 | 10.1 / 10.2 GB | 12.7% | 77% / 96% | 1541 / 1636 MB |
+| Endfield · daily | 3.41 / 4.71 | 9.8 / 10.1 GB | 5.7% | 75% / 93% | 1086 / 1225 MB |
+
+::: details Regression results and known issues
+
+- Passed: whole-package upgrade from 0.44.0 to 0.44.1 (manifest check passed, config.ini unchanged); the suite's upgrade and host IME items (all 20 channel checks passed); the three frame-rate modes (config written as 45, becomes 30 after boot); KernelSU import checks, enabling, status display and normal shutdown after enabling (9.7 seconds).
+- Endfield segments (median / P10 / 1% low): daily (open world, menus) 47.8 / 30.7 / 16.9, combat (Protocol Space, Trial of Swordmancy) 43.0 / 36.7 / 18.5, starting the game 26.9 / 22.5 / 1.7 (3 samples).
+- Failed: full removal of KernelSU does not clean up completely ([#323](https://github.com/ModAVD/ModAVD/issues/323), P2, no data loss).
+- Not run on a device: the shutdown fix in the new KernelSU module version (its download address only exists after the release); a contributor verified a candidate module with the same hash in the module's repository.
+
+:::
+
+## 0.44.0 (2026-11-29)
+
+**Conditions**: there are two sets of numbers under different conditions; read them separately.
+
+- **Single-instance rerun on the morning of 11-30**: instance A, 720p, 60 Hz, in-game limit 60, 6 GB / 6 cores, only this one test instance open on the machine, whole-machine CPU 2–12% before each run. Graphics quality: Star Rail "High", frame rate 60 (the game shows "Custom"), Endfield "Medium" (default).
+- **Release regression of 11-29**: instance B, 720p, 60 Hz, 4 GB / 4 cores, with 2–3 test instances open at the same time; graphics quality not kept.
+
+| Game · task | Source | Frame rate median | P10 | 1% low | Samples |
+|---|---|---|---|---|---|
+| Star Rail · daily | Single-instance rerun | 53.9 | 39.8 | 15.2 | 11 |
+| Star Rail · Simulated Universe, 15 min | Single-instance rerun | 54.1 | 47.9 | 16.1 | 31 |
+| Endfield · daily (MaaEnd, about 26 min of Protocol Space combat) | Single-instance rerun | 42.7 | 38.3 | 20.0 | 79 |
+| Arknights · Integrated Strategies, 15 min | Release regression | 58.1 | Not kept | Not kept | 32 |
+
+**Resource use** (single-instance rerun, measured on the host):
+
+| Task | qemu cores (median / max) | qemu private commit (median / max) | GPU 3D | Guest available memory (min / median) |
+|---|---|---|---|---|
+| Star Rail · daily | 1.99 / 2.99 | 8.0 / 10.6 GB | 12.9% | 1513 / 1849 MB |
+| Star Rail · Simulated Universe | 2.58 / 2.95 | 10.1 / 10.8 GB | 13.3% | 1379 / 1541 MB |
+| Endfield · daily | 3.49 / 4.32 | 9.8 / 9.9 GB | 6.6% | 1035 / 1322 MB |
+
+::: details Per-scene data, the other games of 11-29, known issues
+
+- Star Rail daily: 60–62 when standing or in menus, 47–54 in combat. Only 11 samples, because the stamina had already been used up that day and only a little Dungeon was played.
+- Star Rail Simulated Universe: the first run (53.2) hit a reset of the host's E: drive USB enclosure, so it was rerun (54.1) and the rerun counts; the two are almost the same. Guest thread snapshots: UnityMain 72–96%, and the guest used only 2–3 of its 6 cores in total.
+- Endfield: 41–50 while doing dailies in the open world; Protocol Space combat (most of the samples) stays at 38–41 with a 1% low of 20. qemu used 3.3–4.3 cores and GPU 3D was only 6–8%, so the GPU is not the bottleneck.
+- Release regression of 11-29, instance B (4 GB / 4 cores, 720p, 60 Hz):
+  - 1999 · M9A regular battles: 29.5 (9 samples; stamina was short, so after eating candy 5 battles in 2.7 minutes; the first run was 28.6 with only 7 samples).
+  - Onmyoji: courtyard 30.5, three Soul battles 30.1 / 30.0 / 30.2, slowest frame during battles 179 / 163 / 136 ms; cold start to the login page 171 seconds; the game is locked to 30 fps.
+  - Arknights: qemu private commit over 12 minutes 5745 → 5709 MB, no growth.
+- Endfield on 11-29 (instance A was 1080p and 45 Hz that day, the game locked to 30): suite daily 30.3 (32 samples); qemu private commit 8300 MB at the Star Rail title screen and 10108 MB in the Endfield open world after about 3 minutes. The resolution and refresh rate differ, so these are not compared with the 720p / 60 Hz numbers above.
+- The 60 fps special run of 11-29 (frame intervals measured after instance A was set to 60 Hz, graphics quality not kept): Endfield open world 59.9 / 59.8 fps, 1999 main screen 60.0 / 59.9 fps, each with one frame over 100 ms; Endfield suite steady segment 61.5–62.1. **The Star Rail frame-rate data of 11-29 was not checked against the in-game graphics quality, so it is not listed here.**
+- Regression passed: whole-package upgrade 0.43.0 → 0.44.0 (304 files in the manifest, 0 mismatches), and the first boot after the upgrade installed the execution bridge and InstallerX in a single cold start; the suite's upgrade, host IME, data disk, data verification and execution bridge items; game smoke tests for Arknights, 1999, Onmyoji and Endfield; the emulator log of every boot has no FATAL, hang or Vulkan errors.
+- Known issues: right after the guest restarts itself, an immediate shutdown falls back to a forced shutdown ([#320](https://github.com/ModAVD/ModAVD/issues/320), already present in 0.43.0); the execution bridge `install -Reboot` sometimes exits with code 4 ([#248](https://github.com/ModAVD/ModAVD/issues/248)); full removal of KernelSU does not clean up completely ([#323](https://github.com/ModAVD/ModAVD/issues/323)).
+
+:::
+
+## 0.43.0 (2026-11-21)
+
+**Conditions**: the game items used the first candidate package (the one released was the fifth; the differences between them do not touch these games), the SDK was still being rebuilt while measuring, and Arknights and 1999 were also run at the same time, so the frame rates of this release are **an order of magnitude only**. Instance A: 720p, 45 Hz (normally 1080p, temporarily set to 720p for Star Rail and Endfield); instance B: 720p, normally 24 Hz, temporarily set to 60 Hz while running games. Memory and cores, and graphics quality, not kept. Before the run whole-machine CPU was 12% and free physical memory 21.9 GB.
+
+| Game · task | Frame rate median | Samples | Notes |
+|---|---|---|---|
+| Arknights · MAA daily | 57.6 | 32 | Instance B, 60 Hz; steady segment qemu about 1.7–2.1 cores |
+| Endfield · 4 MaaEnd items | 24.0 | 14 | Instance A, 720p, 45 Hz; qemu 2.9–7.0 cores |
+| 1999 · M9A regular battles | 28.4 | 7 | Instance B |
+| Onmyoji · courtyard | 30.5 | Not kept | 3 battles 30.1 / 30.2 / 30.2, outside battles 29.2; the game is locked to 30 |
+
+P10, 1% low, qemu private commit and guest available memory (except for Onmyoji) were not kept.
+
+::: details Star Rail, regression results, known issues
+
+- Star Rail title screen, 60-second frame interval (instance A, 1080p, 45 Hz, graphics quality not kept): 21.5 fps, median frame interval 44.5 ms, p95 66.8 ms, no frames over 100 ms. Whole-machine CPU was 27.9% during that minute. The Star Rail daily task item (SRC) could not be completed because of a problem with the test account's environment, so its 30.2 is not used as data.
+- Onmyoji: resident game memory 2132 → 2305 MB, available memory 1214 → 1187 MB.
+- Passed: whole-package upgrade 0.42.0 → 0.43.0; the suite's data verification, upgrade, execution bridge default, data disk, host IME and fetch-components items; no FATAL or hang in the emulator log; highlight disappearing after maximising, the rotate button, portrait instances (landscape boot, headless, DPI, changing back to landscape), portrait thumbnail orientation and shared-memory thumbnails; batch create, clone, language and time zone reading; follow-up checks: thumbnails keep refreshing after losing focus, and MAA and MaaFramework connected to one instance together, 40 times each with 0 failures.
+- Failed: 1999's M9A regular battles (probably a task chain or stamina problem); Star Rail (environment problem); the Endfield daily rewards item (a known problem of the automation tool). The regression found and fixed 5 release-blocking problems (rotation, boot animation, portrait thumbnails and so on).
+- Known issues: [#248](https://github.com/ModAVD/ModAVD/issues/248) the execution bridge `install -Reboot` sometimes exits with code 4; [#249](https://github.com/ModAVD/ModAVD/issues/249) when rotating back and forth the window shrinks 1–2 pixels each time; [#250](https://github.com/ModAVD/ModAVD/issues/250) the window name read by UI automation is sometimes "Emulator".
+
+:::
+
+## 0.42.0 (2026-11-17)
+
+**Conditions**: instance A: 1080p with a window, 6 GB / 6 cores, 45 Hz (temporarily set to 720p for Star Rail and Endfield); instance B: 720p with a window, 4 GB / 4 cores, normally 24 Hz, temporarily set to 60 Hz when Arknights and 1999 were rerun. Graphics quality was recorded only for Endfield ("Medium", in-game limit 30), and not kept for the others. One more test instance was open on the machine, and the lowest free physical memory was 11.6 GB. Resource use (qemu cores, private commit, GPU, guest memory) was not kept.
+
+| Game · task | Frame rate median | Samples | Notes |
+|---|---|---|---|
+| Arknights · MAA | 57.1 | 31 | Instance B, 60 Hz; 0 errors |
+| 1999 · M9A regular battles | 28.8 | 12 | 7 battles in 3.4 minutes |
+| Endfield · MaaEnd | 18.9 | 13 | 0.41.1 on the same instance was 22.2 (11 samples); without the first sample the two runs are 20.5 vs 21.0, 2% apart, because the two runs spent different amounts of time in each segment, so it is not judged a regression |
+
+::: details Star Rail, regression results, known issues
+
+- Star Rail title screen, 60-second frame interval (instance A, 1080p, 45 Hz, graphics quality not kept): 22.7 fps, median frame interval 44.4 ms, p95 66.6 ms; 0.41.1 was 44.5 ms.
+- Arknights in the 24 Hz run had a median of 23.5, which is limited by the instance's refresh-rate setting and is not a 0.42.0 number. The 1999 in-game 60-second frame interval at 24 Hz was 24.0 fps, likewise limited by the setting. Onmyoji did not get into the game (login page; the game said a new engine version was downloading in the background), so there is no frame rate. The Star Rail daily task item could not be completed because of a problem with the test account's environment.
+- Passed: the suite's data verification, upgrade (0.41.1 → 0.42.0), execution bridge default, data disk, host IME and fetch-components items; the execution bridge item exited with code 4 the first time and passed 11 reruns; both test roots were upgraded from 0.41.1 by range (17 files downloaded, 37.9% of the whole package); the launch arguments and the volume button for sound on and off; the screenshot button; the "actual frame rate" section of the problem report; no crash at the Star Rail title screen or in 1999; no fatal or hang in the emulator log; normal shutdown.
+- Known issues: a leftover adb blocked package replacement (P3); an ERROR line from `wglReleasePbufferDC` at every boot (P3); the window name read by UI automation is sometimes "Emulator" (P3, later [#250](https://github.com/ModAVD/ModAVD/issues/250)); the execution bridge sometimes exits with code 4 (later [#248](https://github.com/ModAVD/ModAVD/issues/248)).
+
+:::
+
+## 0.41.1 (2026-11-16)
+
+**Conditions**: instance A, 1080p with a window, 6 GB / 6 cores, 45 Hz. Before the run whole-machine CPU was about 6.5% and free physical memory 23.9 GB; at 14:07 three qemu processes were open at once, CPU 28.9% and free physical memory 12.2 GB. This release has only the frame interval at the Star Rail title screen, with no game task frame rate and no resource-use data.
+
+| Scene | Frame rate | Median frame interval | p95 | Notes |
+|---|---|---|---|---|
+| Star Rail title screen, 60 seconds | 21.5 fps | 44.5 ms | 66.8 ms | 1371 frames, none over 100 ms; graphics quality not kept |
+
+::: details Regression results
+
+- Passed: upgrade to 0.41.1 (preparing by range took only 19.9 MB, 6.6% of the whole package); boot no longer goes "desktop, then black screen again"; no taskbar; the display-mode preset in the boot log, written back by the guard within about 1 second after a simulated crash; no SIGSEGV on the way to the Star Rail title screen; the "actual frame rate" section of the problem report; no fatal in the emulator log; normal shutdown in 12.0 seconds; the suite's data verification, upgrade, execution bridge default, execution bridge, data disk, host IME and fetch-components items; creating an instance with 8 GB / 4 cores / 1080p; a cold start no longer shows "desktop, then boot animation again".
+- Not done: the first boot of a newly created instance, resolutions other than 1080p, the Star Rail Bilibili server.
+- No known issues are listed in this release's results.
+
+:::
+
+## 0.41.0 (2026-11-15)
+
+**Conditions**: an instance on one test root, 720p, 60 Hz, headless, one at a time (later the other test root also had one open); each item was measured for only 1–1.5 minutes with 3 samples, on a title screen or an update prompt rather than a task loop, so treat it as reference. One everyday-use instance was running on the host, with 6.8–24.7 GB of free physical memory. Graphics quality, memory and cores, and resource use were not kept.
+
+| Game · screen | Frame rate median | 1% low | GPU 3D (median / max) | Notes |
+|---|---|---|---|---|
+| 1999 · title screen | 61.9 | 50.0 | 4.6% / 5.1% | |
+| Arknights · title screen | 62.0 | 58.8 | 3.1% / 3.4% | The instance with a window did not reach the title screen and stayed at "Getting updates…" |
+| Honkai Impact 3rd · up to the resource download prompt | 61.7 | 37.0 | 3.8% / 4.3% | |
+| Star Rail (normal mode) · up to the version update prompt | 30.4 | 27.8 | 8.2% / 8.8% | Game locked to 30 |
+| World of Airports · with a window | 30.4 | Not kept | Not kept | Game locked to 30 |
+
+::: details Regression results and known issues
+
+- Passed: upgrade from 0.40.3 (preparing by range took only 18 files, 38.2% of the whole package; a manual overwrite upgrade also passed); 5 headless boots (13.5–18.1 seconds) and normal shutdowns in 5.9–10.3 seconds; a picture and touch on an instance with a window; the title bar maximise and restore buttons; creating an instance (6 GB / 6 cores, 1080p, data disk grown to 256 GB automatically); the instance still boots when the shared-memory screenshot is held and the resolution is changed; the capture library's key and text interfaces; four games with no crash, no device loss and no black frames; the suite's data verification, upgrade, execution bridge default, execution bridge, data disk, host IME and fetch-components items; privacy scan with 0 failures.
+- Failed: recording the clock source at boot (unreadable in all 5 boots; reading it in the guest needs root).
+- Known issues: the Arknights instance with a window stayed at "Getting updates…" and the cause was not found; Honkai Impact 3rd stayed at the opening logo for 3 minutes on its first launch (not reproduced); one `Compose target is null` line at shutdown in the execution bridge item; the emulator watched at shutdown lingers 15–20 seconds longer (an old problem).
+- Not tested: booting through AUTO-MAS, real downloads, clicking "Update" in the manager window, Endfield and Onmyoji (not installed on the test machine).
+
+:::
+
+## 0.40.3 (2026-11-14)
+
+**Conditions**: a newly created instance, headless, 720p, 60 Hz, 4 GB / 4 cores. No frame-rate or resource-use data, only the functional regression.
+
+- Passed: creating an instance took 185 seconds and the data disk was grown to 256 GB automatically; a new instance's language and time zone follow the host (en-US, Europe/Berlin); capture library key and text input; clicking "Update" in the manager (with a fake 0.40.4 package) hands over to the command line after confirmation, the two instances are stopped, and the version is correct after the update; starting the manager 6 times in a row exits automatically each time without a pop-up; the Defender detection count is the same before and after; the final package has 304 files with 0 differences.
+- Known issue: an older manager had "Update" blocked by `modavd.exe` while an instance was open; see ModAVDManager#164 for the fix.
+
+## 0.40.2 (2026-11-13)
+
+**Conditions**: headless, 720p, 60 Hz, 6 GB / 4 cores. No frame-rate or resource-use data, only the functional regression.
+
+- Passed: `update install` took 1.1 seconds with 304 files and 0 differences; an old 64 GB data disk was grown to 256 GB automatically; boot 15.7 seconds, 39.0 seconds in total.
+
+## 0.40.1 (2026-11-12)
+
+**Conditions**: headless, 720p, 60 Hz, 4 GB / 4 cores. No frame-rate or resource-use data, only scattered functional records.
+
+- Passed: upgraded with the command-line `update install` that ships with 0.40.0, the package has 304 files with 0 differences; a new instance booted in 27.3 seconds; MaaCore connected in 3.9 seconds with 0 screenshot failures; preparing by range took only 19.5 MB, 6.5% of the whole package.
+
+## 0.40.0 (2026-11-12)
+
+**Conditions**: one headless and one with a window, 720p (the disk-growth item used a temporary 6 GB / 6-core 1080p instance), 60 Hz, 6 GB / 4 cores. At most 2 test instances at a time, and free host physical memory was 24–31 GB. The frame rates are 1–4 samples of static or menu screens, for reference only; there is no P10, and graphics quality and resource use were not kept.
+
+| Game · screen | Frame rate median | 1% low | Samples | GPU 3D |
+|---|---|---|---|---|
+| Arknights · title screen | 60.6 | 58.8 | 2 | 1.5% |
+| Arknights · title screen, instance set to 45 fps | 45.8 | 43.5 | 2 | 1.1% |
+| 1999 · title screen | 61.6 | 52.6 | 2 | 4.4% |
+| Star Rail (normal mode) · version update prompt | 30.4 | 24.7 | 2 | 6.9% |
+| Honkai Impact 3rd · resource download prompt | 53.9 | 31.9 | 2 | 1.2% |
+| World of Airports · airport | 29.1 | 23.9 | 4 | 1.4% |
+
+::: details Regression results and known issues
+
+- Passed: update by range (113 MB fetched, 37.7% of the 301 MB package); upgrade; start and shutdown (headless 28–37 seconds in total, with a window 37–45 seconds, normal shutdown 4.7–10 seconds); window touch; safe shutdown; boss key; frame-rate setting 1–60 (61 refused); the Arknights download disk (15317 MB, about 91 MiB/s); automatic disk growth and a given size; cold start of five games; the capture library's five MaaCore tasks in 11.1 minutes; the suite's execution bridge default, execution bridge, data disk, fetch-components and host IME items (all 20 channel checks passed); privacy scan with 0 failures.
+- Not tested: real logout / restart / shutdown; automatic disk growth through AUTO-MAS; real downloads; the manager window; Endfield and Onmyoji.
+- Known issues (not blocking): a new instance takes 5.3–5.5 GB and the cause was not found (P3); once after MaaCore finished, `modavd stop` fell back to the forced path (P3); the Bluetooth process crashes 3–4 times at every boot.
+
+:::
+
+## 0.39.1 (2026-11-10)
+
+**Conditions**: headless, 720p, 60 Hz, 6 GB / 4 cores, one instance only. Host: Windows 11 25H2 (26200), Ryzen 9 7950X3D, 63 GB of memory, RTX 4070 SUPER plus an AMD integrated GPU. The frame rates are short samples (6 samples); graphics quality and resource use were not kept.
+
+| Game | Frame rate median | 1% low | Samples | GPU 3D (median / max) |
+|---|---|---|---|---|
+| Arknights | 62.0 | 58.8 | 6 | 1.9% / 2.1% |
+| World of Airports | 30.4 (game locked to 30) | 29.4 | 6 | 2.2% / 3.0% |
+
+Crashes, ANRs, DEVICE_LOST and VK_ERROR were all 0.
+
+- Passed: `update install` (304 files staged, 20 seconds of staging plus 2.3 seconds of installing); boot, execution bridge verification, the host IME as default; normal shutdown in 8.0 seconds; the suite's fetch-components (23 seconds), execution bridge default, data disk, upgrade (0.39.0 → 0.39.1, data kept) and host IME (all 20 channel checks passed) items; three builds of the manager with the same hash, no Defender findings.
+- This release has no results summary and no list of known issues.
+
+## 0.39.0 (2026-11-08)
+
+**Conditions**: one instance open on each of the two test roots, one headless (6 GB / 6 cores) and one with a window (6 GB / 4 cores), 720p, Arknights at 60 fps and World of Airports locked to 30; one more test instance was open at the same time, host CPU averaged 68% (a single point at 04:16), free physical memory 14–25 GB. The frame rates are short samples of the main screen or a scene; there is no P10, and graphics quality and resource use were not kept.
+
+| Game · scene | Frame rate median | 1% low | Samples | GPU 3D |
+|---|---|---|---|---|
+| Arknights · main screen and base | 59.8 | 47.6 | 28 | Median 1.5%, max 7.3% |
+| World of Airports · Innsbruck airport | 30.4 | 27.8 | 22 (a 13-minute rerun) | Not kept |
+
+::: details Regression results and known issues
+
+- Passed: upgrades from 0.38.2 / 0.38.1 / 0.38.0 (including the suite's upgrade item); the start and shutdown main path (headless 42–48 seconds in total, with a window 44 seconds, normal shutdown 5–8 seconds); disk read and write data verification with 0 wrong bytes; the 12.8 GB Arknights whole-package download (all md5 correct); temporary cache cleanup; World of Airports reaching the airport (4 VK_ERROR_DEVICE_LOST before the fix); the GLES 3.2 switch; MAA, capture library and MaaFramework screenshots and clicks; GuestAngle smoke test; the suite's execution bridge default, execution bridge, data disk, host IME (20 checks) and fetch-components items; disk compaction; privacy scan with 0 failures; a real update from GitHub after publishing. Extra runs: cold starts of Honkai Impact 3rd, 1999 and Star Rail (normal mode).
+- Not run: Onmyoji, Endfield, hard kill, the manager UI, a real Mirror Chan download.
+- Known issues: [#89](https://github.com/ModAVD/ModAVD/issues/89) Arknights re-downloads the whole package (P2, the data on disk is correct); Star Rail crashes at startup in the default compatibility mode (GLES) on first install (P2, an old problem); [#2](https://github.com/ModAVD/ModAVD/issues/2) `disk trim` does not reclaim.
+
+:::
+
+## 0.38.2 (2026-11-06)
+
+This release was only repackaged; the emulator is the same as 0.38.1, so only the changed parts were tested. There is no frame-rate or resource-use data. **Conditions**: instance 6 GB / 6 cores / 64 GB data disk / 1080p, at most two at a time, free host physical memory 24–31 GB.
+
+- Timings: creating 223 seconds, boot 38 seconds, normal shutdown 6.3 seconds; `stop --all` 6.0 seconds for one and 6.6 seconds for two; boot after the upgrade 69 seconds.
+- Passed: fetching components (a new root starting empty; the command line installed adb and the system image in 37 seconds); the Google Play Store component (1.41 GB downloaded in 32 seconds, five files identical one by one); the smoke test (create, headless boot, execution bridge verification, host IME as default, normal shutdown); installing and uninstalling through the Play Store; upgrade from 0.38.1 (5 seconds, data identical KB by KB) and from 0.38.0 (the suite's upgrade item 389 seconds, disk grown to full, execution bridge installed automatically); no leftover processes after `stop --all`; diagnostic mode; no user name, computer name or path in `report-config` and `collect-info`; the package contents compared with 0.38.1 differ only by six removed script files, and the privacy scan had 0 failures; after publishing, a real download from GitHub of 279.2 MB in 15 seconds.
+- Not run: the Mirror Chan download (needs a CDK), the manager UI (only the command line was used), a boot with a window, a real Mac.
+- Known issues: diagnostic mode gives a false alarm when `sdk\platform-tools` is a link (P3); `report-config` lists the IME and a launcher app on old instances as games (P3); the guest time zone is GMT, one hour behind the host (earlier releases were not checked).
+
+## 0.38.1 (2026-11-05)
+
+There are only smoke-test and upgrade records, with no summary conclusion and no frame-rate or resource-use data. **Conditions**: instance 6 GB / 6 cores / 64 GB data disk / 1080p / 60 fps, a single instance.
+
+- Passed: creating an instance with the 0.38.1 package took 178 seconds, boot 33 seconds, screen 1920×1080, execution bridge installed, normal shutdown 6.3 seconds; after upgrading from 0.38.0 the boot was normal and the normal shutdown took 5.1 seconds; fetching components (the command line installed two items in 43 seconds).
+- No result: the from-scratch test on a laptop (only the steps were written).
+
+## 0.38.0 (2026-11-05)
+
+**Conditions**: one instance open on each of the two test roots, plus an everyday-use instance on the host; new instances default to 1080p. The frame rates are summary values after each item was judged, with no P10; the refresh rate, in-game limit, graphics quality and memory and cores were mostly not kept (the Arknights instance was 6 GB / 4 cores). While the Onmyoji courtyard was measured the processor performance peaked at 116%, and 118% for Endfield, with turbo on.
+
+| Game · task | Frame rate median | Samples | Notes |
+|---|---|---|---|
+| Onmyoji · courtyard | 59.7 | Not kept | Three Soul battles 57.8 / 58.4 / 58.2, outside battles 44.5 (slowest frame 1513 ms) |
+| Arknights · MAA start screen and Integrated Strategies | 59.3 | 3 | The driver did not pass (the game was stuck at "Getting updates…"), so the frame rate only counts as meeting the bar |
+| 1999 · lobby | 60.2 / 61.0 | 2 | Loading screen 44.6 / 45.0; regular battles 54.7 (8 samples) |
+| Star Rail · Simulated Universe, 15 min | 42.8 | 34 | Other instances were open on the machine; the previous release measured alone on the same instance that morning was 43.0 |
+| Endfield · MaaEnd visit friends, base, daily rewards | 34.7 | 11 | |
+
+::: details Baseline, regression results and known issues
+
+- Comparison with the previous release (0.37.0): Onmyoji courtyard 59.7 vs 53.9, Arknights 59.3 vs 36.2, 1999 battles 54.7 vs 58.1, Star Rail 42.8 vs 48.2, Endfield 34.7 vs 25.4. The 0.37.0 baseline was measured with turbo off and this release with turbo on, so the conditions differ and the comparison is for reference only; for Star Rail, two runs of the same release already differ by 13–22%.
+- Resource use: in the Arknights monitor lines qemu used 2.67 / 1.92 cores and GPU 3D was 3.7% / 2.0%; in the 1999 lobby qemu used about 1.1 cores and GPU 3D was 2.4–4.9%. The rest was not kept.
+- On the day of the 11-05 regression the USB enclosure of the E: drive reported resets (15:47–16:02), which affected boot speed in that period; none appeared after the computer was restarted.
+- Passed: per-app proxy; the 1080p default for new instances and cancelling a creation in progress; the window title uses the instance name, and safe shutdown by clicking × in 6.8 seconds; data disk compaction (busy states while booting and compacting, hard links and symbolic links refused); the overlay's backing path is rewritten automatically after the root is moved; replacing the package is refused while an instance is open; execution bridge install and remove, data disk creation and growth, host IME 20 checks; upgrade from 0.37.1 (disk 64 → 80 GB, execution bridge installed automatically); H.264 and VP9 decoding verified frame by frame; the gfxstream sync comparison tests all passed; the start and shutdown main path.
+- Failed or not done: the Arknights MAA driver did not pass; of the 4 MaaEnd items for Endfield 3 succeeded (the failing daily rewards is a known problem of the automation tool); FAT32 / exFAT disk creation was tested only on NTFS.
+- Known issues: replacing the package right after shutdown is wrongly judged as in use (P2, ModAVDManager#77 has a fix); [#89](https://github.com/ModAVD/ModAVD/issues/89) Arknights re-downloads the whole package; after a snapshot load the decoder produces no frames and the guest timer sometimes stops.
+
+:::
