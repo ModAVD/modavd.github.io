@@ -40,7 +40,7 @@ Packages 0.38.1 and earlier also have `补全组件.bat`, `收集问题信息.ba
 
 adb and the system image are downloaded on your computer from the official channels. There are two ways, and both download the same things:
 
-- **In the manager**: double-click `ModAVD.exe`. When components are missing, the home page shows a banner with a **Fetch components** button. You can also click **Problem reports** in the top bar and click **Fetch components** under the **Components** item of **System check**, or under the **Components** item that did not pass.
+- **In the manager**: double-click `ModAVD.exe`. When components are missing, **Components** in the top bar turns red and pulses. Open it and click **Fetch components** in the last row of **Required components** under **System check**.
 - **On the command line**: type `cmd` in the folder's address bar, press Enter, and run `tools\modavd.exe components fetch`.
 
 In packages 0.38.1 and earlier this was `补全组件.bat` in the package root. From 0.38.2 that file is gone.

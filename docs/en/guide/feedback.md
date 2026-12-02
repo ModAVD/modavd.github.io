@@ -9,7 +9,7 @@ Open an issue in the [Issues](https://github.com/ModAVD/ModAVD/issues) of the Mo
 
 1. **Do not shut down the emulator after something goes wrong.** If the instance is still running, the collection also records the screen and state at that moment.
 2. Generate the report, in one of two ways:
-   - In the manager: open `ModAVD.exe`, click **Problem reports** in the top bar, tick the instances that had the problem in **Export logs** (running instances are ticked by default), then click **Export logs**. The report also goes to your desktop. When it finishes, it shows its path, a button **Show in File Explorer** that opens its folder, and a privacy note.
+   - In the manager: open `ModAVD.exe`, click **Problem reports** in the top bar. A line under the **Export logs** button says which instances will be included (running and recently started ones are ticked by default); if the instance with the problem is not among them, unfold that line and tick it. Then click **Export logs**. The report also goes to your desktop. When it finishes, it shows its path, a button **Show in File Explorer** that opens its folder, and a privacy note.
    - On the command line: run `tools\modavd.exe collect-info`. After about a minute, a `ModAVD-问题信息-<time>.zip` (问题信息 means "problem info") appears on the desktop and is selected in File Explorer automatically (add `--no-explorer` to skip that).
 
 In packages 0.38.1 and earlier this was `收集问题信息.bat` in the package root. From 0.38.2 that file is gone.
