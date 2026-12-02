@@ -168,12 +168,12 @@ The Star Rail Simulated Universe and Arknights daily runs were interrupted by th
 
 ## 0.43.0 (2026-11-21)
 
-**Conditions**: the game items used the first candidate package (the one released was the fifth; the differences between them do not touch these games), the SDK was still being rebuilt while measuring, and Arknights and 1999 were also run at the same time, so the frame rates of this release are **an order of magnitude only**. Instance A: 720p, 45 Hz (normally 1080p, temporarily set to 720p for Star Rail and Endfield); instance B: 720p, normally 24 Hz, temporarily set to 60 Hz while running games. Memory and cores, and graphics quality, not kept. Before the run whole-machine CPU was 12% and free physical memory 21.9 GB.
+**Conditions**: the game items used the first candidate package (the one released was the fifth; the differences between them do not touch these games), the SDK was still being rebuilt while measuring, and Arknights and 1999 were also run at the same time, so the frame rates of this release are **an order of magnitude only**. Instance A: 720p, refresh rate not kept (normally 1080p, temporarily set to 720p for Star Rail and Endfield); instance B: 720p, normally 24 Hz, temporarily set to 60 Hz while running games. Memory and cores, and graphics quality, not kept. Before the run whole-machine CPU was 12% and free physical memory 21.9 GB.
 
 | Game · task | Frame rate median | Samples | Notes |
 |---|---|---|---|
 | Arknights · MAA daily | 57.6 | 32 | Instance B, 60 Hz; steady segment qemu about 1.7–2.1 cores |
-| Endfield · 4 MaaEnd items | 24.0 | 14 | Instance A, 720p, 45 Hz; qemu 2.9–7.0 cores |
+| Endfield · 4 MaaEnd items | 24.0 | 14 | Instance A, 720p; qemu 2.9–7.0 cores |
 | 1999 · M9A regular battles | 28.4 | 7 | Instance B |
 | Onmyoji · courtyard | 30.5 | Not kept | 3 battles 30.1 / 30.2 / 30.2, outside battles 29.2; the game is locked to 30 |
 
@@ -181,7 +181,7 @@ P10, 1% low, qemu private commit and guest available memory (except for Onmyoji)
 
 ::: details Star Rail, regression results, known issues
 
-- Star Rail title screen, 60-second frame interval (instance A, 1080p, 45 Hz, graphics quality not kept): 21.5 fps, median frame interval 44.5 ms, p95 66.8 ms, no frames over 100 ms. Whole-machine CPU was 27.9% during that minute. The Star Rail daily task item (SRC) could not be completed because of a problem with the test account's environment, so its 30.2 is not used as data.
+- Star Rail title screen, 60-second frame interval (instance A, 1080p, refresh rate and graphics quality not kept): 21.5 fps, median frame interval 44.5 ms, p95 66.8 ms, no frames over 100 ms. Whole-machine CPU was 27.9% during that minute. The Star Rail daily task item (SRC) could not be completed because of a problem with the test account's environment, so its 30.2 is not used as data.
 - Onmyoji: resident game memory 2132 → 2305 MB, available memory 1214 → 1187 MB.
 - Passed: whole-package upgrade 0.42.0 → 0.43.0; the suite's data verification, upgrade, execution bridge default, data disk, host IME and fetch-components items; no FATAL or hang in the emulator log; highlight disappearing after maximising, the rotate button, portrait instances (landscape boot, headless, DPI, changing back to landscape), portrait thumbnail orientation and shared-memory thumbnails; batch create, clone, language and time zone reading; follow-up checks: thumbnails keep refreshing after losing focus, and MAA and MaaFramework connected to one instance together, 40 times each with 0 failures.
 - Failed: 1999's M9A regular battles (probably a task chain or stamina problem); Star Rail (environment problem); the Endfield daily rewards item (a known problem of the automation tool). The regression found and fixed 5 release-blocking problems (rotation, boot animation, portrait thumbnails and so on).
