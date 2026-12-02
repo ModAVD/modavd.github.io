@@ -18,7 +18,7 @@ When the proxy program is closed or cannot be reached, the listed apps **have no
 
 ## Setting it in the manager
 
-1. On the instance card, click "⋯" at the bottom right, then "Per-app proxy…". When the card already shows the "Proxy" mark, clicking the mark opens it too.
+1. On the instance card, click "⋯" at the bottom right, then "Per-app proxy…". When the card already shows the cat-head mark, clicking the mark opens it too.
 2. Turn on "Listed apps use the proxy".
 3. Proxy address:
    - Click "Read from system proxy" to take this computer's proxy setting (the environment variables `ALL_PROXY`, `HTTPS_PROXY`, `HTTP_PROXY`, or the proxy set by hand in Windows "Internet Options");
@@ -38,16 +38,17 @@ Also list "Google Play services" (`com.google.android.gms`). When it is not in t
 
 To turn it off, untick "Listed apps use the proxy" and save. The address and the list are kept, so you do not need to enter them again next time.
 
-## The "Proxy" mark on the card {#mark}
+## The cat-head mark on the card {#mark}
 
-While the setting is on and the list is not empty, the instance card shows a "Proxy" mark next to its title, in both the card and the list view. Hover over it to see the details; click it to open the setting.
+While the setting is on and the list is not empty, a cat-head mark sits to the right of the instance name, in both the card and the list view. Hover over it to see the details; click it to open the setting.
 
 While the instance runs and the manager window is open, the manager asks the instance for its state about every 30 seconds, and right away after a start, a stop or a change of the setting.
 
-| Color | Meaning |
+While all is well, the cat head looks like the other marks next to the name, with no color; it turns yellow or red only when something is wrong.
+
+| Look | Meaning |
 |---|---|
-| Gray | The instance is off (it shows how many apps go through which proxy from the next boot); it is starting or stopping; or the manager is asking the instance for its state |
-| Green | In effect: N apps (M not installed yet) → proxy address. When the proxy does not carry UDP, "UDP 不通" (no UDP) is added |
+| No color | The instance is off (it shows how many apps go through which proxy from the next boot); it is starting or stopping; the manager is asking the instance for its state; or it is in effect: N apps (M not installed yet) → proxy address, with "UDP 不通" (no UDP) added when the proxy does not carry UDP |
 | Yellow | Worth a look, but the listed apps most likely still work: some rules are missing and being put back; the last connection through the proxy failed, but this computer can reach the proxy; or the state could not be read this time |
 | Red | The listed apps have **no network or go direct** right now: the proxy cannot be reached; the proxy program in the instance is not running; the rules cannot be put in place; or the setting was saved but did not take effect |
 
@@ -89,7 +90,7 @@ For the fields, error codes and how to log in, see [API.md](https://github.com/M
 ### The mark is red and says the proxy cannot be reached
 
 - Check that the proxy program is running and the port is right: click "Test" in the dialog, or run `tools\modavd.exe proxy <number> test`.
-- The listed apps have no network meanwhile; that is on purpose. Once the proxy program is back you do not need to restart the instance: the mark turns green after the next connection of a listed app succeeds, and may be yellow until then.
+- The listed apps have no network meanwhile; that is on purpose. Once the proxy program is back you do not need to restart the instance: the mark loses its color after the next connection of a listed app succeeds, and may be yellow until then.
 
 ### The mark is yellow and says the last connection through the proxy failed
 

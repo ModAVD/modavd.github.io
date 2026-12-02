@@ -20,7 +20,7 @@ ModAVD是基于 AOSP Android Emulator 37.2.10 的安卓模拟器，加了一批�
 | 模拟器本体（打过补丁的 AOSP Emulator） | `sdk\emulator\` | [ModAVD](https://github.com/ModAVD/ModAVD) 的 `patches/` |
 | arm64 执行桥 | `sdk\emulator\resources\modavd\` | ModAVD 的 `bridge/` |
 | 装执行桥的脚本 | `tools\modavd-bridge.ps1` | ModAVD 的 `package/` |
-| 管理器和命令行（含补全组件、收集问题信息、复制配置信息） | `ModAVD.exe`、`tools\modavd.exe` | [ModAVDManager](https://github.com/ModAVD/ModAVDManager) |
+| 管理器和命令行（含补全组件、导出日志、复制配置信息） | `ModAVD.exe`、`tools\modavd.exe` | [ModAVDManager](https://github.com/ModAVD/ModAVDManager) |
 | 宿主输入法 | `components\modavd-ime.apk` | [ModAVDHostIME](https://github.com/ModAVD/ModAVDHostIME) |
 
 - 管理器和输入法有自己的版本号，单独在各自仓库发版；ModAVD 整包发版时带上当时的版本。

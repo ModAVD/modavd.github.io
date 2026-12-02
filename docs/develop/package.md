@@ -12,8 +12,8 @@
 
 | 以前 | 现在：管理器 | 现在：命令行 |
 | --- | --- | --- |
-| `补全组件.bat` | 顶栏「电脑检查」里「组件」一项下的「补全组件」，或缺组件时主页横幅上的「补全组件」；先选下载源，读 Google《Android 软件开发套件许可协议》，同意后下载 adb 和系统镜像，校验 SHA-1 后装进 `sdk\`，能断点续传 | `tools\modavd.exe components fetch`；下载源用 `components source` 看和改 |
-| `收集问题信息.bat` | 「设置 → 组件与问题反馈 → 收集问题信息」，生成问题包，见[反馈问题](../guide/feedback) | `tools\modavd.exe collect-info` |
+| `补全组件.bat` | 顶栏「组件」里「必需组件」最后一行的「补全组件」（缺组件时才有，这时「组件」会变红闪烁）；先选下载源，读 Google《Android 软件开发套件许可协议》，同意后下载 adb 和系统镜像，校验 SHA-1 后装进 `sdk\`，能断点续传 | `tools\modavd.exe components fetch`；下载源用 `components source` 看和改 |
+| `收集问题信息.bat` | 「问题反馈 → 导出日志」，生成问题包，见[反馈问题](../guide/feedback) | `tools\modavd.exe collect-info` |
 | `复制配置信息.bat` | 同一处的「复制配置信息」：把电脑配置和各实例装的游戏包整理成一段文字，复制到剪贴板，在 [Issues](https://github.com/ModAVD/ModAVD/issues) 新开 issue 反馈时附上 | `tools\modavd.exe report-config` |
 
 ## 写法上的规矩

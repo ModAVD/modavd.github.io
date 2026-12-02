@@ -19,7 +19,7 @@
 
 - 启动前 `logcat -c`，再 `logcat -b all -v threadtime > 启动.txt`，然后启动游戏，复现以后停。
 - 崩了的话，取 `/data/tombstones/` 里最新的那份：`shell su 0 ls -t /data/tombstones`。
-- 模拟器日志在根目录的 `logs\` 里。「收集问题信息」会把日志一起打包。
+- 模拟器日志在根目录的 `logs\` 里。「导出日志」会把日志一起打包。
 - 重点看这几样：
   - `Fatal signal`：崩在哪个库、哪个线程；
   - `FATAL EXCEPTION`；

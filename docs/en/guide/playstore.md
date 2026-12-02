@@ -11,16 +11,16 @@ See [Risks](#risks) at the end of this page. Use a new instance for this; don't 
 The instance needs the execution bridge (any instance created without `--no-bridge` has it; see [How it relates to the bridge and the host IME](#how-it-relates-to-the-bridge-and-the-host-ime)).
 
 1. In the instance card's "More actions" menu, choose "Add Google Play Store…".
-2. If the root folder does not have the five files from [the table below](#what-gets-installed) yet, the manager first takes you to the "Google Play Store service" item of "System check". Pick one:
+2. If the root folder does not have the five files from [the table below](#what-gets-installed) yet, the manager first opens "Components" in the top bar and takes you to the "Google Play Store service" row under "Optional components" (you can also open "Components" yourself to get there). Pick one:
    - "Download…": after you accept the license agreement, it downloads Google's official Play image (about 1.5 GB), keeps only the five files and deletes the rest;
    - "Use my own files…": import Google's official image zip `x86_64-34_r14.zip`, or the five files themselves.
 
-   When you fetch components for the first time ("Fetch components" in the System check), you can also tick "Also fetch the Google Play Store service" right away. Once the five files are in the root folder, every instance uses that one copy.
+   When you fetch components for the first time ("Fetch components" in the last row of "Required components" in "Components"), you can also tick "Also fetch the Google Play Store service" right away. Once the five files are in the root folder, every instance uses that one copy.
 3. Go back to the instance's "More actions" menu and choose "Add Google Play Store…" again. The manager asks first, then cold-boots the instance once and puts the files in; an instance that was off is shut down again afterwards.
 4. Open "Play Store" from the app list in the instance's window and tap "Sign in". If you reach Google's sign-in page, the store is installed. Read [Register the device](#register-the-device) before you sign in.
 
 - Once it is installed, the instance's "More actions" menu shows "Remove Google Play Store…" and "Copy GSF ID".
-- From 0.44.0, the card of an instance with the store shows a shopping bag icon after its name; hovering shows "Google Play Store installed". The "Notes" column of `list` on the command line says the same.
+- From 0.44.0, the card of an instance with the store has a "G" mark to the right of its name; hovering shows "Google Play Store installed". The "Notes" column of `list` on the command line says the same.
 - Once the instance is online, the store updates itself and Play services to the latest versions, which downloads a few hundred MB. The store closes itself when that update is installed; open it again a minute or two later.
 
 ## With the command line
