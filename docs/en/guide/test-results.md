@@ -15,6 +15,7 @@ Before each ModAVD release, a regression run is done on a test machine: upgrade,
 
 | Release | Date | Frame rate | Resource use | Notes |
 |---|---|---|---|---|
+| 0.46.0 | 2026-12-04 | Yes | Yes | Full task chains; in one Endfield run the emulator quit after a GPU error |
 | 0.45.0 | 2026-12-02 | Yes | Yes | The game part is a shortened version |
 | 0.44.1 | 2026-11-30 | Yes | Yes | Same emulator as 0.44.0; the host froze during the run |
 | 0.44.0 | 2026-11-29 | Yes | Yes | Plus a single-instance rerun on 11-30 |
@@ -31,6 +32,66 @@ Before each ModAVD release, a regression run is done on a test machine: upgrade,
 | 0.38.2 | 2026-11-06 | None | None | Functional regression only |
 | 0.38.1 | 2026-11-05 | None | None | Functional regression only |
 | 0.38.0 | 2026-11-05 | Yes (summary values) | Partly | No P10 |
+
+## 0.46.0 (2026-12-04)
+
+**Conditions**: 720p, 60 Hz, in-game limit 60. Instance A 6 GB / 6 cores, instance B 4 GB / 4 cores. Runs marked "single instance" had only instance A running; in all the others instances A and B were running at the same time, and for about 14 minutes a third instance was running too (cold-starting Star Rail again and again to look into one crash at launch). An everyday-use instance was running only in the second half of Endfield run 3. Graphics quality is the setting checked for the previous release (Star Rail "Custom", Arknights "Medium") and was not checked again in this run; it was not checked for the other games. The full task chains were run this time, nothing was shortened.
+
+| Game · task | Run mode | Frame rate median | P10 | 1% low | Samples | Compared with the previous release |
+|---|---|---|---|---|---|---|
+| Star Rail · daily | Two instances at once | 53.5 | 34.1 | 18.5 | 17 | 0.45.0 was 48.9 with two instances; 0.44.x was 53.9 single, 0.7% lower, counts as the same |
+| Star Rail · Simulated Universe, 15 min (run 1) | Single instance | 56.3 | 51.3 | 20.0 | 29 | 0.45.0 was 53.2 single, 5.8% higher |
+| Star Rail · Simulated Universe, 15 min (run 2) | Single instance | 56.9 | 52.1 | 20.0 | 30 | 0.45.0 was 53.2 single, 7.0% higher |
+| Endfield · daily (MaaEnd, 14 tasks, run 2, ran to the end) | Two instances at once | 41.6 | 34.8 | 20.0 | 59 | 0.44.x was 42.7 single, 2.6% lower, counts as the same |
+| Endfield · daily (run 1, the emulator quit on entering Protocol Space) | Two instances at once | 41.8 | 24.7 | 13.3 | 26 | Only up to the exit, not compared |
+| Endfield · daily (run 3, ran to the end) | Single instance | 54.0 | 47.9 | 29.4 | 72 | 0.44.x was 42.7 single, 26.5% higher |
+| Arknights · daily | Two instances at once | 60.6 | 45.5 | 34.5 | 34 | 0.45.0 was 59.7, 1.5% higher, counts as the same |
+| Arknights · Integrated Strategies, 15 min | Two instances at once | 61.0 | 47.4 | 52.6 | 32 | 0.44.0 was 58.1, 4.99% higher, counts as the same |
+| 1999 · daily | Two instances at once | 59.0 | 43.1 | 36.9 | 18 | 0.45.0 smoke test was 53.2; same task list but a different number of battles, not strictly comparable |
+| Onmyoji · courtyard / 3 battles | Two instances at once | 60.5 / 58.6, 59.0, 59.1 | Not kept | Not kept | Not kept | 0.45.0 was 41.6 / 53.1, 55.0, 57.7 |
+
+Both single-instance Simulated Universe runs ran into a reset of the test machine's external drive enclosure (once per run, 8–9 system log entries within a few seconds), in the "rest" segment. Both runs came out higher than the previous release, so the reset did not pull them down, and no further run was made. The combat segment, which was not affected: run 2 55.2 / 52.1 / 16.1 (previous release, single instance: 51.8 / 48.7 / 15.7).
+
+In Endfield run 1, while entering Protocol Space, the test machine's GPU reported an error (two `nvlddmkm` entries in the Windows system log), and the emulator then quit with `VK_ERROR_DEVICE_LOST`; instance B (Arknights), running at the same time, was not affected. The graphics part (gfxstream) is the same as in 0.45.0 and 0.44.0. Runs 2 and 3 ran to the end with no errors. Run 3, with a single instance, is 26.5% higher than 0.44.x single, with the combat segment at 53.7 / 48.9 / 29.4 (run 2, two instances: 39.3 / 35.7 / 20.0). Why single and two-instance runs differ this much, and why this is so much higher than the previous release, was not looked into; it is only recorded.
+
+1999 used the same task list as the previous release, but last time the stamina was enough for only 2 battles and this time 5 were fought, so the two numbers are shown side by side with no conclusion.
+
+**Resource use** (measured on the host; guest available memory is inside Android):
+
+| Task | qemu cores (median / max) | qemu private commit (median / max) | GPU 3D | Whole-machine CPU (median / max) | Guest available memory (min / median) |
+|---|---|---|---|---|---|
+| Star Rail · daily (two instances) | 2.43 / 2.80 | 10.1 / 10.2 GB | 12.3% | 24% / 34% | 1395 / 1471 MB |
+| Star Rail · Simulated Universe (single, run 2) | 2.24 / 2.57 | 10.1 / 10.8 GB | 18.1% | 10% / 20% | 738 / 1037 MB |
+| Endfield · daily (two instances, run 2) | 3.46 / 4.22 | 9.9 / 10.3 GB | 5.9% | 21% / 39% | 1073 / 1332 MB |
+| Endfield · daily (single, run 3) | 3.40 / 4.34 | 9.8 / 10.2 GB | 7.8% | 20% / 36% | 1144 / 1345 MB |
+| Arknights · daily (two instances) | 1.28 / 2.10 | 6.2 / 6.3 GB | 1.7% | 17% / 38% | 672 / 731 MB |
+| Arknights · Integrated Strategies (two instances) | 1.30 / 1.89 | 6.3 / 6.6 GB | 3.4% | 27% / 58% | 621 / 683 MB |
+| 1999 · daily (two instances) | 0.94 / 2.38 | 6.8 / 7.2 GB | 2.7% | 25% / 32% | 1171 / 1460 MB |
+
+Star Rail Simulated Universe run 1: qemu 2.06 / 2.46 cores, private commit 10.1 / 10.7 GB, guest available memory 1430 / 1578 MB. Onmyoji: private commit 6.5 / 7.2 GB.
+
+::: details Segment frame rates and other details
+
+- Star Rail daily (median / P10 / 1% low): starting the game 43.6 / 1.0 / 12.0 (4 samples), Dungeon 53.5 / 46.5 / 18.5 (11 samples). Guest thread snapshot (Dungeon segment): total use 284 / 600%, `Recv Thread` 100%, UnityMain 65%, UnityGfxDeviceW 38%.
+- Star Rail Simulated Universe: run 1 starting the game 43.3 / 30.5 / 28.3, the rest 55.7 / 53.0 / 17.2, combat 56.5 / 53.3 / 20.0; run 2 starting the game 50.8 / 48.0 / 15.4, the rest 59.9 / 53.9 / 30.3, combat 55.2 / 52.1 / 16.1.
+- Endfield run 2: starting the game 29.3 / 23.2 / 2.1 (2 samples), daily (open world, menus) 43.1 / 32.2 / 14.3 (18 samples), combat (Protocol Space, Trial of Swordmancy) 39.3 / 35.7 / 20.0 (35 samples); run 3: starting the game 30.2 / 23.1 / 4.4 (2 samples), daily 54.8 / 41.0 / 20.0 (17 samples), combat 53.7 / 48.9 / 29.4 (56 samples).
+- Arknights daily: Fight 58.3 / 45.5 / 47.6 (9 samples), Infrast 60.8 / 59.8 / 34.5 (18 samples); Integrated Strategies 61.2 / 48.0 / 52.6 (27 samples).
+- 1999: collecting the Wilderness 58.5 / 48.5 / 25.2 (4 samples), balanced material farming 53.8 / 33.0 / 40.2 (6 samples).
+- Onmyoji: cold start to the login page 175 seconds (172 seconds in the previous release); slowest frame during battles 179 / 127 / 110 ms; outside battles (menus, loading) 47.6.
+
+:::
+
+::: details Functional regression that passed, and known problems
+
+- Whole-package upgrade 0.45.0 → 0.46.0: 306 files in the manifest with 0 mismatches, instance data and config.ini unchanged; the first boot with a window after the upgrade was normal.
+- Suites: upgrade, host IME (all 20 channel checks passed), component download, execution bridge (on by default, install and remove), data disk, data verification (1 GiB, 0 wrong bytes): all passed.
+- Invariant TSC: on every boot the emulator log confirms that the guest gets an invariant TSC; the guest clock source is tsc, with no "TSC unstable". The test machine runs Windows 11, so the Windows 10 branch cannot be tested here.
+- Capture library: the new capture library and the emulator agree on the seqlock. Capturing 30 times a second while the picture keeps changing, about 0.2% of frames are still torn with the default settings, the same as with the old capture library; with the emulator switched to synchronous copying it is 0.
+- App installer InstallerX: recovery after an interrupted deployment and the retry of the execution bridge installation after the window opens both passed.
+- Star Rail: during one boot the game crashed three times in a row about 6 seconds after launch; after that, 9 more boots and 13 more launches did not show it again. The cause was not found.
+- Apart from those two (the Endfield exit after the GPU error and the Star Rail crashes at launch), game restarts, crashes, ANRs and Vulkan errors were all 0, and every shutdown was a normal shutdown.
+
+:::
 
 ## 0.45.0 (2026-12-02)
 
