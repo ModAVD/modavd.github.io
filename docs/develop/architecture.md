@@ -5,7 +5,7 @@ ModAVD 由四部分组成：
 - **打过补丁的 AOSP 模拟器**：qemu、gfxstream、crashpad；
 - **管理器和命令行**：开关实例、改设置、下载组件；
 - **装进客体安卓的组件**：执行桥、宿主输入法、按应用代理的守护程序等；
-- **截图库和 MuMu 兼容外壳**：给 MAA 这类工具截图。
+- **截图库和 MuMu 兼容外壳**：MAA 这类工具经截图库截图、点击；只认 MuMu 截图接口的工具经外壳截图。
 
 这一页讲它们怎么连在一起；每一块的细节见本组其他几页。
 
@@ -39,7 +39,7 @@ flowchart TD
   QEMU --> SHM[("截图共享内存")]
   SHM --> EXT["截图库 / MuMu 兼容外壳<br/>（ModAVDExtras）"]
   EXT --> MAA
-  MAA -.->|"点击走 adb / MaaTouch"| GUEST
+  MAA -.->|"点击走截图库（模拟器控制台）或 MaaTouch"| GUEST
 ```
 
 ## 宿主上的进程 {#processes}

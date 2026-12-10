@@ -55,7 +55,8 @@ flowchart TD
   VS --> SHM[("SHM_videmulator#60;console port#62;<br/>24-byte header + BGRA pixels")]
   SHM --> LIB["the capture library modavd_extras.dll<br/>reads a whole frame by seqlock"]
   LIB --> SHIM["the MuMu-compatible shell<br/>external_renderer_ipc.dll"]
-  SHIM --> MAA["MAA (connects through MuMu's interface)"]
+  SHIM --> OLDMAA["tools that only know MuMu's interface<br/>(MAA before v6.23.0, etc.)"]
+  LIB --> MAA["MAA (the ModAVD connection preset)"]
   LIB --> OTHER["manager card thumbnails, the screen view,<br/>tools that load the capture library directly"]
   ADB["For comparison: adb screencap"] -.->|"captured by SurfaceFlinger in the guest,<br/>sent through adb,<br/>not through shared memory"| X["the caller"]
 ```
@@ -74,12 +75,12 @@ flowchart TD
   - Older emulators do not have this marker; it falls back to the "frame number the same before and after the copy" check.
   - The capture library uses the console port to find which emulator process it is; when that process exits, the shared memory is released, so the next instance can rebuild it at its own size.
 - **The MuMu-compatible shell**:
-  - MAA knows MuMu's screenshot interface; the shell exports a few functions with the same names (`nemu_connect`, `nemu_capture_display`, etc.), and inside uses the capture library to read ModAVD's shared memory.
+  - It is for tools that only know MuMu's screenshot interface (such as MAA before v6.23.0; later MAA picks the "ModAVD" connection preset and loads the capture library directly). The shell exports a few functions with the same names (`nemu_connect`, `nemu_capture_display`, etc.), and inside uses the capture library to read ModAVD's shared memory.
   - The number-to-port mapping is computed from `portBase` in `mas-avd.json`, and it also recognizes the number MAA derives from `emulator-<port>`.
   - Output is RGBA, rows from bottom to top, following MuMu's format.
   - Before the first frame is out, a black picture is handed over first, so MAA does not give up on this path when connecting.
   - A frame that might be torn is retried for at most 10 rounds; torn frames are never handed over.
-  - The shell only handles screenshots; taps still go through adb or MaaTouch. For how to set it up, see [Connect MAA to ModAVD](../guide/maa).
+  - The shell only handles screenshots; taps still go through adb or MaaTouch. For how to set it up, see [Older MAA: set it up as MuMu](../guide/maa#mumu).
 
 ## The host IME's channel {#ime}
 

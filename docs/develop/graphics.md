@@ -55,7 +55,8 @@ flowchart TD
   VS --> SHM[("SHM_videmulator#60;控制台端口#62;<br/>24 字节头 + BGRA 像素")]
   SHM --> LIB["截图库 modavd_extras.dll<br/>按 seqlock 读整帧"]
   LIB --> SHIM["MuMu 兼容外壳<br/>external_renderer_ipc.dll"]
-  SHIM --> MAA["MAA（按 MuMu 的接口连）"]
+  SHIM --> OLDMAA["只认 MuMu 接口的工具<br/>（v6.23.0 以前的 MAA 等）"]
+  LIB --> MAA["MAA（「ModAVD」连接配置）"]
   LIB --> OTHER["管理器卡片缩略图、画面弹窗、<br/>直接载入截图库的工具"]
   ADB["对比：adb screencap"] -.->|"客体里由 SurfaceFlinger 截，经 adb 传，<br/>不经过共享内存"| X["调用方"]
 ```
@@ -74,12 +75,12 @@ flowchart TD
   - 旧模拟器没有这个标记，退回「拷前拷后帧号相同」的判断。
   - 截图库用控制台端口找到是哪个模拟器进程，它退出就放掉共享内存，下一台才能按自己的尺寸重建。
 - **MuMu 兼容外壳**：
-  - MAA 认识 MuMu 的截图接口，外壳导出同名的几个函数（`nemu_connect`、`nemu_capture_display` 等），里面用截图库读 ModAVD 的共享内存。
+  - 给只认 MuMu 截图接口的工具用（比如 v6.23.0 以前的 MAA；之后的 MAA 选「ModAVD」连接配置，直接载入截图库）。外壳导出同名的几个函数（`nemu_connect`、`nemu_capture_display` 等），里面用截图库读 ModAVD 的共享内存。
   - 编号换端口按 `mas-avd.json` 的 `portBase` 算，也认 MAA 从 `emulator-<端口>` 推出来的号。
   - 输出 RGBA、行从下到上，照 MuMu 的格式。
   - 第一帧还没出来时先交一张黑图，免得 MAA 连接时放弃这条路。
   - 可能撕裂的帧最多重试 10 轮，不交出撕裂帧。
-  - 外壳只管截图，点击仍走 adb 或 MaaTouch。怎么配见[用 MAA 连 ModAVD](../guide/maa)。
+  - 外壳只管截图，点击仍走 adb 或 MaaTouch。怎么配见[旧版 MAA：按 MuMu 配](../guide/maa#mumu)。
 
 ## 宿主输入法的通道 {#ime}
 

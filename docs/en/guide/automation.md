@@ -15,8 +15,8 @@ If an item under **检查** (Check) does not pass, follow the hint. If virtualiz
 
 ## MAA {#maa}
 
-MAA currently only knows MuMu's screenshot interface, so it is set up as MuMu: ModAVD ships a MuMu-compatible shell (`mumu-shim`), screenshots go through its shared memory and taps through MaaTouch. If you run MAA on its own, follow [Connect MAA to ModAVD](./maa); if you use AUTO-MAS, there is nothing to set up — AUTO-MAS does it for you.
+From v6.23.0 MAA can pick the "ModAVD" connection preset directly: screenshots come from the capture library in the ModAVD package, which reads the emulator's shared memory, and taps go through the same library or MaaTouch. If you run MAA on its own, follow [Connect MAA to ModAVD](./maa), which also covers letting MAA start and stop the instance; if you use AUTO-MAS, there is nothing to set up — AUTO-MAS does it for you.
 
 ## Other tools {#other}
 
-For other tools that connect over ADB, use the address you copy from **ADB** at the right end of the configuration line on the manager's instance card. Scripts that start and stop instances or change settings should use the [command line](../reference/cli); AI tools should use [MCP](../reference/mcp).
+For other tools that connect over ADB, use the address you copy from **ADB** at the right end of the configuration line on the manager's instance card. Scripts that start and stop instances or change settings should use the [command line](../reference/cli); AI tools should use [MCP](../reference/mcp). Tools that only know MuMu's screenshot interface can point their MuMu path at `<ModAVD root>\mumu-shim`, so screenshots also go through ModAVD's shared memory; see [Older MAA: set it up as MuMu](./maa#mumu) for how.
