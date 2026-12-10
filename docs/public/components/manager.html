@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>页面已移动</title>
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://modavd.github.io/guide/manager">
+<script>
+(function () {
+  var map = {
+    'kernelsu': '/guide/kernelsu',
+    '启用': '/guide/kernelsu#启用',
+    '风险': '/guide/kernelsu#风险',
+    '已知问题': '/guide/kernelsu#已知问题',
+    '移除': '/guide/kernelsu#移除',
+    '应用保活': '/guide/apps#应用保活',
+    '开机时打开应用': '/guide/apps#开机时打开应用',
+    '从-mumu-或雷电导入游戏': '/guide/apps#从-mumu-或雷电导入游戏',
+    '开着带反作弊的游戏时开不了机': '/guide/faq#anti-cheat',
+    '命令行': '/reference/cli',
+    'mcp': '/reference/mcp',
+    '单独下载': '/develop/manager#单独下载',
+  };
+  var h = decodeURIComponent(location.hash.slice(1));
+  location.replace(map[h] || ('/guide/manager' + location.hash));
+})();
+</script>
+<meta http-equiv="refresh" content="0; url=/guide/manager">
+</head>
+<body><p>这一页已经挪到 <a href="/guide/manager">/guide/manager</a>。</p></body>
+</html>

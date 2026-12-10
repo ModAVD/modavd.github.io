@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>页面已移动</title>
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://modavd.github.io/guide/bridge">
+<script>
+(function () {
+  var map = {
+    '系统安装器换成-installerx-revived': '/guide/apps#installerx',
+  };
+  var h = decodeURIComponent(location.hash.slice(1));
+  location.replace(map[h] || ('/guide/bridge' + location.hash));
+})();
+</script>
+<meta http-equiv="refresh" content="0; url=/guide/bridge">
+</head>
+<body><p>这一页已经挪到 <a href="/guide/bridge">/guide/bridge</a>。</p></body>
+</html>
