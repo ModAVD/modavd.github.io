@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>页面已移动</title>
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://modavd.github.io/guide/app-proxy">
+<script>
+(function () {
+  var map = {
+    '命令行': '/reference/cli#proxy',
+    'http-接口': '/reference/http',
+  };
+  var h = decodeURIComponent(location.hash.slice(1));
+  location.replace(map[h] || ('/guide/app-proxy' + location.hash));
+})();
+</script>
+<meta http-equiv="refresh" content="0; url=/guide/app-proxy">
+</head>
+<body><p>这一页已经挪到 <a href="/guide/app-proxy">/guide/app-proxy</a>。</p></body>
+</html>

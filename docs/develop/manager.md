@@ -5,7 +5,7 @@
 - 管理器 `ModAVD.exe`：给人用的界面，实例卡片、开关机、新建、设置、画面查看、日志；
 - 命令行 `modavd.exe` 和它的 MCP 服务：给脚本、AUTO-MAS、AI 助手用。
 
-代码结构（`internal/` 下各包分别对照 AUTO-MAS 的哪段代码）、命令行的完整说明、机读输出和退出码，见仓库的 [README](https://github.com/ModAVD/ModAVDManager#readme)。使用者看的介绍见[组件：管理器和命令行](../components/manager)。
+代码结构（`internal/` 下各包分别对照 AUTO-MAS 的哪段代码）、命令行的完整说明、机读输出和退出码，见仓库的 [README](https://github.com/ModAVD/ModAVDManager#readme)。使用者看的介绍见[组件：管理器和命令行](../guide/manager)。
 
 ## 环境
 
@@ -99,3 +99,11 @@ CI 在 PR 上跑：
 
 - 界面、普通功能：Sonnet 5.5 或 GPT-6.1 Sol；
 - 开机流程、并发和锁、进程管理、整包更新这类容易出隐蔽问题、涉及安全的：Opus 5.5 或 GPT-6 Astra 写或者审。
+
+## 单独下载
+
+管理器有自己的版本号（从 v0.1.0 起），在 [ModAVDManager 的 Releases](https://github.com/ModAVD/ModAVDManager/releases) 单独发布。
+
+- 平时用 ModAVD 整包里带的那份就行，整包升级时一起换。
+- 单独下载的包可以放在任意目录，用 `--root` 或 `MODAVD_ROOT` 指向 ModAVD 根目录；不要把它解压到 ModAVD 根目录、覆盖整包里的文件。
+- 下载后按 Release 里的 `SHA256SUMS.txt` 核对哈希。

@@ -70,7 +70,7 @@ What does the work is `tools\modavd-bridge.ps1` in the package (its source is in
 - All of this is written to the instance's own system / vendor overlay and does not touch Google's original image.
 - When the guest needs a restart, always shut down and cold boot; do not hot-restart inside the guest (a hot restart hangs on WHPX, see [How to investigate common problems](./troubleshooting#system-level)).
 
-For how users install and uninstall the bridge, see [Components: the arm64 execution bridge](../components/bridge).
+For how users install and uninstall the bridge, see [Components: the arm64 execution bridge](../guide/bridge).
 
 ## Verification
 

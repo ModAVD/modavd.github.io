@@ -9,26 +9,56 @@ type Lang = 'zh' | 'en'
 // [链接, 中文标题, 英文标题]
 type Page = [link: string, zh: string, en: string]
 
-const guide: Page[] = [
-  ['/guide/', '这是什么', 'What is ModAVD'],
-  ['/guide/install', '安装', 'Install'],
-  ['/guide/upgrade', '升级', 'Upgrade'],
-  ['/guide/playstore', 'Google Play 商店', 'Google Play Store'],
-  ['/guide/maa', '用 MAA 连 ModAVD', 'Connect MAA to ModAVD'],
-  ['/guide/changes', '和官方模拟器有什么不同', 'How ModAVD differs from the official emulator'],
-  ['/guide/test-results', '测试结果', 'Test results'],
-  ['/guide/feedback', '反馈问题', 'Report a problem'],
-  ['/guide/false-positive', '杀毒软件误报怎么办', 'What to do when antivirus software flags ModAVD'],
-  ['/guide/privacy', '隐私', 'Privacy'],
-  ['/guide/license', '许可证与源码', 'Licenses and source code'],
-  ['/guide/support', '赞赏', 'Support'],
+const guide: { group: [zh: string, en: string]; pages: Page[] }[] = [
+  {
+    group: ['开始', 'Getting started'],
+    pages: [
+      ['/guide/', '这是什么', 'What is ModAVD'],
+      ['/guide/install', '安装', 'Install'],
+      ['/guide/upgrade', '升级', 'Upgrade'],
+    ],
+  },
+  {
+    group: ['日常使用', 'Everyday use'],
+    pages: [
+      ['/guide/manager', '管理器', 'The manager'],
+      ['/guide/apps', '应用和游戏', 'Apps and games'],
+      ['/guide/playstore', 'Google Play 商店', 'Google Play Store'],
+      ['/guide/bridge', 'arm64 执行桥', 'The arm64 execution bridge'],
+      ['/guide/app-proxy', '按应用走代理', 'Per-app proxy'],
+      ['/guide/kernelsu', 'KernelSU（实验）', 'KernelSU (experimental)'],
+    ],
+  },
+  {
+    group: ['接入自动化工具', 'Automation tools'],
+    pages: [
+      ['/guide/automation', '接入自动化工具', 'Connecting automation tools'],
+      ['/guide/maa', '用 MAA 连 ModAVD', 'Connect MAA to ModAVD'],
+    ],
+  },
+  {
+    group: ['出问题时', 'When something goes wrong'],
+    pages: [
+      ['/guide/faq', '常见问题', 'Common problems'],
+      ['/guide/false-positive', '杀毒软件误报怎么办', 'What to do when antivirus software flags ModAVD'],
+      ['/guide/feedback', '反馈问题', 'Report a problem'],
+    ],
+  },
+  {
+    group: ['关于', 'About'],
+    pages: [
+      ['/guide/changes', '和官方模拟器有什么不同', 'How ModAVD differs from the official emulator'],
+      ['/guide/privacy', '隐私', 'Privacy'],
+      ['/guide/license', '许可证与源码', 'Licenses and source code'],
+      ['/guide/support', '赞赏', 'Support'],
+    ],
+  },
 ]
 
-const components: Page[] = [
-  ['/components/manager', '管理器和命令行', 'The manager and CLI'],
-  ['/components/app-proxy', '按应用走代理', 'Per-app proxy'],
-  ['/components/bridge', 'arm64 执行桥', 'The arm64 execution bridge'],
-  ['/components/ime', '宿主输入法', 'The host IME'],
+const reference: Page[] = [
+  ['/reference/cli', '命令行', 'The CLI'],
+  ['/reference/mcp', 'MCP', 'MCP'],
+  ['/reference/http', '本机 HTTP 接口', 'Local HTTP API'],
 ]
 
 const develop: { group: [zh: string, en: string]; pages: Page[] }[] = [
@@ -52,6 +82,7 @@ const develop: { group: [zh: string, en: string]; pages: Page[] }[] = [
       ['/develop/docs', '文档和本站', 'Documentation and this site'],
       ['/develop/automas', 'AUTO-MAS 对接', 'AUTO-MAS integration'],
       ['/develop/testing', '游戏实测和兼容性报告', 'Game testing and compatibility reports'],
+      ['/develop/test-results', '测试结果', 'Test results'],
     ],
   },
   {
@@ -66,11 +97,11 @@ const develop: { group: [zh: string, en: string]; pages: Page[] }[] = [
 
 const label = {
   zh: {
-    guide: '使用', components: '组件', develop: '参与开发', download: '下载', fullPackage: 'ModAVD（整包）',
+    guide: '使用', reference: '命令行与接口', develop: '参与开发', download: '下载',
     description: '基于 AOSP Android Emulator 的安卓模拟器',
   },
   en: {
-    guide: 'Guide', components: 'Components', develop: 'Contributing', download: 'Download', fullPackage: 'ModAVD (full package)',
+    guide: 'Guide', reference: 'CLI and APIs', develop: 'Contributing', download: 'Download',
     description: 'An Android emulator built from the AOSP Android Emulator',
   },
 }
@@ -80,16 +111,9 @@ function nav(lang: Lang): DefaultTheme.NavItem[] {
   const l = label[lang]
   return [
     { text: l.guide, link: `${p}/guide/`, activeMatch: `${p}/guide/` },
-    { text: l.components, link: `${p}/components/manager`, activeMatch: `${p}/components/` },
+    { text: l.reference, link: `${p}/reference/cli`, activeMatch: `${p}/reference/` },
     { text: l.develop, link: `${p}/develop/`, activeMatch: `${p}/develop/` },
-    {
-      text: l.download,
-      items: [
-        { text: l.fullPackage, link: 'https://github.com/ModAVD/ModAVD/releases' },
-        { text: 'ModAVDManager', link: 'https://github.com/ModAVD/ModAVDManager/releases' },
-        { text: 'ModAVDHostIME', link: 'https://github.com/ModAVD/ModAVDHostIME/releases' },
-      ],
-    },
+    { text: l.download, link: 'https://github.com/ModAVD/ModAVD/releases/latest' },
   ]
 }
 
@@ -98,8 +122,8 @@ function sidebar(lang: Lang): DefaultTheme.Sidebar {
   const items = (pages: Page[]) => pages.map(([link, zh, en]) => ({ text: lang === 'en' ? en : zh, link: p + link }))
   const i = lang === 'en' ? 1 : 0
   return {
-    [`${p}/guide/`]: [{ text: label[lang].guide, items: items(guide) }],
-    [`${p}/components/`]: [{ text: label[lang].components, items: items(components) }],
+    [`${p}/guide/`]: guide.map(({ group, pages }) => ({ text: group[i], items: items(pages) })),
+    [`${p}/reference/`]: [{ text: label[lang].reference, items: items(reference) }],
     [`${p}/develop/`]: develop.map(({ group, pages }) => ({ text: group[i], items: items(pages) })),
   }
 }

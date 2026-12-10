@@ -4,7 +4,7 @@
 
 | 内容 | 在哪改 |
 |---|---|
-| 本站（使用说明、组件介绍、参与开发） | [modavd.github.io](https://github.com/ModAVD/modavd.github.io) 仓库的 `docs/` |
+| 本站（使用说明、命令行与接口、参与开发） | [modavd.github.io](https://github.com/ModAVD/modavd.github.io) 仓库的 `docs/` |
 | 各仓库自己的 README、`CONTRIBUTING`、`AGENTS`（中文 `X.md`、英文 `X.en.md`，逐节对应） | 各自的仓库 |
 | 发版说明、补丁说明（`release/`、`patches/BASE.md`）、仓库清单 | ModAVD 仓库，由发版工具导出，**不要手改**，有问题先开 issue |
 

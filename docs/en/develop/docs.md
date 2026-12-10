@@ -4,7 +4,7 @@
 
 | Content | Where to change it |
 |---|---|
-| This site (user guide, component introductions, contributing) | `docs/` in the [modavd.github.io](https://github.com/ModAVD/modavd.github.io) repository |
+| This site (user guide, CLI and APIs, contributing) | `docs/` in the [modavd.github.io](https://github.com/ModAVD/modavd.github.io) repository |
 | The README, `CONTRIBUTING` and `AGENTS` of each repository (Chinese `X.md`, English `X.en.md`, matching section by section) | Each repository itself |
 | Release notes, patch notes (`release/`, `patches/BASE.md`), the repository list | The ModAVD repository. They are exported by the release tool, so **do not edit them by hand**; if you find a problem, open an issue first |
 

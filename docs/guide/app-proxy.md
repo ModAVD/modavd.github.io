@@ -52,38 +52,9 @@
 | 黄 | 要留意，名单里的应用多半还能用：规则缺了几条、正在补上；最近一次经代理的连接没成功，但这台电脑能连到代理；这次没问到实例里的状态 |
 | 红 | 名单里的应用现在**断网或直连**：代理连不上；实例里的代理程序没在跑；规则挂不上；保存了但没生效 |
 
-## 命令行
+## 命令行和 HTTP 接口 {#cli}
 
-```powershell
-tools\modavd.exe proxy 3                                          # 查看
-tools\modavd.exe proxy 3 on --server auto --add com.example.game  # 打开，取这台电脑的代理设置
-tools\modavd.exe proxy 3 --add com.google.android.gms             # 往名单里加
-tools\modavd.exe proxy 3 test                                     # 在这台电脑上探测代理
-tools\modavd.exe proxy 3 off                                      # 关掉，地址和名单留着
-```
-
-- 不带别的参数是查看：开关、地址、名单；实例开着时附上实例里的实际状态（规则在不在、代理连没连上、名单里哪些还没装）。
-- `on` 打开、`off` 关掉；`--server` 改地址，`--add` / `--remove` 增删，`--apps` 整个换掉名单。这几个都能写多次或用逗号隔开，`--apps ""` 清空名单。可以和 `on` 一起给。
-- `--server` 的写法和对话框一样；`auto` 是取这台电脑的代理设置。第一次 `on` 没给地址时也按 `auto`。
-- `test` 在这台电脑上探测设好的代理：是什么协议、经它的 UDP 能不能用。探测不到是退出码 9（`proxy_unavailable`）。
-- 设置存在 `mas-avd.json` 的 `instances.<i>.appProxy` 里，删除实例时一起删掉。
-- MCP 里是 `get_app_proxy`、`set_app_proxy` 两个工具。
-
-完整的选项和 `--json` 输出见 [ModAVDManager 的 README](https://github.com/ModAVD/ModAVDManager#命令行)。
-
-## HTTP 接口
-
-管理器页面用的是本机的 HTTP 接口，只听 `127.0.0.1`：
-
-| 接口 | 做什么 |
-|---|---|
-| `GET` / `PUT /api/instances/{i}/proxy` | 读、改一台实例的设置；读的时候附上实例里的状态和标记 |
-| `GET /api/instances/{i}/packages` | 列出实例里装了的第三方应用和 Google Play 服务（实例要开着） |
-| `GET /api/proxy/suggest` | 这台电脑的代理设置，换成实例里看到的地址 |
-| `POST /api/proxy/probe` | 在这台电脑上探测一个代理地址 |
-| 事件 `proxy` | 各实例的标记有变化时推送 |
-
-字段、错误码和登录方式见 [API.md](https://github.com/ModAVD/ModAVDManager/blob/main/internal/ui/API.md)。
+用命令行设置见[命令行](../reference/cli#proxy)，程序调用见[本机 HTTP 接口](../reference/http)。
 
 ## 常见问题 {#faq}
 
@@ -98,7 +69,7 @@ tools\modavd.exe proxy 3 off                                      # 关掉，地
 
 ### 标记是红的，写着代理程序没在跑或者规则挂不上
 
-用管理器或 `modavd` 把实例关机再开一次。还是这样就[反馈问题](../guide/feedback)：在实例开着时收集，问题包会收进实例里代理程序的状态和日志。
+用管理器或 `modavd` 把实例关机再开一次。还是这样就[反馈问题](./feedback)：在实例开着时收集，问题包会收进实例里代理程序的状态和日志。
 
 ### 游戏还是连不上或者登录不了
 

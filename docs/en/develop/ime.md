@@ -43,3 +43,15 @@ Numbered separately since v1.0.0. The tag is `v1.x.y`, and the APK's `versionNam
 ## Suggested models
 
 Sonnet 5.5 or GPT-6.1 Sol. The code is small and the rules are clear.
+
+## Signing certificate of the official APK
+
+- Certificate SHA-256: `d18cca3c1982149349f164d28e02490b2eb694e44d56834fa02a1062eb42e823`
+- Certificate subject `CN=ModAVD`, RSA 4096.
+- To verify: `apksigner verify --print-certs <apk>`. The `certificate SHA-256 digest` in the output must match the value above.
+
+## Downloading separately
+
+The IME has its own version number (from v1.0.0) and is released separately on [ModAVDHostIME Releases](https://github.com/ModAVD/ModAVDHostIME/releases). The `components\modavd-ime.apk` in v1.0.0 and in the ModAVD 0.36.0 package is byte-for-byte identical.
+
+An APK you build yourself is signed with your own key. To keep using it, its `versionCode` must be higher than the one in the release package; otherwise the manager switches back to the official version at boot.
