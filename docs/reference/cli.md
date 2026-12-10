@@ -14,7 +14,7 @@ modavd [--root <目录>] [--json] [--quiet] [--verbose] <命令> [参数]
 | `delete <i> --yes` | 删除已关机的实例，连同游戏数据 |
 | `clone <i> [--title T]` | 把一台已关机的实例复制成一台新实例（连同游戏、登录状态和设置）；新实例用最小的空闲编号，其余设置照源实例 |
 | `start <i> [--window \| --headless] [--timeout 300] [--no-bridge] [--launch 包名[/Activity]]` | 开机，默认无头；`--window` 带窗口，`--headless` 明确要求无头。等开完并做完开机后的设置。`--launch` 开好后[打开这个应用](../guide/apps#开机时打开应用) |
-| `stop <i> [--force] [--cancel-create]`、`stop --all [--force]` | 关机：先让安卓正常关机，不成再 sync + kill；`--force` 是 sync + 强杀。新建中的实例默认拒绝关机，确实要打断加 `--cancel-create`，之后用 `create --resume N` 重做；`--all` 同时关掉所有运行中的实例 |
+| `stop <i> [--force] [--cancel-create]`、`stop --all [--force]` | 关机：先让安卓正常关机，不成再 sync + kill；`--force` 是 sync + 强杀。新建中的实例默认拒绝关机，确实要打断加 `--cancel-create`，之后用 `create --resume N` 重做；`stop --all` 同时关掉所有运行中的实例，正在新建的也一并打断（不用加 `--cancel-create`）；想留着正在建的实例，就按编号一台台关 |
 | `bridge <i> install\|uninstall\|verify\|recover-installer\|keep-stock-installer` | 装、卸、检查 arm64 执行桥，恢复应用安装器 |
 | `playstore <i> install\|uninstall\|status\|gsfid` | 装、卸、查看 [Google Play 商店](../guide/playstore)，取 GSF ID |
 | `proxy <i> [on\|off\|test] [--server URL\|auto] [--add 包名] [--remove 包名] [--apps 包名]` | [按应用走代理](../guide/app-proxy)，名单里的应用走代理，其余直连 |
