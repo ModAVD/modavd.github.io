@@ -84,15 +84,15 @@ foreach ($s in $series) {
 }
 ```
 
-补丁的作者已统一。每个系列回放完的目标提交就是 ModAVD 仓库 `patches/series.json` 里对应条目的 `head`（下表只写前 12 位）：
+补丁的作者已统一。回放会产生不同的提交编号，应比较源码树，而不是要求本地提交编号等于维护者的私有提交。`git -C <仓库> rev-parse 'HEAD^{tree}'` 应与下表相同（ModAVD 仓库 `patches/series.json` 里每个系列的 `tree` 也记着这些树）：
 
-| 仓库 | 补丁目录 | `series.json` 里的 `head` |
+| 仓库 | 补丁目录 | 目标树 |
 | --- | --- | --- |
-| external/qemu | `qemu/0.47.0` | `46794c87038f` |
-| hardware/google/gfxstream | `gfxstream/0.44.0` | `dd2cde1fa0f9` |
-| external/crashpad | `crashpad/module-version22` | `377d2d398368` |
+| external/qemu | `qemu/0.47.0` | `93743c92c2be6fe200281c85579d1bab8413aeb8` |
+| hardware/google/gfxstream | `gfxstream/0.44.0` | `62d4c29e697c5caf7efa0a58463848363badef78` |
+| external/crashpad | `crashpad/module-version22` | `0a3c056231f5257034514ae8d83192de388351f0` |
 
-也可以不回放，直接取打好补丁的仓库 [ModAVDQemu](https://github.com/ModAVD/ModAVDQemu)、[ModAVDGfxstream](https://github.com/ModAVD/ModAVDGfxstream)、[ModAVDCrashpad](https://github.com/ModAVD/ModAVDCrashpad) 的 tag `v0.47.0`，源码树就是上表这几个 head：
+也可以不回放，直接取打好补丁的仓库 [ModAVDQemu](https://github.com/ModAVD/ModAVDQemu)、[ModAVDGfxstream](https://github.com/ModAVD/ModAVDGfxstream)、[ModAVDCrashpad](https://github.com/ModAVD/ModAVDCrashpad) 的 tag `v0.47.0`，源码树就是上表这几个：
 
 ```powershell
 $tags = @(

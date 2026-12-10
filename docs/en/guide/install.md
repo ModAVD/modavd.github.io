@@ -59,7 +59,7 @@ The steps below are the same for both ways. Only the interface differs.
 
 Components that are already installed are skipped, so running it again has no side effects. The process is logged in `logs\fetch-components.log`.
 
-If it fails, see [Common problems](./faq#components-failed).
+<a id="if-fetching-the-components-fails"></a>If it fails, see [Common problems](./faq#components-failed).
 
 ## 3. Turn on virtualization
 
@@ -75,7 +75,7 @@ If it still does not work, CPU virtualization is most likely turned off in the B
 
 Double-click `ModAVD.exe` in the extracted folder and click **Create instance**. Once it is ready, click **Start** on the instance card to open the emulator window. For commands, see [The manager and the CLI](./manager).
 
-To connect automation tools such as AUTO-MAS, see [Connecting automation tools](./automation).
+<a id="connect-auto-mas-optional"></a>To connect automation tools such as AUTO-MAS, see [Connecting automation tools](./automation).
 
 ## 5. First use
 

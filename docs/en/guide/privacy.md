@@ -15,7 +15,7 @@ The official Android Emulator contacts Google's servers in the background. ModAV
 
 In testing we checked this with three methods at the same time: the emulator's libcurl verbose log (every HTTP request on the host side is recorded), a once-per-second pass over the process connection table, and the Windows DNS cache. Through boot, stress tests, clean shutdown and deliberate crashes, `emulator.exe`, the code of `qemu-system` itself and `crashpad_handler.exe` made no outside connections.
 
-The matching changes are the patches in `patches/qemu/fixq30/` of the ModAVD repository whose titles start with `MAS local` and that cover crash reports, usage statistics, the update check and feature flags (0036, 0038, 0039, 0045–0049).
+The matching changes are the patches in the latest version's folder under `patches/qemu/` of the ModAVD repository (for example `0.47.0/`) whose titles start with `MAS local` and that cover crash reports, usage statistics, the update check and feature flags (0036, 0038, 0039, 0045–0049).
 
 **Exceptions**:
 

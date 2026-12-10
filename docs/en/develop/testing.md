@@ -10,8 +10,8 @@ Install on your own computer by following [Installation](../guide/install), crea
 
 These configurations are missing most: Intel CPU, AMD or Intel GPU, laptops with dual GPUs, Windows 10, and 16 GB of RAM. For compatibility reports, low-end machines are in fact the most wanted. As long as you meet the [requirements](../guide/#requirements), you are welcome to test. The frame rate is strongly affected by other emulators open at the same time.
 
-For the hardware requirements when you run game tests yourself, see the table in [Areas and common requirements](./overview#hardware-by-area); what each game's instance actually takes in RAM and on disk is just below that table.
+<a id="hardware"></a>For the hardware requirements when you run game tests yourself, see the table in [Areas and common requirements](./overview#hardware-by-area); what each game's instance actually takes in RAM and on disk is just below that table.
 
-To see how the maintainer's pre-release regression is run and what the results are, see [Test results](./test-results).
+<a id="the-maintainer-s-pre-release-regression-tests"></a>To see how the maintainer's pre-release regression is run and what the results are, see [Test results](./test-results).
 
-For which model to pick when you use AI tools, see [Using AI tools](./ai#choosing-a-model-by-task).
+<a id="suggested-models"></a>For which model to pick when you use AI tools, see [Using AI tools](./ai#choosing-a-model-by-task).

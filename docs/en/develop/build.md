@@ -84,15 +84,15 @@ foreach ($s in $series) {
 }
 ```
 
-The authorship of the patches has been unified. The target commit each series ends at after replay is the `head` of the matching entry in `patches/series.json` in the ModAVD repository (the table below shows only the first 12 characters):
+The authorship of the patches has been unified. Replaying produces different commit IDs, so compare source trees rather than expecting your local commit IDs to equal the maintainer's private commits. `git -C <repo> rev-parse 'HEAD^{tree}'` should match the table below (the `tree` of each series in `patches/series.json` in the ModAVD repository records the same trees):
 
-| Repository | Patch folder | `head` in `series.json` |
+| Repository | Patch folder | Target tree |
 | --- | --- | --- |
-| external/qemu | `qemu/0.47.0` | `46794c87038f` |
-| hardware/google/gfxstream | `gfxstream/0.44.0` | `dd2cde1fa0f9` |
-| external/crashpad | `crashpad/module-version22` | `377d2d398368` |
+| external/qemu | `qemu/0.47.0` | `93743c92c2be6fe200281c85579d1bab8413aeb8` |
+| hardware/google/gfxstream | `gfxstream/0.44.0` | `62d4c29e697c5caf7efa0a58463848363badef78` |
+| external/crashpad | `crashpad/module-version22` | `0a3c056231f5257034514ae8d83192de388351f0` |
 
-You can also skip the replay and fetch tag `v0.47.0` from the already-patched repositories [ModAVDQemu](https://github.com/ModAVD/ModAVDQemu), [ModAVDGfxstream](https://github.com/ModAVD/ModAVDGfxstream) and [ModAVDCrashpad](https://github.com/ModAVD/ModAVDCrashpad); the source trees are the ones at these heads in the table above:
+You can also skip the replay and fetch tag `v0.47.0` from the already-patched repositories [ModAVDQemu](https://github.com/ModAVD/ModAVDQemu), [ModAVDGfxstream](https://github.com/ModAVD/ModAVDGfxstream) and [ModAVDCrashpad](https://github.com/ModAVD/ModAVDCrashpad); their source trees are the ones in the table above:
 
 ```powershell
 $tags = @(
