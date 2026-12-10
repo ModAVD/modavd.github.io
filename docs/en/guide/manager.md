@@ -1,6 +1,6 @@
 # The manager
 
-Since ModAVD 0.36.0 the package includes two management programs. Their source is in [ModAVDManager](https://github.com/ModAVD/ModAVDManager):
+The package includes two management programs. Their source is in [ModAVDManager](https://github.com/ModAVD/ModAVDManager):
 
 | Program | Location | Who uses it |
 |---|---|---|
@@ -13,22 +13,22 @@ Instance files and `mas-avd.json` are written the same way as in AUTO-MAS, so in
 
 Double-click `ModAVD.exe` in the package root. It starts a local server that listens only on 127.0.0.1, then opens a window in Edge app mode (Edge comes with Windows 10 / 11); if Edge is not found, it uses the default browser. The page is embedded in the program and does not use the network.
 
-- Features: instance cards (with a screen thumbnail when the instance is online), start and stop (with progress), create, settings, delete, screen view (a click is a tap; Back / Home / Recents), logs, install APK, open folder; light / dark / follow system. The top bar has three entries: [Components, Problem reports and Settings](#components-problem-reports-and-settings). Since manager 0.4.0 there is also the [per-app proxy](./app-proxy).
+- Features: instance cards (with a screen thumbnail when the instance is online), start and stop (with progress), create, settings, delete, screen view (a click is a tap; Back / Home / Recents), logs, install APK, open folder; light / dark / follow system. The top bar has three entries: [Components, Problem reports and Settings](#components-problem-reports-and-settings). There is also the [per-app proxy](./app-proxy).
 - The manager always starts instances with a window. Headless starts are only on the command line (`start <i>` is headless by default, and so is MCP's `start_instance`), for automation such as AUTO-MAS; the manager has no headless start. A headless instance has the headless mark on its card (see below) and can also be shut down here.
 - **Instance cards**: just a name line and a configuration line.
   - Small marks to the right of the name, shown only when the feature is on: a cat head is the [per-app proxy](./app-proxy#mark), “G” means the Google Play Store is installed, “K” means [KernelSU](./kernelsu) is enabled, and a monitor with a slash means it runs headless. Hover over a mark to see what it means.
   - Click **ADB** at the right end of the configuration line to copy the instance's adb address. The instance's number is in the hover text of its name.
   - When a start or a creation failed, a red status label sits to the right of the name: hover over it for the reason and the advice, and click it to open that task in **Problem reports**.
-- **Boot screen** (from 0.44.0, Windows only): on a start with a window, a boot screen covers the emulator window as soon as it appears. It shows the progress and the current step, and stays until the post-boot setup is done. Meanwhile the emulator's screen and toolbar cannot be clicked and keyboard input does not reach it; the window can still be moved, resized and hidden with the boss key. A headless start has no boot screen.
-- **“Running”** (from 0.44.0): the instance counts as “Running” only once Android has booted and the post-boot setup is done; during the setup its card is marked “Starting”. The card view does not mark “Running” or “Shut down”, since the screen and the **Start** / **Shut down** button already say it; the status column of the list view still does. The setup is waited for at most 60 seconds; after that the instance counts as running and the setup carries on. The status in the CLI and MCP works the same way (`online` / `starting`).
-- An instance with the [Google Play Store](./playstore) installed (from 0.44.0) has a “G” mark to the right of its name on the card; hovering shows “Google Play Store installed”. The “Notes” column of `list` on the command line says the same.
-- Instances have Android's notification sound off by default (from 0.44.0); notifications still show. It is turned off only once per instance, so if you turn it back on in Android's settings, it stays on.
+- **Boot screen** (Windows only): on a start with a window, a boot screen covers the emulator window as soon as it appears. It shows the progress and the current step, and stays until the post-boot setup is done. Meanwhile the emulator's screen and toolbar cannot be clicked and keyboard input does not reach it; the window can still be moved, resized and hidden with the boss key. A headless start has no boot screen.
+- **“Running”**: the instance counts as “Running” only once Android has booted and the post-boot setup is done; during the setup its card is marked “Starting”. The card view does not mark “Running” or “Shut down”, since the screen and the **Start** / **Shut down** button already say it; the status column of the list view still does. The setup is waited for at most 60 seconds; after that the instance counts as running and the setup carries on. The status in the CLI and MCP works the same way (`online` / `starting`).
+- An instance with the [Google Play Store](./playstore) installed has a “G” mark to the right of its name on the card; hovering shows “Google Play Store installed”. The “Notes” column of `list` on the command line says the same.
+- Instances have Android's notification sound off by default; notifications still show. It is turned off only once per instance, so if you turn it back on in Android's settings, it stays on.
 - One server runs per root folder; double-clicking again only reopens the window. The log is at `<root>\logs\modavd-ui.log`.
-- After you close the window, it waits for the running tasks to finish before it exits. Since manager 0.8.0 the Windows manager stays in the tray instead; see below.
+- After you close the window, it waits for the running tasks to finish before it exits; the Windows manager stays in the tray instead; see below.
 
 ### Boss keys and the tray
 
-Since manager 0.8.0, Windows only.
+Windows only.
 
 - **Boss key**: each instance running with a window has a global hot key. Press it once to hide this instance's emulator window, and again to bring it back.
   - While hidden, the instance keeps rendering and screenshots keep working, so automation is not affected. It has no taskbar button. When it comes back, its position and size are the same as before.
@@ -52,8 +52,6 @@ For keeping background apps, opening an app at start and importing games from Mu
 
 ## Components, problem reports and settings
 
-A note on version numbers: "since manager 0.3.0" below is the version of ModAVDManager itself (the manager and the CLI share one version number). It is a different numbering from the ModAVD package version (such as 0.38.2); the package's release notes say which manager version it contains.
-
 The manager's top bar has three entries, from left to right: **Components**, **Problem reports** and **Settings**. Each opens a dialog, and the CLI has matching commands.
 
 **Components** (a puzzle-piece icon) has **System check** at the top and **Optional components** below:
@@ -62,10 +60,10 @@ The manager's top bar has three entries, from left to right: **Components**, **P
 | --- | --- | --- |
 | **System check** | `check` | The check before starting. Each item that did not pass or needs a look has its own row, saying what was found and what to do; the rest are folded into one row, “The other N passed”, which you can unfold. **Check again** at the bottom runs it again |
 | **Required components** (a row of System check) | `components status` | Whether the emulator, adb and the system image are installed, one row each when unfolded. The row unfolds by itself when components are missing |
-| **Fetch components** (the last row of the unfolded **Required components**, only when components are missing) | `components fetch` | Since manager 0.3.0. Downloads adb and the system image from the official source: pick a download source, read Google's license, and only after you agree does it download; shows progress and a Cancel button |
+| **Fetch components** (the last row of the unfolded **Required components**, only when components are missing) | `components fetch` | Downloads adb and the system image from the official source: pick a download source, read Google's license, and only after you agree does it download; shows progress and a Cancel button |
 | **Optional components** | `components fetch --play-store`, `components fetch --kernelsu` and others | One row each for **Google Play Store service** and **KernelSU components (experimental)**. Unfolded, a row explains it and has two buttons, **Download…** and **Use my own files…**; see [Google Play Store](./playstore) and [KernelSU](./kernelsu) |
 
-**Problem reports** (a speech bubble with an exclamation mark), since manager 0.3.0, has two blocks:
+**Problem reports** (a speech bubble with an exclamation mark) has two blocks:
 
 | In the dialog | CLI | What it does |
 | --- | --- | --- |
@@ -87,7 +85,6 @@ Also:
 
 - For the full steps of fetching components, the download sources and error handling, see [Install](./install#_2-fetch-the-google-components).
 - For what is collected and what is safe to post publicly, see [Reporting problems](./feedback) and [Privacy](./privacy).
-- In packages 0.38.1 and earlier, fetching components, exporting logs (then called collecting problem info) and copying the configuration info were three `.bat` files in the package root; from 0.38.2 they are gone and the manager and CLI do them.
 
 ## The CLI and MCP {#cli}
 
