@@ -28,13 +28,11 @@ The extracted folder contains:
 | Path | Contents |
 |---|---|
 | `sdk\emulator\` | The emulator itself; `resources\modavd\` holds the arm64 execution bridge |
-| `ModAVD.exe` | The manager (from 0.36.0). Fetching the components, exporting logs and copying the configuration info are done here too |
-| `tools\` | The CLI `modavd.exe`, and `modavd-bridge.ps1` for installing the bridge (from 0.36.0) |
-| `components\` | The package of µLauncher, a lightweight home screen; from 0.36.0 also the host IME `modavd-ime.apk` |
+| `ModAVD.exe` | The manager. Fetching the components, exporting logs and copying the configuration info are done here too |
+| `tools\` | The CLI `modavd.exe`, and `modavd-bridge.ps1` for installing the bridge |
+| `components\` | The package of µLauncher, a lightweight home screen; the host IME `modavd-ime.apk`; the system installer `installerx-revived.apk` |
 | `LICENSES\` | Licenses and third-party component notices |
 | `modavd-manifest.json` | The size and SHA-256 of every file in the package |
-
-Packages 0.38.1 and earlier also have `补全组件.bat`, `收集问题信息.bat` and `复制配置信息.bat` in the root, and the PowerShell scripts they call in `tools\`. From 0.38.2 none of them exist; the three jobs are done in the manager or on the command line.
 
 ## 2. Fetch the Google components
 
@@ -42,8 +40,6 @@ adb and the system image are downloaded on your computer from the official chann
 
 - **In the manager**: double-click `ModAVD.exe`. When components are missing, **Components** in the top bar turns red and pulses. Open it and click **Fetch components** in the last row of **Required components** under **System check**.
 - **On the command line**: type `cmd` in the folder's address bar, press Enter, and run `tools\modavd.exe components fetch`.
-
-In packages 0.38.1 and earlier this was `补全组件.bat` in the package root. From 0.38.2 that file is gone.
 
 The steps below are the same for both ways. Only the interface differs.
 

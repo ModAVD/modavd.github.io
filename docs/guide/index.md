@@ -13,7 +13,7 @@ ModAVD是基于 AOSP Android Emulator 37.2.10 的安卓模拟器，加了一批�
 
 ## 包里有什么
 
-一个 Release 包由几个部分组成，各自在自己的仓库里开发：
+一个 Release 包里有这些内容：
 
 | 部分 | 在包里的位置 | 仓库 |
 |---|---|---|
@@ -22,8 +22,14 @@ ModAVD是基于 AOSP Android Emulator 37.2.10 的安卓模拟器，加了一批�
 | 装执行桥的脚本 | `tools\modavd-bridge.ps1` | ModAVD 的 `package/` |
 | 管理器和命令行（含补全组件、导出日志、复制配置信息） | `ModAVD.exe`、`tools\modavd.exe` | [ModAVDManager](https://github.com/ModAVD/ModAVDManager) |
 | 宿主输入法 | `components\modavd-ime.apk` | [ModAVDHostIME](https://github.com/ModAVD/ModAVDHostIME) |
+| 截图库，MAA 这类工具从 ModAVD 根目录的 `extras\` 载入它来截图和点击 | `extras\modavd_extras.dll` | [ModAVDExtras](https://github.com/ModAVD/ModAVDExtras) |
+| MuMu 兼容外壳，给单独安装的 MAA 用：在 MAA 里把 MuMu 路径填成 `<ModAVD 根目录>\mumu-shim` | `mumu-shim\shell\sdk\external_renderer_ipc.dll` | ModAVDExtras |
+| 系统安装器，给实例里安装 APK 用（InstallerX-Revived，第三方） | `components\installerx-revived.apk` | 上游 [InstallerX-Revived](https://github.com/wxxsfxyzm/InstallerX-Revived) |
+| 轻量桌面 µLauncher 的安装包 | `components\de.jrpie.android.launcher_57.apk` | — |
+| 许可证和第三方组件声明 | `LICENSES\` | — |
+| 包清单：版本、构建号、上游版本，和包里每个文件的大小、SHA-256 | `modavd-manifest.json` | 发版时生成 |
 
-- 管理器和输入法有自己的版本号，单独在各自仓库发版；ModAVD 整包发版时带上当时的版本。
+- 管理器、截图库、输入法、KernelSU 模块都跟着整包发版：上次发版以后仓库里有新提交的，这一版重新发，版本号就取这一版 ModAVD 的版本号；没有新提交的沿用上一版的版本。
 - 平时只用整包就行。Mirror 酱也只更新 ModAVD 整包。
 
 ## 适用环境
