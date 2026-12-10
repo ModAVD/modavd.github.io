@@ -1,4 +1,5 @@
 import { defineConfig, type DefaultTheme } from 'vitepress'
+import { withMermaid } from 'vitepress-plugin-mermaid'
 
 const repo = 'https://github.com/ModAVD/modavd.github.io'
 const origin = 'https://modavd.github.io'
@@ -71,6 +72,17 @@ const develop: { group: [zh: string, en: string]; pages: Page[] }[] = [
     ],
   },
   {
+    group: ['架构', 'Architecture'],
+    pages: [
+      ['/develop/architecture', '整体架构', 'Overall architecture'],
+      ['/develop/boot', '开机和关机', 'Startup and shutdown'],
+      ['/develop/graphics', '画面和截图', 'Graphics and screenshots'],
+      ['/develop/network', '网络和按应用代理', 'Network and per-app proxy'],
+      ['/develop/storage', '磁盘和数据', 'Disks and data'],
+      ['/develop/nextgen', '迁到新一代官方模拟器（预览版）', 'Moving to the next-generation official emulator (preview)'],
+    ],
+  },
+  {
     group: ['各分区', 'Areas'],
     pages: [
       ['/develop/emulator', '模拟器本体', 'The emulator itself'],
@@ -139,7 +151,8 @@ function alternates(relativePath: string): [string, Record<string, string>][] {
   ]
 }
 
-export default defineConfig({
+// 架构页里的图用 Mermaid 写在 Markdown 里，随站点打包，不往外取东西
+export default withMermaid(defineConfig({
   title: 'ModAVD',
   cleanUrls: true,
   lastUpdated: true,
@@ -227,4 +240,4 @@ export default defineConfig({
       },
     },
   },
-})
+}))
