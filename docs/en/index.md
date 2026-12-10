@@ -15,39 +15,39 @@ hero:
     - theme: alt
       text: Get started
       link: /en/guide/install
-    - theme: alt
-      text: What is ModAVD
-      link: /en/guide/
-    - theme: alt
-      text: Contribute
-      link: /en/develop/
 
 features:
+  - title: Open source and ad-free
+    details: The code is on GitHub. It's free and shows no ads.
+  - title: Run headless
+    details: You can boot without a window from the command line or AUTO-MAS, which suits running scripts; to see the screen, start with a window from the manager.
+    link: /en/guide/manager
+    linkText: Learn more
+  - title: Automation tools
+    details: Tools such as MAA and AUTO-MAS can connect directly; screenshots go through shared memory, a few milliseconds each.
+    link: /en/guide/automation
+    linkText: Learn more
+  - title: Per-app proxy
+    details: Only the games and apps you choose go through the proxy software on this computer; other apps and the computer itself are unaffected.
+    link: /en/guide/app-proxy
+    linkText: Learn more
+  - title: Import games from MuMu or LDPlayer
+    details: Move the games installed there, along with their downloaded resources, without downloading them again.
+    link: /en/guide/apps
+    linkText: Learn more
   - title: Clone instances
     details: A cloned instance comes with the original instance's games, sign-in state, and settings.
-  - title: Display settings per instance
-    details: Choose a resolution and a landscape or portrait orientation for each instance.
-  - title: Keep your instances when you update
-    details: Updating ModAVD keeps your existing instances, games, and sign-in state.
-  - title: Windowed or headless
-    details: Start an instance in a window from the manager, or run it without a window from the command line.
-  - title: Use your Windows input method
-    details: Type directly in the emulator window with your Windows input method.
-  - title: Connect automation tools
-    details: ModAVD works with automation tools such as AUTO-MAS and MAA.
 ---
 
 ## Screenshots {#screenshots}
 
-<!-- Add the manager instance list screenshot when available. -->
-
 <div style="display: flex; flex-wrap: wrap; gap: 24px">
   <figure style="flex: 1 1 16rem; min-width: 0">
     <img src="/images/home/manager-settings.png" alt="Instance settings in the manager" width="400" height="603" loading="lazy">
-    <figcaption>Instance settings: resolution, landscape or portrait orientation, and DPI.</figcaption>
+    <figcaption>Instance settings: name, memory, CPU, frame rate, resolution, DPI, and orientation.</figcaption>
   </figure>
   <figure style="flex: 2 1 28rem; min-width: 0">
     <img src="/images/home/instance-window.png" alt="ModAVD window showing Android Settings" width="1280" height="756" loading="lazy">
-    <figcaption>Emulator window: Android Settings and title bar buttons for screenshots, rotation, maximizing, and volume.</figcaption>
+    <figcaption>Emulator window: the title bar has buttons for screenshots, rotation, maximizing, and volume.</figcaption>
   </figure>
 </div>
