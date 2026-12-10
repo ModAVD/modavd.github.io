@@ -12,8 +12,6 @@ Open an issue in the [Issues](https://github.com/ModAVD/ModAVD/issues) of the Mo
    - In the manager: open `ModAVD.exe`, click **Problem reports** in the top bar. A line under the **Export logs** button says which instances will be included (running ones and those started in the last 7 days are ticked by default); if the instance with the problem is not among them, unfold that line and tick it. Then click **Export logs**. The report also goes to your desktop. When it finishes, it shows its path, a button **Show in File Explorer** that opens its folder, and a privacy note.
    - On the command line: run `tools\modavd.exe collect-info`. After about a minute, a `ModAVD-问题信息-<time>.zip` (问题信息 means "problem info") appears on the desktop and is selected in File Explorer automatically (add `--no-explorer` to skip that).
 
-In packages 0.38.1 and earlier this was `收集问题信息.bat` in the package root. From 0.38.2 that file is gone.
-
 The collection only reads and does not write: it does not shut down or restart anything, and it uploads nothing. It collects:
 
 | Content | Description |

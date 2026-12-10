@@ -1,8 +1,8 @@
 # Local HTTP API
 
-The manager provides an HTTP API on the local machine; for now all its endpoints serve the [per-app proxy](../guide/app-proxy).
+The manager provides an HTTP API on the local machine, listening only on `127.0.0.1`. These endpoints need a login cookie that the manager generates at random on every start, and they check the Host and Origin of each request (see [internal/ui/http.go](https://github.com/ModAVD/ModAVDManager/blob/main/internal/ui/http.go)): they serve the manager's own pages only, are not a stable public API, and may change. For scripts use the [command line](./cli); for AI tools use [MCP](./mcp).
 
-The manager page uses a local HTTP API that listens only on `127.0.0.1`:
+The [per-app proxy](../guide/app-proxy) uses these endpoints:
 
 | Endpoint | What it does |
 |---|---|

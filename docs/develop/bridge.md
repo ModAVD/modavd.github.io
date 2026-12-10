@@ -1,6 +1,6 @@
 # arm64 执行桥
 
-**改什么**：让只有 arm64 版本的游戏（目前是《阴阳师》的 7 个渠道包）在 x86_64 镜像上跑起来的一层，在 ModAVD 仓库的 [`bridge/`](https://github.com/ModAVD/ModAVD/tree/main/bridge)：
+**改什么**：让只有 arm64 版本的游戏（目前是 8 个包：《阴阳师》的 `com.netease.onmyoji` 和它的 6 个渠道包，再加《如鸢》国服 `com.lingxigames.yuan.cn`）在 x86_64 镜像上跑起来的一层，在 ModAVD 仓库的 [`bridge/`](https://github.com/ModAVD/ModAVD/tree/main/bridge)：
 
 | 目录 | 产物 | 做什么 |
 | --- | --- | --- |
@@ -34,18 +34,12 @@ Google 的 native bridge 让 ART 和系统库保持原生 x86_64，只转译应�
 
 shim 通过 native bridge 接口的 `getSignalHandler(SIGSEGV)` 把伴生库的判断函数交给 ART。ART 用 libsigchain 把它注册成特殊处理函数，排在所有 `sigaction()` 处理函数之前。它只认我们自己的陷阱，其余一律放行。
 
-## 环境和硬件
+## 环境
 
 - Android NDK r27c，约 2.2 GB；只编译的话 4 核、8 GB 内存就够。
 - 构建是确定的：同一份源码在不同目录编，产物只差 build-id。
 
-验证要开一台装了阴阳师的实例（测试用 6 GB 内存、6 核，实例约 26 GB）：
-
-| | 推荐 | 最低 |
-|---|---|---|
-| CPU | 8 核 16 线程 | 6 核 12 线程（实例给 6 核）；4 核 8 线程也能跑，实例只能给 4 核，帧率低一些 |
-| 内存 | 32 GB | 16 GB |
-| 硬盘可用空间 | 50 GB | 35 GB |
+验证要开一台装了阴阳师的实例。硬件要求见[分区一览和通用要求](./overview#各分区要的硬件)的表。
 
 ## 构建
 
@@ -63,12 +57,12 @@ pwsh -File bridge\scripts\build-nbshim.ps1 [-OutDir <目录>]
 
 真正干活的是包里的 `tools\modavd-bridge.ps1`（源码在 ModAVD 仓库的 `package/`），管理器和命令行的 `bridge` 命令都是调用它：
 
-- 实例要按可写系统镜像开机。0.36.0 起的模拟器看到实例目录里的开机标记 `modavd-writable-system` 就会这样开。
+- 实例要按可写系统镜像开机。模拟器看到实例目录里的开机标记 `modavd-writable-system` 就会这样开。
 - 两个 `.so` 放进 `/system/lib64`（shim 必须在那儿：`libnativebridge` 在链接器的 "system" 命名空间里打开它），`.rc` 放进 `/system/etc/init/`。
 - 往 `/vendor/build.prop` 追加 `ro.dalvik.vm.native.bridge=libmodavd_bridge.so`。改之前先备份，写完先核对再重启，重启前先 `sync`。
 - 装的顺序是先文件、最后属性，卸的顺序是先属性、再文件。属性是唯一的开关。
 - 这些都写在实例自己的 system / vendor 覆盖层里，不动 Google 的原始镜像。
-- 需要重启客体时一律关机再冷启动，不在客体里热重启（WHPX 上热重启会卡死，见[常见问题怎么查](./troubleshooting#系统层面)）。
+- 需要重启客体时一律关机再冷启动，不在客体里热重启（WHPX 上热重启会卡死，见[排查记录](./troubleshooting#系统层面)）。
 
 使用者怎么装、怎么卸见[组件：arm64 执行桥](../guide/bridge)。
 
@@ -82,6 +76,4 @@ pwsh -File bridge\scripts\build-nbshim.ps1 [-OutDir <目录>]
 
 改动先开 issue 商量。它直接影响游戏能不能启动。载荷由维护者重编、固定哈希，随下一版发。
 
-## 模型建议
-
-Opus 5.5 或 GPT-6 Astra。原生代码、ABI、动态链接器、改 GOT，错一点游戏就起不来，还牵涉上面的红线。
+用 AI 工具协助时选什么模型，见[用 AI 工具协助](./ai#按活选模型)。

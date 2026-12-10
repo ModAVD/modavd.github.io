@@ -1,6 +1,6 @@
 # Google Play 商店
 
-ModAVD 用的系统镜像是 Google 的「Google APIs」版 Android 14，自带 Google Play 服务，但没有 Play 商店。要从 Play 商店下载游戏、在商店里登录 Google 账号的，可以给实例补上 Google 官方「Google Play」版镜像里的商店。ModAVD 0.38.2（管理器 0.5.0）起，管理器和命令行都能做；新建的实例不带商店，要用的实例再补。
+ModAVD 用的系统镜像是 Google 的「Google APIs」版 Android 14，自带 Google Play 服务，但没有 Play 商店。要从 Play 商店下载游戏、在商店里登录 Google 账号的，可以给实例补上 Google 官方「Google Play」版镜像里的商店。管理器和命令行都能做；新建的实例不带商店，要用的实例再补。
 
 ::: warning 先看风险
 见本页最后的[风险](#风险)。建议新建一台实例专门来装，不要先在存着重要游戏数据的实例上试。
@@ -20,7 +20,7 @@ ModAVD 用的系统镜像是 Google 的「Google APIs」版 Android 14，自带 
 4. 在实例窗口的应用列表里打开「Play Store」（中文界面叫「Play 商店」），点「Sign in」，能进到 Google 的登录页就装好了。登录前先看[登记设备](#登记设备)。
 
 - 装好以后，实例的「更多操作」里变成「移除 Google Play 商店…」和「复制 GSF ID」。
-- 0.44.0 起，装着商店的实例，卡片上名字右边有「G」标记，悬停显示「已装 Google Play 商店」；命令行 `list` 的「备注」一栏也写这一句。
+- 装着商店的实例，卡片上名字右边有「G」标记，悬停显示「已装 Google Play 商店」；命令行 `list` 的「备注」一栏也写这一句。
 - 联网以后商店会把自己和 Play 服务更新到最新版，要下载几百 MB。更新装上的那一下商店会自己关掉，过一两分钟再打开就好。
 
 ## 用命令行装

@@ -13,16 +13,7 @@ The code structure (which part of AUTO-MAS's code each package under `internal/`
 - PowerShell 7;
 - The pages are in `internal/ui/web/`, in plain JS / CSS with no front-end build step. To change styles, start a fake backend with `ModAVD.exe --dev`; you do not need to start the emulator.
 
-## Hardware
-
-- Only building, running unit tests, and changing the interface with `--dev`: 4 cores, 8 GB of RAM and 2 GB of disk are enough;
-- Testing on a real instance means starting one instance with no games installed:
-
-| | Recommended | Minimum |
-|---|---|---|
-| CPU | 8 cores, 16 threads | 4 cores, 8 threads |
-| RAM | 16 GB | 16 GB (8 GB for only building and unit tests) |
-| Free disk space | 30 GB | 20 GB |
+For the hardware requirements (building only and testing on a real instance), see the table in [Areas and common requirements](./overview#hardware-by-area).
 
 ## Build
 
@@ -93,17 +84,14 @@ When a script needs the ports of an instance, take them from `ports` and `serial
 
 ## Versioning
 
-The manager has been numbered and released separately since v0.1.0 (the two exe files of v0.1.0 are byte-identical to those in the ModAVD 0.36.0 package). When the ModAVD package is released, it pins the manager version and hash at that time, and the copy inside the package changes together with the package. The manager does not update itself: from 0.2.0, `modavd update` updates the whole ModAVD root folder (from GitHub or MirrorChyan, going online only when you run it by hand), and a manager downloaded on its own has to be replaced by hand.
-
-## Suggested models
-
-- Interface and ordinary features: Sonnet 5.5 or GPT-6.1 Sol;
-- Boot flow, concurrency and locks, process management and package updates, which are things that easily hide subtle problems and involve security: Opus 5.5 or GPT-6 Astra to write or review.
+The manager is numbered and released separately. When the ModAVD package is released, it pins the manager version and hash at that time, and the copy inside the package changes together with the package. The manager does not update itself: `modavd update` updates the whole ModAVD root folder (from GitHub or MirrorChyan, going online only when you run it by hand), and a manager downloaded on its own has to be replaced by hand.
 
 ## Downloading separately
 
-The manager has its own version number (from v0.1.0) and is released separately on [ModAVDManager Releases](https://github.com/ModAVD/ModAVDManager/releases).
+The manager has its own version number and is released separately on [ModAVDManager Releases](https://github.com/ModAVD/ModAVDManager/releases).
 
 - Normally just use the copy that comes in the ModAVD package; it is replaced together with the package when you upgrade.
 - A separately downloaded package can go in any folder; point it at the ModAVD root folder with `--root` or `MODAVD_ROOT`. Do not extract it into the ModAVD root folder and overwrite the files from the package.
 - After downloading, check the hash against `SHA256SUMS.txt` in the release.
+
+For which model to pick when you use AI tools, see [Using AI tools](./ai#choosing-a-model-by-task).

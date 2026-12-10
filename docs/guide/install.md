@@ -28,13 +28,11 @@
 | 路径 | 内容 |
 |---|---|
 | `sdk\emulator\` | 模拟器本体；`resources\modavd\` 里是 arm64 执行桥 |
-| `ModAVD.exe` | 管理器（0.36.0 起）。补全组件、导出日志、复制配置信息也在这里做 |
-| `tools\` | 命令行 `modavd.exe`、装执行桥的 `modavd-bridge.ps1`（0.36.0 起） |
-| `components\` | 轻量桌面 µLauncher 的安装包；0.36.0 起还有宿主输入法 `modavd-ime.apk` |
+| `ModAVD.exe` | 管理器。补全组件、导出日志、复制配置信息也在这里做 |
+| `tools\` | 命令行 `modavd.exe`、装执行桥的 `modavd-bridge.ps1` |
+| `components\` | 轻量桌面 µLauncher 的安装包、宿主输入法 `modavd-ime.apk`、系统安装器 `installerx-revived.apk` |
 | `LICENSES\` | 许可证和第三方组件声明 |
 | `modavd-manifest.json` | 包里每个文件的大小和 SHA-256 |
-
-0.38.1 及更早的包根还有「补全组件.bat」「收集问题信息.bat」「复制配置信息.bat」，`tools\` 里有它们调用的 PowerShell 脚本。0.38.2 起这些都没有了，三件事改在管理器或命令行里做。
 
 ## 2. 补全组件
 
@@ -42,8 +40,6 @@ adb 和系统镜像要在你的电脑上从官方渠道下载。两种做法，�
 
 - **在管理器里**：双击 `ModAVD.exe`。缺组件时顶栏的「组件」会变红闪烁，点开它，在「电脑检查」的「必需组件」最后一行点「补全组件」。
 - **用命令行**：在文件夹的地址栏输入 `cmd` 回车，运行 `tools\modavd.exe components fetch`。
-
-0.38.1 及更早的包里是包根的「补全组件.bat」，双击运行；0.38.2 起这个文件没有了。
 
 下面的步骤两种做法相同，只是界面不一样：
 
@@ -63,7 +59,7 @@ adb 和系统镜像要在你的电脑上从官方渠道下载。两种做法，�
 
 已经装好的组件会跳过，重复运行没有副作用。过程记录在 `logs\fetch-components.log`。
 
-出错时看[常见问题](./faq#components-failed)。
+<a id="补全组件出错时"></a>出错时看[常见问题](./faq#components-failed)。
 
 ## 3. 开启虚拟化
 
@@ -79,7 +75,7 @@ adb 和系统镜像要在你的电脑上从官方渠道下载。两种做法，�
 
 双击解压目录里的 `ModAVD.exe`，点「新建实例」。创建完成后，在实例卡片上点「开机」，就可以打开模拟器窗口。命令行的用法见[管理器和命令行](./manager)。
 
-要接 AUTO-MAS 等自动化工具，见[接入自动化工具](./automation)。
+<a id="接入-auto-mas-可选"></a>要接 AUTO-MAS 等自动化工具，见[接入自动化工具](./automation)。
 
 ## 5. 第一次使用
 

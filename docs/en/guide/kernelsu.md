@@ -1,6 +1,6 @@
 # KernelSU (experimental)
 
-From 0.44.0. KernelSU gives apps in Android root access and can install KernelSU modules. ModAVD enables it only on the instance you choose: it builds a separate boot image (ramdisk) with KernelSU for that instance and leaves the shared system image alone, so other instances are not affected. Only the Android 14 (API 34) image on Windows x86_64 is supported.
+KernelSU gives apps in Android root access and can install KernelSU modules. ModAVD enables it only on the instance you choose: it builds a separate boot image (ramdisk) with KernelSU for that instance and leaves the shared system image alone, so other instances are not affected. Only the Android 14 (API 34) image on Windows x86_64 is supported.
 
 ## Enabling it
 

@@ -1,12 +1,12 @@
 # Per-app proxy
 
-Since manager 0.4.0, you can send chosen apps in an instance (by package name) through a proxy program on this computer, while every other app goes direct as before. For example, only the overseas server of a game goes through the proxy, and the domestic games and the system stay as they are.
+The manager lets you send chosen apps in an instance (by package name) through a proxy program on this computer, while every other app goes direct as before. For example, only the overseas server of a game goes through the proxy, and the domestic games and the system stay as they are.
 
 - No VPN: a small program in the instance that runs as root (`modavd-proxyd`, carried by `modavd.exe` and put into the instance at boot) takes the TCP, UDP and DNS of the listed apps. Neither the apps nor the system see a VPN.
 - You still run the proxy program (a Clash-style one, for example) on your computer yourself; ModAVD only sends the listed apps' traffic to it.
 
 ::: warning No proxy, no network
-When the proxy program is closed or cannot be reached, the listed apps **have no network**. They never quietly fall back to direct.
+When the rules are in place but the daemon or the proxy program is gone, the listed apps **have no network**; they never quietly fall back to direct. The exception is a boot where the rules could not be set: if the daemon failed to start, or the instance was not started through ModAVD, the listed apps go direct for that boot.
 :::
 
 ## What you need

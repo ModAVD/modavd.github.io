@@ -1,8 +1,8 @@
 # 本机 HTTP 接口
 
-管理器会在本机提供一个 HTTP 接口，目前的接口都服务于[按应用走代理](../guide/app-proxy)。
+管理器会在本机提供一个 HTTP 接口，只听 `127.0.0.1`。这些接口要管理器每次启动时随机生成的登录 cookie，还会核对请求的 Host 和 Origin（见 [internal/ui/http.go](https://github.com/ModAVD/ModAVDManager/blob/main/internal/ui/http.go)）：它们只给管理器自己的页面用，不是稳定的对外接口，以后可能改。脚本请用[命令行](./cli)，AI 工具用 [MCP](./mcp)。
 
-管理器页面用的是本机的 HTTP 接口，只听 `127.0.0.1`：
+[按应用走代理](../guide/app-proxy)用到下面这些接口：
 
 | 接口 | 做什么 |
 |---|---|

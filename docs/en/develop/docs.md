@@ -48,8 +48,6 @@ After a merge into `main`, the site is published to GitHub Pages automatically.
 
 ## Hardware
 
-No limit. Anything that can run Node.js and Python is fine.
+No limit. Anything that can run Node.js and Python is fine. For the hardware requirements of the other areas, see the table in [Areas and common requirements](./overview#hardware-by-area).
 
-## Suggested models
-
-Sonnet 5.5 or GPT-6.1 Terra; for bulk formatting changes, Haiku 5.5 or GPT-6 Luna.
+For which model to pick when you use AI tools, see [Using AI tools](./ai#choosing-a-model-by-task).

@@ -1,6 +1,6 @@
 # The arm64 execution bridge
 
-It lets games that only have an arm64 build and use app hardening run on ModAVD's x86_64 system image. Right now it takes effect only for the 7 channel builds of *Onmyoji*. From 0.36.0 it ships with the main Release package, installed in `sdk\emulator\resources\modavd\`.
+It lets games that only have an arm64 build and use app hardening run on ModAVD's x86_64 system image. Right now it takes effect only for 8 packages: the official *Onmyoji* build `com.netease.onmyoji` and its 6 channel builds, plus `com.lingxigames.yuan.cn`, the CN build of 如鸢. From 0.36.0 it ships with the main Release package, installed in `sdk\emulator\resources\modavd\`.
 
 ::: info It does not touch the game
 The bridge **does not modify, patch or bypass the game or its hardening libraries, and does not interfere with any integrity or anti-tamper check**. This is compatibility work on the translation layer: it makes the hooks the game installs itself execute and return correctly. Intel Houdini already works this way, and the same game runs on Houdini. The bridge itself does not change Google's translation layer. After boot, the manager separately mounts a patched copy, generated on your machine, over the original path. It only changes how the hint instructions (SEVL, SEV, WFE, WFI) are decoded; the image file is untouched and the modified binary is not distributed.
@@ -14,7 +14,7 @@ A game's hardening library redirects the entry points of some functions in the s
 
 ## Only for games on the list
 
-- The list is currently the 7 channel builds of *Onmyoji*.
+- The list is currently 8 packages: the official *Onmyoji* build `com.netease.onmyoji` and its 6 channel builds, plus `com.lingxigames.yuan.cn`, the CN build of 如鸢.
 - For apps not on the list, after the process starts, everything the bridge changed is reverted, so they behave the same as when the bridge is not installed.
 
 ## Installing into an instance
@@ -35,8 +35,6 @@ The system installer in the instance is replaced by InstallerX-Revived; see [App
 - `start --no-bridge` applies to that one start only;
 - For a read-only check, use `bridge <index> verify` (the instance must be running).
 
-::: warning Before rolling back to an older version
-Before going back to a version earlier than 0.36.0, run `tools\modavd.exe bridge <index> uninstall` once on every instance, and swap the package only after the result says the bridge is not installed. If you roll back without uninstalling first, every app on that instance that only has an arm64 build will fail to run.
-:::
+Before going back to a version earlier than 0.36.0, uninstall the bridge on every instance first; see [Going back to an older version](./upgrade#going-back-to-an-older-version).
 
 The source is in the [`bridge/`](https://github.com/ModAVD/ModAVD/tree/main/bridge) folder of the ModAVD repository, released under AGPL-3.0-or-later.

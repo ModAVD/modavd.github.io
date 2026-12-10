@@ -1,20 +1,12 @@
 # 随包脚本
 
-**改什么**：随 ModAVD 包发的脚本，在 ModAVD 仓库的 [`package/`](https://github.com/ModAVD/ModAVD/tree/main/package)。0.38.2 起只剩 `modavd-bridge.ps1`，放在包的 `tools\` 里，和包里发出的文件逐字节相同。
+**改什么**：随 ModAVD 包发的脚本，在 ModAVD 仓库的 [`package/`](https://github.com/ModAVD/ModAVD/tree/main/package)。包里现在的脚本只有 `modavd-bridge.ps1` 一个，放在包的 `tools\` 里，和包里发出的文件逐字节相同：
 
-补全组件、收集问题信息、复制配置信息不再是脚本。0.38.1 及更早的包里，包根有三个 `.bat`，调 `tools\` 下的 `fetch-components.ps1`、`collect-info.ps1`、`report-config.ps1`；0.38.2 起这六个文件都不发了，三件事全在管理器和命令行里。要改它们，到 [ModAVDManager](https://github.com/ModAVD/ModAVDManager) 提 PR，见[管理器和命令行](./manager)。
+| 文件 | 做什么 |
+| --- | --- |
+| `modavd-bridge.ps1` | 给一台实例装上、卸掉或核对 arm64 执行桥，见[开发：arm64 执行桥](./bridge#怎么装进实例) |
 
-| 文件 | 做什么 | 从哪一版起在包里 |
-| --- | --- | --- |
-| `modavd-bridge.ps1` | 给一台实例装上、卸掉或核对 arm64 执行桥，见[开发：arm64 执行桥](./bridge#怎么装进实例) | 0.36.0 |
-
-原来三个 `.bat` 做的事，现在这样做：
-
-| 以前 | 现在：管理器 | 现在：命令行 |
-| --- | --- | --- |
-| `补全组件.bat` | 顶栏「组件」里「必需组件」最后一行的「补全组件」（缺组件时才有，这时「组件」会变红闪烁）；先选下载源，读 Google《Android 软件开发套件许可协议》，同意后下载 adb 和系统镜像，校验 SHA-1 后装进 `sdk\`，能断点续传 | `tools\modavd.exe components fetch`；下载源用 `components source` 看和改 |
-| `收集问题信息.bat` | 「问题反馈 → 导出日志」，生成问题包，见[反馈问题](../guide/feedback) | `tools\modavd.exe collect-info` |
-| `复制配置信息.bat` | 同一处的「复制配置信息」：把电脑配置和各实例装的游戏包整理成一段文字，复制到剪贴板，在 [Issues](https://github.com/ModAVD/ModAVD/issues) 新开 issue 反馈时附上 | `tools\modavd.exe report-config` |
+补全组件、收集问题信息、复制配置信息都不是随包脚本，在管理器和命令行里。要改它们，到 [ModAVDManager](https://github.com/ModAVD/ModAVDManager) 提 PR，见[管理器和命令行](./manager)。
 
 ## 写法上的规矩
 
@@ -26,13 +18,7 @@
 
 ## 硬件
 
-要在装好的 ModAVD 上真跑，要开一台实例：
-
-| | 推荐 | 最低 |
-|---|---|---|
-| CPU | 8 核 16 线程 | 4 核 8 线程 |
-| 内存 | 16 GB | 16 GB |
-| 硬盘可用空间 | 30 GB | 20 GB |
+要在装好的 ModAVD 上真跑，要开一台实例；硬件要求见[分区一览和通用要求](./overview#各分区要的硬件)的表。
 
 ## 验证
 
@@ -42,6 +28,4 @@
 
 先开 issue 说一声，再提 PR。合进来以后随下一版 Release 发出，发版说明里会写。许可证是 AGPL-3.0-or-later。
 
-## 模型建议
-
-Sonnet 5.5 或 GPT-6.1 Sol；换行、编码这类机械检查用 Haiku 5.5 或 GPT-6 Luna。
+用 AI 工具协助时选什么模型，见[用 AI 工具协助](./ai#按活选模型)。

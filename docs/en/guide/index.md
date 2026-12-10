@@ -13,7 +13,7 @@ For the differences from the official emulator, item by item, see [How ModAVD di
 
 ## What is in the package
 
-A Release package is made of several parts, each developed in its own repository:
+A Release package contains the following:
 
 | Part | Location in the package | Repository |
 |---|---|---|
@@ -22,8 +22,14 @@ A Release package is made of several parts, each developed in its own repository
 | The script that installs the bridge | `tools\modavd-bridge.ps1` | `package/` in ModAVD |
 | The manager and the CLI (including fetching the components, exporting logs and copying the configuration info) | `ModAVD.exe`, `tools\modavd.exe` | [ModAVDManager](https://github.com/ModAVD/ModAVDManager) |
 | The host IME | `components\modavd-ime.apk` | [ModAVDHostIME](https://github.com/ModAVD/ModAVDHostIME) |
+| The capture library; tools such as MAA load it from `extras\` in the ModAVD root directory to take screenshots and tap | `extras\modavd_extras.dll` | [ModAVDExtras](https://github.com/ModAVD/ModAVDExtras) |
+| The MuMu compatibility shell, for a separately installed MAA: in MAA, set the MuMu path to `<ModAVD root>\mumu-shim` | `mumu-shim\shell\sdk\external_renderer_ipc.dll` | ModAVDExtras |
+| The system installer, for installing APKs inside instances (InstallerX-Revived, third-party) | `components\installerx-revived.apk` | upstream [InstallerX-Revived](https://github.com/wxxsfxyzm/InstallerX-Revived) |
+| The package of µLauncher, a lightweight home screen | `components\de.jrpie.android.launcher_57.apk` | — |
+| Licenses and third-party component notices | `LICENSES\` | — |
+| The package manifest: the version, the build number, the upstream version, and the size and SHA-256 of every file in the package | `modavd-manifest.json` | generated at release time |
 
-- The manager and the host IME have their own version numbers and are released separately from their own repositories. A ModAVD package release includes the versions that are current at the time.
+- The manager, the capture library, the IME and the KernelSU module all follow the full package: when their repositories have new commits since the last release, this version re-releases them and takes the same version number as this ModAVD version; when there are no new commits, the previous version is kept.
 - For everyday use, the full package is all you need. MirrorChyan also updates only the full ModAVD package.
 
 ## Requirements

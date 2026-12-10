@@ -11,16 +11,7 @@ For the directory layout, the key points of the protocol and how to use the test
 - No Gradle. `build.ps1` runs only on Windows; the protocol self-test needs only javac and works on any system;
 - To build an unsigned APK that is byte-identical to the released one, set the time zone to Central European Time (`TZ=CET-1`) when building.
 
-## Hardware
-
-- Building only: the JDK and the two Android SDK components take about 1 GB together; 4 cores and 8 GB of RAM are enough;
-- Verification needs one instance with no games installed:
-
-| | Recommended | Minimum |
-|---|---|---|
-| CPU | 8 cores, 16 threads | 4 cores, 8 threads |
-| RAM | 16 GB | 16 GB (8 GB for only building) |
-| Free disk space | 30 GB | 20 GB |
+For the hardware requirements (building only and verifying with an instance), see the table in [Areas and common requirements](./overview#hardware-by-area).
 
 ## Signing
 
@@ -30,7 +21,7 @@ For the directory layout, the key points of the protocol and how to use the test
 
 ## Verification
 
-You need an emulator from 0.35 or later that has the `modavd_ime` channel. Install the test APK, drive input with the `ime` command of the emulator console, and check the result.
+You need an emulator that has the `modavd_ime` channel. Install the test APK, drive input with the `ime` command of the emulator console, and check the result.
 
 ## Protocol
 
@@ -38,11 +29,7 @@ Changing the protocol means changing both the host and the guest side: the host 
 
 ## Versioning
 
-Numbered separately since v1.0.0. The tag is `v1.x.y`, and the APK's `versionName` is the same as the numeric part of the tag. When the APK's content changes, `versionCode` goes up by one.
-
-## Suggested models
-
-Sonnet 5.5 or GPT-6.1 Sol. The code is small and the rules are clear.
+Numbered separately. The tag is `v1.x.y`, and the APK's `versionName` is the same as the numeric part of the tag. When the APK's content changes, `versionCode` goes up by one.
 
 ## Signing certificate of the official APK
 
@@ -52,6 +39,8 @@ Sonnet 5.5 or GPT-6.1 Sol. The code is small and the rules are clear.
 
 ## Downloading separately
 
-The IME has its own version number (from v1.0.0) and is released separately on [ModAVDHostIME Releases](https://github.com/ModAVD/ModAVDHostIME/releases). The `components\modavd-ime.apk` in v1.0.0 and in the ModAVD 0.36.0 package is byte-for-byte identical.
+The IME has its own version number and is released separately on [ModAVDHostIME Releases](https://github.com/ModAVD/ModAVDHostIME/releases).
 
 An APK you build yourself is signed with your own key. To keep using it, its `versionCode` must be higher than the one in the release package; otherwise the manager switches back to the official version at boot.
+
+For which model to pick when you use AI tools, see [Using AI tools](./ai#choosing-a-model-by-task).

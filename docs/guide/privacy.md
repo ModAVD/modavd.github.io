@@ -15,7 +15,7 @@
 
 我们在测试时同时用了三种办法核对：模拟器的 libcurl 详细日志（电脑这边所有 HTTP 请求都会记下）、每秒一轮的进程连接表、Windows 的 DNS 缓存。开机、压测、正常关机、故意让它崩溃，`emulator.exe`、`qemu-system` 自己的代码和 `crashpad_handler.exe` 都没有往外连。
 
-对应的改动见 ModAVD 仓库 `patches/qemu/fixq30/` 里标题以 `MAS local` 开头、讲崩溃报告、使用统计、更新检查和特性开关的那几个补丁（0036、0038、0039、0045–0049）。
+对应的改动见 ModAVD 仓库 `patches/qemu/` 下最新一版的目录（比如 `0.47.0/`）里标题以 `MAS local` 开头、讲崩溃报告、使用统计、更新检查和特性开关的那几个补丁（0036、0038、0039、0045–0049）。
 
 **例外**：
 
@@ -38,7 +38,7 @@
 
 ## 随包的脚本和程序
 
-- **补全组件**（管理器里的按钮，或 `tools\modavd.exe components fetch`）：只在你点它或运行它时联网，访问你选的下载源（自动时依次是 googledownloads.cn、mirrors.cloud.tencent.com、dl.google.com），下载许可协议清单、adb 和系统镜像。请求里只有普通的下载信息（用户代理是 `ModAVDManager/<版本>`；0.38.1 及更早的包里的脚本是 `ModAVD-fetch-components/1.0`），不带任何标识。过程记在文件夹里的 `logs\fetch-components.log`。选的下载源只存在你这台电脑上。
+- **补全组件**（管理器里的按钮，或 `tools\modavd.exe components fetch`）：只在你点它或运行它时联网，访问你选的下载源（自动时依次是 googledownloads.cn、mirrors.cloud.tencent.com、dl.google.com），下载许可协议清单、adb 和系统镜像。请求里只有普通的下载信息（用户代理是 `ModAVDManager/<版本>`），不带任何标识。过程记在文件夹里的 `logs\fetch-components.log`。选的下载源只存在你这台电脑上。
 - **导出日志**（管理器的「问题反馈」，或 `tools\modavd.exe collect-info`）：只在本机读文件、打包，不联网，也不上传。它会读模拟器和 AUTO-MAS 的日志、崩溃转储，开着的实例还会截一张图；不碰实例的磁盘镜像，也不碰 AUTO-MAS 存账号密码的 `config`、`data` 文件夹。生成的 zip 要不要发由你决定；崩溃转储不要公开上传，要发就发邮件，见[反馈问题](./feedback)。
 - **复制配置信息**（同一处，或 `tools\modavd.exe report-config`）：只在本机整理电脑配置和实例里装的游戏，复制到剪贴板并显示出来，不联网。贴出去之前先看一遍。
 - **管理器 `ModAVD.exe`**：起一个只听 127.0.0.1 的本地服务，页面内嵌在程序里。联网的只有上面的「补全组件」和你自己点的更新。
