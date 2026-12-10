@@ -23,7 +23,7 @@ ModAVD是基于 AOSP Android Emulator 37.2.10 的安卓模拟器，加了一批�
 | 管理器和命令行（含补全组件、导出日志、复制配置信息） | `ModAVD.exe`、`tools\modavd.exe` | [ModAVDManager](https://github.com/ModAVD/ModAVDManager) |
 | 宿主输入法 | `components\modavd-ime.apk` | [ModAVDHostIME](https://github.com/ModAVD/ModAVDHostIME) |
 | 截图库，MAA 这类工具从 ModAVD 根目录的 `extras\` 载入它来截图和点击 | `extras\modavd_extras.dll` | [ModAVDExtras](https://github.com/ModAVD/ModAVDExtras) |
-| MuMu 兼容外壳，给单独安装的 MAA 用：在 MAA 里把 MuMu 路径填成 `<ModAVD 根目录>\mumu-shim` | `mumu-shim\shell\sdk\external_renderer_ipc.dll` | ModAVDExtras |
+| MuMu 兼容外壳，给只认 MuMu 截图接口的工具用（比如 v6.23.0 以前的 MAA）：把 MuMu 路径填成 `<ModAVD 根目录>\mumu-shim` | `mumu-shim\shell\sdk\external_renderer_ipc.dll` | ModAVDExtras |
 | 系统安装器，给实例里安装 APK 用（InstallerX-Revived，第三方） | `components\installerx-revived.apk` | 上游 [InstallerX-Revived](https://github.com/wxxsfxyzm/InstallerX-Revived) |
 | 轻量桌面 µLauncher 的安装包 | `components\de.jrpie.android.launcher_57.apk` | — |
 | 许可证和第三方组件声明 | `LICENSES\` | — |

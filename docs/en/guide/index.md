@@ -23,7 +23,7 @@ A Release package contains the following:
 | The manager and the CLI (including fetching the components, exporting logs and copying the configuration info) | `ModAVD.exe`, `tools\modavd.exe` | [ModAVDManager](https://github.com/ModAVD/ModAVDManager) |
 | The host IME | `components\modavd-ime.apk` | [ModAVDHostIME](https://github.com/ModAVD/ModAVDHostIME) |
 | The capture library; tools such as MAA load it from `extras\` in the ModAVD root directory to take screenshots and tap | `extras\modavd_extras.dll` | [ModAVDExtras](https://github.com/ModAVD/ModAVDExtras) |
-| The MuMu compatibility shell, for a separately installed MAA: in MAA, set the MuMu path to `<ModAVD root>\mumu-shim` | `mumu-shim\shell\sdk\external_renderer_ipc.dll` | ModAVDExtras |
+| The MuMu compatibility shell, for tools that only know MuMu's screenshot interface (such as MAA before v6.23.0): set the MuMu path to `<ModAVD root>\mumu-shim` | `mumu-shim\shell\sdk\external_renderer_ipc.dll` | ModAVDExtras |
 | The system installer, for installing APKs inside instances (InstallerX-Revived, third-party) | `components\installerx-revived.apk` | upstream [InstallerX-Revived](https://github.com/wxxsfxyzm/InstallerX-Revived) |
 | The package of µLauncher, a lightweight home screen | `components\de.jrpie.android.launcher_57.apk` | — |
 | Licenses and third-party component notices | `LICENSES\` | — |

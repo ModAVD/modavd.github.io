@@ -5,7 +5,7 @@ ModAVD consists of four parts:
 - **The patched AOSP emulator**: qemu, gfxstream, crashpad;
 - **The manager and the CLI**: start and stop instances, change settings, download components;
 - **The components installed into the guest Android**: the execution bridge, the host IME, the per-app proxy daemon, and more;
-- **The capture library and the MuMu-compatible shell**: screenshots for tools like MAA.
+- **The capture library and the MuMu-compatible shell**: tools like MAA take screenshots and tap through the capture library; tools that only know MuMu's screenshot interface take screenshots through the shell.
 
 This page explains how they connect; the details of each part are on the other pages of this group.
 
@@ -39,7 +39,7 @@ flowchart TD
   QEMU --> SHM[("the screenshot shared memory")]
   SHM --> EXT["capture library / MuMu-compatible shell<br/>(ModAVDExtras)"]
   EXT --> MAA
-  MAA -.->|"taps go through adb / MaaTouch"| GUEST
+  MAA -.->|"taps go through the capture library (emulator console) or MaaTouch"| GUEST
 ```
 
 ## Processes on the host {#processes}
