@@ -2,6 +2,16 @@
 
 Before each ModAVD release, a regression run is done on a test machine: upgrade, start and shut down, the suites, game smoke tests, frame rate and resource use. This page records the results of every release, newest first, with performance data in the foreground.
 
+## How we test {#how}
+
+- On the maintainer's machine, real tasks are run with each game's automation scripts (MAA, M9A, SRC, MaaEnd, MaaYYs), not by leaving the game unattended on the title screen;
+- Games always run on instances with the bridge installed and routed by package name, the same as users' instances;
+- The items are picked by what changed in this version: a change to the emulator itself runs the full set, and a change only to the manager, the IME or the bundled scripts runs just the few relevant items;
+- The frame rate is compared with the baseline of the previous release, with a tolerance for each game. When more than 2 other emulators run on the same machine, it is only recorded and not judged;
+- It needs a logged-in test account, 32 GB or more of RAM, and few other emulators open on the same machine.
+
+A game that has an automation script and tasks that do not consume resources can be added to the regression tests once it has been made to work; see [Making a new game work](./adapt-game#after).
+
 ## How to read this page
 
 - **Test machine**: a desktop PC with an AMD Ryzen 9 7950X3D (16 cores, 32 threads), an NVIDIA GeForce RTX 4070 SUPER, 63 GB of memory and Windows 11 25H2. All tests were done on this machine; the configuration was not recorded release by release for the earliest releases. Other programs were also running on it; each section states the load that was known at the time.

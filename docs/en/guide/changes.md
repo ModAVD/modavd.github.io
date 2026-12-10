@@ -75,10 +75,27 @@ The two items above are on by default from 0.44.0. If you suspect one of them (f
 - Each log line is written immediately, and standard error is no longer buffered in blocks, so the last lines before a crash are not lost.
 - The program icon and window icon are now ModAVD's own icon (see [Licenses and source code](./license#icon-and-artwork)).
 
-## Input method
+## Input method {#ime}
 
 - Added a host IME channel (the goldfish pipe service `modavd_ime`) and the console command `ime`. Together with the guest IME in Android, they let you type Chinese and other text into Android directly in the emulator window with a Windows input method.
-- From 0.36.0 the guest IME comes with the package (`components\modavd-ime.apk`) and is installed automatically when you start with the manager or the CLI. When it is not installed, the emulator behaves as before. See [The host IME](../components/ime).
+- From 0.36.0 the guest IME comes with the package (`components\modavd-ime.apk`) and is installed automatically when you start with the manager or the CLI. When it is not installed, the emulator behaves as before.
+
+A headless input method, `org.modavd.ime`, installed in the emulator's Android. Its source is in [ModAVDHostIME](https://github.com/ModAVD/ModAVDHostIME).
+
+When you use the emulator with a window, it lets you type into Android directly with the Windows IME: Chinese, AltGr combinations and dead keys all work. Automation scripts can also type text in any language with the emulator console's `ime commit <text>`.
+
+- It shows no input interface. Physical keys and `adb shell input` injection still go straight to the app, so games and automation are not affected.
+- It requests no permissions, stores no data, and does not log the text that is typed.
+- It needs an emulator from ModAVD 0.35.0 or newer (the `modavd_ime` channel exists from this version) and Android 11 or later. On an older emulator, installing it is harmless: it only backs off and retries the connection in the background and does not crash.
+
+### How it gets installed
+
+From 0.36.0 the package includes `components\modavd-ime.apk`, which is handled automatically when you start with the manager or the CLI:
+
+- It is installed when it is not installed yet, when the installed version is older than the one in the package, or when the version number is the same but the content differs. It is never downgraded;
+- After a fresh install it is enabled, and the decision whether to make it the default input method is made only once: it becomes the default only if the default at that time is still the image's own keyboard (or none). After that, if you switch to another input method, it is not changed back.
+
+If you use a ModAVD release package, you do not need to install it manually.
 
 ## arm64 execution bridge
 

@@ -43,3 +43,15 @@
 ## 模型建议
 
 Sonnet 5.5 或 GPT-6.1 Sol。代码量小、规则清楚。
+
+## 官方 APK 的签名证书
+
+- 证书 SHA-256：`d18cca3c1982149349f164d28e02490b2eb694e44d56834fa02a1062eb42e823`
+- 证书主体 `CN=ModAVD`，RSA 4096。
+- 核对：`apksigner verify --print-certs <apk>`，输出里的 `certificate SHA-256 digest` 要和上面的值一致。
+
+## 单独下载
+
+输入法有自己的版本号（从 v1.0.0 起），在 [ModAVDHostIME 的 Releases](https://github.com/ModAVD/ModAVDHostIME/releases) 单独发布。v1.0.0 和 ModAVD 0.36.0 包里的 `components\modavd-ime.apk` 逐字节相同。
+
+自己编的 APK 用你自己的密钥签名，要一直用它的话 `versionCode` 要比发布包里的高，否则管理器开机时会换回官方版本。

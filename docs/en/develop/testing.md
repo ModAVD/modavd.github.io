@@ -39,15 +39,7 @@ The frame rate is strongly affected by other emulators open at the same time.
 - Stop when the game shows an update prompt;
 - Use a test account, and run sync before shutting down the emulator.
 
-## The maintainer's pre-release regression tests
-
-- On the maintainer's machine, real tasks are run with each game's automation scripts (MAA, M9A, SRC, MaaEnd, MaaYYs), not by leaving the game unattended on the title screen;
-- Games always run on instances with the bridge installed and routed by package name, the same as users' instances;
-- The items are picked by what changed in this version: a change to the emulator itself runs the full set, and a change only to the manager, the IME or the bundled scripts runs just the few relevant items;
-- The frame rate is compared with the baseline of the previous release, with a tolerance for each game. When more than 2 other emulators run on the same machine, it is only recorded and not judged;
-- It needs a logged-in test account, 32 GB or more of RAM, and few other emulators open on the same machine.
-
-A game that has an automation script and tasks that do not consume resources can be added to the regression tests once it has been made to work; see [Making a new game work](./adapt-game#after).
+To see how the maintainer's pre-release regression is run and what the results are, see [Test results](./test-results).
 
 ## Suggested models
 
