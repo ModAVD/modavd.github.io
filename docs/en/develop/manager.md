@@ -5,7 +5,7 @@
 - The manager `ModAVD.exe`: the interface for people, with instance cards, start and stop, create, settings, screen view and logs;
 - The CLI `modavd.exe` and its MCP server: for scripts, AUTO-MAS and AI assistants.
 
-The code structure (which part of AUTO-MAS's code each package under `internal/` corresponds to), the full CLI documentation, the machine-readable output and the exit codes are in the repository's [README](https://github.com/ModAVD/ModAVDManager/blob/main/README.en.md). For an introduction for users, see [Components: the manager and CLI](../components/manager).
+The code structure (which part of AUTO-MAS's code each package under `internal/` corresponds to), the full CLI documentation, the machine-readable output and the exit codes are in the repository's [README](https://github.com/ModAVD/ModAVDManager/blob/main/README.en.md). For an introduction for users, see [Components: the manager and CLI](../guide/manager).
 
 ## Environment
 
@@ -99,3 +99,11 @@ The manager has been numbered and released separately since v0.1.0 (the two exe 
 
 - Interface and ordinary features: Sonnet 5.5 or GPT-6.1 Sol;
 - Boot flow, concurrency and locks, process management and package updates, which are things that easily hide subtle problems and involve security: Opus 5.5 or GPT-6 Astra to write or review.
+
+## Downloading separately
+
+The manager has its own version number (from v0.1.0) and is released separately on [ModAVDManager Releases](https://github.com/ModAVD/ModAVDManager/releases).
+
+- Normally just use the copy that comes in the ModAVD package; it is replaced together with the package when you upgrade.
+- A separately downloaded package can go in any folder; point it at the ModAVD root folder with `--root` or `MODAVD_ROOT`. Do not extract it into the ModAVD root folder and overwrite the files from the package.
+- After downloading, check the hash against `SHA256SUMS.txt` in the release.

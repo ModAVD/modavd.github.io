@@ -41,7 +41,7 @@ They contain third-party components such as QEMU (GPL-2.0), FFmpeg (GPL-2.0 or l
 | The KernelSU kernel module `kernelsu.ko` (from 0.44.0) | KernelSU 3.3.1 | GPL-2.0-only | Not in the package; downloaded from the Releases of [ModAVD/ModAVDKernelSU](https://github.com/ModAVD/ModAVDKernelSU/releases) when you use it. For its corresponding source and patches, see THIRD_PARTY.md in that repository |
 | `ksuinit`, `ksud`, `KernelSU.apk`, `meta-overlayfs.zip` (from 0.44.0) | KernelSU 3.3.1, meta-overlayfs 1.3.1 | `ksuinit`, `ksud`, `KernelSU.apk`: GPL-3.0-or-later (everything in the KernelSU repository outside the `kernel` folder); `meta-overlayfs.zip`: GPL-3.0 (its repository says just GPL-3.0, without -only or -or-later) | Not in the package; downloaded from the Releases of [KernelSU](https://github.com/tiann/KernelSU) and [meta-overlayfs](https://github.com/KernelSU-Modules-Repo/meta-overlayfs) when you use it |
 
-For how to use KernelSU, see [The manager and CLI](../components/manager#kernelsu).
+For how to use KernelSU, see [The manager and CLI](./kernelsu).
 
 ## Source code
 

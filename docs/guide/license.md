@@ -41,7 +41,7 @@
 | KernelSU 内核模块 `kernelsu.ko`（0.44.0 起） | KernelSU 3.3.1 | GPL-2.0-only | 不随包，用到时从 [ModAVD/ModAVDKernelSU](https://github.com/ModAVD/ModAVDKernelSU/releases) 的 Release 下载。对应源码和补丁见那个仓库的 THIRD_PARTY.md |
 | `ksuinit`、`ksud`、`KernelSU.apk`、`meta-overlayfs.zip`（0.44.0 起） | KernelSU 3.3.1、meta-overlayfs 1.3.1 | `ksuinit`、`ksud`、`KernelSU.apk`：GPL-3.0-or-later（KernelSU 仓库里 `kernel` 目录以外的部分都是它）；`meta-overlayfs.zip`：GPL-3.0（它的仓库只写了 GPL-3.0，没写是 only 还是 or-later） | 不随包，用到时从 [KernelSU](https://github.com/tiann/KernelSU) 和 [meta-overlayfs](https://github.com/KernelSU-Modules-Repo/meta-overlayfs) 的 Release 下载 |
 
-KernelSU 的用法见[管理器和命令行](../components/manager#kernelsu)。
+KernelSU 的用法见[管理器和命令行](./kernelsu)。
 
 ## 源码
 

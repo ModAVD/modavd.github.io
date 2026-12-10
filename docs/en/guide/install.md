@@ -77,7 +77,7 @@ If it still does not work, CPU virtualization is most likely turned off in the B
 
 ## 4. Create and start an instance
 
-Double-click `ModAVD.exe` in the extracted folder and click **Create instance**. Once it is ready, click **Start** on the instance card to open the emulator window. For commands, see [The manager and the CLI](../components/manager).
+Double-click `ModAVD.exe` in the extracted folder and click **Create instance**. Once it is ready, click **Start** on the instance card to open the emulator window. For commands, see [The manager and the CLI](./manager).
 
 To connect automation tools such as AUTO-MAS, see [Connecting automation tools](./automation).
 
