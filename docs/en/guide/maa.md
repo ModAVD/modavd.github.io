@@ -34,7 +34,7 @@ Notes:
 
 - Keep the double quotes around the program path. Without them MAA takes the arguments as part of the file name.
 - `-noWindow` is MAA's own option: it hides the command-line window and is not passed on to `modavd.exe`.
-- MAA waits for the script to finish before it goes on. `start` returns only after Android has booted and the after-boot setup is done, so the instance is ready when MAA connects and there is no wait time to guess. If the instance is already running, `start` does not boot it again; it only redoes the setup that runs on every boot.
+- MAA waits for the script to finish before it goes on. `start` returns only after Android has booted and the after-boot setup is done, so when the boot succeeds the instance is ready by the time MAA connects, and there is no wait time to guess. MAA does not look at the script's result: if the boot fails or times out it still tries to connect; if it then cannot connect, run the same `start` by hand in a command line to see the error. If the instance is already running, `start` does not boot it again; it only redoes the setup that runs on every boot.
 - `--window` starts it with a window so you can watch it; without it the instance runs headless, with no window, and screenshots and taps still work. If the instance is already running headless, `start` with `--window` reports an error, which does not stop MAA from connecting.
 - `stop` first asks Android for a clean shutdown, the same as "Shut down" in the manager.
 - To shut it down when you click "Stop" by hand as well, tick "Enable the above script during manual stop".
@@ -44,6 +44,7 @@ You can also use "Settings → Startup":
 - "Emulator path": `D:\ModAVD\tools\modavd.exe`.
 - "Additional command arguments": `start 1 --window`; drop `--window` if you do not want a window. There is no need for `--launch`: MAA's "Login" task opens the game itself.
 - "Delay time (s)": somewhat longer than the boot actually takes, for example 90. MAA starts `modavd.exe` without waiting for it to finish; it just waits this many seconds and then connects, so too short a delay means it cannot connect.
+- Then tick "Retry launching the emulator when ADB connection fails" in "Connection": only when MAA cannot connect does it start the emulator with the path and arguments above, wait, and connect again. "Startup Emulator after launched" starts it only once, right after MAA opens; it is a different switch.
 - During the boot, the `modavd.exe` command-line window shows the progress and closes by itself when the boot is done.
 
 ::: warning Do not let MAA shut the emulator down itself
