@@ -32,7 +32,7 @@ features:
     link: /en/guide/app-proxy
     linkText: Learn more
   - title: Import games from MuMu or LDPlayer
-    details: Move the games installed there, along with their downloaded resources, without downloading them again.
+    details: Move the games installed there, and optionally the resources they already downloaded, so there is less to download again.
     link: /en/guide/apps
     linkText: Learn more
   - title: Clone instances

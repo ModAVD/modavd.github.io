@@ -32,7 +32,7 @@ features:
     link: /guide/app-proxy
     linkText: 了解更多
   - title: 从 MuMu、雷电导入游戏
-    details: 把那边装好的游戏连同下好的资源搬过来，不用从头下载。
+    details: 把那边装好的游戏搬过来，可以选着带上已经下好的资源，少下一些。
     link: /guide/apps
     linkText: 了解更多
   - title: 复制实例
