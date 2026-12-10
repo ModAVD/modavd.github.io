@@ -81,7 +81,7 @@ Made as "upgrade one instance": the old instance is kept until the user confirms
 flowchart TD
   S["The old instance is off"] --> P["Precheck: the package has the new engine and images, and there is enough disk"]
   P --> N["Create a new instance: reuse the resolution, memory, core count, SIM profile and other settings"]
-  N --> T{"In-place upgrade:<br/>start directly with the old instance's data disk"}
+  N --> T{"In-place upgrade:<br/>start with a write layer over the old data disk,<br/>never writing the old disk itself"}
   T -->|"Succeeds"| V["The new instance is marked 'to confirm';<br/>the old instance is kept as it is"]
   T -->|"Fails"| I["Import: both run,<br/>move install packages and resources app by app"]
   I --> V
@@ -91,6 +91,7 @@ flowchart TD
   U -->|"Problems"| R["Delete the new instance; the old instance stays in use"]
 ```
 
+- Until the result is confirmed, the new instance only writes to a layer over the old data disk (or to a copy of it), never to the old disk itself, so if there is a problem the old instance can keep running as it was; once confirmed, the layer is merged in and the disk belongs to the new instance.
 - If the in-place upgrade works, identities stored in the data disk such as login state are all kept; with import, some games need to sign in again. Import reuses the approach of [importing games from MuMu or LDPlayer](../guide/apps), treating the old instance as the source.
 - The outward identity: the phone model and the Vulkan GPU name stay; the IMEI can be kept with a launch argument; the Android version and the serial number change; the GLES GPU name changes because of GuestAngle, and whether it can be turned off needs to be checked on a machine.
 - So during the transition the package must carry both engines: the classic engine is needed to start the old instances and move data out, and to fall back if something goes wrong.

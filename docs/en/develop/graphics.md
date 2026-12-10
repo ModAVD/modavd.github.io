@@ -66,7 +66,7 @@ flowchart TD
   - The size is fixed at creation; when the resolution changes, the capture library returns "the size changed", and it has to be reopened.
   - The fps in the header is always written as 60, unrelated to the frame rate setting.
 - **How a frame is written in**: the copy lags one frame behind. The frame number is incremented by 1 (to odd) before the pixels are written, and by 1 again (to even) after writing; that is, a seqlock.
-  - By default it is now copied synchronously on the render thread: the copy-thread approach still had about 0.2% torn frames in the 0.46.0 regression; the synchronous copy had 0 out of 3601.
+  - By default it is now copied synchronously on the render thread. In the 0.47.0 regression, headless instances had 0 torn frames in 3601 captures; instances with a window still had a few (screenshot library 6/3601, shim 8/3601), about half of what the 0.46.0 copy thread had (library 11/5401, shim 37/3601).
   - `ANDROID_EMU_SHM_SYNC_COPY=0` falls back to the copy thread.
   - The emulator log records one line of copy statistics every minute.
 - **How it is read**:
