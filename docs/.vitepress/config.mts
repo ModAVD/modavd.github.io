@@ -1,4 +1,5 @@
 import { defineConfig, type DefaultTheme } from 'vitepress'
+import { withMermaid } from 'vitepress-plugin-mermaid'
 
 const repo = 'https://github.com/ModAVD/modavd.github.io'
 const origin = 'https://modavd.github.io'
@@ -139,7 +140,8 @@ function alternates(relativePath: string): [string, Record<string, string>][] {
   ]
 }
 
-export default defineConfig({
+// 架构页里的图用 Mermaid 写在 Markdown 里，随站点打包，不往外取东西
+export default withMermaid(defineConfig({
   title: 'ModAVD',
   cleanUrls: true,
   lastUpdated: true,
@@ -227,4 +229,4 @@ export default defineConfig({
       },
     },
   },
-})
+}))
