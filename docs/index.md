@@ -15,39 +15,39 @@ hero:
     - theme: alt
       text: 开始使用
       link: /guide/install
-    - theme: alt
-      text: 这是什么
-      link: /guide/
-    - theme: alt
-      text: 参与开发
-      link: /develop/
 
 features:
-  - title: 复制实例
-    details: 复制出来的实例也带着原来的游戏、登录状态和设置。
-  - title: 每台实例的显示设置
-    details: 每台实例都可以单独选择分辨率和横竖屏方向。
-  - title: 更新后接着用
-    details: 更新 ModAVD 时会保留已有的实例、游戏和登录状态。
-  - title: 带窗口或无窗口运行
-    details: 用管理器带窗口启动，或用命令行无窗口运行。
-  - title: 用电脑的输入法
-    details: 在模拟器窗口里，可以直接用 Windows 输入法打字。
+  - title: 开源免费，没有广告
+    details: 代码都在 GitHub 上，不收费，也不弹广告。
+  - title: 无窗口运行
+    details: 用命令行或 AUTO-MAS 开机可以不开窗口，适合挂脚本；要看画面就在管理器里带窗口开。
+    link: /guide/manager
+    linkText: 了解更多
   - title: 接入自动化工具
-    details: ModAVD 可以接入 AUTO-MAS、MAA 等自动化工具。
+    details: MAA、AUTO-MAS 这类工具可以直接连，截图走共享内存，几毫秒一张。
+    link: /guide/automation
+    linkText: 了解更多
+  - title: 按应用走代理
+    details: 只让选中的游戏和应用走电脑上的代理软件，别的应用和电脑本身不受影响。
+    link: /guide/app-proxy
+    linkText: 了解更多
+  - title: 从 MuMu、雷电导入游戏
+    details: 把那边装好的游戏搬过来，可以选着带上已经下好的资源，少下一些。
+    link: /guide/apps
+    linkText: 了解更多
+  - title: 复制实例
+    details: 复制出来的实例带着原来的游戏、登录状态和设置。
 ---
 
 ## 界面截图 {#screenshots}
 
-<!-- 管理器实例列表截图待补。 -->
-
 <div style="display: flex; flex-wrap: wrap; gap: 24px">
   <figure style="flex: 1 1 16rem; min-width: 0">
     <img src="/images/home/manager-settings.png" alt="管理器的实例设置选项" width="400" height="603" loading="lazy">
-    <figcaption>实例设置：分辨率、横竖屏方向和 DPI。</figcaption>
+    <figcaption>实例设置：名称、内存、CPU、帧率、分辨率、DPI 和方向。</figcaption>
   </figure>
   <figure style="flex: 2 1 28rem; min-width: 0">
     <img src="/images/home/instance-window.png" alt="打开安卓系统设置的 ModAVD 窗口" width="1280" height="756" loading="lazy">
-    <figcaption>模拟器窗口：安卓系统设置和标题栏上的截图、旋转、最大化与音量按钮。</figcaption>
+    <figcaption>模拟器窗口：标题栏上有截图、旋转、最大化和音量按钮。</figcaption>
   </figure>
 </div>
