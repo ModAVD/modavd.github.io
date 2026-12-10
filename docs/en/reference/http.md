@@ -1,6 +1,6 @@
 # Local HTTP API
 
-The manager provides an HTTP API on the local machine; for now all its endpoints serve the [per-app proxy](../components/app-proxy).
+The manager provides an HTTP API on the local machine; for now all its endpoints serve the [per-app proxy](../guide/app-proxy).
 
 The manager page uses a local HTTP API that listens only on `127.0.0.1`:
 

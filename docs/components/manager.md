@@ -13,10 +13,10 @@ ModAVD 0.36.0 起包里带两个管理程序，源码在 [ModAVDManager](https:/
 
 双击包根的 `ModAVD.exe`：起一个只听 127.0.0.1 的本地服务，再用 Edge 的应用模式开一个窗口（Windows 10 / 11 自带 Edge）；找不到 Edge 时用默认浏览器。页面内嵌在程序里，不联网。
 
-- 功能：实例卡片（在线时有画面缩略图）、开关机（带进度）、新建、设置、删除、画面查看（点击即点按，返回 / 主页 / 最近任务）、日志、安装 APK、打开目录；浅色 / 深色 / 跟随系统。顶栏有[「组件」「问题反馈」「设置」](#组件、问题反馈和设置)三个入口。管理器 0.4.0 起还有[按应用走代理](./app-proxy)。
+- 功能：实例卡片（在线时有画面缩略图）、开关机（带进度）、新建、设置、删除、画面查看（点击即点按，返回 / 主页 / 最近任务）、日志、安装 APK、打开目录；浅色 / 深色 / 跟随系统。顶栏有[「组件」「问题反馈」「设置」](#组件、问题反馈和设置)三个入口。管理器 0.4.0 起还有[按应用走代理](../guide/app-proxy)。
 - 管理器开机一律带窗口。无头只从命令行开（`start <i>` 默认无头，MCP 的 `start_instance` 也是），给 AUTO-MAS 这类自动化用；管理器里不提供无头开机。无头运行的实例卡片上有无头标记（见下），也能在这里关机。
 - **实例卡片**：只有名字一行和配置一行。
-  - 名字右边的小标记，功能没开就不显示：猫头是[按应用走代理](./app-proxy#mark)，「G」是装了 Google Play 商店，「K」是启用了 [KernelSU](#kernelsu)，带斜杠的显示器是无头运行。鼠标停在标记上能看到它的意思。
+  - 名字右边的小标记，功能没开就不显示：猫头是[按应用走代理](../guide/app-proxy#mark)，「G」是装了 Google Play 商店，「K」是启用了 [KernelSU](#kernelsu)，带斜杠的显示器是无头运行。鼠标停在标记上能看到它的意思。
   - 配置行右端的「ADB」点一下，复制这台实例的 adb 地址。实例的编号写在名字的悬停提示里。
   - 开机失败、新建失败时，名字右边是红色的状态标签：鼠标停在上面看原因和建议，点它打开「问题反馈」里的那条任务。
 - **开机画面**（0.44.0 起，只有 Windows）：带窗口开机时，模拟器窗口一出来就盖上一层开机画面，显示进度和正在做哪一步，开机后的设置做完才撤。这期间模拟器的画面和工具栏点不到，键盘也进不了；窗口照样能挪、能缩放、能用老板键藏起来。无头开机没有这层画面。
@@ -172,7 +172,7 @@ modavd [--root <目录>] [--json] [--quiet] [--verbose] <命令> [参数]
 | `start <i> [--window \| --headless] [--timeout 300] [--no-bridge] [--launch 包名[/Activity]]` | 开机，默认无头；`--window` 带窗口，`--headless` 明确要求无头。等开完并做完开机后的设置。`--launch`（0.44.0 起）开好后[打开这个应用](#开机时打开应用) |
 | `stop <i> [--force]`、`stop --all` | 关机：先让安卓正常关机，不成再 sync + kill；`--force` 是 sync + 强杀 |
 | `bridge <i> install\|uninstall\|verify` | 装、卸、检查 arm64 执行桥 |
-| `proxy <i> [on\|off\|test] [--server URL\|auto] [--add 包名] [--remove 包名] [--apps 包名]` | 管理器 0.4.0 起：[按应用走代理](./app-proxy)，名单里的应用走代理，其余直连 |
+| `proxy <i> [on\|off\|test] [--server URL\|auto] [--add 包名] [--remove 包名] [--apps 包名]` | 管理器 0.4.0 起：[按应用走代理](../guide/app-proxy)，名单里的应用走代理，其余直连 |
 | `check [--memory M]` | 开机前的电脑检查 |
 | `components [status]`、`components source [auto\|googledownloads_cn\|tencent\|google]`、`components fetch [--accept-license] [--keep-downloads]` | 管理器 0.3.0 起：查看组件状态、选下载源、补全 Google 组件。`fetch` 先显示许可协议，输入 `y` 才下载；`--json` 时必须带 `--accept-license`。只有 Windows 有组件清单，其他系统返回 `unsupported` |
 | `components fetch --kernelsu`、`components import-ksu <文件或文件夹>… [--lkm-sha256 S]` | 0.44.0 起：下载或导入 [KernelSU](#kernelsu) 的五个组件文件 |
@@ -202,7 +202,7 @@ AUTO-MAS 的两档配套见 [AUTO-MAS#1837](https://github.com/AUTO-MAS-Project/
 modavd mcp --root D:\ModAVD
 ```
 
-工具：`list_instances`、`get_instance`、`check_host`、`create_instance`、`update_instance`、`delete_instance`、`start_instance`（带进度）、`stop_instance`、`set_window_visible`、`shell`、`install_apk`。管理器 0.4.0 起还有 `get_app_proxy`、`set_app_proxy`（[按应用走代理](./app-proxy)）。0.44.0 起 `start_instance` 多了可选参数 `launch`（[开机时打开应用](#开机时打开应用)），`update_instance` 多了 `app_keepalive`（[应用保活](#应用保活)）。
+工具：`list_instances`、`get_instance`、`check_host`、`create_instance`、`update_instance`、`delete_instance`、`start_instance`（带进度）、`stop_instance`、`set_window_visible`、`shell`、`install_apk`。管理器 0.4.0 起还有 `get_app_proxy`、`set_app_proxy`（[按应用走代理](../guide/app-proxy)）。0.44.0 起 `start_instance` 多了可选参数 `launch`（[开机时打开应用](#开机时打开应用)），`update_instance` 多了 `app_keepalive`（[应用保活](#应用保活)）。
 
 在 Claude Code 里注册（PowerShell 里 `--` 要加引号，否则会被吞掉）：
 

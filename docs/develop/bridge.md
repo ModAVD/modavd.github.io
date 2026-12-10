@@ -70,7 +70,7 @@ pwsh -File bridge\scripts\build-nbshim.ps1 [-OutDir <目录>]
 - 这些都写在实例自己的 system / vendor 覆盖层里，不动 Google 的原始镜像。
 - 需要重启客体时一律关机再冷启动，不在客体里热重启（WHPX 上热重启会卡死，见[常见问题怎么查](./troubleshooting#系统层面)）。
 
-使用者怎么装、怎么卸见[组件：arm64 执行桥](../components/bridge)。
+使用者怎么装、怎么卸见[组件：arm64 执行桥](../guide/bridge)。
 
 ## 验证
 

@@ -13,10 +13,10 @@ Instance files and `mas-avd.json` are written the same way as in AUTO-MAS, so in
 
 Double-click `ModAVD.exe` in the package root. It starts a local server that listens only on 127.0.0.1, then opens a window in Edge app mode (Edge comes with Windows 10 / 11); if Edge is not found, it uses the default browser. The page is embedded in the program and does not use the network.
 
-- Features: instance cards (with a screen thumbnail when the instance is online), start and stop (with progress), create, settings, delete, screen view (a click is a tap; Back / Home / Recents), logs, install APK, open folder; light / dark / follow system. The top bar has three entries: [Components, Problem reports and Settings](#components-problem-reports-and-settings). Since manager 0.4.0 there is also the [per-app proxy](./app-proxy).
+- Features: instance cards (with a screen thumbnail when the instance is online), start and stop (with progress), create, settings, delete, screen view (a click is a tap; Back / Home / Recents), logs, install APK, open folder; light / dark / follow system. The top bar has three entries: [Components, Problem reports and Settings](#components-problem-reports-and-settings). Since manager 0.4.0 there is also the [per-app proxy](../guide/app-proxy).
 - The manager always starts instances with a window. Headless starts are only on the command line (`start <i>` is headless by default, and so is MCP's `start_instance`), for automation such as AUTO-MAS; the manager has no headless start. A headless instance has the headless mark on its card (see below) and can also be shut down here.
 - **Instance cards**: just a name line and a configuration line.
-  - Small marks to the right of the name, shown only when the feature is on: a cat head is the [per-app proxy](./app-proxy#mark), “G” means the Google Play Store is installed, “K” means [KernelSU](#kernelsu) is enabled, and a monitor with a slash means it runs headless. Hover over a mark to see what it means.
+  - Small marks to the right of the name, shown only when the feature is on: a cat head is the [per-app proxy](../guide/app-proxy#mark), “G” means the Google Play Store is installed, “K” means [KernelSU](#kernelsu) is enabled, and a monitor with a slash means it runs headless. Hover over a mark to see what it means.
   - Click **ADB** at the right end of the configuration line to copy the instance's adb address. The instance's number is in the hover text of its name.
   - When a start or a creation failed, a red status label sits to the right of the name: hover over it for the reason and the advice, and click it to open that task in **Problem reports**.
 - **Boot screen** (from 0.44.0, Windows only): on a start with a window, a boot screen covers the emulator window as soon as it appears. It shows the progress and the current step, and stays until the post-boot setup is done. Meanwhile the emulator's screen and toolbar cannot be clicked and keyboard input does not reach it; the window can still be moved, resized and hidden with the boss key. A headless start has no boot screen.
@@ -172,7 +172,7 @@ modavd [--root <dir>] [--json] [--quiet] [--verbose] <command> [args]
 | `start <i> [--window \| --headless] [--timeout 300] [--no-bridge] [--launch package[/Activity]]` | Start headless by default; `--window` starts with a window and `--headless` explicitly requests headless mode. Wait until boot and post-boot setup are complete. `--launch` (from 0.44.0) then [opens that app](#opening-an-app-at-start) |
 | `stop <i> [--force]`, `stop --all` | Shut down: first ask Android for a clean shutdown; if that fails, sync + kill. `--force` is sync + force-kill |
 | `bridge <i> install\|uninstall\|verify` | Install, uninstall or check the arm64 execution bridge |
-| `proxy <i> [on\|off\|test] [--server URL\|auto] [--add pkg] [--remove pkg] [--apps pkg]` | Since manager 0.4.0: the [per-app proxy](./app-proxy); the listed apps use the proxy, the others go direct |
+| `proxy <i> [on\|off\|test] [--server URL\|auto] [--add pkg] [--remove pkg] [--apps pkg]` | Since manager 0.4.0: the [per-app proxy](../guide/app-proxy); the listed apps use the proxy, the others go direct |
 | `check [--memory M]` | The System check before starting |
 | `components [status]`, `components source [auto\|googledownloads_cn\|tencent\|google]`, `components fetch [--accept-license] [--keep-downloads]` | Since manager 0.3.0: show component status, choose the download source, fetch the Google components. `fetch` shows the license first and downloads only after you type `y`; with `--json` it requires `--accept-license`. Only Windows has a component list; other systems return `unsupported` |
 | `components fetch --kernelsu`, `components import-ksu <file or folder>… [--lkm-sha256 S]` | From 0.44.0: download or import the five component files of [KernelSU](#kernelsu) |
@@ -202,7 +202,7 @@ Choose the display preset in the manager’s create or instance settings form, w
 modavd mcp --root D:\ModAVD
 ```
 
-Tools: `list_instances`, `get_instance`, `check_host`, `create_instance`, `update_instance`, `delete_instance`, `start_instance` (with progress), `stop_instance`, `set_window_visible`, `shell`, `install_apk`. Since manager 0.4.0 also `get_app_proxy` and `set_app_proxy` (the [per-app proxy](./app-proxy)). From 0.44.0, `start_instance` has an optional `launch` parameter ([opening an app at start](#opening-an-app-at-start)) and `update_instance` has `app_keepalive` ([Keep background apps](#keep-background-apps)).
+Tools: `list_instances`, `get_instance`, `check_host`, `create_instance`, `update_instance`, `delete_instance`, `start_instance` (with progress), `stop_instance`, `set_window_visible`, `shell`, `install_apk`. Since manager 0.4.0 also `get_app_proxy` and `set_app_proxy` (the [per-app proxy](../guide/app-proxy)). From 0.44.0, `start_instance` has an optional `launch` parameter ([opening an app at start](#opening-an-app-at-start)) and `update_instance` has `app_keepalive` ([Keep background apps](#keep-background-apps)).
 
 To register it in Claude Code (in PowerShell, `--` must be quoted, or it gets swallowed):
 

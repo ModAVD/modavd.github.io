@@ -32,6 +32,6 @@ Windows 拒绝创建虚拟机时（模拟器日志里是 `WHPX: Failed to setup 
 
 ## 别的页面里的常见问题 {#elsewhere}
 
-- [按应用走代理的常见问题](../components/app-proxy#faq)
+- [按应用走代理的常见问题](./app-proxy#faq)
 - [用 MAA 连 ModAVD 的「出问题时」](./maa#出问题时)
 - [杀毒软件误报怎么办](./false-positive)

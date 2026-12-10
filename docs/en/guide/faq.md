@@ -32,6 +32,6 @@ If you replace `dl.google.com/android/repository/` with `googledownloads.cn/andr
 
 ## Common problems on other pages {#elsewhere}
 
-- [Common problems of the per-app proxy](../components/app-proxy#faq)
+- [Common problems of the per-app proxy](./app-proxy#faq)
 - [If it does not work (Connect MAA to ModAVD)](./maa#if-it-does-not-work)
 - [What to do when antivirus software flags ModAVD](./false-positive)

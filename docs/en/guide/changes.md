@@ -83,7 +83,7 @@ The two items above are on by default from 0.44.0. If you suspect one of them (f
 ## arm64 execution bridge
 
 - When the instance directory has the boot marker `modavd-writable-system`, the instance boots with a writable system image no matter who starts it.
-- From 0.36.0 the arm64 execution bridge puts this marker there when it is installed into an instance and removes it when uninstalled. So an instance with the bridge installed is started as usual by AUTO-MAS, and the bridge is still there. Instances without the marker behave as before. See [The arm64 execution bridge](../components/bridge).
+- From 0.36.0 the arm64 execution bridge puts this marker there when it is installed into an instance and removes it when uninstalled. So an instance with the bridge installed is started as usual by AUTO-MAS, and the bridge is still there. Instances without the marker behave as before. See [The arm64 execution bridge](./bridge).
 
 ## Removed files
 

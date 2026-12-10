@@ -52,38 +52,9 @@ While all is well, the cat head looks like the other marks next to the name, wit
 | Yellow | Worth a look, but the listed apps most likely still work: some rules are missing and being put back; the last connection through the proxy failed, but this computer can reach the proxy; or the state could not be read this time |
 | Red | The listed apps have **no network or go direct** right now: the proxy cannot be reached; the proxy program in the instance is not running; the rules cannot be put in place; or the setting was saved but did not take effect |
 
-## The CLI
+## The CLI and HTTP API {#cli}
 
-```powershell
-tools\modavd.exe proxy 3                                          # show
-tools\modavd.exe proxy 3 on --server auto --add com.example.game  # turn on with this computer's proxy setting
-tools\modavd.exe proxy 3 --add com.google.android.gms             # add to the list
-tools\modavd.exe proxy 3 test                                     # probe the proxy from this computer
-tools\modavd.exe proxy 3 off                                      # turn off; the address and the list are kept
-```
-
-- Without other arguments it shows the switch, the address and the list; while the instance runs, it adds the state in the instance (whether the rules are in place, whether the proxy answers, which listed apps are not installed yet).
-- `on` turns it on, `off` turns it off; `--server` changes the address, `--add` / `--remove` edit the list, `--apps` replaces it. Each can be given several times or comma-separated; `--apps ""` empties the list. They can be combined with `on`.
-- `--server` takes the same addresses as the dialog; `auto` takes this computer's proxy setting. The first `on` without an address also means `auto`.
-- `test` probes the configured proxy from this computer: which protocol it speaks and whether UDP works through it. A proxy that cannot be reached is exit code 9 (`proxy_unavailable`).
-- The setting is stored in `mas-avd.json` under `instances.<i>.appProxy` and goes away with the instance.
-- In MCP, the tools are `get_app_proxy` and `set_app_proxy`.
-
-For every option and the `--json` output, see [the ModAVDManager README](https://github.com/ModAVD/ModAVDManager/blob/main/README.en.md#command-line).
-
-## The HTTP API
-
-The manager page uses a local HTTP API that listens only on `127.0.0.1`:
-
-| Endpoint | What it does |
-|---|---|
-| `GET` / `PUT /api/instances/{i}/proxy` | Read or change one instance's setting; reading also gives the state in the instance and the mark |
-| `GET /api/instances/{i}/packages` | List the third-party apps and Google Play services installed in the instance (it must be running) |
-| `GET /api/proxy/suggest` | This computer's proxy setting, as the instance sees the address |
-| `POST /api/proxy/probe` | Probe a proxy address from this computer |
-| Event `proxy` | Sent when an instance's mark changes |
-
-For the fields, error codes and how to log in, see [API.md](https://github.com/ModAVD/ModAVDManager/blob/main/internal/ui/API.md) (in Chinese).
+For setting it from the command line, see [The CLI](../reference/cli#proxy); for program access, see [Local HTTP API](../reference/http).
 
 ## Common problems {#faq}
 
@@ -98,7 +69,7 @@ This computer can reach the proxy; only the listed app's last connection failed.
 
 ### The mark is red and says the proxy program is not running or the rules cannot be put in place
 
-Shut the instance down and start it again with the manager or `modavd`. If it stays this way, [report a problem](../guide/feedback): collect the information while the instance runs, and the package includes the state and the log of the proxy program in the instance.
+Shut the instance down and start it again with the manager or `modavd`. If it stays this way, [report a problem](./feedback): collect the information while the instance runs, and the package includes the state and the log of the proxy program in the instance.
 
 ### The game still cannot connect or sign in
 
