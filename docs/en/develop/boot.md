@@ -18,7 +18,7 @@ sequenceDiagram
   participant Q as Emulator (qemu)
   participant G as Guest Android
   C->>E: Start (with or without a window)
-  E->>E: Take the locks; an already running instance is taken over directly
+  E->>E: Take the locks, or take over an instance that is already running
   E->>E: Pre-start checks: ports, components, virtualization, free disk
   E->>E: Start the private adb server, write config.ini (display, frame rate, sound)
   E->>Q: Start emulator.exe through the intermediate process

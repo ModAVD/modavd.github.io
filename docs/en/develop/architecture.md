@@ -139,7 +139,7 @@ flowchart TD
 ```
 
 - **The arm64 execution bridge**:
-  - Some games (currently the channel builds of *Onmyoji* and the Chinese server of 如鸢) crash as soon as they enter the game under the stock translation layer. The bridge is two libraries in `bridge/` of the ModAVD repository: one replaces the native bridge entry, the other is the bridge itself.
+  - Some games (currently the channel builds of *Onmyoji* and the Chinese server of *Ruyuan*) crash as soon as they enter the game under the stock translation layer. The bridge is two libraries in `bridge/` of the ModAVD repository: one replaces the native bridge entry, the other is the bridge itself.
   - When Android initializes the translation layer for each newly started app process, the entry splits by package name: apps not on the list fall back to the stock translation layer immediately; for apps on the list, the bridge takes over the path "native x86 code calls arm64 code through the GOT".
   - The files are installed in the instance's own system disk overlays and do not touch Google's original images. When the emulator patch sees the boot marker in the instance directory, it boots with a writable system.
   - For the principle and for development, see [The arm64 execution bridge](./bridge).
