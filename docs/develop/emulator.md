@@ -12,22 +12,14 @@
 - Git 关闭换行转换、打开符号链接和长路径（`core.autocrlf=false`、`core.symlinks=true`、`core.longpaths=true`）；
 - 选一个短的源码目录，留足空间：源码加编译产物约 **124 GB**，建议放在 SSD 上。
 
-## 硬件
-
-| | 推荐 | 最低 |
-|---|---|---|
-| CPU | 16 核 32 线程：全量编译约 1.5 小时 | 8 核 16 线程：全量预计 3 小时以上（按核数估算，没实测） |
-| 内存 | 32 GB：编译完能直接开实例测游戏 | 16 GB：要调低编译并行数，编译时别开实例（估计值） |
-| 硬盘可用空间 | 200 GB，SSD：含编译产物、测试实例和一个游戏 | 140 GB：源码加产物约 124 GB，再加一台不装游戏的实例 |
-
-增量编译比全量快得多。
+硬件要求（推荐和最低配置）见[分区一览和通用要求](./overview#各分区要的硬件)的表。
 
 ## 拿源码、改补丁 {#patches}
 
 1. 先开 issue，写清要改什么、为什么。
-2. 拿源码：在 ModAVD 仓库目录里运行 `python scripts/checks.py patches --work <一个还不存在的目录>`。它从 android.googlesource.com 浅取 AOSP 基准，回放 `patches/` 里当前版本的补丁，每条补丁系列生成一个仓库，如 `qemu-mas36`。
+2. 拿源码：在 ModAVD 仓库目录里运行 `python scripts/checks.py patches --work <一个还不存在的目录>`。它从 android.googlesource.com 浅取 AOSP 基准，回放 `patches/` 里当前版本的补丁，每条补丁系列生成一个仓库，如 `qemu-0.47.0`。
 
-   也可以直接克隆打好补丁的仓库 [ModAVDQemu](https://github.com/ModAVD/ModAVDQemu)、[ModAVDGfxstream](https://github.com/ModAVD/ModAVDGfxstream)、[ModAVDCrashpad](https://github.com/ModAVD/ModAVDCrashpad)，当前版本在 `release/0.36` 分支，源码树和回放出来的一样，比如 `git clone -b release/0.36 https://github.com/ModAVD/ModAVDQemu.git`。完整历史约 400 MB，只要最近的提交可以加 `--depth 100`。
+   也可以直接克隆打好补丁的仓库 [ModAVDQemu](https://github.com/ModAVD/ModAVDQemu)、[ModAVDGfxstream](https://github.com/ModAVD/ModAVDGfxstream)、[ModAVDCrashpad](https://github.com/ModAVD/ModAVDCrashpad)。每个版本有一个 `release/0.<N>` 分支（比如 `release/0.47`），源码树和回放出来的一样，比如 `git clone -b release/0.47 https://github.com/ModAVD/ModAVDQemu.git`。完整历史约 400 MB，只要最近的提交可以加 `--depth 100`。
 3. 进要改的仓库，**先把提交身份改成你自己的**，因为脚本给这几个仓库设的是维护者的身份：
 
    ```
@@ -52,6 +44,4 @@
 
 通用的修复以后可能投 google/gfxstream 或 AOSP Gerrit，上游要求作者本人签 Google CLA，到时会先问你。
 
-## 模型建议
-
-Opus 5.5 或 GPT-6 Astra，推理开高（GPT 选 High 或 Extra High）。崩溃根因、WHPX、gfxstream 的同步问题，都要在很大的代码库里长时间试错，判断错了代价高。改动最后由人审。
+用 AI 工具协助时选什么模型，见[用 AI 工具协助](./ai#按活选模型)。

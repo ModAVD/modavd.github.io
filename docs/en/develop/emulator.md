@@ -12,22 +12,14 @@ For details, see [Building from source](./build):
 - Turn off line-ending conversion in Git and turn on symbolic links and long paths (`core.autocrlf=false`, `core.symlinks=true`, `core.longpaths=true`);
 - Pick a short source directory and leave plenty of space: source plus build output is about **124 GB**, and an SSD is recommended.
 
-## Hardware
-
-| | Recommended | Minimum |
-|---|---|---|
-| CPU | 16 cores, 32 threads: a full build takes about 1.5 hours | 8 cores, 16 threads: a full build is estimated at over 3 hours (estimated from the core count, not measured) |
-| RAM | 32 GB: after building you can start an instance directly and test games | 16 GB: lower the build parallelism and do not run instances while building (estimate) |
-| Free disk space | 200 GB, SSD: includes build output, test instances and one game | 140 GB: source plus output is about 124 GB, plus one instance with no games installed |
-
-Incremental builds are much faster than full builds.
+For the hardware requirements (recommended and minimum), see the table in [Areas and common requirements](./overview#hardware-by-area).
 
 ## Getting the source and changing patches {#patches}
 
 1. Open an issue first, saying what to change and why.
-2. Get the source: in the ModAVD repository directory, run `python scripts/checks.py patches --work <a dir that does not exist yet>`. It shallow-fetches the AOSP base from android.googlesource.com, replays the patches of the current version in `patches/`, and creates one repository per patch series, such as `qemu-mas36`.
+2. Get the source: in the ModAVD repository directory, run `python scripts/checks.py patches --work <a dir that does not exist yet>`. It shallow-fetches the AOSP base from android.googlesource.com, replays the patches of the current version in `patches/`, and creates one repository per patch series, such as `qemu-0.47.0`.
 
-   You can also clone the already patched repositories directly: [ModAVDQemu](https://github.com/ModAVD/ModAVDQemu), [ModAVDGfxstream](https://github.com/ModAVD/ModAVDGfxstream) and [ModAVDCrashpad](https://github.com/ModAVD/ModAVDCrashpad). The current version is on the `release/0.36` branch, and the source tree is the same as the replayed one, for example `git clone -b release/0.36 https://github.com/ModAVD/ModAVDQemu.git`. The full history is about 400 MB; add `--depth 100` if you only want the most recent commits.
+   You can also clone the already patched repositories directly: [ModAVDQemu](https://github.com/ModAVD/ModAVDQemu), [ModAVDGfxstream](https://github.com/ModAVD/ModAVDGfxstream) and [ModAVDCrashpad](https://github.com/ModAVD/ModAVDCrashpad). There is one `release/0.<N>` branch per version (for example `release/0.47`), and the source tree is the same as the replayed one, for example `git clone -b release/0.47 https://github.com/ModAVD/ModAVDQemu.git`. The full history is about 400 MB; add `--depth 100` if you only want the most recent commits.
 3. Go into the repository you want to change and **first change the commit identity to your own**, because the script sets the maintainer's identity on these repositories:
 
    ```
@@ -52,6 +44,4 @@ Replaying patches alone needs no build environment. To build an emulator that ru
 
 General fixes may later be sent to google/gfxstream or AOSP Gerrit. Upstream requires the author to sign the Google CLA personally; you will be asked first.
 
-## Suggested models
-
-Opus 5.5 or GPT-6 Astra, with high reasoning effort (choose High or Extra High for GPT). Root causes of crashes, WHPX, and gfxstream synchronization problems all take long trial and error in a very large codebase, and a wrong judgment is costly. A human reviews the change in the end.
+For which model to pick when you use AI tools, see [Using AI tools](./ai#choosing-a-model-by-task).

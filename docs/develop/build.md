@@ -4,7 +4,7 @@
 
 对应源码总包在 [0.36.0 Release](https://github.com/ModAVD/ModAVD/releases/tag/v0.36.0)，其中 `SOURCES.txt` 说明每个源码文件的来源和用途。从 0.32.1 起版本号写成 `0.<N>.<P>`（tag `v0.32.1`），N 就是构建号 mas-N：清单仍叫 `manifest-masN.xml`，补丁目录仍按 masN 命名。
 
-硬件要求见[模拟器本体](./emulator#硬件)。
+硬件要求见[分区一览和通用要求](./overview#各分区要的硬件)的表。
 
 ## 环境
 

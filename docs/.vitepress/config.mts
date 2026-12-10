@@ -90,7 +90,7 @@ const develop: { group: [zh: string, en: string]; pages: Page[] }[] = [
     pages: [
       ['/develop/adapt-game', '适配新游戏', 'Adapting a new game'],
       ['/develop/performance', '卡顿、掉帧怎么查', 'Investigating stutter and frame drops'],
-      ['/develop/troubleshooting', '常见问题怎么查', 'Investigating common problems'],
+      ['/develop/troubleshooting', '排查记录', 'Investigation records'],
     ],
   },
 ]

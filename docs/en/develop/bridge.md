@@ -34,18 +34,12 @@ The bridge works through SIGSEGV: the instruction-fetch fault raised when native
 
 The shim hands the companion library's decision function to ART through `getSignalHandler(SIGSEGV)` of the native bridge interface. ART registers it with libsigchain as a special handler, placed before all `sigaction()` handlers. It recognizes only our own trap and lets everything else through.
 
-## Environment and hardware
+## Environment
 
 - Android NDK r27c, about 2.2 GB; if you only compile, 4 cores and 8 GB of memory are enough.
 - The build is deterministic: the same source built in different folders gives outputs that differ only in the build-id.
 
-Verification needs a running instance with *Onmyoji* installed (6 GB of memory and 6 cores for testing; the instance is about 26 GB):
-
-| | Recommended | Minimum |
-|---|---|---|
-| CPU | 8 cores, 16 threads | 6 cores, 12 threads (the instance gets 6 cores); 4 cores, 8 threads also works, but the instance can only get 4 cores and the frame rate is lower |
-| Memory | 32 GB | 16 GB |
-| Free disk space | 50 GB | 35 GB |
+Verification needs a running instance with *Onmyoji* installed. For the hardware requirements, see the table in [Areas and common requirements](./overview#hardware-by-area).
 
 ## Build
 
@@ -63,12 +57,12 @@ pwsh -File bridge\scripts\build-nbshim.ps1 [-OutDir <dir>]
 
 What does the work is `tools\modavd-bridge.ps1` in the package (its source is in `package/` in the ModAVD repository); the `bridge` command of the manager and the CLI both call it:
 
-- The instance must boot with a writable system image. The emulator from 0.36.0 does this when it sees the boot marker `modavd-writable-system` in the instance folder.
+- The instance must boot with a writable system image. The emulator does this when it sees the boot marker `modavd-writable-system` in the instance folder.
 - The two `.so` files go into `/system/lib64` (the shim has to be there: `libnativebridge` opens it in the linker's "system" namespace), and the `.rc` goes into `/system/etc/init/`.
 - Append `ro.dalvik.vm.native.bridge=libmodavd_bridge.so` to `/vendor/build.prop`. Back it up before changing it; check it after writing and before rebooting; run `sync` before rebooting.
 - Install in the order files first, property last; uninstall in the order property first, then files. The property is the only switch.
 - All of this is written to the instance's own system / vendor overlay and does not touch Google's original image.
-- When the guest needs a restart, always shut down and cold boot; do not hot-restart inside the guest (a hot restart hangs on WHPX, see [How to investigate common problems](./troubleshooting#system-level)).
+- When the guest needs a restart, always shut down and cold boot; do not hot-restart inside the guest (a hot restart hangs on WHPX, see [Investigation records](./troubleshooting#system-level)).
 
 For how users install and uninstall the bridge, see [Components: the arm64 execution bridge](../guide/bridge).
 
@@ -82,6 +76,4 @@ For how users install and uninstall the bridge, see [Components: the arm64 execu
 
 Open an issue first to discuss the change. It directly affects whether games can start. The maintainer rebuilds the payload and pins its hash; it ships with the next version.
 
-## Suggested models
-
-Opus 5.5 or GPT-6 Astra. With native code, the ABI, the dynamic linker and GOT rewriting, one mistake means the game will not start, and it also touches the hard rules above.
+For which model to pick when you use AI tools, see [Using AI tools](./ai#choosing-a-model-by-task).

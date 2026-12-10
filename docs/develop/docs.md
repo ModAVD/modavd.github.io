@@ -48,8 +48,6 @@ PR 上的 CI 会：
 
 ## 硬件
 
-不限，能跑 Node.js 和 Python 就行。
+不限，能跑 Node.js 和 Python 就行。各分区硬件要求见[分区一览和通用要求](./overview#各分区要的硬件)的表。
 
-## 模型建议
-
-Sonnet 5.5 或 GPT-6.1 Terra；批量格式调整用 Haiku 5.5 或 GPT-6 Luna。
+用 AI 工具协助时选什么模型，见[用 AI 工具协助](./ai#按活选模型)。

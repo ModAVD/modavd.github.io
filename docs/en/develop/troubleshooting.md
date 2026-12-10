@@ -1,4 +1,4 @@
-# Investigating common problems
+# Investigation records
 
 Below are problems that were actually investigated before. Each entry gives the symptom, how it was investigated, what was found, and the result. For a new problem, you can usually find a similar way to investigate here. For stutter and frame drops, see also [Investigating stutter and frame drops](./performance).
 

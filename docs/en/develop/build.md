@@ -4,7 +4,7 @@ The examples below use `0.36.0` (build number mas-36). For other versions, use t
 
 The matching source bundle is in the [0.36.0 Release](https://github.com/ModAVD/ModAVD/releases/tag/v0.36.0). Its `SOURCES.txt` explains where each source file comes from and what it is for. From 0.32.1 the version is written `0.<N>.<P>` (tag `v0.32.1`), and N is the build number mas-N: the manifest is still called `manifest-masN.xml`, and the patch folders are still named masN.
 
-For the hardware requirements, see [the emulator itself](./emulator#hardware).
+For the hardware requirements, see the table in [Areas and common requirements](./overview#hardware-by-area).
 
 ## Environment
 

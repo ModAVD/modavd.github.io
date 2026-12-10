@@ -8,13 +8,7 @@ Follow AUTO-MAS's own development guidelines (Python environment, generated fron
 
 ## Hardware
 
-In addition to AUTO-MAS's own development environment. If you need to start instances, it is best to also install a game for real runs.
-
-| | Recommended | Minimum |
-|---|---|---|
-| CPU | 8 cores, 16 threads | 4 cores, 8 threads |
-| Memory | 32 GB | 16 GB |
-| Free disk space | 100 GB | 50 GB |
+In addition to AUTO-MAS's own development environment. If you need to start instances, it is best to also install a game for real runs. For the hardware requirements, see the table in [Areas and common requirements](./overview#hardware-by-area).
 
 ## Integration points
 
@@ -26,6 +20,4 @@ In addition to AUTO-MAS's own development environment. If you need to start inst
 
 The contract for the commands and the machine-readable output is in [the ModAVDManager README](https://github.com/ModAVD/ModAVDManager/blob/main/README.en.md#command-line).
 
-## Suggested models
-
-Sonnet 5.5 or GPT-6.1 Sol writes; for subprocesses, time limits and mutual exclusion during updates, Opus 5.5 or GPT-6 Astra reviews.
+For which model to pick when you use AI tools, see [Using AI tools](./ai#choosing-a-model-by-task).

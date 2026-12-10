@@ -2,7 +2,7 @@
 
 ModAVD has only one maintainer, so replies can take a few days. For bigger changes, please open an issue to discuss them first. A big PR that was not discussed may not be merged.
 
-To see what environment and hardware each area needs, and which models to pick when you use AI tools, see [Areas and common requirements](./overview).
+To see what environment and hardware each area needs, see [Areas and common requirements](./overview); for which models to pick when you use AI tools, see [Using AI tools](./ai).
 
 Issues, PRs, comments and commit messages can be in English or Chinese.
 
@@ -25,7 +25,7 @@ If this is your first time, look at the issues labeled [good first issue](https:
 The maintainer has tested on only one computer: Windows 11, AMD CPU, NVIDIA discrete GPU. What is missing most is testing on these configurations: Intel CPU, AMD or Intel GPU, laptops with dual GPUs, Windows 10, and 16 GB of RAM.
 
 1. Install by following [Installation](../guide/install), create an instance in the manager, start it, install a game you play and play for a while. If you use AUTO-MAS, add the instance there and run one round of daily tasks.
-2. Click **Copy configuration info** under **Problem reports** in the manager, or run `tools\modavd.exe report-config`. Open an issue in the [ModAVD repository](https://github.com/ModAVD/ModAVD/issues) and paste it. Fill in the last two lines and add one sentence on whether it runs. In packages 0.38.1 and earlier this was `复制配置信息.bat` in the package root.
+2. Click **Copy configuration info** under **Problem reports** in the manager, or run `tools\modavd.exe report-config`. Open an issue in the [ModAVD repository](https://github.com/ModAVD/ModAVD/issues) and paste it. Fill in the last two lines and add one sentence on whether it runs.
 
 This output does not contain your user name, computer name, full paths or game accounts, so you can post it publicly as it is. For details, see [Testing on real games and compatibility reports](./testing).
 
@@ -81,9 +81,7 @@ Changes reach `main` in every repository only through a PR, and PRs are merged t
 
 ## When you test yourself
 
-- Shut down instances in AUTO-MAS or the manager when you can. In your own script, run `adb -s <device> shell sync` first, then `adb -s <device> emu kill`. Without sync, files the game just wrote can become 0 bytes.
-- For force-kill tests, use a newly created instance and a test account, not an instance logged in to your main account.
-- Do not use adb on the default port 5037. It fights with the adb that other emulators bring along over the same server. Take the port from `scriptAdbServerPort` in `mas-avd.json` (default 20049), the same one AUTO-MAS gives to scripts.
+The common requirements for testing yourself (sync before you shut an instance down, no adb on port 5037, test accounts) are in [Areas and common requirements](./overview#requirements-for-all-areas).
 
 ## Other
 

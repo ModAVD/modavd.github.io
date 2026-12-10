@@ -13,16 +13,7 @@
 - PowerShell 7；
 - 页面在 `internal/ui/web/`，是原生 JS / CSS，没有前端构建步骤。改样式时用 `ModAVD.exe --dev` 起假后端，不用开模拟器。
 
-## 硬件
-
-- 只编译、跑单测、用 `--dev` 改界面：4 核、8 GB 内存、2 GB 硬盘就够；
-- 实机测试要开一台不装游戏的实例：
-
-| | 推荐 | 最低 |
-|---|---|---|
-| CPU | 8 核 16 线程 | 4 核 8 线程 |
-| 内存 | 16 GB | 16 GB（只编译和单测 8 GB） |
-| 硬盘可用空间 | 30 GB | 20 GB |
+硬件要求（只编译和实机测试两档）见[分区一览和通用要求](./overview#各分区要的硬件)的表。
 
 ## 构建
 
@@ -93,17 +84,14 @@ CI 在 PR 上跑：
 
 ## 版本
 
-管理器从 v0.1.0 起单独编号、单独发版（v0.1.0 的两个 exe 和 ModAVD 0.36.0 包里的逐字节相同）。ModAVD 整包发版时钉住当时的管理器版本和哈希，整包里的那份跟着整包一起换。管理器不自更新：0.2.0 起的 `modavd update` 更新的是整个 ModAVD 根目录（来源 GitHub 或 Mirror 酱，只在手动运行时联网），单独下载的管理器要手动替换。
-
-## 模型建议
-
-- 界面、普通功能：Sonnet 5.5 或 GPT-6.1 Sol；
-- 开机流程、并发和锁、进程管理、整包更新这类容易出隐蔽问题、涉及安全的：Opus 5.5 或 GPT-6 Astra 写或者审。
+管理器单独编号、单独发版。ModAVD 整包发版时钉住当时的管理器版本和哈希，整包里的那份跟着整包一起换。管理器不自更新：`modavd update` 更新的是整个 ModAVD 根目录（来源 GitHub 或 Mirror 酱，只在手动运行时联网），单独下载的管理器要手动替换。
 
 ## 单独下载
 
-管理器有自己的版本号（从 v0.1.0 起），在 [ModAVDManager 的 Releases](https://github.com/ModAVD/ModAVDManager/releases) 单独发布。
+管理器有自己的版本号，在 [ModAVDManager 的 Releases](https://github.com/ModAVD/ModAVDManager/releases) 单独发布。
 
 - 平时用 ModAVD 整包里带的那份就行，整包升级时一起换。
 - 单独下载的包可以放在任意目录，用 `--root` 或 `MODAVD_ROOT` 指向 ModAVD 根目录；不要把它解压到 ModAVD 根目录、覆盖整包里的文件。
 - 下载后按 Release 里的 `SHA256SUMS.txt` 核对哈希。
+
+用 AI 工具协助时选什么模型，见[用 AI 工具协助](./ai#按活选模型)。
