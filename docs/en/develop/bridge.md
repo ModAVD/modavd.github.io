@@ -1,6 +1,6 @@
 # The arm64 execution bridge
 
-**What to change**: the layer that lets games that only have an arm64 build (currently the 7 channel builds of *Onmyoji*) run on the x86_64 image. It is in the [`bridge/`](https://github.com/ModAVD/ModAVD/tree/main/bridge) folder of the ModAVD repository:
+**What to change**: the layer that lets games that only have an arm64 build (currently 8 packages: the official *Onmyoji* build `com.netease.onmyoji` and its 6 channel builds, plus `com.lingxigames.yuan.cn`, the CN build of 如鸢) run on the x86_64 image. It is in the [`bridge/`](https://github.com/ModAVD/ModAVD/tree/main/bridge) folder of the ModAVD repository:
 
 | Directory | Output | What it does |
 | --- | --- | --- |

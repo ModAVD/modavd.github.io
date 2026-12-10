@@ -1,6 +1,6 @@
 # arm64 执行桥
 
-**改什么**：让只有 arm64 版本的游戏（目前是《阴阳师》的 7 个渠道包）在 x86_64 镜像上跑起来的一层，在 ModAVD 仓库的 [`bridge/`](https://github.com/ModAVD/ModAVD/tree/main/bridge)：
+**改什么**：让只有 arm64 版本的游戏（目前是 8 个包：《阴阳师》的 `com.netease.onmyoji` 和它的 6 个渠道包，再加《如鸢》国服 `com.lingxigames.yuan.cn`）在 x86_64 镜像上跑起来的一层，在 ModAVD 仓库的 [`bridge/`](https://github.com/ModAVD/ModAVD/tree/main/bridge)：
 
 | 目录 | 产物 | 做什么 |
 | --- | --- | --- |

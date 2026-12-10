@@ -1,6 +1,6 @@
 # Google Play Store
 
-ModAVD runs Google's "Google APIs" Android 14 system image. It comes with Google Play services but without the Play Store. If you need to download a game from the Play Store or sign in to a Google account through the store, you can add the store from Google's official "Google Play" image to an instance. Since ModAVD 0.38.2 (manager 0.5.0), both the manager and the command line can do it. New instances come without the store; add it to the ones that need it.
+ModAVD runs Google's "Google APIs" Android 14 system image. It comes with Google Play services but without the Play Store. If you need to download a game from the Play Store or sign in to a Google account through the store, you can add the store from Google's official "Google Play" image to an instance. Both the manager and the command line can do it. New instances come without the store; add it to the ones that need it.
 
 ::: warning Read the risks first
 See [Risks](#risks) at the end of this page. Use a new instance for this; don't try it first on an instance that holds game data you care about.
@@ -20,7 +20,7 @@ The instance needs the execution bridge (any instance created without `--no-brid
 4. Open "Play Store" from the app list in the instance's window and tap "Sign in". If you reach Google's sign-in page, the store is installed. Read [Register the device](#register-the-device) before you sign in.
 
 - Once it is installed, the instance's "More actions" menu shows "Remove Google Play Store…" and "Copy GSF ID".
-- From 0.44.0, the card of an instance with the store has a "G" mark to the right of its name; hovering shows "Google Play Store installed". The "Notes" column of `list` on the command line says the same.
+- The card of an instance with the store has a "G" mark to the right of its name; hovering shows "Google Play Store installed". The "Notes" column of `list` on the command line says the same.
 - Once the instance is online, the store updates itself and Play services to the latest versions, which downloads a few hundred MB. The store closes itself when that update is installed; open it again a minute or two later.
 
 ## With the command line
