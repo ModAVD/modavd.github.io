@@ -61,6 +61,10 @@ You can also use "Settings → Startup":
 - MAA says `extras\modavd_extras.dll` is not in the selected root: "ModAVD root" must be the folder that holds `ModAVD.exe`, not `tools` or `sdk` inside it.
 - MAA says "ModAVD screenshot enhancement is not working": most likely the port in "Connection address" is wrong, or the instance is not running. The address takes the adb port, the one "ADB" in the manager copies, not the console port.
 - Screenshots work but taps do nothing: try "Touch Mode" "MaaTouch (Experimental)".
+- Arknights on the bilibili server gets closed and restarted by MAA every time, right before it logs in: after START, the bilibili server first shows bilibili's automatic login, then the game logs in by itself. MAA can only wait through this part, and it is the part that needs the most CPU, so when the computer is busy it takes longer than MAA waits. On our 16-core computer, with a PC game running at the same time, this part took 34–46 seconds on a 2-core instance and 27–31 seconds on a 4-core one; MAA waits about 29 seconds.
+  - Give an instance that runs the bilibili server at least 4 cores, 6 when the computer is also running other heavy work. Change the instance's cores in the manager.
+  - The core count is how many cores the instance may use at the same time, not cores taken away from the computer: when the game is not busy, other programs use them as usual, and Arknights uses only two or three of them while it starts. Giving 6 cores to an instance on a 6-core, 12-thread computer is fine.
+  - Do not play PC games while the daily tasks run, and do not let a second emulator run MAA at the same time.
 
 ## Older MAA: set it up as MuMu {#mumu}
 
