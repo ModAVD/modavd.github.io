@@ -30,7 +30,7 @@ The extracted folder contains:
 | `sdk\emulator\` | The emulator itself; `resources\modavd\` holds the arm64 execution bridge |
 | `ModAVD.exe` | The manager. Fetching the components, exporting logs and copying the configuration info are done here too |
 | `tools\` | The CLI `modavd.exe`, and `modavd-bridge.ps1` for installing the bridge |
-| `components\` | The package of µLauncher, a lightweight home screen; the host IME `modavd-ime.apk`; the system installer `installerx-revived.apk` |
+| `components\` | The package of ModAVDLauncher, the app-list home screen; the host IME `modavd-ime.apk`; the system installer `installerx-revived.apk` |
 | `LICENSES\` | Licenses and third-party component notices |
 | `modavd-manifest.json` | The size and SHA-256 of every file in the package |
 
@@ -81,7 +81,7 @@ Double-click `ModAVD.exe` in the extracted folder and click **Create instance**.
 
 To play a game, install it and sign in from the emulator window first:
 
-1. Swipe up from the Android home screen to open the app list. Use Chrome to download the game's Android installer from its official website and install it. If Android prompts you to allow Chrome to install apps, follow the prompt.
+1. Find Chrome on the Android home screen (the home screen is itself the app list, sorted by name) and use it to download the game's Android installer from its official website and install it. If Android prompts you to allow Chrome to install apps, follow the prompt.
 2. Open the game, sign in and download the first-run resources. When you are done, shut down the instance in the manager or AUTO-MAS.
 
 To go back to the home screen, use the ○ button on the window's side toolbar. Swiping up from the bottom edge of the screen does not take you home.

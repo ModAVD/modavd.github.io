@@ -30,7 +30,7 @@
 | `sdk\emulator\` | 模拟器本体；`resources\modavd\` 里是 arm64 执行桥 |
 | `ModAVD.exe` | 管理器。补全组件、导出日志、复制配置信息也在这里做 |
 | `tools\` | 命令行 `modavd.exe`、装执行桥的 `modavd-bridge.ps1` |
-| `components\` | 轻量桌面 µLauncher 的安装包、宿主输入法 `modavd-ime.apk`、系统安装器 `installerx-revived.apk` |
+| `components\` | 应用列表桌面 ModAVDLauncher 的安装包、宿主输入法 `modavd-ime.apk`、系统安装器 `installerx-revived.apk` |
 | `LICENSES\` | 许可证和第三方组件声明 |
 | `modavd-manifest.json` | 包里每个文件的大小和 SHA-256 |
 
@@ -81,7 +81,7 @@ adb 和系统镜像要在你的电脑上从官方渠道下载。两种做法，�
 
 如果要跑游戏，第一次先在模拟器窗口里安装和登录：
 
-1. 在安卓桌面上从下往上滑打开应用列表，用 Chrome 到游戏官网下载安卓安装包并安装。系统提示不允许安装未知应用时，按提示允许 Chrome 安装应用。
+1. 在安卓桌面上直接找到 Chrome（桌面就是按名称排列的应用列表），用它 到游戏官网下载安卓安装包并安装。系统提示不允许安装未知应用时，按提示允许 Chrome 安装应用。
 2. 打开游戏，登录并下载首次资源。用完后，在管理器或 AUTO-MAS 里关机。
 
 回桌面请用窗口侧边工具栏的 ○ 键；从屏幕底边上滑回不了桌面。

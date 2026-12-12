@@ -11,7 +11,7 @@
 | `sdk\emulator\` | 模拟器本体，用新包里的覆盖。覆盖不会删掉新版拿掉的文件；想顺便清掉，解压前先删掉旧的这个文件夹（见步骤 3） |
 | `ModAVD.exe`（管理器） | 用新包里的覆盖 |
 | `tools\`：`modavd.exe`（命令行）、`modavd-bridge.ps1`（arm64 执行桥的安装 / 卸载 / 检查） | 用新包里的覆盖。旧的 `tools\` 里如有 `fetch-components.ps1`、`collect-info.ps1`、`report-config.ps1`（旧包留下的），用 `modavd update` 升级会自动删掉，手动覆盖时会留着，不碍事，可以自己删 |
-| `components\`：`de.jrpie.android.launcher_57.apk`（µLauncher）、`modavd-ime.apk`（宿主输入法）、`installerx-revived.apk`（系统安装器，见 [arm64 执行桥](./apps#installerx)） | 用新包里的覆盖 |
+| `components\`：`com.modavd.applist_2.apk`（应用列表桌面）、`modavd-ime.apk`（宿主输入法）、`installerx-revived.apk`（系统安装器，见 [arm64 执行桥](./apps#installerx)） | 用新包里的覆盖 |
 | `LICENSES\`、`modavd-manifest.json` | 用新包里的覆盖 |
 | `说明.txt`（旧包根里如有，是旧包留下的） | 新包里没有，用法看管理器和本站。用 `modavd update` 升级会自动删掉，手动覆盖时会留着，可以自己删 |
 | `补全组件.bat`、`收集问题信息.bat`、`复制配置信息.bat`（旧包根里如有，是旧包留下的） | 新包里没有，三件事在管理器和命令行里做（见[安装](./install)和[反馈问题](./feedback)）。用 `modavd update` 升级会自动删掉这三个文件，手动覆盖时会留着，不碍事，可以自己删 |
