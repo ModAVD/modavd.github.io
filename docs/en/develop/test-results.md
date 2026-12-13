@@ -83,8 +83,8 @@ While the two test instances ran together, host free memory dropped as low as 3.
 
 | Task | qemu cores (median / max) | qemu private commit (median / max) | GPU 3D | Whole-machine CPU (median / max) | Guest available memory (min / median) | Compared with the previous release |
 |---|---|---|---|---|---|---|
-| Star Rail · daily | 2.38 / 3.22 | 10.5 / 10.6 GB | 11.5% | 25% / 53% | 1659 / 1740 MB | 0.49.0 was 2.16 / 2.97 cores, 8.4 / 10.7 GB; the Dungeon segments differ in length, not compared |
-| Star Rail · Simulated Universe, 60 min (run 1) | 2.65 / 3.22 | 10.8 / 11.0 GB | 13.1% | 25% / 68% | 753 / 1013 MB | First 15 min 9.9 / 10.6 GB, 0.49.0 with two instances 10.2 / 11.1 GB, counts as the same |
+| Star Rail · daily | 2.75 / 3.22 | 10.5 / 10.6 GB | 11.5% | 25% / 53% | 1659 / 1740 MB | 0.49.0 was 2.16 / 2.97 cores, 8.4 / 10.7 GB; the Dungeon segments differ in length, not compared |
+| Star Rail · Simulated Universe, 60 min (run 1) | 2.68 / 3.22 | 10.8 / 11.0 GB | 13.1% | 25% / 68% | 753 / 1003 MB | First 15 min 9.9 / 10.6 GB, 0.49.0 with two instances 10.2 / 11.1 GB, counts as the same |
 | Star Rail · Simulated Universe, 60 min (rerun) | 2.32 / 2.93 | 10.9 / 11.0 GB | 12.4% | 24% / 85% | 806 / 1209 MB | 0.49.0 single was 2.64 / 2.95 cores, 10.1 / 10.8 GB |
 | Endfield · daily (run 1) | 3.05 / 4.31 | 9.7 / 9.9 GB | 4.8% | 34% / 65% | 1199 / 1309 MB | 0.49.0 with two instances was 3.26 / 4.15 cores, 9.9 / 10.1 GB, the same; guest available median vs 1798 MB, about 27% lower |
 | Endfield · daily (rerun) | 3.18 / 4.03 | 9.7 / 9.9 GB | 5.2% | 35% / 68% | 1188 / 1354 MB | Same as above, guest available median about 25% lower |
@@ -114,7 +114,7 @@ Whole-machine CPU is the total of everything on the machine, including the other
 - Instances upgraded this way spend about 30 extra seconds on the first boot (execution bridge payload update): 58.4 s, then 26.3 s and 20.4 s. They only become "patched in the image" on the third boot; the first two boots still mount the patches and restart zygote.
 - Suites: full-package upgrade, host input method (all 20 channel checks) and component fetch pass; each of the two resident instances was booted headless once, boot finished in 13-14 s, shutdown took 5.7-6.9 s, all clean.
 - KernelSU: shutdown takes 5.3-5.8 s and the disk check on the next boot is clean (#309); nothing is left behind after uninstall (#323).
-- Known issues (not introduced by this version, none blocking):
+- Known issues (none blocking this release):
   - Closing the window during boot (#474): the "shutdown through init" path does not take effect on Windows yet, same as 0.49.0. Four closes during boot exited in about 7 s; one waited out the full 26.5 s timeout, and the disk check on the next boot found 0 errors.
   - Ctrl+Up/Down window zoom during boot only responds about 5 seconds after Android finishes booting; there is no 0.49.0 comparison.
   - Esc as the Back key could not be verified with window messages; after rotating to portrait, shared-memory screenshots still return the 1280x720 physical frame, same as 0.49.0.
