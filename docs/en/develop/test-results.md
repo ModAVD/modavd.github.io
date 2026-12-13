@@ -57,7 +57,7 @@ A game that has an automation script and tasks that do not consume resources can
 | Endfield · daily (rerun, all 14 tasks passed) | Two instances at once | 50.7 | 31.2 | 19.3 | 28 | 0.49.0 was 42.1 with two instances and 44.8 single; higher this time; the two runs differ by 20% |
 | Arknights · daily | Two instances at once | 60.9 | 50.6 | 34.5 | 33 | 0.49.0 was 60.4, 0.8% higher, counts as the same; 1% low was 36.4, 5.2% lower |
 | Arknights · Integrated Strategies, whole 120-min run | Two instances at once | 61.0 | 49.5 | 41.7 | 242 | Window lengths differ, not compared directly |
-| Arknights · Integrated Strategies, first 15 min | Two instances at once | 60.7 | 48.9 | 37.0 | 31 | 0.49.0 was 60.1, counts as the same; 1% low vs 45.5, 19% lower |
+| Arknights · Integrated Strategies, first 15 min | Two instances at once | 60.7 | 48.9 | 37.0 | 31 | 0.49.0 was 60.1, counts as the same; 1% low vs 45.5, but this run's own 15-minute windows range from 37.0 to 52.6, so it counts as the same (see below) |
 | 1999 · daily | Two instances at once | 58.0 | 41.9 | 23.8 | 23 | 0.49.0 median was 58.8, counts as the same; 1% low vs 43.5, much lower |
 | 　└ Balanced material farming (6 battles) | Two instances at once | 44.9 | 33.4 | 22.3 | 6 | 0.49.0 was 60.1 / 29.7 / 50.1 (4 samples, 3 battles); not enough evidence |
 | Onmyoji · courtyard / 3 soul battles | Two instances at once | 57.8 / 59.0, 58.9, 59.1 | Not kept | Not kept | Not kept | 0.49.0 was 58.4 / 58.0, 58.4, 58.7, counts as the same |
@@ -72,8 +72,15 @@ The test machine's external drive enclosure reset once (05:55, 1 UASPStor and 8 
 
 **Worth following up** (none of these block the release):
 
-- Arknights 1% low is lower than in 0.49.0: Integrated Strategies, first 15 min, 37.0 vs 45.5, 19% lower; daily 34.5 vs 36.4. The medians are the same. 0.48.0 was 47.6 for daily, so the gap has been there since 0.49.0.
-- Endfield guest available memory is lower than in 0.49.0: the median is about 1309 MB against 1798 MB, about 27% lower, the same in both runs. qemu private commit and cores did not change, the minimum is still about 1.2 GB, and nothing was killed. The cause was not looked into.
+- Arknights 1% low (checked again afterwards; not a regression):
+  - Integrated Strategies: 0.49.0 measured only one 15-minute window (45.5). This run's 120 minutes cut into eight 15-minute windows give a 1% low between 37.0 and 52.6, and 45.5 is inside that range.
+  - Daily: only the Fight segment differs much, but the two runs fought a different number of battles (sanity was 45 at the start in 0.49.0 and 81 this time). A sample that lands on a stage load or the results screen drops to a 1% low of 2–5, so two runs with a different number of battles cannot be compared directly. The Infrast segment is slightly better this time.
+  - Switch A/B: on a development instance, with #488 and #489 turned off for Arknights, stage 1-7 was fought over and over, one run each against the defaults. Steady battle samples have a 1% low of 20.0 on both sides (this instance caps battles at 30 fps), and the difference over the whole segment is within chance.
+  - Evidence and limits are in ModAVD#568.
+- Endfield guest available memory (checked again afterwards; not a regression):
+  - 0.49.0's own three runs had medians of 1798, 1847 and 1414 MB, about 30% apart. This release's 1309 and 1354 MB are 4–7% below the lowest of them.
+  - Switch A/B: on a development instance, the three items this release turns on by default (the translation table patch #508, the watchdog patch #507 and the launch prefetch #509) were all turned off and compared with the defaults, running the Endfield daily in the order defaults, off, off, defaults. With them off, the Endfield process's shared memory grows from about 230–290 MB to 856 MB, and guest available memory is lower, not higher: the median is 130–150 MB below a defaults run of similar length. The translation table patch saves memory; these items are not the cause.
+  - Evidence and limits are in ModAVD#569.
 - 1999 battle segment: frame rate and 1% low are low. In that segment host free memory was down to about 3.5 GB, 1–2 other instances were running on the machine, there are only 6 samples, and the stamina was used up so the segment could not be repeated. It cannot be told whether the cause is the environment or this release; the evidence is not enough.
 - No clear change in private commit: #540 and #542 save commit size, and the saving measured in the PRs was about 130 MiB, smaller than the variation here. In this task chain, qemu private commit for Star Rail, Endfield, Arknights and 1999 is within 5% of 0.49.0: no clear change, and no increase. During the 120-minute Arknights Integrated Strategies run the commit stayed at 6.0–6.4 GB and did not keep growing.
 
@@ -86,8 +93,8 @@ While the two test instances ran together, host free memory dropped as low as 3.
 | Star Rail · daily | 2.75 / 3.22 | 10.5 / 10.6 GB | 11.5% | 25% / 53% | 1659 / 1740 MB | 0.49.0 was 2.16 / 2.97 cores, 8.4 / 10.7 GB; the Dungeon segments differ in length, not compared |
 | Star Rail · Simulated Universe, 60 min (run 1) | 2.68 / 3.22 | 10.8 / 11.0 GB | 13.1% | 25% / 68% | 753 / 1003 MB | First 15 min 9.9 / 10.6 GB, 0.49.0 with two instances 10.2 / 11.1 GB, counts as the same |
 | Star Rail · Simulated Universe, 60 min (rerun) | 2.32 / 2.93 | 10.9 / 11.0 GB | 12.4% | 24% / 85% | 806 / 1209 MB | 0.49.0 single was 2.64 / 2.95 cores, 10.1 / 10.8 GB |
-| Endfield · daily (run 1) | 3.05 / 4.31 | 9.7 / 9.9 GB | 4.8% | 34% / 65% | 1199 / 1309 MB | 0.49.0 with two instances was 3.26 / 4.15 cores, 9.9 / 10.1 GB, the same; guest available median vs 1798 MB, about 27% lower |
-| Endfield · daily (rerun) | 3.18 / 4.03 | 9.7 / 9.9 GB | 5.2% | 35% / 68% | 1188 / 1354 MB | Same as above, guest available median about 25% lower |
+| Endfield · daily (run 1) | 3.05 / 4.31 | 9.7 / 9.9 GB | 4.8% | 34% / 65% | 1199 / 1309 MB | 0.49.0 with two instances was 3.26 / 4.15 cores, 9.9 / 10.1 GB, the same; guest available median vs 1798 MB, but 0.49.0's own three runs ranged from 1414 to 1847 MB, so this counts as variation (see below) |
+| Endfield · daily (rerun) | 3.18 / 4.03 | 9.7 / 9.9 GB | 5.2% | 35% / 68% | 1188 / 1354 MB | Same as above |
 | Arknights · daily | 1.00 / 1.61 | 5.9 / 6.1 GB | 1.3% | 20% / 37% | 809 / 959 MB | 0.49.0 was 1.15 / 1.83 cores, 6.0 / 6.4 GB, the same |
 | Arknights · Integrated Strategies, 120 min | 1.26 / 2.72 | 6.3 / 6.7 GB | 2.3% | 28% / 83% | 657 / 820 MB | 0.49.0 first 15 min was 1.34 / 1.98 cores, 6.1 / 6.4 GB, the same |
 | 1999 · daily | 1.11 / 1.96 | 6.6 / 6.9 GB | 2.0% | 30% / 65% | 1320 / 1625 MB | 0.49.0 was 1.26 / 1.95 cores, 6.8 / 7.3 GB, the same |
