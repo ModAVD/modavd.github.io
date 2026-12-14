@@ -35,6 +35,10 @@ features:
     details: Move the games installed there, and optionally the resources they already downloaded, so there is less to download again.
     link: /en/guide/apps
     linkText: Learn more
+  - title: New engine (preview)
+    details: An optional second instance type, the new engine with Android 17; the first release supports Arknights and Reverse: 1999.
+    link: /en/guide/next-engine
+    linkText: Learn more
   - title: Clone instances
     details: A cloned instance comes with the original instance's games, sign-in state, and settings.
 ---

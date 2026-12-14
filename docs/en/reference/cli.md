@@ -36,7 +36,7 @@ Choose the display preset in the manager’s create or instance settings form, w
 Create an instance. It includes the arm64 execution bridge by default, installed on the first boot. `--count N` creates N instances at once; `--resume N` redoes the initialization of one whose creation failed (or was interrupted).
 
 ```
-modavd create [--index N | --count N] [--title T] [--memory 6G] [--cpu N] [--data-gb auto|N] [--fps 15|30|60] [--resolution 1080|720] [--dpi auto|N] [--orientation landscape|portrait] [--language host|preserve|language] [--timezone host|preserve|IANA] [--no-bridge] [--timeout 1200]
+modavd create [--index N | --count N] [--title T] [--memory 6G] [--cpu N] [--data-gb auto|N] [--fps 15|30|60] [--resolution 1080|720] [--dpi auto|N] [--orientation landscape|portrait] [--language host|preserve|language] [--timezone host|preserve|IANA] [--no-bridge] [--engine next] [--timeout 1200]
 modavd create --resume N
 ```
 
@@ -54,6 +54,7 @@ modavd create --resume N
 | `--language host\|preserve\|language` | Language |
 | `--timezone host\|preserve\|IANA` | Time zone |
 | `--no-bridge` | No arm64 execution bridge this time |
+| `--engine next` | Create an instance of the new engine (preview); the existing type is the default, see [New engine (preview)](../guide/next-engine) |
 | `--timeout 1200` | How many seconds the whole thing may take, 1200 by default |
 | `--resume N` | Redo the initialization of one whose creation failed (or was interrupted) |
 
@@ -156,7 +157,7 @@ Show component status, choose the download source, fetch the Google components. 
 ```
 modavd components [status]
 modavd components source [auto|googledownloads_cn|tencent|google]
-modavd components fetch [--accept-license] [--keep-downloads]
+modavd components fetch [--accept-license] [--keep-downloads] [--engine next]
 modavd components fetch --kernelsu
 modavd components fetch --play-store
 modavd components import-ksu <file or folder>… [--lkm-sha256 S]
@@ -165,13 +166,14 @@ modavd components import-playstore <file or folder>…
 
 - `source` chooses the download source: `auto`, `googledownloads_cn`, `tencent` or `google`.
 - `fetch` shows the license first and downloads only after you type `y`; with `--json` it requires `--accept-license`.
+- `fetch --engine next` fetches the Android 17 system image the new engine needs; see [New engine (preview)](../guide/next-engine).
 - `fetch --kernelsu` downloads the five component files of [KernelSU](../guide/kernelsu) and `import-ksu` imports them from a file or folder; `fetch --play-store` and `import-playstore` do the same for the [Google Play Store](../guide/playstore).
 
 ## Importing games
 
 | Command | Description |
 | --- | --- |
-| `game-sources`, `game-apps <type> <source>`, `game-files <type> <source> <package> [path]`, `import-game <type> <source> <target> <package> [--data path] [--overwrite]` | [Import games from MuMu or LDPlayer](../guide/apps#importing-games-from-mumu-or-ldplayer) |
+| `game-sources`, `game-apps <type> <source>`, `game-files <type> <source> <package> [path]`, `import-game <type> <source> <target> <package> [--data path] [--overwrite]` | Import games from MuMu, LDPlayer or an existing ModAVD instance; see [Apps and games](../guide/apps) |
 
 ## Computer check, diagnostics and logs
 

@@ -35,6 +35,10 @@ features:
     details: 把那边装好的游戏搬过来，可以选着带上已经下好的资源，少下一些。
     link: /guide/apps
     linkText: 了解更多
+  - title: 新引擎（预览）
+    details: 可选的第二种实例类型：新引擎加 Android 17，第一版支持明日方舟和重返未来：1999。
+    link: /guide/next-engine
+    linkText: 了解更多
   - title: 复制实例
     details: 复制出来的实例带着原来的游戏、登录状态和设置。
 ---

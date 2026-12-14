@@ -23,6 +23,7 @@ const guide: { group: [zh: string, en: string]; pages: Page[] }[] = [
     group: ['日常使用', 'Everyday use'],
     pages: [
       ['/guide/manager', '管理器', 'The manager'],
+      ['/guide/next-engine', '新引擎（预览）', 'New engine (preview)'],
       ['/guide/apps', '应用和游戏', 'Apps and games'],
       ['/guide/playstore', 'Google Play 商店', 'Google Play Store'],
       ['/guide/bridge', 'arm64 执行桥', 'The arm64 execution bridge'],

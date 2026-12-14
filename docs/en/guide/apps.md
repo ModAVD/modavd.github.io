@@ -31,6 +31,17 @@ Windows only.
 - When LDPlayer 14 and 9 are both installed, 14 is read first.
 - CLI: `game-sources` lists MuMu and LDPlayer instances, `game-apps <type> <source>` and `game-files <type> <source> <package> [path]` show apps and resources, and `import-game <type> <source> <target> <package> [--data path]` imports. The type is `mumu` or `ldplayer`; `--data` can be given several times. For example, to import the downloaded *Arknights* resources from LDPlayer instance 1 into the running ModAVD instance 2: `modavd import-game ldplayer 1 2 com.hypergryph.arknights --data files/Bundles`.
 
+## Importing games from an existing instance {#from-old-instance}
+
+Move the games installed in an existing-type instance to a new-type instance (see [New engine (preview)](./next-engine) for the two types). It moves the **installation packages and game resources** (the copy in `Android/data` and `Android/obb`) but **not the sign-in state**, so sign in once more in the new instance afterwards.
+
+- There is only one direction: existing type → new type.
+- Both instances must be **running at the same time**: the manager starts the ones it needs and shuts down the one it started when it is done. So the computer needs enough memory for two instances at once, and the new instance's data disk and the computer's disk need enough room. If not, the manager stops before starting anything and tells you how much is needed, how much you have and how much is missing.
+- A game's resources are usually a dozen or more GB, and a move takes about a dozen minutes; you can cancel it. When you pick several games at once, one failure does not affect the others.
+- When it is done it lists how much was moved for each game and whether any files were skipped.
+- Manager: in the new instance's “Import games”, choose the local old instance as the source.
+- CLI: `game-sources` lists the sources, `game-apps modavd <old instance number>` shows the games that can be moved, and `import-game modavd <old instance number> <new instance number> <package>` moves one.
+
 ## The system installer is replaced by InstallerX-Revived {#installerx}
 
 Instances with the execution bridge replace Android's own package installer with [InstallerX-Revived](https://github.com/wxxsfxyzm/InstallerX-Revived) (26.09, the unmodified upstream build; `components\installerx-revived.apk` in the package), installed in the bridge's writable system overlay. The stock installer showed only a class name and the default icon in its dialog after an app update; with the replacement this shows correctly.

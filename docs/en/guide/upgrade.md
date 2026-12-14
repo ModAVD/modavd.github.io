@@ -45,6 +45,8 @@ Before going back to a version earlier than 0.36.0, run `tools\modavd.exe bridge
 If you go back without uninstalling first, that instance may end up with a system property pointing to a library that no longer exists. Then every app that only has an arm64 build fails to run, and nothing in the interface shows why.
 :::
 
+If you have instances of the [new engine (preview)](./next-engine#downgrade), delete them before going back as well: an older manager does not know the new type.
+
 ## When the version is too old
 
 AUTO-MAS checks the emulator's version number (`Pkg.BuildId`). If it is too old, AUTO-MAS refuses to start the emulator and tells you to update. Follow the steps above to switch to the new version.

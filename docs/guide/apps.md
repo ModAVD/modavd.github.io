@@ -31,6 +31,17 @@
 - 雷电同时装了 14 和 9 时，先读 14。
 - 命令行：`game-sources` 列出 MuMu、雷电实例，`game-apps <类型> <源>`、`game-files <类型> <源> <包名> [路径]` 看应用和资源，`import-game <类型> <源> <目标> <包名> [--data 路径]` 导入。类型是 `mumu` 或 `ldplayer`，`--data` 可以写多次。比如把雷电 1 号实例里《明日方舟》下好的资源导入已开机的 ModAVD 2 号实例：`modavd import-game ldplayer 1 2 com.hypergryph.arknights --data files/Bundles`。
 
+## 从本机老实例导入游戏 {#from-old-instance}
+
+把现有类型实例里的游戏搬到新类型的实例（两种类型见[新引擎（预览）](./next-engine)）。搬的是**安装包和游戏资源**（`Android/data`、`Android/obb` 里那一份），**不搬登录状态**，搬完要在新实例里重新登录一次。
+
+- 方向只有一个：现有类型 → 新类型。
+- 搬的时候两台实例要**同时开着**：管理器会自己开需要的实例，搬完把它自己开的那台关掉。所以电脑的内存要够同时开两台，新实例的数据盘和电脑的硬盘也要放得下。不够的话，管理器会在开机之前就拦下，并告诉你需要多少、现在有多少、差多少。
+- 一个游戏的资源通常十几 GB，搬一次大约十几分钟；可以取消。一次选多个游戏时，一个失败不影响其它的。
+- 搬完会列出每个游戏搬了多少、有没有跳过的文件。
+- 界面：在新实例的「导入游戏」里，来源选本机的老实例。
+- 命令行：`game-sources` 看来源，`game-apps modavd <老实例编号>` 看能搬的游戏，`import-game modavd <老实例编号> <新实例编号> <包名>` 搬。
+
 ## 系统安装器换成 InstallerX-Revived {#installerx}
 
 有执行桥的实例把安卓自带的应用安装器换成 [InstallerX-Revived](https://github.com/wxxsfxyzm/InstallerX-Revived)（26.09，上游原包，包里是 `components\installerx-revived.apk`），装在执行桥的可写系统覆盖层里。原来的安装器更新完应用时，弹窗只显示类名和默认图标；换了以后正常。
