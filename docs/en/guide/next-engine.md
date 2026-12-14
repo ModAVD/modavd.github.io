@@ -24,7 +24,6 @@ The new type draws its screen in a separate window program: open it when you wan
 - Only hardware rendering.
 - Screenshots and taps: the bundled capture library works as usual, and automation tools need no configuration change.
 - Memory: 3 GB, 4 GB or 6 GB, 6 GB by default.
-- Clone works, and a clone is still of the new type.
 
 ## Creating one {#create}
 
@@ -41,6 +40,7 @@ The first release does not have:
 - The host IME.
 - Online growth or compaction of the data disk, and the download disk.
 - KernelSU, the Google Play Store or key mapping.
+- Cloning an instance of the new type.
 
 GLES 3.2 reporting and the rotation button have not been checked item by item. The first release makes no promise about performance compared with the existing type.
 
