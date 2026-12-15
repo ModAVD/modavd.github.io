@@ -81,7 +81,7 @@ Double-click `ModAVD.exe` in the extracted folder and click **Create instance**.
 
 ### Home screen and app grid {#home-screen}
 
-When the instance starts, ModAVDLauncher shows your apps in alphabetical order. Click an icon to open the app. The grid updates as you install or remove apps.
+From 0.50.0, the package comes with the app grid home screen (ModAVDLauncher). When the instance starts, it shows your apps in alphabetical order. Click an icon to open the app. The grid updates as you install or remove apps.
 
 - Click **○** in the emulator title bar to return home. Click it again to scroll to the top of the grid.
 - Press and hold an empty area or any icon to open **Home screen background**. Choose **Change wallpaper…** and set a **home screen** wallpaper in Android. Changing just the lock screen leaves the home screen unchanged.

@@ -90,7 +90,7 @@ After Android has finished booting, the instance is first marked "booting", and 
 13. The host IME and InstallerX;
 14. Network: Wi-Fi always on, the fast path turned on;
 15. The log buffer and the logcat collection on the host;
-16. The first initialization of a new instance (replacing the lightweight desktop, etc.), and after that, checking every time that the stock desktop has been removed;
+16. The first initialization of a new instance (installing the app-list launcher, etc.; an existing instance is migrated when the manager newly starts the emulator), and after that, checking every time that the stock desktop has been removed;
 17. App keep-alive, orientation, automatic trim, the download disk, and special handling for individual games (Arknights resource file watching, Star Rail Vulkan mode).
 
 After all of this is done and `/sdcard` can create new files, the instance counts as "running". If 60 seconds pass from the start of the setup without it finishing, the state is reported as "running" first and the setup finishes in the background; with a window, the boot screen turns into a display layer the mouse passes through, leaving 3 seconds to show which step is not done yet. For an instance not started by ModAVD (started by another program, for example), it counts as "running" as soon as Android has finished booting.

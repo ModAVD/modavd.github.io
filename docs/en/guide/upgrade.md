@@ -30,7 +30,7 @@ The package root has `ModAVD.exe` (the manager), and `tools\` has `modavd.exe` (
 
 ## Home screen after an upgrade {#home-screen}
 
-When you shut down an existing instance and start it again, the manager switches to the [app grid](./install#home-screen) if its records and Android's default Home app still point to the same µLauncher or Pixel Launcher. If you chose a different Home app, that choice stays in place. Connecting to a running instance leaves its home screen as it is.
+From 0.50.0, when you shut down an existing instance and start it again, the manager switches to the [app grid](./install#home-screen) if its records and Android's default Home app still point to the same µLauncher or Pixel Launcher. If you chose a different Home app, that choice stays in place. Connecting to a running instance leaves its home screen as it is.
 
 ## Upgrading from a beta package
 
