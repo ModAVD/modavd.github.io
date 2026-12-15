@@ -25,6 +25,7 @@ A game that has an automation script and tasks that do not consume resources can
 
 | Release | Date | Frame rate | Resource use | Notes |
 |---|---|---|---|---|
+| 0.51.0 | 2026-12-15 | None | None | Classic emulator core unchanged, functional regression only; first release of the new engine (preview), smoke-tested |
 | 0.50.0 | 2026-12-13 | Yes | Yes | Full task chains; host free memory got tight at one point; few samples in the 1999 battle segment |
 | 0.46.0 | 2026-12-04 | Yes | Yes | Full task chains; in one Endfield run the emulator quit after a GPU error |
 | 0.45.0 | 2026-12-02 | Yes | Yes | The game part is a shortened version |
@@ -43,6 +44,17 @@ A game that has an automation script and tasks that do not consume resources can
 | 0.38.2 | 2026-11-06 | None | None | Functional regression only |
 | 0.38.1 | 2026-11-05 | None | None | Functional regression only |
 | 0.38.0 | 2026-11-05 | Yes (summary values) | Partly | No P10 |
+
+## 0.51.0 (2026-12-15)
+
+**Conditions**: classic instances at 720p, 60 Hz, both headless and windowed; new-engine (preview) instances were temporary Android 17 instances. The classic emulator core (qemu, gfxstream) did not change in this release; the changes are the new engine's window program and the manager. So no game task chains ran and no frame rate or resource use was measured; functional regression only.
+
+- Upgrade: the full 0.50.1 package (the previous public release) was overwritten with 0.51.0; old instances kept their data, launcher and execution bridge, and the host IME went from 4900 to 5100. An upgrade from the older 0.47.1 also passed. The final package has 399 files with 0 mismatches.
+- Suite (no games): new instances install the execution bridge by default; bridge install and removal; data disk grown from 16 GB to 32 GB; a 1 GiB read-back with 0 wrong bytes; after installing the IME package all 20 channel checks passed; fetching components into an empty folder took 44 seconds.
+- Classic instances: the windowed screen matches adb screenshots; closing the window before Android finished booting shut down through Android init all 3 times, exiting in 3–5 seconds, with a clean disk check on the next boot (in 0.50.0 this fix did not take effect on Windows); Play Store install and removal; typing Chinese with a real keyboard works.
+- New engine (preview): creating, starting and stopping headless and windowed, host IME (5100, set as default), data disk prefetch, and Play Store install and removal all passed, and importing from a classic instance shows an estimated time first (about 9 minutes for Reverse: 1999); after installing the store, Play services come from the official Play image and World of Airports no longer reports error 10003.
+- Not tested: importing a game from a classic instance into a new-engine instance (not enough disk space on the test machine; the build tested on 12-14 imported up to the login screen).
+- Known issue: when the manager stops a windowed new-engine instance, the window program does not exit on its own, so each stop takes about 10 seconds longer (ModAVD/ModAVD#598).
 
 ## 0.50.0 (2026-12-13)
 
