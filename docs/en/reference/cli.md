@@ -173,7 +173,8 @@ modavd components import-playstore <file or folder>…
 
 | Command | Description |
 | --- | --- |
-| `game-sources`, `game-apps <type> <source>`, `game-files <type> <source> <package> [path]`, `import-game <type> <source> <target> <package> [--data path] [--overwrite]` | Import games from MuMu, LDPlayer or an existing ModAVD instance; see [Apps and games](../guide/apps) |
+| `game-sources`, `game-apps <type> <source>`, `game-files <type> <source> <package> [path]`, `import-game <type> <source> <target> <package> [--data path] [--overwrite]` | Import games from MuMu or LDPlayer; the type is `mumu` or `ldplayer`; see [Apps and games](../guide/apps) |
+| `game-sources --target <new instance number>`, `game-apps modavd <old instance number> --target <new instance number>`, `game-files modavd <old instance number> <package> [path] --target <new instance number>`, `import-game modavd <old instance number> <new instance number> <package>` | Import from an existing instance on this computer into a new-engine instance; see [Apps and games](../guide/apps#from-old-instance). `game-sources` without `--target` does not list the old instances on this computer; `--data` cannot be used, because the whole `Android/data` and `Android/obb` are moved |
 
 ## Computer check, diagnostics and logs
 

@@ -33,7 +33,7 @@ The new type draws its screen in a separate window program: open it when you wan
 ## Creating one {#create}
 
 - Manager: choose “New engine (preview)” in the create-instance form.
-- CLI: `modavd create --engine next`; the other options are as before.
+- CLI: `modavd create --engine next`. The new engine has no execution bridge, the data disk size is fixed once created (see the known gaps below), and memory comes in 3 GB, 4 GB or 6 GB only; the other options have not been checked one by one.
 - Before the first use you need the Android 17 system image, about 2 GB. If it is missing, the create form offers a download entry; on the CLI it is `modavd components fetch --engine next`.
 - While creating, the manager starts the instance once to initialize it and then shuts it down, the same as the existing type.
 
@@ -66,5 +66,5 @@ An older manager does not know the new type and shows a running new-type instanc
 
 - Shut down all instances of the new type normally first, and check that they are shut down.
 - Install the older version in a different folder and keep the current root: the new-type instances and their data stay there as they are.
-- If you really must go back in the same root: first copy the whole folder of each new-type instance somewhere else as a backup. Deleting an instance removes its instance folder together with the games and data inside it, so do not delete anything before it is backed up. Once it is backed up and those instances are deleted, replace the package with the older version.
+- If you really must go back in the same root: first copy the whole running root somewhere else as a backup and check that it can be restored, and only then consider going back. Deleting an instance removes its instance folder (with the games and data inside it), the `.ini` file with the same name and the instance record in the root (`mas-avd.json`); the manager lists instances from the `.ini` file and those records, so keeping only the instance folder cannot bring an instance back. Do not delete anything until you have confirmed the backup can be restored.
 :::

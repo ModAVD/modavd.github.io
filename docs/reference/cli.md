@@ -173,7 +173,8 @@ modavd components import-playstore <文件或文件夹>…
 
 | 命令 | 说明 |
 | --- | --- |
-| `game-sources`、`game-apps <类型> <源>`、`game-files <类型> <源> <包名> [路径]`、`import-game <类型> <源> <目标> <包名> [--data 路径] [--overwrite]` | 导入游戏：来源可以是 MuMu、雷电或本机老实例，见[应用和游戏](../guide/apps) |
+| `game-sources`、`game-apps <类型> <源>`、`game-files <类型> <源> <包名> [路径]`、`import-game <类型> <源> <目标> <包名> [--data 路径] [--overwrite]` | 从 MuMu 或雷电导入游戏，类型是 `mumu` 或 `ldplayer`，见[应用和游戏](../guide/apps) |
+| `game-sources --target <新实例编号>`、`game-apps modavd <老实例编号> --target <新实例编号>`、`game-files modavd <老实例编号> <包名> [路径] --target <新实例编号>`、`import-game modavd <老实例编号> <新实例编号> <包名>` | 从本机老实例导入到新引擎实例，见[应用和游戏](../guide/apps#from-old-instance)。`game-sources` 不带 `--target` 不列本机老实例；`--data` 不能用，搬的是整个 `Android/data` 和 `Android/obb` |
 
 ## 电脑检查、诊断和日志
 
