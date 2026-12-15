@@ -24,6 +24,11 @@ The new type draws its screen in a separate window program: open it when you wan
 - Only hardware rendering.
 - Screenshots and taps: the bundled capture library works as usual, and automation tools need no configuration change.
 - Memory: 3 GB, 4 GB or 6 GB, 6 GB by default.
+- Typing Chinese in the window with your PC's input method: the host IME is installed and set as default at boot; a keyboard you picked yourself is kept.
+- Adding or removing the Google Play Store: the store, Play services and GSF come from Google's official Android 17 Play image, an extra download of about 2.2 GB; with them, games that use Google services can sign in.
+- Importing games from an instance of the existing type, with an estimated time shown first; see [Apps and games](./apps#from-old-instance).
+- Cloning an instance of the new type.
+- Data disk prefetch at boot, as on the existing type.
 
 ## Creating one {#create}
 
@@ -37,12 +42,16 @@ The new type draws its screen in a separate window program: open it when you wan
 The first release does not have:
 
 - *Honkai: Star Rail*, *Arknights: Endfield* or *Onmyoji*.
-- The host IME.
-- Online growth or compaction of the data disk, and the download disk.
-- KernelSU, the Google Play Store or key mapping.
-- Cloning an instance of the new type.
+- Growing, compacting or reclaiming space on the data disk, and the download disk. The data disk size is fixed when the instance is created (64 GB by default). Its space on your PC only grows: old files that game updates delete are not given back, though it never grows past the disk size.
+- KernelSU, key mapping or the boot cover.
+- Per-app proxy, app keep-alive or diagnostic mode.
 
-GLES 3.2 reporting and the rotation button have not been checked item by item. The first release makes no promise about performance compared with the existing type.
+Also:
+
+- When the manager stops an instance with a window open, the window takes about 10 seconds longer to close.
+- Only tested on one NVIDIA graphics card.
+- GLES 3.2 reporting and the rotation button have not been checked item by item.
+- The first release makes no promise about performance compared with the existing type.
 
 ## Old instances cannot be converted in place {#migrate}
 
