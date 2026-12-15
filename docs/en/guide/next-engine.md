@@ -22,10 +22,10 @@ The new type draws its screen in a separate window program: open it when you wan
 
 - Games: *Arknights* and *Reverse: 1999*. Other games have not been tested.
 - Only hardware rendering.
-- Screenshots and taps: the bundled capture library works as usual, and automation tools need no configuration change.
+- Screenshots and taps: the bundled capture library and touch interface can be reused, but the new instance has its own ADB address and instance number, so change them to the new instance's in your automation tool.
 - Memory: 3 GB, 4 GB or 6 GB, 6 GB by default.
 - Typing Chinese in the window with your PC's input method: the host IME is installed and set as default at boot; a keyboard you picked yourself is kept.
-- Adding or removing the Google Play Store: the store, Play services and GSF come from Google's official Android 17 Play image, an extra download of about 2.2 GB; with them, games that use Google services can sign in.
+- Adding or removing the Google Play Store: the store, Play services and GSF come from Google's official Android 17 Play image, an extra download of about 2.2 GB. In our test, *World of Airports* no longer reports error 10003 after installing them; whether other games can sign in has not been tested.
 - Importing games from an instance of the existing type, with an estimated time shown first; see [Apps and games](./apps#from-old-instance).
 - Cloning an instance of the new type.
 - Data disk prefetch at boot, as on the existing type.
@@ -62,5 +62,9 @@ The game data of the two types is separate: deleting one instance affects only t
 ## Before going back to an older version {#downgrade}
 
 ::: warning Before going back to an older version
-An older manager does not know the new type and shows a running new-type instance as “Shut down”. Before going back to an older ModAVD, delete all instances of the new type.
+An older manager does not know the new type and shows a running new-type instance as “Shut down”.
+
+- Shut down all instances of the new type normally first, and check that they are shut down.
+- Install the older version in a different folder and keep the current root: the new-type instances and their data stay there as they are.
+- If you really must go back in the same root: first copy the whole folder of each new-type instance somewhere else as a backup. Deleting an instance removes its instance folder together with the games and data inside it, so do not delete anything before it is backed up. Once it is backed up and those instances are deleted, replace the package with the older version.
 :::

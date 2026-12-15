@@ -36,7 +36,7 @@ features:
     link: /en/guide/apps
     linkText: Learn more
   - title: New engine (preview)
-    details: An optional second instance type, the new engine with Android 17; the first release supports Arknights and Reverse: 1999.
+    details: "An optional second instance type, the new engine with Android 17; the first release supports Arknights and Reverse: 1999."
     link: /en/guide/next-engine
     linkText: Learn more
   - title: Clone instances

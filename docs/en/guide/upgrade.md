@@ -45,7 +45,7 @@ Before going back to a version earlier than 0.36.0, run `tools\modavd.exe bridge
 If you go back without uninstalling first, that instance may end up with a system property pointing to a library that no longer exists. Then every app that only has an arm64 build fails to run, and nothing in the interface shows why.
 :::
 
-If you have instances of the [new engine (preview)](./next-engine#downgrade), delete them before going back as well: an older manager does not know the new type.
+If you have instances of the [new engine (preview)](./next-engine#downgrade), shut them down normally and install the older version in a different folder, keeping the current root: an older manager does not know the new type. If you really must go back in the same root, back up first and then delete; see the link above.
 
 ## When the version is too old
 

@@ -36,11 +36,11 @@ Windows only.
 Move the games installed in an existing-type instance to a new-type instance (see [New engine (preview)](./next-engine) for the two types). It moves the **installation packages and game resources** (the copy in `Android/data` and `Android/obb`) but **not the sign-in state**, so sign in once more in the new instance afterwards.
 
 - There is only one direction: existing type → new type.
-- Both instances must be **running at the same time**: the manager starts the ones it needs and shuts down the one it started when it is done. So the computer needs enough memory for two instances at once, and the new instance's data disk and the computer's disk need enough room. If not, the manager stops before starting anything and tells you how much is needed, how much you have and how much is missing.
+- Both instances must be **running at the same time**: the manager starts the ones it needs and shuts down the one it started when it is done. So the computer needs enough memory for two instances at once, and the new instance's data disk and the computer's disk need enough room. If not, the manager stops and tells you how much is needed, how much you have and how much is missing.
 - A game's resources are usually a dozen or more GB, and a move takes about a dozen minutes; you can cancel it. When you pick several games at once, one failure does not affect the others.
 - When it is done it lists how much was moved for each game and whether any files were skipped.
 - Manager: in the new instance's “Import games”, choose the local old instance as the source.
-- CLI: `game-sources` lists the sources, `game-apps modavd <old instance number>` shows the games that can be moved, and `import-game modavd <old instance number> <new instance number> <package>` moves one.
+- CLI: `game-sources --target <new instance number>` lists the sources (without `--target` it lists only MuMu and LDPlayer, not the old instances on this computer), `game-apps modavd <old instance number> --target <new instance number>` shows the games that can be moved, and `import-game modavd <old instance number> <new instance number> <package>` moves one.
 
 ## The system installer is replaced by InstallerX-Revived {#installerx}
 
