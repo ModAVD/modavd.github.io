@@ -165,7 +165,7 @@ flowchart TD
 | `tools\modavd-bridge.ps1` | 装、卸、核对执行桥 | ModAVD 的 `package/` |
 | `components\modavd-ime.apk` | 宿主输入法 | ModAVDHostIME |
 | `components\installerx-revived.apk` | 第三方应用，哈希钉在 ModAVD 仓库 | 上游原包 |
-| `components\com.modavd.applist_2.apk`（应用列表桌面） | ModAVD 自研（ModAVDLauncher，MIT），独立编号，哈希钉在 ModAVD 仓库 | 独立仓里正式签名的 APK |
+| `components\com.modavd.applist_<版本码>.apk`（应用列表桌面） | ModAVD 自研（ModAVDLauncher，MIT），独立编号，哈希钉在 ModAVD 仓库 | 独立仓里正式签名的 APK |
 | `extras\modavd_extras.dll`、`mumu-shim\…` | 截图库、MuMu 兼容外壳 | ModAVDExtras |
 | `LICENSES\`、`modavd-manifest.json` | 许可证；每个文件的大小和哈希，更新时核对 | 打包时生成 |
 

@@ -25,7 +25,7 @@ A Release package contains the following:
 | The capture library; tools such as MAA load it from `extras\` in the ModAVD root directory to take screenshots and tap | `extras\modavd_extras.dll` | [ModAVDExtras](https://github.com/ModAVD/ModAVDExtras) |
 | The MuMu compatibility shell, for tools that only know MuMu's screenshot interface (such as MAA before v6.23.0): set the MuMu path to `<ModAVD root>\mumu-shim` | `mumu-shim\shell\sdk\external_renderer_ipc.dll` | ModAVDExtras |
 | The system installer, for installing APKs inside instances (InstallerX-Revived, third-party) | `components\installerx-revived.apk` | upstream [InstallerX-Revived](https://github.com/wxxsfxyzm/InstallerX-Revived) |
-| [App grid on the home screen](./install#home-screen) | `components\com.modavd.applist_2.apk` | [ModAVDLauncher](https://github.com/ModAVD/ModAVDLauncher) |
+| [App grid on the home screen](./install#home-screen) | `components\com.modavd.applist_<version code>.apk` | [ModAVDLauncher](https://github.com/ModAVD/ModAVDLauncher) |
 | Licenses and third-party component notices | `LICENSES\` | — |
 | The package manifest: the version, the build number, the upstream version, and the size and SHA-256 of every file in the package | `modavd-manifest.json` | generated at release time |
 

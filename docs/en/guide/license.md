@@ -22,7 +22,7 @@ From 0.36.0, the programs in this table are under the GNU Affero General Public 
 
 If you distribute these programs (modified or not), or put a modified version online for others to use, you must provide the corresponding source under the same license. Other programs that only call the local interface of `modavd.exe`, the MCP server or the manager are not affected.
 
-The home screen app `components\com.modavd.applist_2.apk` uses the MIT license. See [ModAVDLauncher](https://github.com/ModAVD/ModAVDLauncher) for the source and license. A copy of the license is included in `LICENSES\app-list-LICENSE.txt`.
+The home screen app `components\com.modavd.applist_<version code>.apk` uses the MIT license. See [ModAVDLauncher](https://github.com/ModAVD/ModAVDLauncher) for the source and license. A copy of the license is included in `LICENSES\app-list-LICENSE.txt`.
 
 ## Patches
 

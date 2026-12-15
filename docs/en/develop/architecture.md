@@ -165,7 +165,7 @@ Each release ships a single zip (`ModAVD-<version>-win-x64.zip`); extracting it 
 | `tools\modavd-bridge.ps1` | Installs, uninstalls and checks the bridge | `package/` in ModAVD |
 | `components\modavd-ime.apk` | The host IME | ModAVDHostIME |
 | `components\installerx-revived.apk` | A third-party app, hash pinned in the ModAVD repository | The upstream original package |
-| `components\com.modavd.applist_2.apk` (the app-list launcher) | Built by ModAVD (ModAVDLauncher, MIT), numbered on its own, hash pinned in the ModAVD repository | The officially signed APK from its own repository |
+| `components\com.modavd.applist_<version code>.apk` (the app-list launcher) | Built by ModAVD (ModAVDLauncher, MIT), numbered on its own, hash pinned in the ModAVD repository | The officially signed APK from its own repository |
 | `extras\modavd_extras.dll`, `mumu-shim\…` | The capture library, the MuMu-compatible shell | ModAVDExtras |
 | `LICENSES\`, `modavd-manifest.json` | Licenses; the size and hash of every file, checked when updating | Generated at packaging time |
 

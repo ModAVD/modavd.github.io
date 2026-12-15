@@ -22,7 +22,7 @@
 
 分发这些程序（改没改都算），或者把改过的版本放到网上给别人用，都要按同样的许可证提供对应源码。别的程序只是调用 `modavd.exe`、MCP 服务或管理器的本地接口，不受影响。
 
-应用列表桌面 `components\com.modavd.applist_2.apk` 采用 MIT 许可。源码和许可证见 [ModAVDLauncher](https://github.com/ModAVD/ModAVDLauncher)，随包的许可证在 `LICENSES\app-list-LICENSE.txt`。
+应用列表桌面 `components\com.modavd.applist_<版本码>.apk` 采用 MIT 许可。源码和许可证见 [ModAVDLauncher](https://github.com/ModAVD/ModAVDLauncher)，随包的许可证在 `LICENSES\app-list-LICENSE.txt`。
 
 ## 补丁
 

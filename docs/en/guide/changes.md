@@ -78,7 +78,7 @@ The two items above are on by default. If you suspect one of them (for example, 
 ## Interface and logs
 
 - On Windows, the title bar has buttons for rotation, Back and Home. The volume button appears when sound is enabled. To restore the full toolbar, set `ANDROID_EMU_FULL_TOOLBAR=1` before starting the emulator.
-- The [home screen](./install#home-screen) shows installed apps in a grid. Press and hold an icon or empty space to change the background.
+- The [home screen](./install#home-screen) shows installed apps in a grid. Press and hold an empty area to change the background; pressing and holding an app icon opens the app menu.
 - Each log line is written immediately, and standard error is no longer buffered in blocks, so the last lines before a crash are not lost.
 - The program icon and window icon are now ModAVD's own icon (see [Licenses and source code](./license#icon-and-artwork)).
 
