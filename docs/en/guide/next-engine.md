@@ -33,7 +33,7 @@ The new type draws its screen in a separate window program: open it when you wan
 ## Creating one {#create}
 
 - Manager: choose “New engine (preview)” in the create-instance form.
-- CLI: `modavd create --engine next`. The new engine has no execution bridge, the data disk size is fixed once created (see the known gaps below), and memory comes in 3 GB, 4 GB or 6 GB only; the other options have not been checked one by one.
+- CLI: `modavd create --engine next`. Installing the execution bridge by default and `--data-gb auto` (automatic data disk growth) apply to the classic engine only; the new engine has neither. When creating on the CLI, leaving out the data disk size or passing `auto` both give a fixed 256 GB; pass `--data-gb N` at creation for another size. The default in the manager's create form is 64 GB. The data disk size is fixed once created (see the known gaps below). Memory comes in 3 GB, 4 GB or 6 GB only; the other options have not been checked one by one.
 - Before the first use you need the Android 17 system image, about 2 GB. If it is missing, the create form offers a download entry; on the CLI it is `modavd components fetch --engine next`.
 - While creating, the manager starts the instance once to initialize it and then shuts it down, the same as the existing type.
 
@@ -42,7 +42,7 @@ The new type draws its screen in a separate window program: open it when you wan
 The first release does not have:
 
 - *Honkai: Star Rail*, *Arknights: Endfield* or *Onmyoji*.
-- Growing, compacting or reclaiming space on the data disk, and the download disk. The data disk size is fixed when the instance is created (64 GB by default). Its space on your PC only grows: old files that game updates delete are not given back, though it never grows past the disk size.
+- Growing, compacting or reclaiming space on the data disk, and the download disk. The data disk size is fixed when the instance is created (64 GB by default in the manager's create form, 256 GB when the CLI is given no size). Its space on your PC only grows: old files that game updates delete are not given back, though it never grows past the disk size.
 - KernelSU, key mapping or the boot cover.
 - Per-app proxy, app keep-alive or diagnostic mode.
 

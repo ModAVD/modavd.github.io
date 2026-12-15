@@ -33,7 +33,7 @@ AUTO-MAS 的两档配套见 [AUTO-MAS#1837](https://github.com/AUTO-MAS-Project/
 
 ### create
 
-新建实例，默认带 arm64 执行桥，第一次开机时装上。`--count N` 一次建 N 台；`--resume N` 重做新建失败（或被打断）那台的初始化。
+新建实例，默认带 arm64 执行桥，第一次开机时装上（只适用于经典引擎，新引擎没有执行桥）。`--count N` 一次建 N 台；`--resume N` 重做新建失败（或被打断）那台的初始化。
 
 ```
 modavd create [--index N | --count N] [--title T] [--memory 6G] [--cpu N] [--data-gb auto|N] [--fps 15|30|60] [--resolution 1080|720] [--dpi auto|N] [--orientation landscape|portrait] [--language host|preserve|语言] [--timezone host|preserve|IANA] [--no-bridge] [--engine next] [--timeout 1200]
@@ -46,14 +46,14 @@ modavd create --resume N
 | `--title T` | 实例标题 |
 | `--memory 6G` | 内存，默认 6 GB |
 | `--cpu N` | 核数，默认 6 |
-| `--data-gb auto\|N` | 数据盘；`auto`（默认）自动扩盘 |
+| `--data-gb auto\|N` | 数据盘；`auto`（默认）自动扩盘，只适用于经典引擎。新引擎没有自动扩盘：不传或传 `auto` 都是固定 256 GB，要别的大小就传 `--data-gb N` |
 | `--fps 15\|30\|60` | 帧率，默认 60 |
 | `--resolution 1080\|720` | 分辨率，见[分辨率和 DPI](#resolution) |
 | `--dpi auto\|N` | DPI，见[分辨率和 DPI](#resolution) |
 | `--orientation landscape\|portrait` | 方向，见[分辨率和 DPI](#resolution) |
 | `--language host\|preserve\|语言` | 语言 |
 | `--timezone host\|preserve\|IANA` | 时区 |
-| `--no-bridge` | 这次不带 arm64 执行桥 |
+| `--no-bridge` | 这次不带 arm64 执行桥（经典引擎；新引擎本来就没有执行桥） |
 | `--engine next` | 建新引擎（预览）的实例；默认是现有类型，见[新引擎（预览）](../guide/next-engine) |
 | `--timeout 1200` | 整个过程最多等多少秒，默认 1200 |
 | `--resume N` | 重做新建失败（或被打断）那台的初始化 |

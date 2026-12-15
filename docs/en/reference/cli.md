@@ -33,7 +33,7 @@ Choose the display preset in the manager’s create or instance settings form, w
 
 ### create
 
-Create an instance. It includes the arm64 execution bridge by default, installed on the first boot. `--count N` creates N instances at once; `--resume N` redoes the initialization of one whose creation failed (or was interrupted).
+Create an instance. It includes the arm64 execution bridge by default, installed on the first boot (classic engine only; the new engine has no execution bridge). `--count N` creates N instances at once; `--resume N` redoes the initialization of one whose creation failed (or was interrupted).
 
 ```
 modavd create [--index N | --count N] [--title T] [--memory 6G] [--cpu N] [--data-gb auto|N] [--fps 15|30|60] [--resolution 1080|720] [--dpi auto|N] [--orientation landscape|portrait] [--language host|preserve|language] [--timezone host|preserve|IANA] [--no-bridge] [--engine next] [--timeout 1200]
@@ -46,14 +46,14 @@ modavd create --resume N
 | `--title T` | Instance title |
 | `--memory 6G` | Memory, 6 GB by default |
 | `--cpu N` | Cores, 6 by default |
-| `--data-gb auto\|N` | Data disk; `auto` (the default) grows it automatically |
+| `--data-gb auto\|N` | Data disk; `auto` (the default) grows it automatically, classic engine only. The new engine has no automatic growth: leaving it out or passing `auto` both give a fixed 256 GB, so pass `--data-gb N` for another size |
 | `--fps 15\|30\|60` | Frame rate, 60 by default |
 | `--resolution 1080\|720` | Resolution, see [Resolution and DPI](#resolution) |
 | `--dpi auto\|N` | DPI, see [Resolution and DPI](#resolution) |
 | `--orientation landscape\|portrait` | Orientation, see [Resolution and DPI](#resolution) |
 | `--language host\|preserve\|language` | Language |
 | `--timezone host\|preserve\|IANA` | Time zone |
-| `--no-bridge` | No arm64 execution bridge this time |
+| `--no-bridge` | No arm64 execution bridge this time (classic engine; the new engine has none anyway) |
 | `--engine next` | Create an instance of the new engine (preview); the existing type is the default, see [New engine (preview)](../guide/next-engine) |
 | `--timeout 1200` | How many seconds the whole thing may take, 1200 by default |
 | `--resume N` | Redo the initialization of one whose creation failed (or was interrupted) |
