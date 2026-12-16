@@ -21,7 +21,7 @@ The new type draws its screen in a separate window program: open it when you wan
 ## What the first release supports {#supported}
 
 - Games: *Arknights* and *Reverse: 1999*. Other games have not been tested.
-- Only hardware rendering.
+- Hardware rendering by default; if the graphics driver has problems you can switch to software rendering, which makes games slow.
 - Screenshots and taps: the bundled capture library and touch interface can be reused, but the new instance has its own ADB address and instance number, so change them to the new instance's in your automation tool.
 - Memory: 3 GB, 4 GB or 6 GB, 6 GB by default.
 - Typing Chinese in the window with your PC's input method: the host IME is installed and set as default at boot; a keyboard you picked yourself is kept.
@@ -42,7 +42,7 @@ The new type draws its screen in a separate window program: open it when you wan
 - The ModAVD package includes KernelSU (ksud, ksuinit and the kernel module); creating and booting instances needs no network download. There is no `su` in the system image.
 - At boot, the manager uses it for the settings ModAVD itself needs root for, such as the system library fixes some games need for compatibility.
 - Root is only for the ADB shell; no app gets root by default, and no KernelSU manager app is installed in the instance.
-- "Grant root to an app" does not exist yet; a switch will come in the manager later, off by default.
+- There is no "grant root to an app" for now.
 
 For a completely stock system, write this in `modavd.toml` in the instance folder:
 
