@@ -48,8 +48,10 @@ The approach decided:
 1. Move the engine together with Android 17 (API 37); no "classic engine + API 37" transitional release is made — it is only used as an experimental control.
 2. The first version is an optional preview, coexisting with the classic type. From 1.0, new instances can only be of the new type; existing Android 14 instances keep working; the classic engine is removed only when statistics show nobody opens Android 14 instances any more.
 3. The shared memory for screenshots is implemented in the new engine (goldfish patch 0006); the bundled capture library needs no change.
-4. The system image is the Google Play release build (user build, no `su`); the root ModAVD needs at boot comes from the bundled KernelSU, and our kernel module carries the "release the data disk reference" patch; by default no app gets root.
-5. Old instances cannot be upgraded in place: create a new instance of the new type, then use "import from the old instance" to move the games over.
+4. The system image is the Google Play release build (user build, no `su`); the root ModAVD needs at boot comes from the bundled KernelSU, and our kernel module carries the "release the data disk reference" patch; by default no app gets root. With `next_kernelsu` under `[guest]` in the instance's `modavd.toml` set to `"off"`, it boots without KernelSU and the system is the stock one.
+5. Old instances cannot be upgraded in place; the two kinds are handled separately:
+   - Classic-engine Android 14 instances: create a new instance of the new type, then use "import from the old instance" to move the games over. That entry only accepts classic instances in the same install root, and moves only game installs and public resources; it does not keep logins.
+   - New-engine (Android 17 preview) instances created with 0.51.x: from 0.52.0 they neither boot nor serve as the source of that import, and can only be deleted and created again (see [ModAVD#614](https://github.com/ModAVD/ModAVD/issues/614)). Before upgrading, while the old version can still boot, copy out anything that exists only inside the instance; if you have already upgraded, keep the old instance for now and do not delete it.
 
 ### What the first version must have {#must-have}
 
@@ -76,7 +78,9 @@ flowchart LR
   B -->|"Then swap the engine,<br/>measure the engine"| C["C: the new engine + API 37"]
 ```
 
-The standard for "usable": a new instance runs a subset of the release regression; boot, shutdown, writing data and reading it back after shutdown with no errors, and one run each of the *Arknights*, *Reverse: 1999*, *Honkai: Star Rail* and *Arknights: Endfield* tasks, with no crashes and the tasks running to the end. *Onmyoji* (which needs [the arm64 execution bridge](../guide/bridge)) and the host IME can be written up as known gaps for now. Old instances run the full regression as usual, with no regressions allowed.
+The standard for "usable" (the acceptance plan from then): a new instance runs a subset of the release regression; boot, shutdown, writing data and reading it back after shutdown with no errors, and one run each of the *Arknights*, *Reverse: 1999*, *Honkai: Star Rail* and *Arknights: Endfield* tasks, with no crashes and the tasks running to the end. *Onmyoji* (which needs [the arm64 execution bridge](../guide/bridge)) and the host IME can be written up as known gaps for now. Old instances run the full regression as usual, with no regressions allowed.
+
+So far (0.52.0) only *Arknights* and *Reverse: 1999* have been verified; *Honkai: Star Rail* and *Arknights: Endfield* have not, and the first release does not support Endfield.
 
 It was later decided to ship only C; B was used only during the investigation to tell where a change came from.
 
@@ -84,7 +88,7 @@ It was later decided to ship only C; B was used only during the investigation to
 
 Made as "upgrade one instance": the old instance is kept until the user confirms there is no problem (a design draft, not implemented):
 
-What was built is simpler: only "create a new one and import from the old instance", with no in-place upgrade and no number swap. Below is the design draft from then, kept for the record.
+What was built is simpler: no in-place upgrade and no number swap; classic instances go through "create a new one and import from the old instance", and new-engine instances created with 0.51.x can only be deleted and created again (see item 5 under "How we migrate"). Below is the design draft from then, kept for the record.
 
 ```mermaid
 flowchart TD
@@ -111,7 +115,7 @@ Decided:
 
 - It runs alongside the classic engine until 1.0; from 1.0 new instances can only be of the new type, and existing Android 14 instances keep working.
 - Root: the bundled KernelSU, by default only for ModAVD's own boot steps.
-- Data disk: on Windows the new engine's userdata is write-through (goldfish patch 0005), so a flush requested by the guest reaches the host file.
+- Data disk: with WHPX on Windows, the new engine's userdata is write-through (goldfish patch 0005), so a flush requested by the guest reaches the host file.
 
 Still open:
 
