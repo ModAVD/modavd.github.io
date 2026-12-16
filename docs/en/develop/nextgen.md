@@ -1,7 +1,7 @@
 # Moving to the next-generation official emulator (preview)
 
-::: info This is a plan
-Not started yet; only investigation for now. Progress and discussion are in [ModAVD#299](https://github.com/ModAVD/ModAVD/issues/299). The "findings" below come from reading source code and official files; most have not been verified on a machine.
+::: info Where it stands
+Work started on 2026-12-13. 0.51.0 (12-15) shipped the first preview; 0.52.0 (12-16) moved new-engine instances to the Google Play release system image, with the root ModAVD needs at boot now coming from the bundled KernelSU. The task list up to 1.0 is in the pinned [ModAVD#576](https://github.com/ModAVD/ModAVD/issues/576); the early investigation is in [ModAVD#299](https://github.com/ModAVD/ModAVD/issues/299). "What we found" below is from before work started; where it has gone stale, #576 wins.
 :::
 
 Google has put "Next Generation Android Emulator (Preview)" in the emulator's [changelog](https://developer.android.com/studio/releases/emulator). This page writes how it differs from the classic engine we use now, what we have found, how we plan to move, and what is still open.
@@ -41,14 +41,19 @@ It is still only a preview: it is used by default only for phone devices with AP
   - The guest Vulkan library has been replaced with the gfxstream code from Mesa: the fix made for *Honkai: Star Rail* is probably no longer needed; the one made for *Arknights: Endfield* still needs to be redone.
 - **The classic engine can also start API 37 images**, so "only swap the image" can be measured separately first.
 
-## How we plan to move {#plan}
+## How we migrate {#plan}
 
-The direction (not decided):
+The approach decided:
 
-- **Move the engine together with the Android 17 (API 37) images**. The new engine's main line is virtio-gpu for API 37 and above; "new engine + old images" is its least mature combination; both need instances rebuilt, and releasing them in two steps would make users move house twice.
-- **Baseline with the stock version first**, moving only the patches "without which it does not work", fixing until usable and releasing; performance patches move batch by batch later. Testing is done at coarse granularity.
+1. Move the engine together with Android 17 (API 37); no "classic engine + API 37" transitional release is made — it is only used as an experimental control.
+2. The first version is an optional preview, coexisting with the classic type. From 1.0, new instances can only be of the new type; existing Android 14 instances keep working; the classic engine is removed only when statistics show nobody opens Android 14 instances any more.
+3. The shared memory for screenshots is implemented in the new engine (goldfish patch 0006); the bundled capture library needs no change.
+4. The system image is the Google Play release build (user build, no `su`); the root ModAVD needs at boot comes from the bundled KernelSU, and our kernel module carries the "release the data disk reference" patch; by default no app gets root.
+5. Old instances cannot be upgraded in place: create a new instance of the new type, then use "import from the old instance" to move the games over.
 
 ### What the first version must have {#must-have}
+
+Of what was listed then, 0.51.0 and 0.52.0 have everything except Endfield, which the first release does not support.
 
 | Item | Why it cannot be missing |
 |---|---|
@@ -73,9 +78,13 @@ flowchart LR
 
 The standard for "usable": a new instance runs a subset of the release regression; boot, shutdown, writing data and reading it back after shutdown with no errors, and one run each of the *Arknights*, *Reverse: 1999*, *Honkai: Star Rail* and *Arknights: Endfield* tasks, with no crashes and the tasks running to the end. *Onmyoji* (which needs [the arm64 execution bridge](../guide/bridge)) and the host IME can be written up as known gaps for now. Old instances run the full regression as usual, with no regressions allowed.
 
+It was later decided to ship only C; B was used only during the investigation to tell where a change came from.
+
 ### How old instances upgrade {#upgrade}
 
 Made as "upgrade one instance": the old instance is kept until the user confirms there is no problem (a design draft, not implemented):
+
+What was built is simpler: only "create a new one and import from the old instance", with no in-place upgrade and no number swap. Below is the design draft from then, kept for the record.
 
 ```mermaid
 flowchart TD
@@ -96,19 +105,20 @@ flowchart TD
 - The outward identity: the phone model and the Vulkan GPU name stay; the IMEI can be kept with a launch argument; the Android version and the serial number change; the GLES GPU name changes because of GuestAngle, and whether it can be turned off needs to be checked on a machine.
 - So during the transition the package must carry both engines: the classic engine is needed to start the old instances and move data out, and to fall back if something goes wrong.
 
-## What is still open {#open}
+## What is decided and what is still open {#open}
 
-- Whether the first version coexists with the classic engine for a while, or replaces it directly.
-- The stock new engine's frame rate and CPU use, better or worse than the current patched classic engine (needs a machine).
-- Each game's compatibility and hang rate under Berberis.
-- Whether the in-place upgrade can work, that is, whether login state can come along.
-- How root is given.
-- The new engine's default disk parameters have the write cache on and do not write to the host disk when the guest asks for it; data safety on a hard kill and on host power loss needs dedicated testing (for the classic engine's situation, see [Disks and data](./storage)).
+Decided:
 
-## When to start {#when}
+- It runs alongside the classic engine until 1.0; from 1.0 new instances can only be of the new type, and existing Android 14 instances keep working.
+- Root: the bundled KernelSU, by default only for ModAVD's own boot steps.
+- Data disk: on Windows the new engine's userdata is write-through (goldfish patch 0005), so a flush requested by the guest reaches the host file.
 
-Only investigation for now; it does not take release time. Look again when any of these happens:
+Still open:
 
-- The classic engine announces an end-of-life date, or its development branch goes stale for a long time;
-- The new engine enters the stable channel, or becomes the default of the stable Android Studio;
-- The official side starts helping existing devices move to the new engine (by then there will probably be an official data migration method).
+- How the new engine's frame rate and CPU use compare with today's patched classic engine (E30 in #576).
+- Game compatibility and hang rates under Berberis.
+- Data safety on a hard kill or host power loss, which needs dedicated tests (for the classic engine see [Disks and data](./storage)).
+
+## Progress {#when}
+
+Work started on 2026-12-13; 0.51.0 (12-15) was the first preview and 0.52.0 (12-16) moved to the release image with KernelSU. For what comes next and who is on it, see [ModAVD#576](https://github.com/ModAVD/ModAVD/issues/576).
