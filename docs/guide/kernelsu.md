@@ -2,6 +2,8 @@
 
 KernelSU 让安卓里的应用拿到 root，还能装 KernelSU 模块。ModAVD 只给你选的那一台实例启用：给它单独生成一份带 KernelSU 的启动镜像（ramdisk），不改全局的系统镜像，别的实例不受影响。只支持 Windows x86_64 上的 Android 14（API 34）镜像。
 
+这一页讲的是经典（Android 14）实例上可选的 KernelSU；新引擎（Android 17）实例自带 KernelSU，见[新引擎](./next-engine)。
+
 ## 启用
 
 1. 补全组件：点管理器顶栏的「组件」，在「可选组件」里点开「KernelSU 组件（实验）」，点「下载…」；或运行 `tools\modavd.exe components fetch --kernelsu`。组件还没齐时，在实例的「更多操作」里点「启用 KernelSU（实验）…」，管理器也会先带你到这一行。

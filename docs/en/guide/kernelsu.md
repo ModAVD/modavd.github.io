@@ -2,6 +2,8 @@
 
 KernelSU gives apps in Android root access and can install KernelSU modules. ModAVD enables it only on the instance you choose: it builds a separate boot image (ramdisk) with KernelSU for that instance and leaves the shared system image alone, so other instances are not affected. Only the Android 14 (API 34) image on Windows x86_64 is supported.
 
+This page is about the optional KernelSU on classic (Android 14) instances; new engine (Android 17) instances come with KernelSU built in — see [New engine](./next-engine).
+
 ## Enabling it
 
 1. Get the components: click “Components” in the manager's top bar, unfold “KernelSU components (experimental)” under “Optional components” and click “Download…”; or run `tools\modavd.exe components fetch --kernelsu`. If the components are not all there when you click “Enable KernelSU (experimental)…” in an instance's “More actions”, the manager takes you to this row first as well.

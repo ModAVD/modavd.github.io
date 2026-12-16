@@ -25,7 +25,7 @@ The new type draws its screen in a separate window program: open it when you wan
 - Screenshots and taps: the bundled capture library and touch interface can be reused, but the new instance has its own ADB address and instance number, so change them to the new instance's in your automation tool.
 - Memory: 3 GB, 4 GB or 6 GB, 6 GB by default.
 - Typing Chinese in the window with your PC's input method: the host IME is installed and set as default at boot; a keyboard you picked yourself is kept.
-- Adding or removing the Google Play Store: the store, Play services and GSF come from Google's official Android 17 Play image, an extra download of about 2.2 GB. In our test, *World of Airports* no longer reports error 10003 after installing them; whether other games can sign in has not been tested.
+- The Google Play Store is included: the image is Google's official Android 17 Google Play release build (`google_apis_playstore`, user build), and it comes with the Google Play Store and Play services.
 - Importing games from an instance of the existing type, with an estimated time shown first; see [Apps and games](./apps#from-old-instance).
 - Cloning an instance of the new type.
 - Data disk prefetch at boot, as on the existing type.
@@ -34,16 +34,40 @@ The new type draws its screen in a separate window program: open it when you wan
 
 - Manager: choose “New engine (preview)” in the create-instance form.
 - CLI: `modavd create --engine next`. Installing the execution bridge by default and `--data-gb auto` (automatic data disk growth) apply to the classic engine only; the new engine has neither. When creating on the CLI, leaving out the data disk size or passing `auto` both give a fixed 256 GB; pass `--data-gb N` at creation for another size. The default in the manager's create form is 64 GB. The data disk size is fixed once created (see the known gaps below). Memory comes in 3 GB, 4 GB or 6 GB only; the other options have not been checked one by one.
-- Before the first use you need the Android 17 system image, about 2 GB. If it is missing, the create form offers a download entry; on the CLI it is `modavd components fetch --engine next`.
+- Before the first use you need to download the Android 17 Google Play release system image, about 2.2 GB. The create form offers a download entry; on the CLI it is `modavd components fetch --engine next`.
 - While creating, the manager starts the instance once to initialize it and then shuts it down, the same as the existing type.
+
+## KernelSU comes with the package {#kernelsu}
+
+- The ModAVD package includes KernelSU (ksud, ksuinit and the kernel module); creating and booting instances needs no network download. There is no `su` in the system image.
+- At boot, the manager uses it for the settings ModAVD itself needs root for, such as the system library fixes some games need for compatibility.
+- Root is only for the ADB shell; no app gets root by default, and no KernelSU manager app is installed in the instance.
+- "Grant root to an app" does not exist yet; a switch will come in the manager later, off by default.
+
+For a completely stock system, write this in `modavd.toml` in the instance folder:
+
+```toml
+[guest]
+next_kernelsu = "off"
+```
+
+The next boot then has no KernelSU. The cost is that the root-dependent boot settings are skipped and some game compatibility fixes are missing. The default is `"auto"` (which currently means on).
+
+## Instances created with 0.51.x must be rebuilt {#rebuild-051}
+
+After upgrading to 0.52.0, new engine (Android 17) instances created with 0.51.x no longer start; the manager tells you to delete them and create new ones.
+
+Copy out any data you need first, then delete the instance and create a new one. Classic (Android 14) instances are not affected.
+
+See the pinned [ModAVD/ModAVD#614](https://github.com/ModAVD/ModAVD/issues/614) on GitHub for details.
 
 ## Known gaps {#known-gaps}
 
 The first release does not have:
 
 - *Honkai: Star Rail*, *Arknights: Endfield* or *Onmyoji*.
-- Growing, compacting or reclaiming space on the data disk, and the download disk. The data disk size is fixed when the instance is created (64 GB by default in the manager's create form, 256 GB when the CLI is given no size). Its space on your PC only grows: old files that game updates delete are not given back, though it never grows past the disk size.
-- KernelSU, key mapping or the boot cover.
+- Data disk: the instance page shows the data disk details (logical size, host usage, sparseness). Growing, compacting or reclaiming space, and the download disk, are still missing. The data disk size is fixed when the instance is created (64 GB by default in the manager's create form, 256 GB when the CLI is given no size). Its space on your PC only grows: old files that game updates delete are not given back, though it never grows past the disk size.
+- Key mapping or the boot cover.
 - Per-app proxy, app keep-alive or diagnostic mode.
 
 Also:
