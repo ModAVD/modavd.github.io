@@ -55,11 +55,14 @@ The next boot then has no KernelSU. The cost is that the root-dependent boot set
 
 ## Instances created with 0.51.x must be rebuilt {#rebuild-051}
 
-After upgrading to 0.52.0, new engine (Android 17) instances created with 0.51.x no longer start; the manager tells you to delete them and create new ones.
+New engine (Android 17) instances created with 0.51.x no longer start after upgrading to 0.52.0; the manager tells you to delete them and create new ones. The upgrade itself does not delete instances, but data that exists only inside an instance (unsynced saves, screenshots, downloaded files) has to be exported by you first.
 
-Copy out any data you need first, then delete the instance and create a new one. Classic (Android 14) instances are not affected.
+- **Still on 0.51.x and the instance still starts**: export the data you want to keep from inside the instance first, then upgrade to 0.52.0, then delete the instance and create a new one. Once upgraded, it is too late to export from the guest: the new manager refuses such instances before they start.
+- **Already on 0.52.0**: do not delete yet. Follow [Before going back to an older version](#downgrade). Going back is not guaranteed to restore anything, and these docs make no such promise. Before touching anything, back up the whole running root and check that the backup can be restored.
 
-See the pinned [ModAVD/ModAVD#614](https://github.com/ModAVD/ModAVD/issues/614) on GitHub for details.
+Classic (Android 14) instances are not affected.
+
+See [ModAVD/ModAVD#614](https://github.com/ModAVD/ModAVD/issues/614) on GitHub for details.
 
 ## Known gaps {#known-gaps}
 
