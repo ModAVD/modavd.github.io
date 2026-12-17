@@ -37,17 +37,17 @@ Open PowerShell in the ModAVD folder. Replace the example instance number `1` wi
 
 ```powershell
 .\tools\modavd.exe shell 1 dumpsys connectivity
-.\tools\modavd.exe shell 1 logcat -d -s NetworkMonitor
+.\tools\modavd.exe shell 1 logcat -d -v threadtime | Select-String '\bNetworkMonitor/[0-9]+\s*:.*\bPROBE_(HTTP|HTTPS)\b'
 .\tools\modavd.exe shell 1 settings get global captive_portal_https_url
 ```
 
-In `dumpsys connectivity`, look up the network shown under `Active default network`. On a classic Android 14 instance, if it has `PARTIAL_CONNECTIVITY` and the log shows that the HTTP probe succeeds but the default HTTPS probe fails, reconnecting Wi-Fi or retrying the download alone may not help. If the last command returns `null` (no custom URL), try [the HTTPS probe URL Android 14 uses for MCC 460](https://android.googlesource.com/platform/packages/modules/NetworkStack/+/refs/heads/android14-release/res/values-mcc460/config.xml):
+In `dumpsys connectivity`, note the number after `Active default network`. For example, if it says `Active default network: 103`, look only at the latest probe results tagged `NetworkMonitor/103`. If it says `none`, connect Android to a network and check again. On a classic Android 14 instance, if that network shows `PARTIAL_CONNECTIVITY` and its HTTP probe succeeds but its default HTTPS probe fails, reconnecting Wi-Fi or retrying the download alone may not help. If the last command returns `null` (no custom URL), try [the HTTPS probe URL Android 14 uses for MCC 460](https://android.googlesource.com/platform/packages/modules/NetworkStack/+/refs/heads/android14-release/res/values-mcc460/config.xml):
 
 ```powershell
 .\tools\modavd.exe shell 1 settings put global captive_portal_https_url https://connectivitycheck.gstatic.cn/generate_204
 ```
 
-In Android Settings, disconnect from and reconnect to `AndroidWifi`. Check that the new HTTPS probe returns 204 and the default network is `VALIDATED` before retrying in the game. This got the download past the immediate failure on one classic Android 14 instance running ModAVD 0.47.1 and Azur Lane's vivo build. It changes only that instance's probe URL and does not turn off HTTPS validation. It does not cover every download failure, and has not been verified with the new engine.
+In Android Settings, disconnect from and reconnect to `AndroidWifi`. Run the first two diagnostic commands again and match the current default network ID, which may have changed. Before retrying in the game, check that this network's new HTTPS probe returns 204 and the network shows `VALIDATED`. This got the download past the immediate failure on one classic Android 14 instance running ModAVD 0.47.1 and Azur Lane's vivo build. It changes only that instance's probe URL and does not turn off HTTPS validation. It does not cover every download failure, and has not been verified with the new engine.
 
 If it does not help, remove the override and reconnect to the network:
 
