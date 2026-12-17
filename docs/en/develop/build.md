@@ -5,10 +5,10 @@ From 0.54 there are three things to build:
 | What | With | Disk |
 |---|---|---|
 | The [new engine](#next) (QEMU 11, Android 17) | `tools/build/next/` in the ModAVD repository (`build-next.ps1`, Bazel) | about 11.6 GiB of source and about 15 GiB of build cache; each extra build directory adds about 6.5 GiB |
-| The [window program](#window) `fishtank.exe` | A slim source checkout plus `tools/build/build-sdk.ps1 -WindowOnly` | about 7.4 GB to download, about 7 GB unpacked; about 10 GB of cache for the first build; the base SDK is about 1.1 GiB |
+| The [window program](#window) `fishtank.exe` | A slim single-target development build; releases use the separate `-WindowOnly` path | measured: 8.38 GiB of Git packs, 7.17 GiB of source after sparse checkout, and 3.93 GiB of cold `objs`; releases also copy the roughly 1.1 GiB base SDK |
 | The [classic engine](#classic) (Android 14) | Fixed at the 0.53.0 build, no longer rebuilt; to reproduce it, replay the patches below | the full source unpacks to about 64 GB, and one build with debug info adds about 45 GB |
 
-These are rough figures measured on the maintainer's machine in December, for the space actually used once built. The new engine's build script keeps headroom on the output disk (`-MinFreeGB`, default 60 GiB): it checks before starting and while building and testing, and stops below it (the packaging step does not check again). So when you start, also leave room for this run's new cache, temporary files and package: with source and output on the same disk and starting from nothing, about 90 GiB free is a reference figure; to build both, plan for 120 GB free. These are reference figures, not caps on use. Lower `-MinFreeGB` if space is really tight. For the hardware table see [Areas and common requirements](./overview#hardware-by-area).
+These figures describe different builds, not their peak disk use. The window section below distinguishes Git pack data from the pre-sparse working tree. The new engine's build script keeps headroom on the output disk (`-MinFreeGB`, default 60 GiB): it checks before starting and while building and testing, and stops below it (the packaging step does not check again). So when you start, also leave room for this run's new cache, temporary files and package: with source and output on the same disk and starting from nothing, about 90 GiB free is a reference figure; to build both, plan for 120 GB free. These are reference figures, not caps on use. Lower `-MinFreeGB` if space is really tight. For the hardware table see [Areas and common requirements](./overview#hardware-by-area).
 
 The new engine is much smaller than the classic one: it has no interface to build (the classic engine builds the Qt interface for three platforms), its dependencies come as one prebuilt package, and Bazel does not pile debug symbols up locally.
 
@@ -42,15 +42,57 @@ The new engine's window program `fishtank.exe` is still built from the classic s
 - the slim manifest [`manifests/window.xml`](https://github.com/ModAVD/ModAVD/blob/main/manifests/window.xml), plus the sparse-checkout script `tools/build/window-sparse.ps1` (Qt, common and clang keep only what Windows needs);
 - `tools/build/build-sdk.ps1 -WindowOnly -Version <version>`: builds only the `fishtank` target, copies the base SDK `sdk-0.53.0` to `sdk-0.53.0-w<version>` and puts the new `fishtank.exe` in. Every non-system DLL the new exe imports must be the same code as the base's, or the build stops.
 
+**One clean build on 2026-12-18**: Windows x64 Release, 53 projects from the public manifest, no old SDK or `objs` and no system-wide Qt. The checkout used four workers and the build used four jobs. The host had Visual Studio 2022 Build Tools 17.14.37710 and Python 3.12; CMake 4.1.2 and Ninja came from the source tree.
+
+| Stage | Window-only measurement |
+| --- | ---: |
+| Git packs retained from the fresh checkout | 8.38 GiB |
+| Source working tree (excluding `.repo` and `objs`) | 32.88 GiB before sparse checkout; 7.17 GiB after |
+| CMake configure, measured separately | 44.30 seconds |
+| Cold Fishtank build and component install | 22 min 13.48 seconds |
+| Warm build after changing one comment in one C++ translation unit, then relink and install | 11.16 seconds |
+| Cold `objs` (includes the install directory below) | 3.93 GiB |
+| Fishtank install directory | 170 files, 335.51 MiB total |
+
+The 8.38 GiB is retained Git pack data, not network interface traffic; protocol/TLS overhead and loose objects that were not counted are excluded. The measured 8.51 GiB in `.repo` already includes the packs. A fresh checkout takes up the pre-sparse space before it is trimmed. These figures are not a peak disk requirement or a timing guarantee.
+
+All 20 of the EXE’s direct non-system DLL imports were present in the install directory. This shows the public slim tree builds the window component and passes that static import check; the window and emulator were not run, and dynamic loading, Windows compatibility and equivalence to the old SDK were not verified. The other 169 files matched between cold and warm builds; the EXEs differed even after normalizing timestamp and checksum fields. This is not a bit-for-bit reproducibility result. It does not validate a separate build system or a release artifact produced by `-WindowOnly`.
+
+Use PowerShell 7 on NTFS where Windows Developer Mode already allows the current user to create native symbolic links. Run this from a short parent directory that contains a `ModAVD` clone and no `window-src` directory yet. With `core.symlinks=false`, Git writes aliases such as `clang-cl.exe` as text and CMake’s compiler check fails. The override applies only to the child PowerShell and its Git processes, including sync and sparse checkout; it does not change global or repository Git configuration. Stop if the link check fails.
+
 ```powershell
-New-Item -ItemType Directory -Path $src; Set-Location $src   # $src: a short folder of your choice
-repo init -u https://github.com/ModAVD/ModAVD -b main -m manifests/window.xml --depth=1
-repo sync -c -j8 --no-tags --no-clone-bundle
-pwsh -NoProfile -File "$modavd/tools/build/window-sparse.ps1" -Root $src
-pwsh -NoProfile -File "$modavd/tools/build/build-sdk.ps1" -WindowOnly -Version <version> -WhatIf
+$modavd = (Resolve-Path -LiteralPath '.\ModAVD' -ErrorAction Stop).Path
+$src = (New-Item -ItemType Directory -Path '.\window-src' -ErrorAction Stop).FullName
+
+pwsh -NoProfile -Command {
+    param([string]$src, [string]$modavd)
+    $ErrorActionPreference = 'Stop'
+    Set-Location -LiteralPath $src
+
+    $n = [int]($env:GIT_CONFIG_COUNT ?? '0')
+    Set-Item "Env:GIT_CONFIG_KEY_$n" 'core.symlinks'
+    Set-Item "Env:GIT_CONFIG_VALUE_$n" 'true'
+    $env:GIT_CONFIG_COUNT = ($n + 1).ToString()
+
+    repo init -u https://github.com/ModAVD/ModAVD -b main -m manifests/window.xml --depth=1
+    if ($LASTEXITCODE -ne 0) { throw 'repo init failed' }
+    repo sync -c -j4 --no-tags --no-clone-bundle
+    if ($LASTEXITCODE -ne 0) { throw 'repo sync failed' }
+    & "$modavd/tools/build/window-sparse.ps1" -Root $src
+
+    $clang = (Get-Content 'external/qemu/android/build/toolchains.json' -Raw | ConvertFrom-Json).clang
+    $bin = (Resolve-Path -LiteralPath "prebuilts/clang/host/windows-x86/$clang/bin").Path
+    foreach ($exe in 'clang-cl.exe', 'lld-link.exe', 'llvm-lib.exe') {
+        $link = Get-Item -LiteralPath (Join-Path $bin $exe) -Force
+        if ($link.LinkType -ne 'SymbolicLink' -or -not $link.ResolveLinkTarget($true).Exists) {
+            throw "$exe is not a native symlink to an existing tool"
+        }
+    }
+} -args @($src, $modavd)
+if ($LASTEXITCODE -ne 0) { throw 'Window checkout failed; stop before configuring' }
 ```
 
-Drop `-WhatIf` to build. A slim checkout freshly pulled with `window.xml` is only for developers to build and try; a release has to slim down, in place, the maintainer's source tree that keeps the `mas/*` history. How a developer builds just the exe to try it, what to install and what each step does are in [tools/build/README.en.md](https://github.com/ModAVD/ModAVD/blob/main/tools/build/README.en.md).
+A fresh `window.xml` checkout is for configuring, building and installing the Fishtank component without running the release script. See [tools/build/README.en.md](https://github.com/ModAVD/ModAVD/blob/main/tools/build/README.en.md) for what to install, how to configure and run `fishtank.py build`, and what to check if sync cannot find a pinned commit. Releases run `-WindowOnly` separately in the maintainer's tree that retains the `mas/*` history.
 
 ## Reproducing the classic engine of 0.53.0 and earlier {#classic}
 
