@@ -33,6 +33,8 @@ AUTO-MAS 的两档配套见 [AUTO-MAS#1837](https://github.com/AUTO-MAS-Project/
 
 ### create
 
+**下一版（尚未发布）**：`modavd create` 不带 `--engine` 时新建 Android 17，`--engine next` 仍有效。`--engine classic` 会报用法错误（退出码 2）：「不再支持新建安卓 14 实例，已有的安卓 14 实例照常能用」。HTTP 和 MCP 的新建接口也只支持 Android 17。`clone` 不再复制经典实例，复制新引擎实例不变。
+
 新建实例，默认带 arm64 执行桥，第一次开机时装上（只适用于经典引擎，新引擎没有执行桥）。`--count N` 一次建 N 台；`--resume N` 重做新建失败（或被打断）那台的初始化。
 
 ```
@@ -54,7 +56,7 @@ modavd create --resume N
 | `--language host\|preserve\|语言` | 语言 |
 | `--timezone host\|preserve\|IANA` | 时区 |
 | `--no-bridge` | 这次不带 arm64 执行桥（经典引擎；新引擎本来就没有执行桥） |
-| `--engine next` | 建新引擎（预览）的实例；默认是现有类型，见[新引擎（预览）](../guide/next-engine) |
+| `--engine next` | 建新引擎（预览）的实例；0.53.0 默认是经典引擎，见[新引擎（预览）](../guide/next-engine) |
 | `--timeout 1200` | 整个过程最多等多少秒，默认 1200 |
 | `--resume N` | 重做新建失败（或被打断）那台的初始化 |
 
@@ -152,6 +154,8 @@ tools\modavd.exe proxy 3 off                                      # 关掉，地
 
 ### components
 
+**下一版**：`components fetch`（可带 `--engine next`）不再下载 Android 14 镜像或它的商店组件；`fetch --engine classic` 会报用法错误。已有经典实例仍能使用已经下载的镜像和商店组件，经典 KernelSU 仍能单独下载。
+
 查看组件状态、选下载源、补全 Google 组件。只有 Windows 有组件清单，其他系统返回 `unsupported`。
 
 ```
@@ -167,7 +171,7 @@ modavd components import-playstore <文件或文件夹>…
 - `source` 选下载源：`auto`、`googledownloads_cn`、`tencent` 或 `google`。
 - `fetch` 先显示许可协议，输入 `y` 才下载；`--json` 时必须带 `--accept-license`。
 - `fetch --engine next` 补新引擎要的 Android 17 系统镜像，见[新引擎（预览）](../guide/next-engine)。
-- `fetch --kernelsu` 下载 [KernelSU](../guide/kernelsu) 的五个组件文件，`import-ksu` 从文件或文件夹导入；`fetch --play-store` 和 `import-playstore` 同理，对象是 [Google Play 商店](../guide/playstore)。
+- `fetch --kernelsu` 下载经典实例的 [KernelSU](../guide/kernelsu) 的五个组件文件，`import-ksu` 从文件或文件夹导入。0.53.0 的 `fetch --play-store` 和 `import-playstore` 同理，对象是经典实例的 [Google Play 商店](../guide/playstore)。
 
 ## 游戏导入
 

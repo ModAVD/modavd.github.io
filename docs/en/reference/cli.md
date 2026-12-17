@@ -33,6 +33,8 @@ Choose the display preset in the manager’s create or instance settings form, w
 
 ### create
 
+**Next release (not yet released):** `modavd create` without `--engine` will create Android 17; `--engine next` remains accepted. `--engine classic` will return a usage error (exit code 2): “Creating Android 14 instances is no longer supported. Existing Android 14 instances still work.” HTTP and MCP creation will also be Android 17 only. `clone` will no longer clone classic instances; cloning new-engine instances is unchanged.
+
 Create an instance. It includes the arm64 execution bridge by default, installed on the first boot (classic engine only; the new engine has no execution bridge). `--count N` creates N instances at once; `--resume N` redoes the initialization of one whose creation failed (or was interrupted).
 
 ```
@@ -54,7 +56,7 @@ modavd create --resume N
 | `--language host\|preserve\|language` | Language |
 | `--timezone host\|preserve\|IANA` | Time zone |
 | `--no-bridge` | No arm64 execution bridge this time (classic engine; the new engine has none anyway) |
-| `--engine next` | Create an instance of the new engine (preview); the existing type is the default, see [New engine (preview)](../guide/next-engine) |
+| `--engine next` | Create an instance of the new engine (preview); the classic engine is the default in 0.53.0. See [New engine (preview)](../guide/next-engine) |
 | `--timeout 1200` | How many seconds the whole thing may take, 1200 by default |
 | `--resume N` | Redo the initialization of one whose creation failed (or was interrupted) |
 
@@ -152,6 +154,8 @@ For every option and the `--json` output, see [the ModAVDManager README](https:/
 
 ### components
 
+**Next release:** `components fetch`, with or without `--engine next`, will no longer download Android 14 images or their Play Store components. `fetch --engine classic` will return a usage error. Existing classic instances can keep using downloaded images and store components. Classic KernelSU components will remain downloadable separately.
+
 Show component status, choose the download source, fetch the Google components. Only Windows has a component list; other systems return `unsupported`.
 
 ```
@@ -167,7 +171,7 @@ modavd components import-playstore <file or folder>…
 - `source` chooses the download source: `auto`, `googledownloads_cn`, `tencent` or `google`.
 - `fetch` shows the license first and downloads only after you type `y`; with `--json` it requires `--accept-license`.
 - `fetch --engine next` fetches the Android 17 system image the new engine needs; see [New engine (preview)](../guide/next-engine).
-- `fetch --kernelsu` downloads the five component files of [KernelSU](../guide/kernelsu) and `import-ksu` imports them from a file or folder; `fetch --play-store` and `import-playstore` do the same for the [Google Play Store](../guide/playstore).
+- `fetch --kernelsu` downloads the five [KernelSU](../guide/kernelsu) files for classic instances, and `import-ksu` imports them from a file or folder. In 0.53.0, `fetch --play-store` and `import-playstore` do the same for the classic [Google Play Store](../guide/playstore).
 
 ## Importing games
 

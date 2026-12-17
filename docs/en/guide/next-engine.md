@@ -2,8 +2,10 @@
 
 An instance in ModAVD has one of two types:
 
-- **The existing type**: the classic engine + Android 14 (API 34). The default, with the most features.
-- **The new type (preview)**: the new engine (Google's next-generation emulator engine) + Android 17 (API 37). Optional.
+- **Classic instances**: the classic engine + Android 14 (API 34).
+- **New-engine instances**: Google's next-generation emulator engine + Android 17 (API 37).
+
+In 0.53.0, both types are still available when you create an instance. **The next release, which is not yet out, will only create Android 17 instances. Existing Android 14 instances will keep working.**
 
 Both types can live in the same ModAVD, each running on its own without affecting the other. This page is about the new type; it is still a preview, and the first release supports only part of what the existing type does.
 
@@ -13,7 +15,7 @@ Both types can live in the same ModAVD, each running on its own without affectin
 | --- | --- | --- |
 | Engine | Classic engine | New engine |
 | Android version | Android 14 (API 34) | Android 17 (API 37) |
-| Default | Yes | No, optional |
+| When creating in 0.53.0 | Default | Optional |
 | Features | The full set | Only part of it in the first release, see below |
 
 The new type draws its screen in a separate window program: open it when you want a window, or attach it after the instance has started; closing the window is a safe shutdown.
@@ -32,7 +34,9 @@ The new type draws its screen in a separate window program: open it when you wan
 
 ## Creating one {#create}
 
-- Manager: choose “New engine (preview)” in the create-instance form.
+**Next release:** The manager will create Android 17 only, as will `modavd create`, HTTP `POST /api/instances`, and creation via MCP. Existing scripts can keep using `--engine next`; `--engine classic` will no longer be accepted. Cloning a classic instance also creates an Android 14 instance and will no longer be available. Cloning Android 17 instances is unchanged. Existing Android 14 instances can still be started, stopped and configured, and you can import their games into Android 17.
+
+- **Manager in 0.53.0:** choose “New engine (preview)” in the create-instance form.
 - CLI: `modavd create --engine next`. Installing the execution bridge by default and `--data-gb auto` (automatic data disk growth) apply to the classic engine only; the new engine has neither. When creating on the CLI, leaving out the data disk size or passing `auto` both give a fixed 256 GB; pass `--data-gb N` at creation for another size. The default in the manager's create form is 64 GB. The data disk size is fixed once created (see the known gaps below). Memory comes in 3 GB, 4 GB or 6 GB only; the other options have not been checked one by one.
 - Before the first use you need to download the Android 17 Google Play release system image, about 2.2 GB. The create form offers a download entry; on the CLI it is `modavd components fetch --engine next`.
 - While creating, the manager starts the instance once to initialize it and then shuts it down, the same as the existing type.

@@ -38,6 +38,8 @@ The extracted folder contains:
 
 ## 2. Fetch the Google components
 
+**Next release (not yet released):** The Android 17 Google Play image will be the only system image that Fetch components can download. It will no longer download Android 14 images or the separate Play Store components extracted from them. Existing Android 14 instances can keep using their installed image and components; there is no need to delete or recreate them to upgrade.
+
 adb and the system image are downloaded on your computer from the official channels. There are two ways, and both download the same things:
 
 - **In the manager**: double-click `ModAVD.exe`. When components are missing, **Components** in the top bar turns red and pulses. Open it and click **Fetch components** in the last row of **Required components** under **System check**.
@@ -54,7 +56,7 @@ The steps below are the same for both ways. Only the interface differs.
    - Command line: type `y` and press Enter to agree. If you just press Enter or type anything else, it exits without downloading anything.
 3. After you agree, it downloads two things and installs them into `sdk\`:
    - Platform tools (adb) 37.0.1, about 8 MB;
-   - System image Android 14 (API 34) Google APIs x86_64 r14, about 1.5 GB, about 4.2 GB after extraction.
+   - The system image depends on the release and engine. In 0.53.0, the classic engine uses Android 14 (API 34) Google APIs x86_64 r14, about 1.5 GB and 4.2 GB after extraction. The new engine uses the Android 17 Google Play image; see [New engine](./next-engine#create).
 4. With the automatic choice it tries the mirrors in order: googledownloads.cn → Tencent Cloud mirror → dl.google.com. If one is unreachable or fails the check, it moves on to the next.
 5. After each file is downloaded, it checks the size and SHA-1 and extracts the file only if they match. If the download is interrupted, click **Fetch components** again or run the command again and it resumes.
 6. Done. In the manager, the item shows the progress (bytes downloaded, percentage, speed, time left) and a **Cancel** button while it runs, and the check runs again by itself when it finishes. The command line prints 完成，可以新建实例了；用 AUTO-MAS 的，也可以在 AUTO-MAS 里添加这个文件夹了。 (Done. You can now create instances; if you use AUTO-MAS, you can also add this folder there.)
@@ -76,6 +78,8 @@ If it still does not work, CPU virtualization is most likely turned off in the B
 ## 4. Create and start an instance
 
 Double-click `ModAVD.exe` in the extracted folder and click **Create instance**. Once it is ready, click **Start** on the instance card to open the emulator window. For commands, see [The manager and the CLI](./manager).
+
+**Next release:** The manager will no longer offer Android 14 in the create form. **Create instance** will create Android 17 only. Other creation entry points will follow the same rule; see [New engine](./next-engine#create).
 
 <a id="connect-auto-mas-optional"></a>To connect automation tools such as AUTO-MAS, see [Connecting automation tools](./automation).
 
