@@ -38,6 +38,7 @@ AUTO-MAS 的两档配套见 [AUTO-MAS#1837](https://github.com/AUTO-MAS-Project/
 新建实例。经典引擎支持默认装 arm64 执行桥；下一版新引擎的桥须[单独装](../guide/bridge#next-bridge)。`--count N` 一次建 N 台；`--resume N` 重做新建失败（或被打断）那台的初始化。不带 `--index` 时，下一版优先用最大现有编号之后的空位，没有才回头补空位。
 
 ```
+# --fps F: 经典引擎：15、30 或 60 Hz；其余正整数向下取档，最低 15 Hz
 modavd create [--index N | --count N] [--title T] [--memory 6G] [--cpu N] [--data-gb auto|N] [--fps F] [--resolution 1080|720] [--dpi auto|N] [--orientation landscape|portrait] [--language host|preserve|语言] [--timezone host|preserve|IANA] [--no-bridge] [--engine next] [--timeout 1200]
 modavd create --resume N
 ```
@@ -49,7 +50,7 @@ modavd create --resume N
 | `--memory 6G` | 内存，默认 6 GB |
 | `--cpu N` | 核数，默认 6 |
 | `--data-gb auto\|N` | 数据盘：`auto` 是自动模式，`N` 指定大小。新引擎从 0.53.0 起支持自动扩盘；实际可扩的大小以实例的磁盘状态为准 |
-| `--fps F` | 目标刷新率，默认 60 Hz；下一版新引擎的档位见下 |
+| `--fps F` | 目标刷新率，默认 60 Hz。经典引擎：15、30 或 60 Hz；其余正整数向下取档，最低 15 Hz。下一版新引擎的档位见下 |
 | `--resolution 1080\|720` | 分辨率，见[分辨率和 DPI](#resolution) |
 | `--dpi auto\|N` | DPI，见[分辨率和 DPI](#resolution) |
 | `--orientation landscape\|portrait` | 方向，见[分辨率和 DPI](#resolution) |
@@ -67,6 +68,7 @@ modavd create --resume N
 修改实例设置、诊断模式和老板键：诊断模式和老板键立即生效，其它改动下次开机生效。
 
 ```
+# --fps F: 经典引擎：15、30 或 60 Hz；其余正整数向下取档，最低 15 Hz
 modavd set <i> [--title T] [--memory M] [--cpu N] [--fps F] [--resolution 1080|720] [--dpi auto|N] [--orientation landscape|portrait] [--data-gb auto|N] [--language host|preserve|语言] [--timezone host|preserve|IANA] [--diagnostics on|off] [--sound always|window|off] [--app-keepalive on|off] [--boss-key 组合|none]
 ```
 
@@ -75,7 +77,7 @@ modavd set <i> [--title T] [--memory M] [--cpu N] [--fps F] [--resolution 1080|7
 | `--title T` | 实例标题 |
 | `--memory M` | 内存 |
 | `--cpu N` | 核数 |
-| `--fps F` | 目标刷新率，和 `create` 使用相同档位 |
+| `--fps F` | 目标刷新率。经典引擎：15、30 或 60 Hz；其余正整数向下取档，最低 15 Hz。新引擎与 `create` 使用相同档位 |
 | `--resolution 1080\|720` | 分辨率，见[分辨率和 DPI](#resolution) |
 | `--dpi auto\|N` | DPI，见[分辨率和 DPI](#resolution) |
 | `--orientation landscape\|portrait` | 方向，见[分辨率和 DPI](#resolution) |

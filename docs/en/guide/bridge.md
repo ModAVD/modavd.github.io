@@ -39,7 +39,7 @@ Before going back to a version earlier than 0.36.0, uninstall the bridge on ever
 
 ## Optional bridge on the new engine {#next-bridge}
 
-Starting with the **next release**, Windows new-engine Google Play instances can use the bridge too. KernelSU must be enabled and the release package must include both new-engine bridge libraries. Bundled libraries do not install the bridge in any instance. Run `modavd bridge <index> install` for the instance you want to enable it on. Cloning does not carry over that choice.
+Starting with the **next release**, Windows new-engine Google Play instances can use the bridge too. KernelSU must be enabled and the release package must include both new-engine bridge libraries. Bundled libraries do not install the bridge in any instance. Shut down the target instance before running `modavd bridge <index> install`. The manager starts it, checks that the bridge loaded, then shuts it down normally. Cloning does not carry over that choice.
 
 Once enabled, the bridge applies by default only to the official CN build of *Arknights* (`com.hypergryph.arknights`), not the classic engine's game list. Instances without the bridge keep using the stock translator.
 
