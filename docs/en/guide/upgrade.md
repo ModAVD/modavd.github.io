@@ -21,6 +21,8 @@ The package root has `ModAVD.exe` (the manager), and `tools\` has `modavd.exe` (
 
 ## Steps
 
+The next Windows release creates Android 17 instances only. If you have classic instances, do not delete them or fetch the old image again just to upgrade. To keep them or to move games, see [Existing Android 14 instances](./next-engine#migrate) and check [update compatibility](#update-guards) below first.
+
 1. Shut down all instances: the ones started in AUTO-MAS and the ones started in the manager `ModAVD.exe`. If `ModAVD.exe` is open, close its window too. Wait half a minute, because the emulator's helper processes take over ten seconds to exit. Check in Task Manager that there is no `qemu-system-x86_64` process.
 2. Download the new Release package. The zip has no outer folder, so `sdk\`, `tools\` and the rest sit directly at the root of the zip.
 3. (Optional) To clear old files that the new version dropped, first delete `sdk\emulator\` in the old root folder. Delete only that one folder. Do not touch `avd\` or the other folders under `sdk\`.
@@ -57,7 +59,7 @@ Before going back to a version earlier than 0.36.0, run `tools\modavd.exe bridge
 If you go back without uninstalling first, that instance may end up with a system property pointing to a library that no longer exists. Then every app that only has an arm64 build fails to run, and nothing in the interface shows why.
 :::
 
-If you have instances of the [new engine (preview)](./next-engine#downgrade), shut them down normally and install the older version in a different folder, keeping the current root: an older manager does not know the new type. If you really must go back in the same root, first back up the whole running root and check that it can be restored; see the link above.
+If you have [Android 17 (new engine)](./next-engine#downgrade) instances, shut them down normally and install the older version in a different folder, keeping the current root: an older manager does not know the new type. If you really must go back in the same root, first back up the whole running root and check that it can be restored; see the link above.
 
 ## When the version is too old
 

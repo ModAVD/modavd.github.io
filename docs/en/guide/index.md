@@ -1,6 +1,6 @@
 # What is ModAVD
 
-ModAVD is an Android emulator based on the AOSP Android Emulator 37.2.10, built by the project with a batch of patches added. It supports Windows today, and more platforms are planned (see [#27](https://github.com/ModAVD/ModAVD/issues/27)).
+ModAVD is an Android emulator based on Google's open-source Android Emulator. This guide focuses on the [Android 17 new engine](./next-engine) on Windows. The image includes the Google Play Store, and instances can run in a window or headless. See [Existing Android 14 instances](./next-engine#migrate) and [#27](https://github.com/ModAVD/ModAVD/issues/27) for classic instances and platform work.
 
 The package includes a manager, `ModAVD.exe`, and a CLI, `tools\modavd.exe`, for creating instances and starting and stopping them. Automation tools such as [AUTO-MAS](https://github.com/AUTO-MAS-Project/AUTO-MAS) can also drive it and take care of instance orchestration and task flows.
 
@@ -11,6 +11,13 @@ The package includes a manager, `ModAVD.exe`, and a CLI, `tools\modavd.exe`, for
 
 For the differences from the official emulator, item by item, see [How ModAVD differs from the official emulator](./changes).
 
+## Quick start {#quick-start}
+
+1. Follow [Install](./install) to extract the Windows package and turn on virtualization.
+2. Open `ModAVD.exe` and fetch adb and the Android 17 Google Play image. In 0.53.0, choose “New engine (preview)” in **Create instance** and follow the form's download prompt. In the next Windows release, fetching components and creating an instance already use Android 17 by default.
+3. When creation finishes, click **Start**. Install apps from the Play Store or a trusted source in the instance. Sign in inside the game or app yourself.
+4. To move games from an existing Android 14 instance, keep the old instance and use [Import games](./apps#from-old-instance) in the new one. It moves app packages and readable game resources, not sign-in state.
+
 ## What is in the package
 
 A Release package contains the following:
@@ -18,7 +25,7 @@ A Release package contains the following:
 | Part | Location in the package | Repository |
 |---|---|---|
 | The emulator itself (the patched AOSP Emulator) | `sdk\emulator\` | `patches/` in [ModAVD](https://github.com/ModAVD/ModAVD) |
-| The arm64 execution bridge | `sdk\emulator\resources\modavd\` | `bridge/` in ModAVD |
+| Classic arm64 execution bridge | `sdk\emulator\resources\modavd\` | `bridge/` in ModAVD; see [the optional new-engine bridge](./bridge#next-bridge) separately |
 | The script that installs the bridge | `tools\modavd-bridge.ps1` | `package/` in ModAVD |
 | The manager and the CLI (including fetching the components, exporting logs and copying the configuration info) | `ModAVD.exe`, `tools\modavd.exe` | [ModAVDManager](https://github.com/ModAVD/ModAVDManager) |
 | The host IME | `components\modavd-ime.apk` | [ModAVDHostIME](https://github.com/ModAVD/ModAVDHostIME) |
