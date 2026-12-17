@@ -25,6 +25,7 @@ A game that has an automation script and tasks that do not consume resources can
 
 | Release | Date | Frame rate | Resource use | Notes |
 |---|---|---|---|---|
+| 0.53.0 | 2026-12-17 | Yes | Yes | Arknights and Reverse: 1999; other games out of scope; separate targeted fix checks |
 | 0.51.0 | 2026-12-15 | None | None | Classic rendering components unchanged, window and shutdown paths changed; functional regression only this round, performance not measured; first release of the new engine (preview), smoke-tested |
 | 0.50.0 | 2026-12-13 | Yes | Yes | Full task chains; host free memory got tight at one point; few samples in the 1999 battle segment |
 | 0.46.0 | 2026-12-04 | Yes | Yes | Full task chains; in one Endfield run the emulator quit after a GPU error |
@@ -44,6 +45,38 @@ A game that has an automation script and tasks that do not consume resources can
 | 0.38.2 | 2026-11-06 | None | None | Functional regression only |
 | 0.38.1 | 2026-11-05 | None | None | Functional regression only |
 | 0.38.0 | 2026-11-05 | Yes (summary values) | Partly | No P10 |
+
+## 0.53.0 (2026-12-17)
+
+**Conditions**: The main regression used the first 0.53.0 Windows x64 release build (then-head `7a3e7e76` of release PR #645, ZIP SHA-256 prefix `e17276f3`). Games ran on classic instances at 720p, 60 Hz and a 60 fps in-game cap, with 4 GB of memory and 4 cores. Arknights used medium graphics with SMAA off; Reverse: 1999 used medium graphics. Other instances were running on the same host, so this was not a single-instance performance test. The targeted fix checks below used different builds; the game numbers do not describe the repackaged build.
+
+Arknights dailies (MAA 6.23.3), the 15-minute Integrated Strategies run (three battles completed), and Reverse: 1999 dailies (M9A 4.16.0) passed this run's criteria. Honkai: Star Rail, Arknights: Endfield and Onmyoji were not tested for this release verdict.
+
+### Frame rate and resource use by phase (first 0.53.0 release build)
+
+Full runs and selected phases are shown below. Phases with two or fewer samples are illustrative only. Full-run median host GPU 3D use was 1.2% for Arknights dailies, 3.1% for Integrated Strategies, and 2.9% for Reverse: 1999 dailies.
+
+| Scenario | Samples | FPS (median / P10 / 1% low) | QEMU cores (median / max) | QEMU private commit GB (median / max) | Guest available memory MB (min / median) |
+|---|---:|---|---|---|---|
+| Arknights dailies · full run | 29 | 61.0 / 49.1 / 38.5 | 1.00 / 1.63 | 5.8 / 6.2 | 699 / 850 |
+| Dailies · startup | 2 | 47.3 / 42.9 / 10.1 | 1.41 / 1.63 | 5.5 / 5.6 | 1288 / 1419 |
+| Dailies · sanity farming | 4 | 57.1 / 49.1 / 32.4 | 1.32 / 1.58 | 5.6 / 5.8 | 1013 / 1031 |
+| Dailies · base | 17 | 61.3 / 60.5 / 40.0 | 0.98 / 1.22 | 5.9 / 6.0 | 731 / 826 |
+| Arknights Integrated Strategies · full run | 32 | 60.2 / 48.9 / 33.3 | 1.44 / 2.17 | 6.2 / 6.5 | 716 / 775 |
+| Integrated Strategies · startup | 2 | 42.1 / 35.1 / 7.6 | 1.28 / 1.56 | 5.5 / 5.6 | 1227 / 1402 |
+| Integrated Strategies · main phase | 27 | 60.2 / 48.9 / 33.3 | 1.43 / 2.17 | 6.2 / 6.5 | 716 / 761 |
+| Reverse: 1999 dailies · full run | 15 | 56.8 / 33.3 / 30.3 | 0.85 / 2.07 | 6.7 / 7.1 | 1297 / 1352 |
+| 1999 · startup | 3 | 45.8 / 33.3 / 12.2 | 0.93 / 1.30 | 5.9 / 6.4 | 1539 / 1819 |
+| 1999 · Wilderness collection | 2 | 56.1 / 55.0 / 14.8 | 1.76 / 2.07 | 6.7 / 6.8 | 1352 / 1373 |
+| 1999 · material farming | 3 | 52.7 / 29.1 / 15.2 | 0.81 / 0.81 | 6.7 / 6.8 | 1298 / 1335 |
+| 1999 · regular combat | 2 | 56.1 / 54.0 / 25.2 | 0.86 / 0.87 | 7.0 / 7.0 | 1297 / 1298 |
+
+### Functional regression and targeted fix checks
+
+- The upgrade from 0.52.0 to 0.53.0 and the new-engine smoke test passed. The sampled setup and normal shutdowns did not fall back to the console. This does not establish that the previously observed intermittent fallback was fixed.
+- **Arknights download disk (new engine)**: After importing existing resources, four voice packs remained. On the first 0.53.0 release build the progress indicator advanced by 2,921 MB in roughly 64 seconds. The 15 host network receive samples averaged about **45 MB/s**. The download disk was mounted, but the run did not wait for all the packs to finish. Separate observations were about **0.95 MB/s** on 0.52.0 and about **72 MB/s** on an earlier 0.53.0 candidate (roughly 15.7 GB from scratch on a 6-core instance). The configurations and workloads were not matched, so these numbers do not establish a speedup ratio.
+- The [#649](https://github.com/ModAVD/ModAVD/pull/649) classic-engine fix build started in windowed mode with Chinese characters in the temporary-directory setting, without displaying the Detected ADB dialog. This was a targeted check, not a full window and input regression.
+- The repackaged Windows x64 build (ZIP SHA-256 prefix `eb799879`, containing the [#652](https://github.com/ModAVD/ModAVD/pull/652) optional WHPX API fix for [#651](https://github.com/ModAVD/ModAVD/issues/651)) passed a new-engine boot check on Windows 11 after its engine files were installed. **This run did not test Windows 10 on a real machine**, and game performance was not remeasured on the repackaged build.
 
 ## 0.51.0 (2026-12-15)
 
