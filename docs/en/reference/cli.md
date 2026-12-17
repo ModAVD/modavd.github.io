@@ -56,7 +56,7 @@ modavd create --resume N
 | `--language host\|preserve\|language` | Language |
 | `--timezone host\|preserve\|IANA` | Time zone |
 | `--no-bridge` | No arm64 execution bridge this time (classic engine; the new-engine bridge is not installed automatically) |
-| `--engine next` | Create an instance of the new engine (preview); the classic engine is the default in 0.53.0. See [New engine (preview)](../guide/next-engine) |
+| `--engine next` | Create an instance of the new engine (preview); the classic engine is the default in 0.53.0. See [Android 17 (new engine)](../guide/next-engine) |
 | `--timeout 1200` | How many seconds the whole thing may take, 1200 by default |
 | `--resume N` | Redo the initialization of one whose creation failed (or was interrupted) |
 
@@ -176,7 +176,7 @@ modavd components import-playstore <file or folder>…
 
 - `source` chooses the download source: `auto`, `googledownloads_cn`, `tencent` or `google`.
 - `fetch` shows the license first and downloads only after you type `y`; with `--json` it requires `--accept-license`.
-- `fetch --engine next` fetches the Android 17 system image the new engine needs; see [New engine (preview)](../guide/next-engine).
+- `fetch --engine next` fetches the Android 17 system image the new engine needs; see [Android 17 (new engine)](../guide/next-engine).
 - `fetch --kernelsu` downloads the five [KernelSU](../guide/kernelsu) files for classic instances, and `import-ksu` imports them from a file or folder. In 0.53.0, `fetch --play-store` and `import-playstore` do the same for the classic [Google Play Store](../guide/playstore).
 
 ## Importing games

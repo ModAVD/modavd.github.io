@@ -56,7 +56,7 @@ modavd create --resume N
 | `--language host\|preserve\|语言` | 语言 |
 | `--timezone host\|preserve\|IANA` | 时区 |
 | `--no-bridge` | 这次不带 arm64 执行桥（经典引擎；新引擎不会自动装） |
-| `--engine next` | 建新引擎（预览）的实例；0.53.0 默认是经典引擎，见[新引擎（预览）](../guide/next-engine) |
+| `--engine next` | 建新引擎（预览）的实例；0.53.0 默认是经典引擎，见[Android 17（新引擎）](../guide/next-engine) |
 | `--timeout 1200` | 整个过程最多等多少秒，默认 1200 |
 | `--resume N` | 重做新建失败（或被打断）那台的初始化 |
 
@@ -176,7 +176,7 @@ modavd components import-playstore <文件或文件夹>…
 
 - `source` 选下载源：`auto`、`googledownloads_cn`、`tencent` 或 `google`。
 - `fetch` 先显示许可协议，输入 `y` 才下载；`--json` 时必须带 `--accept-license`。
-- `fetch --engine next` 补新引擎要的 Android 17 系统镜像，见[新引擎（预览）](../guide/next-engine)。
+- `fetch --engine next` 补新引擎要的 Android 17 系统镜像，见[Android 17（新引擎）](../guide/next-engine)。
 - `fetch --kernelsu` 下载经典实例的 [KernelSU](../guide/kernelsu) 的五个组件文件，`import-ksu` 从文件或文件夹导入。0.53.0 的 `fetch --play-store` 和 `import-playstore` 同理，对象是经典实例的 [Google Play 商店](../guide/playstore)。
 
 ## 游戏导入

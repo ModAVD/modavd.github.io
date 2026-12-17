@@ -18,12 +18,12 @@ x86_64 镜像靠 Google 的转译层跑 arm64 应用：系统库保持原生 x86
 
 ## 只对名单里的游戏生效
 
-- 名单现在是 8 个包：《阴阳师》的 `com.netease.onmyoji` 和它的 6 个渠道包，再加《如鸢》国服 `com.lingxigames.yuan.cn`。
+- 经典执行桥的名单现在是 8 个包：《阴阳师》的 `com.netease.onmyoji` 和它的 6 个渠道包，再加《如鸢》国服 `com.lingxigames.yuan.cn`。
 - 名单外的应用在进程启动后把执行桥改过的地方都撤回原样，行为和没装桥时一样。
 
 ## 装进实例
 
-- **0.36.0 起不用自己装**：用管理器 `ModAVD.exe` 或命令行 `tools\modavd.exe start` 开机时，新建的和已有的实例都会自动带好桥。开机流程做完后桥还没装就装上，没生效就关机冷启动，最多三轮。第一次开机要多 1–2 分钟。
+- **经典实例从 0.36.0 起不用自己装**：用管理器 `ModAVD.exe` 或命令行 `tools\modavd.exe start` 开机时，新建的和已有的实例都会自动带好桥。开机流程做完后桥还没装就装上，没生效就关机冷启动，最多三轮。第一次开机要多 1–2 分钟。
 - 装好以后照常开机就行（管理器、命令行或 AUTO-MAS 都可以），桥一直在。
 - 只用 AUTO-MAS 开机、从没用管理器开过的实例，这一版还不会自动装：用管理器把它开一次机就行。
 - 桥装在实例自己的 system / vendor 覆盖层里，不动 Google 的原始镜像。
@@ -34,7 +34,7 @@ x86_64 镜像靠 Google 的转译层跑 arm64 应用：系统库保持原生 x86
 
 ## 不想要桥
 
-- 新建时用 `tools\modavd.exe create --no-bridge`；
+- 新建经典实例时用 `tools\modavd.exe create --no-bridge`；
 - 对已有实例运行 `tools\modavd.exe bridge <编号> uninstall`，之后开机都不再自动装（再 `install` 就恢复）；
 - `start --no-bridge` 只管这一次；
 - 只读检查用 `bridge <编号> verify`（实例要开着）。
