@@ -8,7 +8,7 @@ From 0.54 there are three things to build:
 | The [window program](#window) `fishtank.exe` | A slim source checkout plus `tools/build/build-sdk.ps1 -WindowOnly` | about 7.4 GB to download, about 7 GB unpacked; about 10 GB of cache for the first build; the base SDK is about 1.1 GiB |
 | The [classic engine](#classic) (Android 14) | Fixed at the 0.53.0 build, no longer rebuilt; to reproduce it, replay the patches below | the full source unpacks to about 64 GB, and one build with debug info adds about 45 GB |
 
-These are rough figures measured on the maintainer's machine in December. To build both the new engine and the window program, leave 60 GB or more; for the hardware table see [Areas and common requirements](./overview#hardware-by-area).
+These are rough figures measured on the maintainer's machine in December, for the space actually used once built. From start to finish the new engine's build script requires at least 60 GB free on the output disk (`-MinFreeGB`, default 60) and stops below that, so the first build of the new engine from scratch needs about 90 GB free to begin with; to build both, plan for 120 GB free. Lower `-MinFreeGB` if space is really tight. For the hardware table see [Areas and common requirements](./overview#hardware-by-area).
 
 The new engine is much smaller than the classic one: it has no interface to build (the classic engine builds the Qt interface for three platforms), its dependencies come as one prebuilt package, and Bazel does not pile debug symbols up locally.
 
