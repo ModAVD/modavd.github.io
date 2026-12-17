@@ -29,16 +29,16 @@ Choose the display preset in the manager’s create or instance settings form, w
 | `info <i>` / `status <i>` | Detailed information / status of one instance |
 | `regional <i>` | Show the instance's language and time zone (Windows): the manager setting, the host value and Android's current value |
 | `delete <i> --yes` | Delete a shut-down instance together with its game data |
-| `clone <i> [--title T]` | Copy a shut-down instance into a new one (games, sign-in state and settings included); the new instance takes the smallest free number and otherwise copies the source instance |
+| `clone <i> [--title T]` | Copy a shut-down instance into a new one (games, sign-in state and settings included); in 0.53.0 it takes the lowest free number; the next release prefers a slot after the existing instances. Other settings copy from the source |
 
 ### create
 
-**Next release (not yet released):** `modavd create` without `--engine` will create Android 17; `--engine next` remains accepted. `--engine classic` will return a usage error (exit code 2): “Creating Android 14 instances is no longer supported. Existing Android 14 instances still work.” HTTP and MCP creation will also be Android 17 only. `clone` will no longer clone classic instances; cloning new-engine instances is unchanged.
+**Next release on Windows (not yet released):** `modavd create` without `--engine` will create Android 17; `--engine next` remains accepted. `--engine classic` will return a usage error (exit code 2): “Creating Android 14 instances is no longer supported. Existing Android 14 instances still work.” HTTP and MCP creation will also be Android 17 only. `clone` will no longer clone classic instances; cloning new-engine instances is unchanged.
 
-Create an instance. It includes the arm64 execution bridge by default, installed on the first boot (classic engine only; the new engine has no execution bridge). `--count N` creates N instances at once; `--resume N` redoes the initialization of one whose creation failed (or was interrupted).
+Create an instance. The classic engine supports installing the arm64 execution bridge by default. In the next release, [install the new-engine bridge separately](../guide/bridge#next-bridge). `--count N` creates N instances at once; `--resume N` redoes the initialization of one whose creation failed or was interrupted. When `--index` is omitted, the next release takes a free slot after the highest existing number if possible, otherwise it fills an earlier gap.
 
 ```
-modavd create [--index N | --count N] [--title T] [--memory 6G] [--cpu N] [--data-gb auto|N] [--fps 15|30|60] [--resolution 1080|720] [--dpi auto|N] [--orientation landscape|portrait] [--language host|preserve|language] [--timezone host|preserve|IANA] [--no-bridge] [--engine next] [--timeout 1200]
+modavd create [--index N | --count N] [--title T] [--memory 6G] [--cpu N] [--data-gb auto|N] [--fps F] [--resolution 1080|720] [--dpi auto|N] [--orientation landscape|portrait] [--language host|preserve|language] [--timezone host|preserve|IANA] [--no-bridge] [--engine next] [--timeout 1200]
 modavd create --resume N
 ```
 
@@ -48,24 +48,26 @@ modavd create --resume N
 | `--title T` | Instance title |
 | `--memory 6G` | Memory, 6 GB by default |
 | `--cpu N` | Cores, 6 by default |
-| `--data-gb auto\|N` | Data disk; `auto` (the default) grows it automatically, classic engine only. The new engine has no automatic growth: leaving it out or passing `auto` both give a fixed 256 GB, so pass `--data-gb N` for another size |
-| `--fps 15\|30\|60` | Frame rate, 60 by default |
+| `--data-gb auto\|N` | Data disk: `auto` sets automatic mode; `N` sets a size. The new engine has supported automatic growth since 0.53.0. The disk status shows how far the instance can actually grow |
+| `--fps F` | Target refresh rate, 60 Hz by default. See below for the next new-engine presets |
 | `--resolution 1080\|720` | Resolution, see [Resolution and DPI](#resolution) |
 | `--dpi auto\|N` | DPI, see [Resolution and DPI](#resolution) |
 | `--orientation landscape\|portrait` | Orientation, see [Resolution and DPI](#resolution) |
 | `--language host\|preserve\|language` | Language |
 | `--timezone host\|preserve\|IANA` | Time zone |
-| `--no-bridge` | No arm64 execution bridge this time (classic engine; the new engine has none anyway) |
+| `--no-bridge` | No arm64 execution bridge this time (classic engine; the new-engine bridge is not installed automatically) |
 | `--engine next` | Create an instance of the new engine (preview); the classic engine is the default in 0.53.0. See [New engine (preview)](../guide/next-engine) |
 | `--timeout 1200` | How many seconds the whole thing may take, 1200 by default |
 | `--resume N` | Redo the initialization of one whose creation failed (or was interrupted) |
+
+**Windows new engine in the next release:** `create` and `set` accept 1–6 cores and 1024–6144 MB, for example `--cpu 3 --memory 1536`. For `--fps F`, choose 15, 30, 60, 75, 90, 100, 120, 144, 165, 180, 200, 240, 280, 300, 360, 480 or 500 Hz. Existing valid values are not automatically changed, and the classic engine's settings are unchanged. This sets a target refresh rate, not a measured frame rate.
 
 ### set
 
 Change the instance settings, the diagnostic mode and the boss key: the diagnostic mode and the boss key apply at once, the other changes take effect on the next start.
 
 ```
-modavd set <i> [--title T] [--memory M] [--cpu N] [--fps 15|30|60] [--resolution 1080|720] [--dpi auto|N] [--orientation landscape|portrait] [--data-gb auto|N] [--language host|preserve|language] [--timezone host|preserve|IANA] [--diagnostics on|off] [--sound always|window|off] [--app-keepalive on|off] [--boss-key combination|none]
+modavd set <i> [--title T] [--memory M] [--cpu N] [--fps F] [--resolution 1080|720] [--dpi auto|N] [--orientation landscape|portrait] [--data-gb auto|N] [--language host|preserve|language] [--timezone host|preserve|IANA] [--diagnostics on|off] [--sound always|window|off] [--app-keepalive on|off] [--boss-key combination|none]
 ```
 
 | Option | Description |
@@ -73,7 +75,7 @@ modavd set <i> [--title T] [--memory M] [--cpu N] [--fps 15|30|60] [--resolution
 | `--title T` | Instance title |
 | `--memory M` | Memory |
 | `--cpu N` | Cores |
-| `--fps 15\|30\|60` | Frame rate |
+| `--fps F` | Target refresh rate, with the same presets as `create` |
 | `--resolution 1080\|720` | Resolution, see [Resolution and DPI](#resolution) |
 | `--dpi auto\|N` | DPI, see [Resolution and DPI](#resolution) |
 | `--orientation landscape\|portrait` | Orientation, see [Resolution and DPI](#resolution) |
@@ -84,6 +86,8 @@ modavd set <i> [--title T] [--memory M] [--cpu N] [--fps 15|30|60] [--resolution
 | `--sound always\|window\|off` | Sound: `always`, `window` (only in a boot with a window) or `off` (the default) |
 | `--app-keepalive on\|off` | [Keep background apps](../guide/apps#keep-background-apps) |
 | `--boss-key combination\|none` | The [boss key](../guide/manager#boss-keys-and-the-tray), applies at once |
+
+**Next release:** The disk growth precheck for new-engine Google Play instances credits only space from interrupted resize copies verified to belong to the instance. The precheck does not delete anything. Verified leftovers are removed at the next boot even if KernelSU is off; unverified files are left alone.
 
 ## Running
 
@@ -129,6 +133,8 @@ modavd stop --all [--force]
 | `gles32 <i> on\|off\|status` | Experimental: make the instance report GLES 3.2 (only the reported version changes) |
 | `disk <i> trim\|info\|compact` | Disk reclamation: `trim` triggers one reclaim in the guest so the space held by deleted files goes back to the host (the instance must be running); `info` shows the data disk size; `compact` compacts the data disk while the instance is stopped |
 
+**Next release:** On eligible new-engine instances, `bridge <i> install`, `uninstall` and `restore` install or disable the bridge, or restore the stock translator. See the [new-engine bridge](../guide/bridge#next-bridge). Use `app-root <i> status` to check the manager app on demand; if it cannot be checked, the status is unknown.
+
 ### Per-app proxy {#proxy}
 
 ```powershell
@@ -154,7 +160,7 @@ For every option and the `--json` output, see [the ModAVDManager README](https:/
 
 ### components
 
-**Next release:** `components fetch`, with or without `--engine next`, will no longer download Android 14 images or their Play Store components. `fetch --engine classic` will return a usage error. Existing classic instances can keep using downloaded images and store components. Classic KernelSU components will remain downloadable separately.
+**Next release on Windows:** `components fetch`, with or without `--engine next`, will no longer download Android 14 images or their Play Store components. `fetch --engine classic` will return a usage error. Existing classic instances can keep using downloaded images and store components, or import already available store files with `components import-playstore`. Classic KernelSU components will remain downloadable separately.
 
 Show component status, choose the download source, fetch the Google components. Only Windows has a component list; other systems return `unsupported`.
 
@@ -179,6 +185,8 @@ modavd components import-playstore <file or folder>…
 | --- | --- |
 | `game-sources`, `game-apps <type> <source>`, `game-files <type> <source> <package> [path]`, `import-game <type> <source> <target> <package> [--data path] [--overwrite]` | Import games from MuMu or LDPlayer; the type is `mumu` or `ldplayer`; see [Apps and games](../guide/apps) |
 | `game-sources --target <new instance number>`, `game-apps modavd <old instance number> --target <new instance number>`, `game-files modavd <old instance number> <package> [path] --target <new instance number>`, `import-game modavd <old instance number> <new instance number> <package>` | Import from an existing instance on this computer into a new-engine instance; see [Apps and games](../guide/apps#from-old-instance). `game-sources` without `--target` does not list the old instances on this computer; `--data` cannot be used, because the whole `Android/data` and `Android/obb` are moved |
+
+**Next release:** With LDPlayer 14 and 9 installed, select the source using the `index@installation-id` from `game-sources`. A bare index still prefers LDPlayer 14. For a local import, the CLI lists resource directories skipped due to permissions. See [Apps and games](../guide/apps#from-old-instance).
 
 ## Computer check, diagnostics and logs
 

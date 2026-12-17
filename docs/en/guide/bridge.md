@@ -1,6 +1,6 @@
 # The arm64 execution bridge
 
-It lets games that only have an arm64 build and use app hardening run on ModAVD's x86_64 system image. Right now it takes effect only for 8 packages: the official *Onmyoji* build `com.netease.onmyoji` and its 6 channel builds, plus `com.lingxigames.yuan.cn`, the CN build of 如鸢. From 0.36.0 it ships with the main Release package, installed in `sdk\emulator\resources\modavd\`.
+It lets games that only have an arm64 build and use app hardening run on ModAVD's x86_64 system image. In 0.53.0, the bridge is only for the classic engine and applies by default to 8 packages: the official *Onmyoji* build `com.netease.onmyoji` and its 6 channel builds, plus `com.lingxigames.yuan.cn`, the CN build of 如鸢. From 0.36.0 it ships with the main Release package, installed in `sdk\emulator\resources\modavd\`.
 
 ::: info It does not touch the game
 The bridge **does not modify, patch or bypass the game or its hardening libraries, and does not interfere with any integrity or anti-tamper check**. This is compatibility work on the translation layer: it makes the hooks the game installs itself execute and return correctly. Intel Houdini already works this way, and the same game runs on Houdini. The bridge itself does not change Google's translation layer. After boot, the manager separately mounts a patched copy, generated on your machine, over the original path. It only changes how the hint instructions (SEVL, SEV, WFE, WFI) are decoded; the image file is untouched and the modified binary is not distributed.
@@ -36,5 +36,14 @@ The system installer in the instance is replaced by InstallerX-Revived; see [App
 - For a read-only check, use `bridge <index> verify` (the instance must be running).
 
 Before going back to a version earlier than 0.36.0, uninstall the bridge on every instance first; see [Going back to an older version](./upgrade#going-back-to-an-older-version).
+
+## Optional bridge on the new engine {#next-bridge}
+
+Starting with the **next release**, Windows new-engine Google Play instances can use the bridge too. KernelSU must be enabled and the release package must include both new-engine bridge libraries. Bundled libraries do not install the bridge in any instance. Run `modavd bridge <index> install` for the instance you want to enable it on. Cloning does not carry over that choice.
+
+Once enabled, the bridge applies by default only to the official CN build of *Arknights* (`com.hypergryph.arknights`), not the classic engine's game list. Instances without the bridge keep using the stock translator.
+
+- To switch back to the stock translator, shut the instance down normally and choose “Disable the execution bridge” under “More actions”.
+- If boot falls back to the stock translator and the instance is marked for recovery, its card offers “Restore and start”. This starts with the stock translator without deleting app data. If there is only a warning and recovery is not pending, the next cold boot can retry.
 
 The source is in the [`bridge/`](https://github.com/ModAVD/ModAVD/tree/main/bridge) folder of the ModAVD repository, released under AGPL-3.0-or-later.

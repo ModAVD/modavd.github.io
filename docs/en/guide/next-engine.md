@@ -1,6 +1,6 @@
 # New engine (preview)
 
-An instance in ModAVD has one of two types:
+On Windows, ModAVD has two instance types:
 
 - **Classic instances**: the classic engine + Android 14 (API 34).
 - **New-engine instances**: Google's next-generation emulator engine + Android 17 (API 37).
@@ -37,16 +37,22 @@ The new type draws its screen in a separate window program: open it when you wan
 **Next release:** The manager will create Android 17 only, as will `modavd create`, HTTP `POST /api/instances`, and creation via MCP. Existing scripts can keep using `--engine next`; `--engine classic` will no longer be accepted. Cloning a classic instance also creates an Android 14 instance and will no longer be available. Cloning Android 17 instances is unchanged. Existing Android 14 instances can still be started, stopped and configured, and you can import their games into Android 17.
 
 - **Manager in 0.53.0:** choose “New engine (preview)” in the create-instance form.
-- CLI: `modavd create --engine next`. Installing the execution bridge by default and `--data-gb auto` (automatic data disk growth) apply to the classic engine only; the new engine has neither. When creating on the CLI, leaving out the data disk size or passing `auto` both give a fixed 256 GB; pass `--data-gb N` at creation for another size. The default in the manager's create form is 64 GB. The data disk size is fixed once created (see the known gaps below). Memory comes in 3 GB, 4 GB or 6 GB only; the other options have not been checked one by one.
+- **CLI in 0.53.0:** run `modavd create --engine next`. Only classic instances can use the execution bridge in this release. The next release will offer [optional bridge installation](./bridge#next-bridge) for eligible new-engine instances; creating one will not install it. Version 0.53.0 added disk growth, compaction and space reclamation for the new engine. See the [release notes](https://github.com/ModAVD/ModAVD/releases/tag/v0.53.0).
 - Before the first use you need to download the Android 17 Google Play release system image, about 2.2 GB. The create form offers a download entry; on the CLI it is `modavd components fetch --engine next`.
-- While creating, the manager starts the instance once to initialize it and then shuts it down, the same as the existing type.
+- During creation the manager starts the instance to initialize it, then shuts it down. In the **next release**, if startup keeps getting ADB `unauthorized`, the manager restarts the root's private ADB server once. If authorization still fails it reports why. If the emulator exits on its own, creation reports a failure rather than a cancellation. To investigate, [export a problem report](./feedback).
+
+## Instance resources and idle memory {#resources}
+
+In 0.53.0, the new engine offers 3, 4 or 6 GB of memory and defaults to 6 GB. Starting with the **next release**, you can enter 1–6 CPU cores and 1024–6144 MB when creating or configuring an instance. For example, enter 1536 MB for memory. Choose a target refresh rate from presets between 15 and 500 Hz. The defaults are 6 cores, 6144 MB and 60 Hz. Presets apply when you set a new target; an existing valid target will not be overwritten. These settings are not measured game frame rates. See [CLI options](../reference/cli#create).
+
+In the **next release**, Windows new-engine Google Play instances can return memory pages Android reports as free to Windows when KernelSU is enabled and the bundled engine supports free-page reporting. This does not shrink the instance's configured memory or the host's committed memory. To disable only this feature, set `next_balloon = "off"` under `[guest]` in the instance's `modavd.toml`, then cold-boot it. You do not need to turn off KernelSU. Leaving it out or using `"auto"` follows the release default.
 
 ## KernelSU comes with the package {#kernelsu}
 
 - The ModAVD package includes KernelSU (ksud, ksuinit and the kernel module); creating and booting instances needs no network download. There is no `su` in the system image.
 - At boot, the manager uses it for the settings ModAVD itself needs root for, such as the system library fixes some games need for compatibility.
-- Root is only for the ADB shell; no app gets root by default, and no KernelSU manager app is installed in the instance.
-- There is no "grant root to an app" for now.
+- In 0.53.0, apps in Google Play instances do not get root by default. If needed, use “Allow root access for apps…” under “More actions”, then grant it to specific apps in the bundled KernelSU manager app.
+- The **next release** keeps a KernelSU manager app you upgraded. Use “Check KernelSU Manager status” under “More actions”, or run `modavd app-root <index> status`. If it cannot be checked, the status is unknown; the list no longer polls for the app. A pending grant cleanup remains visible if the configuration is invalid. A likely typo or a key in the wrong section will not trigger automatic revocation and restart.
 
 For a completely stock system, write this in `modavd.toml` in the instance folder:
 
@@ -70,10 +76,12 @@ See [ModAVD/ModAVD#614](https://github.com/ModAVD/ModAVD/issues/614) on GitHub f
 
 ## Known gaps {#known-gaps}
 
-The first release does not have:
+This records the initial preview, not the feature list for 0.53.0. See the [0.53.0 release notes](https://github.com/ModAVD/ModAVD/releases/tag/v0.53.0) for changes to data disks, the boot cover and the per-app proxy, among others.
+
+The first release did not have:
 
 - *Honkai: Star Rail*, *Arknights: Endfield* or *Onmyoji*.
-- Data disk: the instance page shows the data disk details (logical size, host usage, sparseness). Growing, compacting or reclaiming space, and the download disk, are still missing. The data disk size is fixed when the instance is created (64 GB by default in the manager's create form, 256 GB when the CLI is given no size). Its space on your PC only grows: old files that game updates delete are not given back, though it never grows past the disk size.
+- Data disk: the initial preview showed the disk details (logical size, host usage, sparseness). It did not offer disk growth, compaction, space reclamation or the download disk. The data disk size is fixed when the instance is created (64 GB by default in the manager's create form, 256 GB when the CLI is given no size). Its space on your PC only grows: old files that game updates delete are not given back, though it never grows past the disk size.
 - Key mapping or the boot cover.
 - Per-app proxy, app keep-alive or diagnostic mode.
 

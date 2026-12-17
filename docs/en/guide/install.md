@@ -98,6 +98,8 @@ From 0.50.0, the package comes with the app grid home screen (ModAVDLauncher). W
 
 ### Install a game {#install-game}
 
+**Next release:** After a new-engine instance boots, eligible apps such as browsers and file managers can install APKs even without KernelSU. Existing settings you allowed or denied are kept. In 0.53.0, you may still need to allow the app you downloaded with to install unknown apps in Android settings.
+
 1. Open Chrome from the home screen. Download the Android installer from the game's official site and install it. If Android asks for permission, check the source of the installer before allowing Chrome to install apps.
 2. Click **○** in the title bar, open the game from the home screen, sign in and download the initial game data. When you are done, shut down the instance in the manager or AUTO-MAS.
 

@@ -4,7 +4,7 @@ ModAVD 可以接 AUTO-MAS、MAA，以及其他经 ADB 连接的工具：AUTO-MAS
 
 ## AUTO-MAS {#auto-mas}
 
-先看所用 ModAVD 版本的发布说明，确认兼容的 AUTO-MAS 版本。
+先看所用 ModAVD 版本的发布说明，确认兼容的 AUTO-MAS 版本。准备更新到下一版 ModAVD 时，先更新 AUTO-MAS 的 ModAVD 适配插件，再更新 ModAVD。
 
 1. 打开「模拟器管理」。
 2. 还没有模拟器配置的话，点「手动添加模拟器」，把模拟器类型选成「自动识别（推荐）」；已经有这种配置的直接用它。

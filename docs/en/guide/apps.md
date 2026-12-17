@@ -28,7 +28,7 @@ Windows only.
 4. Keep the game closed on both sides while importing. When it is done you can close the source instance yourself.
 
 - The game may still have to download some resources; sign in again inside the game on ModAVD.
-- When LDPlayer 14 and 9 are both installed, 14 is read first.
+- In 0.53.0, LDPlayer 14 takes priority when 14 and 9 are both installed. The **next release** lists both installations, with version and installation details to distinguish matching names or numbers. Resource browsing, time estimates and the actual import follow the installation you select. LDPlayer 9 resource listing and size estimates also work. In the CLI, use the `index@installation-id` from `game-sources`; a bare index still prefers 14.
 - CLI: `game-sources` lists MuMu and LDPlayer instances, `game-apps <type> <source>` and `game-files <type> <source> <package> [path]` show apps and resources, and `import-game <type> <source> <target> <package> [--data path]` imports. The type is `mumu` or `ldplayer`; `--data` can be given several times. For example, to import the downloaded *Arknights* resources from LDPlayer instance 1 into the running ModAVD instance 2: `modavd import-game ldplayer 1 2 com.hypergryph.arknights --data files/Bundles`.
 
 ## Importing games from an existing instance {#from-old-instance}
@@ -38,13 +38,13 @@ Move the games installed in an existing-type instance to a new-type instance (se
 - There is only one direction: existing type → new type.
 - Both instances must be **running at the same time**: the manager starts the ones it needs and shuts down the one it started when it is done. So the computer needs enough memory for two instances at once, and the new instance's data disk and the computer's disk need enough room. If not, the manager stops and tells you how much is needed, how much you have and how much is missing.
 - A game's resources are usually a dozen or more GB, and a move takes about a dozen minutes; you can cancel it. When you pick several games at once, one failure does not affect the others.
-- When it is done it lists how much was moved for each game and whether any files were skipped.
+- When it is done it lists how much was moved for each game and whether any files were skipped. **Next release:** Source resource directories confirmed unreadable due to permissions are skipped. The APK and readable resources still move. The result reports a partial import. Activity details and CLI output list the skipped directories. The game may need to download those resources again. Other errors, such as a dropped transfer, still fail the import. Source permissions are not changed.
 - Manager: in the new instance's “Import games”, choose the local old instance as the source.
 - CLI: `game-sources --target <new instance number>` lists the sources (without `--target` it lists only MuMu and LDPlayer, not the old instances on this computer), `game-apps modavd <old instance number> --target <new instance number>` shows the games that can be moved, and `import-game modavd <old instance number> <new instance number> <package>` moves one.
 
 ## The system installer is replaced by InstallerX-Revived {#installerx}
 
-Instances with the execution bridge replace Android's own package installer with [InstallerX-Revived](https://github.com/wxxsfxyzm/InstallerX-Revived) (26.09, the unmodified upstream build; `components\installerx-revived.apk` in the package), installed in the bridge's writable system overlay. The stock installer showed only a class name and the default icon in its dialog after an app update; with the replacement this shows correctly.
+Instances with the classic execution bridge replace Android's own package installer with [InstallerX-Revived](https://github.com/wxxsfxyzm/InstallerX-Revived) (26.09, the unmodified upstream build; `components\installerx-revived.apk` in the package), installed in the bridge's writable system overlay. The stock installer showed only a class name and the default icon in its dialog after an app update; with the replacement this shows correctly.
 
 - New instances get it in the same cold boot that installs the bridge, with no extra boot.
 - Existing instances get it the first time the manager or the CLI starts them, with one extra cold boot; a bridge update, if needed, happens in that same boot.

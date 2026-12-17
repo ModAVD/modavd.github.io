@@ -1,6 +1,6 @@
 # arm64 执行桥
 
-让只有 arm64 版本、带加固的游戏能在 ModAVD 的 x86_64 系统镜像上跑起来。现在只对 8 个包生效：《阴阳师》的 `com.netease.onmyoji` 和它的 6 个渠道包，再加《如鸢》国服 `com.lingxigames.yuan.cn`。0.36.0 起随 Release 主包提供，装在 `sdk\emulator\resources\modavd\`。
+让只有 arm64 版本、带加固的游戏能在 ModAVD 的 x86_64 系统镜像上跑起来。0.53.0 的执行桥只用于经典引擎，默认只对 8 个包生效：《阴阳师》的 `com.netease.onmyoji` 和它的 6 个渠道包，再加《如鸢》国服 `com.lingxigames.yuan.cn`。0.36.0 起随 Release 主包提供，装在 `sdk\emulator\resources\modavd\`。
 
 ::: info 不碰游戏
 执行桥**不修改、不打补丁、不绕过游戏或它的加固库，也不干预任何完整性或防篡改校验**。这是转译层的兼容性工程：让游戏自己装的钩子正确执行并返回。Intel Houdini 本来就是这么做的，同一个游戏在 Houdini 上就能跑。执行桥本身不改 Google 的转译层。管理器开机后另外把一份在本机生成的补丁副本挂到原路径上，只改提示类指令（SEVL、SEV、WFE、WFI）的解码，镜像文件不动，改过的二进制不分发。
@@ -36,5 +36,14 @@ x86_64 镜像靠 Google 的转译层跑 arm64 应用：系统库保持原生 x86
 - 只读检查用 `bridge <编号> verify`（实例要开着）。
 
 退回 0.36.0 以前的版本之前，要先在每一台实例上卸掉执行桥，见[退回旧版本](./upgrade#退回旧版本)。
+
+## 新引擎的可选执行桥 {#next-bridge}
+
+**下一版**的 Windows 新引擎 Google Play 实例也可装桥。需要启用 KernelSU，且整包带齐新引擎的两件执行桥库。带库不等于给实例装桥：用 `modavd bridge <编号> install` 为指定实例安装。复制实例不会继承启用状态。
+
+启用后默认只对明日方舟官服（`com.hypergryph.arknights`）生效，不沿用经典引擎的游戏名单。没有装桥的实例照常用原厂转译。
+
+- 不想用时，正常关机后在「更多操作」里选「停用执行桥」，恢复原厂转译。
+- 开机回到原厂路径并标为待恢复时，卡片按钮是「恢复并开机」。它会用原厂转译开机，不删应用数据。只有告警、没有待恢复时，仍可在下次冷启动重试。
 
 源码在 ModAVD 仓库的 [`bridge/`](https://github.com/ModAVD/ModAVD/tree/main/bridge)，按 AGPL-3.0-or-later 发布。

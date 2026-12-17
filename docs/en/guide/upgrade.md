@@ -28,6 +28,14 @@ The package root has `ModAVD.exe` (the manager), and `tools\` has `modavd.exe` (
 5. Open `sdk\emulator\source.properties` and check that `Pkg.BuildId` is the new version (for example `0.44.0`).
 6. You do not need to download the components again or add anything again in AUTO-MAS. Start the instances as usual.
 
+## Compatibility checks for updates {#update-guards}
+
+The 0.53.0 updater expects the original package layout. The updater in the **next release** also recognizes a package with its window program in a separate `window/` directory. The old layout still works. Use the matching full package when upgrading, rather than replacing just the window program.
+
+- If a release specifies a minimum updater version newer than yours, the next updater will stop and point you to the required full package. Upgrade to that version first, then update to the target release.
+- On Windows, the next updater will refuse a new-engine-only package when the root still has classic (Android 14) instances. Keep a compatible package if you still use them. To try a new-engine-only package, install it in a different folder rather than manually overwriting the old root.
+- Updating with a compatible package does not delete existing instances, installed Android 14 images or downloaded Play Store components.
+
 ## Home screen after an upgrade {#home-screen}
 
 From 0.50.0, when you shut down an existing instance and start it again, the manager switches to the [app grid](./install#home-screen) if its records and Android's default Home app still point to the same µLauncher or Pixel Launcher. If you chose a different Home app, that choice stays in place. Connecting to a running instance leaves its home screen as it is.

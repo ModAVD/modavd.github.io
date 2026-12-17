@@ -52,6 +52,8 @@ While all is well, the cat head looks like the other marks next to the name, wit
 | Yellow | Worth a look, but the listed apps most likely still work: some rules are missing and being put back; the last connection through the proxy failed, but this computer can reach the proxy; or the state could not be read this time |
 | Red | The listed apps have **no network or go direct** right now: the proxy cannot be reached; the proxy program in the instance is not running; the rules cannot be put in place; or the setting was saved but did not take effect |
 
+**Next release:** On the new engine, the proxy only shows as online after it has been confirmed for the current boot. An earlier boot's state cannot confirm that it is active now. When connecting to a running instance, the manager warns about and skips unreadable old service records.
+
 ## The CLI and HTTP API {#cli}
 
 For setting it from the command line, see [The CLI](../reference/cli#proxy); for program access, see [Local HTTP API](../reference/http).
