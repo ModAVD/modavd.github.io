@@ -30,7 +30,7 @@ flowchart LR
 
 ## 我们查到的 {#findings}
 
-- **源码公开，能自己编**：QEMU 在 `platform/external/qemu` 的 `emu-main-next-v11.0` 分支，启动器和 Android 相关的插件在 `platform/hardware/generic/goldfish` 的 `emu-main-next` 分支，gfxstream 和经典引擎是同一个分支。构建换成了 Bazel，Windows 在构建目标里。我们还没实际编过。
+- **源码公开，能自己编**：QEMU 在 `platform/external/qemu` 的 `emu-main-next-v11.0` 分支，启动器和 Android 相关的插件在 `platform/hardware/generic/goldfish` 的 `emu-main-next` 分支，gfxstream 和经典引擎是同一个分支。构建换成了 Bazel，Windows 在构建目标里。我们已经编出来了，做法见[从源码构建](./build#next)。
 - **现有实例切过去要清空数据**：启动器看到实例上次用的是经典引擎，就送回经典引擎，除非清空数据。
 - **没有截图用的共享内存**：MAA、MaaFramework、AUTO-MAS 截图都靠它（见[画面和截图](./graphics)）。新引擎里相关的命令行选项只剩帮助文字，四个主要程序里都搜不到这块共享内存。
 - **管理器现在开不了新引擎的实例**：判断是不是自编版、找进程、找窗口、关机，都是照经典引擎写的。

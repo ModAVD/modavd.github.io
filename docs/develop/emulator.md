@@ -1,6 +1,6 @@
 # 模拟器本体
 
-**改什么**：AOSP 模拟器的 qemu、gfxstream（图形）、crashpad 三个仓库上的补丁。每个版本的补丁在 ModAVD 仓库的 `patches/<仓库>/<系列>/`，对应清单在 `manifests/`。
+**改什么**：AOSP 模拟器的 qemu、gfxstream（图形）、crashpad 三个仓库上的补丁。每个版本的补丁在 ModAVD 仓库的 `patches/<仓库>/<系列>/`，对应清单在 `manifests/`。新引擎的补丁在 `patches/next/`；经典引擎 0.54 起固定在 0.53.0，不再重编。
 
 ## 环境
 
@@ -10,7 +10,7 @@
 - Python 3.12、Git for Windows、[repo 工具](https://gerrit.googlesource.com/git-repo/)，都放进 PATH；
 - 打开 Windows 开发人员模式（Git 和 repo 要创建符号链接）；
 - Git 关闭换行转换、打开符号链接和长路径（`core.autocrlf=false`、`core.symlinks=true`、`core.longpaths=true`）；
-- 选一个短的源码目录，留足空间：源码加编译产物约 **124 GB**，建议放在 SSD 上。
+- 选一个短的源码目录，留足空间，建议放在 SSD 上：新引擎约 27 GiB，窗口程序约 25 GB，重编经典引擎约 110 GB（经典引擎 0.54 起不再重编，见[从源码构建](./build)）。
 
 硬件要求（推荐和最低配置）见[分区一览和通用要求](./overview#各分区要的硬件)的表。
 

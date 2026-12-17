@@ -1,6 +1,6 @@
 # The emulator itself
 
-**What you change**: the patches on three repositories of the AOSP emulator: qemu, gfxstream (graphics) and crashpad. The patches for each version are in `patches/<repo>/<series>/` of the ModAVD repository, and the matching manifests are in `manifests/`.
+**What you change**: the patches on three repositories of the AOSP emulator: qemu, gfxstream (graphics) and crashpad. The patches for each version are in `patches/<repo>/<series>/` of the ModAVD repository, and the matching manifests are in `manifests/`. The new engine's patches are in `patches/next/`; the classic engine is fixed at 0.53.0 from 0.54 and is not rebuilt.
 
 ## Environment
 
@@ -10,7 +10,7 @@ For details, see [Building from source](./build):
 - Python 3.12, Git for Windows and the [repo tool](https://gerrit.googlesource.com/git-repo/), all on PATH;
 - Turn on Windows Developer Mode (Git and repo need to create symbolic links);
 - Turn off line-ending conversion in Git and turn on symbolic links and long paths (`core.autocrlf=false`, `core.symlinks=true`, `core.longpaths=true`);
-- Pick a short source directory and leave plenty of space: source plus build output is about **124 GB**, and an SSD is recommended.
+- Pick a short source directory and leave plenty of space, preferably on an SSD: about 27 GiB for the new engine, about 25 GB for the window program, and about 110 GB for rebuilding the classic engine (which is no longer rebuilt from 0.54; see [Building from source](./build)).
 
 For the hardware requirements (recommended and minimum), see the table in [Areas and common requirements](./overview#hardware-by-area).
 

@@ -30,7 +30,7 @@ It is still only a preview: it is used by default only for phone devices with AP
 
 ## What we have found {#findings}
 
-- **The source is public and can be built yourself**: QEMU is on the `emu-main-next-v11.0` branch of `platform/external/qemu`, the launcher and the Android-related plugins are on the `emu-main-next` branch of `platform/hardware/generic/goldfish`, and gfxstream is the same branch as the classic engine. The build has moved to Bazel, with Windows in the build targets. We have not actually built it yet.
+- **The source is public and can be built yourself**: QEMU is on the `emu-main-next-v11.0` branch of `platform/external/qemu`, the launcher and the Android-related plugins are on the `emu-main-next` branch of `platform/hardware/generic/goldfish`, and gfxstream is the same branch as the classic engine. The build has moved to Bazel, with Windows in the build targets. We have built it; see [Building from source](./build#next).
 - **Switching existing instances over means wiping data**: when the launcher sees that an instance last used the classic engine, it sends it back to the classic engine, unless the data is wiped.
 - **No shared memory for screenshots**: MAA, MaaFramework and AUTO-MAS all rely on it for screenshots (see [Graphics and screenshots](./graphics)). In the new engine, the related command line options only have help text left; the shared memory cannot be found in any of the four main programs.
 - **The manager cannot start new-engine instances now**: recognizing whether an instance is a custom build, finding the process, finding the window and shutting down are all written for the classic engine.

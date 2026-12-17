@@ -1,12 +1,66 @@
 # 从源码构建
 
-下面以 `0.47.0` 为例。其他版本要使用对应版本的仓库清单和补丁，不能把不同版本的源码和二进制混用。
+0.54 起要编的东西分三块：
 
-对应源码总包在 [0.47.0 Release](https://github.com/ModAVD/ModAVD/releases/tag/v0.47.0)，其中 `SOURCES.txt` 说明每个源码文件的来源和用途。从 0.42.0 起构建号就写成版本号 `0.N.0`（`source.properties` 里是 `Pkg.BuildId=0.47.0`）；重新打包的 0.47.1 构建号仍是 `0.47.0`。
+| 要编的 | 用什么 | 要多少硬盘 |
+|---|---|---|
+| [新引擎](#next)（QEMU 11、Android 17） | ModAVD 仓库的 `tools/build/next/`（`build-next.ps1`，Bazel） | 源码约 11.6 GiB，编译缓存约 15 GiB；每多开一个构建目录再加约 6.5 GiB |
+| [窗口程序](#window) `fishtank.exe` | 精简源码检出加 `tools/build/build-sdk.ps1 -WindowOnly` | 下载约 7.4 GB，展开约 7 GB；第一次编译的缓存约 10 GB；底子 SDK 约 1.1 GiB |
+| [经典引擎](#classic)（Android 14） | 固定用 0.53.0 编好的那份，不再重编；要复现的话照下面回放补丁 | 全量源码展开约 64 GB，编一次带调试信息约 45 GB |
 
-硬件要求见[分区一览和通用要求](./overview#各分区要的硬件)的表。
+以上是 12 月在维护者机器上量的约数。新引擎和窗口程序都编的话，留 60 GB 以上；硬件表见[分区一览和通用要求](./overview#各分区要的硬件)。
 
-## 环境
+新引擎比经典引擎小得多：它没有界面要编（经典引擎要编三个平台的 Qt 界面），依赖合成一个预编译包，Bazel 也不在本地堆调试符号。
+
+版本号：重编新引擎加中间那位；只换窗口程序、管理器、组件加最后一位（[ModAVD#667](https://github.com/ModAVD/ModAVD/pull/667)）。不同版本的源码和二进制不要混用。
+
+## 新引擎 {#next}
+
+用单独的 `emu-main-next` 源码树，一条命令检查源码树、回放 `patches/next/` 的补丁、用 Bazel 编、跑上游单测、出包：
+
+```powershell
+$modavd = '<ModAVD 仓库的位置>'
+$next = "$modavd/tools/build/next"
+New-Item -ItemType Directory -Path $nextsrc; Set-Location $nextsrc   # $nextsrc：自己选的、全新的短路径目录
+# 在全新的空目录里检出，并放上本地清单（上游缺的四个链接和两处版本）
+repo init -u https://android.googlesource.com/platform/manifest -b emu-main-next --platform=windows
+New-Item -ItemType Directory -Path .repo/local_manifests -Force | Out-Null
+Copy-Item "$next/emu-main-next.xml" .repo/local_manifests/
+repo sync -c -j4
+& "$next/check-layout.ps1" -SourceRoot $PWD.Path
+& "$next/build-next.ps1" -SourceRoot $PWD.Path -Bazel <bazel.exe> -OutputRoot <短路径，如 D:\out> -Jobs 12
+```
+
+成品是 `<OutputRoot>\dist\sdk-repo-windows-emulator-developer.zip`，旁边的 `build-next-manifest.json` 记着基准提交、补丁树和每个文件的哈希。
+
+要装的东西（Visual Studio 2022 Build Tools 的 MSVC 14.44、ATL 和 DIA SDK，Windows SDK 10.0.26100，`.bazelversion` 指定的 Bazel，PowerShell 7.2 以上，能创建符号链接的 Git）、每个参数、`-OutputRoot` 为什么要短、磁盘不够时脚本怎么停，都在 [tools/build/next/README.md](https://github.com/ModAVD/ModAVD/blob/main/tools/build/next/README.md)，这里不再抄一遍。
+
+## 窗口程序 {#window}
+
+新引擎的窗口程序 `fishtank.exe` 还是从经典源码树编，但只要其中一小部分：
+
+- 精简清单 [`manifests/window.xml`](https://github.com/ModAVD/ModAVD/blob/main/manifests/window.xml)，加稀疏检出脚本 `tools/build/window-sparse.ps1`（Qt、common、clang 只留 Windows 要的部分）；
+- `tools/build/build-sdk.ps1 -WindowOnly -Version <版本>`：只编 `fishtank` 一个目标，把底子 SDK `sdk-0.53.0` 复制成 `sdk-0.53.0-w<版本>`，换上新的 `fishtank.exe`。新 exe 导入的每个非系统 DLL 都要和底子里的是同一份代码，对不上就停。
+
+```powershell
+New-Item -ItemType Directory -Path $src; Set-Location $src   # $src：自己选的短路径目录
+repo init -u https://github.com/ModAVD/ModAVD -b main -m manifests/window.xml --depth=1
+repo sync -c -j8 --no-tags --no-clone-bundle
+pwsh -NoProfile -File "$modavd/tools/build/window-sparse.ps1" -Root $src
+pwsh -NoProfile -File "$modavd/tools/build/build-sdk.ps1" -WindowOnly -Version <版本> -WhatIf
+```
+
+去掉 `-WhatIf` 才会实际编。按 `window.xml` 新拉的精简检出只给开发者自己编着试；发版要在保留 `mas/*` 历史的维护者源码树上原地精简。开发者怎么只编 exe 来试、要装什么、每一步做什么，见 [tools/build/README.md](https://github.com/ModAVD/ModAVD/blob/main/tools/build/README.md)。
+
+## 复现 0.53.0 及以前的经典引擎 {#classic}
+
+经典引擎（Android 14）0.54 起固定用 0.53.0 编好的那份，以后每版沿用，不再重编。下面是从源码复现它的做法，也适用于 0.53.0 以前的版本：换成对应的 tag、清单和补丁目录（见 [patches/BASE.md](https://github.com/ModAVD/ModAVD/blob/main/patches/BASE.md)）。
+
+下面以 `0.53.0` 为例。对应源码总包在 [0.53.0 Release](https://github.com/ModAVD/ModAVD/releases/tag/v0.53.0)，其中 `SOURCES.txt` 说明每个源码文件的来源和用途。从 0.42.0 起构建号就写成版本号 `0.N.0`（`source.properties` 里是 `Pkg.BuildId=0.53.0`）。
+
+全量源码展开约 64 GB，编一次带调试信息约 45 GB。
+
+### 环境
 
 - Windows x86_64；Visual Studio 2022 生成工具 **17.14**，安装 C++ 桌面生成工具、ATL、MFC、Windows 10 SDK 19041 / Windows 11 SDK 22621。
 - 开启 Windows 开发人员模式，以便 Git 和 repo 创建符号链接。
@@ -27,20 +81,20 @@ $env:GIT_CONFIG_KEY_2 = 'core.longpaths'
 $env:GIT_CONFIG_VALUE_2 = 'true'
 ```
 
-## 获取确切版本
+### 获取确切版本
 
-先克隆 ModAVD 仓库并检出该版本的 Release 标签。mas30 的 Release 标签早于 `manifests/`，构建 mas30 时可以检出 mas32 的标签，里面同样有 mas30 的清单和补丁。记下仓库目录的绝对位置：
+先克隆 ModAVD 仓库并检出该版本的 Release 标签。记下仓库目录的绝对位置：
 
 ```powershell
 git clone https://github.com/ModAVD/ModAVD.git
 Set-Location ModAVD
-git checkout v0.47.0
+git checkout v0.53.0
 $modavd = (Get-Location).Path
 ```
 
 清单在 `manifests/`，源码总包中也有相同文件：
 
-- `manifest-0.47.0.xml` 记录编译时的完整目标提交（每个版本一份 `manifest-<版本>.xml`）。
+- `manifest-0.53.0.xml` 记录编译时的完整目标提交（每个版本一份 `manifest-<版本>.xml`）。
 - `manifest-aosp-base.xml` 把三个补丁仓库换成 AOSP 公开基准，其余项目保持相同。
 
 ::: warning 不能直接对目标清单做 repo sync
@@ -63,19 +117,19 @@ if ($LASTEXITCODE) { throw 'repo sync failed' }
 
 清单中的预编译工具和库也是构建输入，应一并同步。不要用移动中的分支头替代固定 revision。
 
-## 回放补丁
+### 回放补丁
 
 基准、目录、补丁数和各补丁许可证见 [patches/BASE.md](https://github.com/ModAVD/ModAVD/blob/main/patches/BASE.md)。按文件名排序，使用 `git am --keep-cr`，保留补丁中本来就有的 CR 字节：
 
 ```powershell
 $series = @(
-    @{ Repo = 'external/qemu'; Patches = 'qemu/0.47.0' },
-    @{ Repo = 'hardware/google/gfxstream'; Patches = 'gfxstream/0.44.0' },
+    @{ Repo = 'external/qemu'; Patches = 'qemu/0.53.0' },
+    @{ Repo = 'hardware/google/gfxstream'; Patches = 'gfxstream/0.53.0' },
     @{ Repo = 'external/crashpad'; Patches = 'crashpad/module-version22' }
 )
 foreach ($s in $series) {
     $repo = Join-Path $src $s.Repo
-    git -C $repo switch -c modavd-0.47.0
+    git -C $repo switch -c modavd-0.53.0
     if ($LASTEXITCODE) { throw "branch failed: $($s.Repo)" }
     $patches = @(Get-ChildItem (Join-Path "$modavd/patches" $s.Patches) -Filter '*.patch' |
         Sort-Object Name | ForEach-Object FullName)
@@ -88,11 +142,11 @@ foreach ($s in $series) {
 
 | 仓库 | 补丁目录 | 目标树 |
 | --- | --- | --- |
-| external/qemu | `qemu/0.47.0` | `93743c92c2be6fe200281c85579d1bab8413aeb8` |
-| hardware/google/gfxstream | `gfxstream/0.44.0` | `62d4c29e697c5caf7efa0a58463848363badef78` |
+| external/qemu | `qemu/0.53.0` | `84626d9af25f9937b5d7cb6c623648e15f28e5e7` |
+| hardware/google/gfxstream | `gfxstream/0.53.0` | `074ec6c70a22e779f5af8e76e6b7d497e2c13fc3` |
 | external/crashpad | `crashpad/module-version22` | `0a3c056231f5257034514ae8d83192de388351f0` |
 
-也可以不回放，直接取打好补丁的仓库 [ModAVDQemu](https://github.com/ModAVD/ModAVDQemu)、[ModAVDGfxstream](https://github.com/ModAVD/ModAVDGfxstream)、[ModAVDCrashpad](https://github.com/ModAVD/ModAVDCrashpad) 的 tag `v0.47.0`，源码树就是上表这几个：
+也可以不回放，直接取打好补丁的仓库 [ModAVDQemu](https://github.com/ModAVD/ModAVDQemu)、[ModAVDGfxstream](https://github.com/ModAVD/ModAVDGfxstream)、[ModAVDCrashpad](https://github.com/ModAVD/ModAVDCrashpad) 的 tag `v0.53.0`，源码树就是上表这几个：
 
 ```powershell
 $tags = @(
@@ -102,16 +156,16 @@ $tags = @(
 )
 foreach ($t in $tags) {
     $repo = Join-Path $src $t.Repo
-    git -C $repo fetch $t.Url v0.47.0
+    git -C $repo fetch $t.Url v0.53.0
     if ($LASTEXITCODE) { throw "fetch failed: $($t.Repo)" }
-    git -C $repo switch -c modavd-0.47.0 FETCH_HEAD
+    git -C $repo switch -c modavd-0.53.0 FETCH_HEAD
     if ($LASTEXITCODE) { throw "branch failed: $($t.Repo)" }
 }
 ```
 
 其余项目仍应处于目标清单记录的 revision。
 
-## 构建
+### 构建
 
 从同步好的源码根目录开始，使用本版本的预编译库和工具。下面跳过清理、重编预编译库及测试任务，进行 release 构建，并保留增量构建目录。
 
@@ -132,6 +186,6 @@ if ($LASTEXITCODE) { throw 'build failed' }
 
 可直接使用的模拟器目录位于 `$out/distribution/emulator/`，发行归档位于 `$dist/`。
 
-安装成自己的 SDK 时，完整复制 `emulator/`，并将其中 `source.properties` 的 `Pkg.BuildId` 设为相应构建号，例如 `0.47.0`。这里构建的是模拟器程序；adb、系统镜像、实例和游戏数据分别管理。
+安装成自己的 SDK 时，完整复制 `emulator/`，并将其中 `source.properties` 的 `Pkg.BuildId` 设为相应构建号，例如 `0.53.0`。这里构建的是模拟器程序；adb、系统镜像、实例和游戏数据分别管理。
 
 这套流程使用 manifest 固定的 AOSP 预编译依赖。需要修改、重编或重新链接 Qt、GLib 等第三方库时，源码总包中有对应源码、补丁和构建文件，按 `SOURCES.txt` 以及主包 `LICENSES/NOTICE.txt` 的项目说明处理。
