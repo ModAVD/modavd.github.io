@@ -29,6 +29,32 @@ Windows 拒绝创建虚拟机时（模拟器日志里是 `WHPX: Failed to setup 
 
 把 `dl.google.com/android/repository/` 换成 `googledownloads.cn/android/repository/` 也能下到同样的文件。
 
+## 碧蓝航线一更新就反复提示重试 {#azur-lane-update}
+
+如果游戏能检查版本，但按「确定」后马上出现「部分文件下载失败」，先看安卓的**默认网络**。Wi-Fi 开关打开不等于已经连接；连上 `AndroidWifi` 也不等于系统已验证联网。
+
+在 ModAVD 根目录打开 PowerShell。下例的实例编号是 `1`，按实际情况替换：
+
+```powershell
+.\tools\modavd.exe shell 1 dumpsys connectivity
+.\tools\modavd.exe shell 1 logcat -d -s NetworkMonitor
+.\tools\modavd.exe shell 1 settings get global captive_portal_https_url
+```
+
+在 `dumpsys connectivity` 里找到 `Active default network` 对应的网络。经典 Android 14 实例上，如果它是 `PARTIAL_CONNECTIVITY`，日志显示 HTTP 探测成功而默认的 HTTPS 探测失败，单纯重新连接 Wi-Fi 或反复点「重试」可能没用。若最后一条命令返回 `null`（没自定义地址），可以试用 [Android 14 在 MCC 460 的默认 HTTPS 探测地址](https://android.googlesource.com/platform/packages/modules/NetworkStack/+/refs/heads/android14-release/res/values-mcc460/config.xml)：
+
+```powershell
+.\tools\modavd.exe shell 1 settings put global captive_portal_https_url https://connectivitycheck.gstatic.cn/generate_204
+```
+
+在安卓设置里断开并重新连上 `AndroidWifi`。确认新的 HTTPS 探测返回 204、默认网络显示 `VALIDATED` 后，再回游戏试一次。有一台 0.47.1、Android 14 经典实例用 vivo 版碧蓝航线复测，下载从立即报错变成了正常推进。这个办法只改这台实例的探测地址，不关闭 HTTPS 验证；不适用于所有下载失败，没在新引擎验证。
+
+如果没有改善，恢复默认值，然后重连网络：
+
+```powershell
+.\tools\modavd.exe shell 1 settings delete global captive_portal_https_url
+```
+
 ## 别的页面里的常见问题 {#elsewhere}
 
 - [按应用走代理的常见问题](./app-proxy#faq)
