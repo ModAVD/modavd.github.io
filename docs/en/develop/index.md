@@ -73,7 +73,7 @@ Changes reach `main` in every repository only through a PR, and PRs are merged t
 
 ## Credit and licensing
 
-- Sign with your own name or a pseudonym, and use a GitHub noreply address as your e-mail (`<id>+<login>@users.noreply.github.com`, which you can see in GitHub's e-mail settings). Do not write `Co-authored-by`. Your credit is kept after your change is accepted, and the release notes will thank you.
+- Sign with your own name or a pseudonym, and preferably use a GitHub noreply address as your e-mail (`<id>+<login>@users.noreply.github.com`, which you can see in GitHub's e-mail settings). Do not write `Co-authored-by`. Your credit is kept after your change is accepted, and the release notes will thank you.
 - Your changes come in under the license of the files they change; see [Licenses and source code](../guide/license). The copyright line of a new file carries your name or pseudonym. You do not need to sign a CLA, and `Signed-off-by` is optional.
 - You may use AI tools, but the AI must test the change itself, and you are responsible for it. The rules for AI tools are in [AGENTS.md](https://github.com/ModAVD/ModAVD/blob/main/AGENTS.md) at the root of the ModAVD repository (in English: [AGENTS.en.md](https://github.com/ModAVD/ModAVD/blob/main/AGENTS.en.md)); Codex, Claude Code and others read `AGENTS.md` on their own. See [Using AI tools](./ai).
 - General fixes may later be sent to the Google upstream (AOSP, google/gfxstream). Upstream requires the author to sign the Google CLA personally. You will be asked first, and if you do not want to, the change stays in ModAVD only.

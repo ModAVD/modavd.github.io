@@ -38,7 +38,7 @@ pwsh -NoProfile -File build.ps1 -Test    # 先跑 go vet 和 go test
 
 CI 在 PR 上跑：
 
-- Windows：全套，包括格式检查、`go vet`、`go test`、`build.ps1`、隐私扫描和作者检查，另外用 `GOOS=darwin GOARCH=arm64`、`GOOS=linux GOARCH=amd64` 各交叉 `go vet` 一遍；
+- Windows：全套，包括格式检查、`go vet`、`go test`、`build.ps1` 和隐私扫描，另外用 `GOOS=darwin GOARCH=arm64`、`GOOS=linux GOARCH=amd64` 各交叉 `go vet` 一遍；
 - macOS 和 Linux：只在对应系统上跑 `go vet` 和 `go test`，不编出可发布的程序，也不开模拟器。
 
 ## 界面文字和翻译

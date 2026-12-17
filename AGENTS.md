@@ -11,12 +11,12 @@
 - `docs/` 是 VitePress 文档（VitePress 1.6.4，Node.js 24），中文页在 `docs/`，英文页在 `docs/en/`，路径一一对应。
 - `docs/.vitepress/config.mts` 是站点配置；导航和侧边栏的页面标题两种语言写在同一张表里（`[链接, 中文标题, 英文标题]`），新加页面加一行。
 - `docs/public/` 放图片等静态文件，两种语言共用。
-- `scripts/` 保存检查脚本：`i18n.py`（中英对照）、`privacy.py`（隐私扫描），以及它们的测试。`privacy.py`、`repo_checks.py`、`test_repo_checks.py` 和 ModAVD 主仓库的逐字节相同，先在主仓库改再抄过来，CI 会比对；只有 `privacy-allowlist.json` 是本仓库自己的。
+- `scripts/` 保存检查脚本：`i18n.py`（中英对照）、`privacy.py`（隐私扫描），以及它们的测试。`privacy.py` 和 ModAVD 主仓库的逐字节相同，先在主仓库改再抄过来，CI 会比对；只有 `privacy-allowlist.json` 是本仓库自己的。
 
 ## 测试
 
 - 本地：`npm ci --ignore-scripts`，然后 `npm run build`（有死链会失败）、`python scripts/i18n.py`、`python scripts/privacy.py .`。改了 `scripts/i18n.py` 再跑 `python -I -X utf8 scripts/test_i18n.py`。
-- CI（`.github/workflows/check.yml`）在 PR 上做同样的事，并检查提交作者和 workflow 安全；`deploy.yml` 在合进 `main` 后发布到 GitHub Pages。
+- CI（`.github/workflows/check.yml`）在 PR 上做同样的事，并检查 workflow 安全；`deploy.yml` 在合进 `main` 后发布到 GitHub Pages。
 
 ## 中英两种语言
 

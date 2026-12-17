@@ -38,7 +38,7 @@ It uses `-trimpath -buildvcs=false` and does not write the version number with `
 
 On PRs, CI runs:
 
-- Windows: the full set: the format check, `go vet`, `go test`, `build.ps1`, the privacy scan and the author check, plus a cross `go vet` with `GOOS=darwin GOARCH=arm64` and with `GOOS=linux GOARCH=amd64`;
+- Windows: the full set: the format check, `go vet`, `go test`, `build.ps1` and the privacy scan, plus a cross `go vet` with `GOOS=darwin GOARCH=arm64` and with `GOOS=linux GOARCH=amd64`;
 - macOS and Linux: only `go vet` and `go test` on the matching system. They do not build a releasable program or start an emulator.
 
 ## Interface text and translations

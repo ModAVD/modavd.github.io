@@ -11,12 +11,12 @@ For general contribution, branch, commit, privacy and release rules, see [AGENTS
 - `docs/` is the VitePress documentation (VitePress 1.6.4, Node.js 24). Chinese pages are in `docs/`, English pages in `docs/en/`, at the same paths.
 - `docs/.vitepress/config.mts` is the site configuration. Page titles for the navigation and sidebar are in one table for both languages (`[link, Chinese title, English title]`); add a row for a new page.
 - `docs/public/` holds images and other static files, shared by both languages.
-- `scripts/` holds the check scripts: `i18n.py` (Chinese/English comparison), `privacy.py` (privacy scan) and their tests. `privacy.py`, `repo_checks.py` and `test_repo_checks.py` are byte for byte the same as in the main ModAVD repository: change them there first and copy them here, CI compares them. Only `privacy-allowlist.json` belongs to this repository.
+- `scripts/` holds the check scripts: `i18n.py` (Chinese/English comparison), `privacy.py` (privacy scan) and their tests. `privacy.py` is byte for byte the same as in the main ModAVD repository: change it there first and copy it here, CI compares it. Only `privacy-allowlist.json` belongs to this repository.
 
 ## Testing
 
 - Locally: `npm ci --ignore-scripts`, then `npm run build` (fails on dead links), `python scripts/i18n.py` and `python scripts/privacy.py .`. After changing `scripts/i18n.py`, also run `python -I -X utf8 scripts/test_i18n.py`.
-- CI (`.github/workflows/check.yml`) does the same on a PR and also checks commit authors and workflow security; `deploy.yml` publishes to GitHub Pages after a merge into `main`.
+- CI (`.github/workflows/check.yml`) does the same on a PR and also checks workflow security; `deploy.yml` publishes to GitHub Pages after a merge into `main`.
 
 ## Chinese and English
 
