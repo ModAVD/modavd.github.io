@@ -1,10 +1,12 @@
 # KernelSU（实验）
 
+Android 17 新引擎用随包的 KernelSU，不用下载下文的经典组件。给单个应用 root 默认关闭，入口和开关见[新引擎的 KernelSU](./next-engine#kernelsu)。
+
+## 老实例（安卓 14）的可选 KernelSU {#classic}
+
 KernelSU 让安卓里的应用拿到 root，还能装 KernelSU 模块。ModAVD 只给你选的那一台实例启用：给它单独生成一份带 KernelSU 的启动镜像（ramdisk），不改全局的系统镜像，别的实例不受影响。只支持 Windows x86_64 上的 Android 14（API 34）镜像。
 
-这一页讲的是经典（Android 14）实例上可选的 KernelSU；新引擎（Android 17）所用的 KernelSU 已随包提供，见[新引擎](./next-engine)。
-
-**下一版**：没有经典实例时，组件面板不显示这项。已有经典实例的根目录仍能下载这套组件，标为「安卓 14 实例用」。停止提供 Android 14 镜像下载并不影响这项下载。
+**下一版 Windows**：没有经典实例时，组件面板不显示这项。已有经典实例的根目录仍能下载这套组件，标为「安卓 14 实例用」。停止提供 Android 14 镜像下载并不影响这项下载。
 
 ## 启用
 

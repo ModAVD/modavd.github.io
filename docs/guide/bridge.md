@@ -1,6 +1,10 @@
 # arm64 执行桥
 
-让只有 arm64 版本、带加固的游戏能在 ModAVD 的 x86_64 系统镜像上跑起来。0.53.0 的执行桥只用于经典引擎，默认只对 8 个包生效：《阴阳师》的 `com.netease.onmyoji` 和它的 6 个渠道包，再加《如鸢》国服 `com.lingxigames.yuan.cn`。0.36.0 起随 Release 主包提供，装在 `sdk\emulator\resources\modavd\`。
+在 x86_64 的 ModAVD 里，执行桥用于一部分只有 arm64 版本的游戏。**Windows 下一版的 Android 17 实例可选装**，先看[新引擎执行桥](#next-bridge)。0.53.0 仍只有经典执行桥，见[老实例](#classic-bridge)。
+
+## 老实例的经典执行桥 {#classic-bridge}
+
+经典引擎的桥默认只对 8 个包生效：《阴阳师》的 `com.netease.onmyoji` 和它的 6 个渠道包，再加《如鸢》国服 `com.lingxigames.yuan.cn`。0.36.0 起随 Release 主包提供，装在 `sdk\emulator\resources\modavd\`。
 
 ::: info 不碰游戏
 执行桥**不修改、不打补丁、不绕过游戏或它的加固库，也不干预任何完整性或防篡改校验**。这是转译层的兼容性工程：让游戏自己装的钩子正确执行并返回。Intel Houdini 本来就是这么做的，同一个游戏在 Houdini 上就能跑。执行桥本身不改 Google 的转译层。管理器开机后另外把一份在本机生成的补丁副本挂到原路径上，只改提示类指令（SEVL、SEV、WFE、WFI）的解码，镜像文件不动，改过的二进制不分发。

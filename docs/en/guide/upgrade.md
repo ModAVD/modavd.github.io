@@ -21,6 +21,8 @@ The package root has `ModAVD.exe` (the manager), and `tools\` has `modavd.exe` (
 
 ## Steps
 
+The next Windows release creates Android 17 instances only. If you have classic instances, do not delete them or fetch the old image again just to upgrade. To keep them or to move games, see [Existing Android 14 instances](./next-engine#migrate) and check [update compatibility](#update-guards) below first.
+
 1. Shut down all instances: the ones started in AUTO-MAS and the ones started in the manager `ModAVD.exe`. If `ModAVD.exe` is open, close its window too. Wait half a minute, because the emulator's helper processes take over ten seconds to exit. Check in Task Manager that there is no `qemu-system-x86_64` process.
 2. Download the new Release package. The zip has no outer folder, so `sdk\`, `tools\` and the rest sit directly at the root of the zip.
 3. (Optional) To clear old files that the new version dropped, first delete `sdk\emulator\` in the old root folder. Delete only that one folder. Do not touch `avd\` or the other folders under `sdk\`.

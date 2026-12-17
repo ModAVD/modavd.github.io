@@ -1,11 +1,15 @@
 # Google Play Store
 
-Classic instances use Google's Android 14 “Google APIs” image. It comes with Google Play services but not the Play Store. This page explains how to add or remove the store on those instances. Android 17 includes the Play Store in its image and does not need these separate components; see [New engine](./next-engine).
+Android 17 new-engine instances include the Google Play Store and Play services. After boot, open the Play Store from the app list. You do not need the classic components below; see [Android 17](./next-engine).
 
-**Next release (not yet released):** ModAVD will no longer download the store components extracted from an Android 14 image. Existing classic instances can still use components already downloaded to install or uninstall the store. If there are no classic instances, the component panel will not show the separate store components. Download instructions below apply to 0.53.0 only.
+## Play Store on existing Android 14 instances {#classic}
+
+Classic instances use Google's Android 14 “Google APIs” image. It comes with Google Play services but not the Play Store. The steps below cover adding or removing the store on those instances.
+
+The **next Windows release** stops downloading the Play Store components extracted from an Android 14 image. Existing classic instances can still use components already downloaded to install or uninstall the store. If there are no classic instances, the component panel will not show the separate store components. The Windows download steps below apply to 0.53.0. Other hosts keep their classic component options.
 
 ::: warning Read the risks first
-See [Risks](#risks) at the end of this page. Do not try this first on a classic instance that holds game data you care about. In the next release, you will no longer be able to create a classic instance to try it.
+See [Risks](#risks) at the end of this page. Do not try this first on a classic instance that holds game data you care about. In the next Windows release, you will no longer be able to create a classic instance to try it.
 :::
 
 ## With the manager

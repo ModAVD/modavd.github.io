@@ -3,20 +3,24 @@ layout: home
 
 hero:
   name: ModAVD
-  text: '在 Windows 上运行<span style="white-space: nowrap">安卓</span>应用和游戏'
-  tagline: ModAVD 是一款安卓模拟器，目前支持 Windows，计划支持更多平台。
+  text: 在 Windows 上运行 Android 17 应用和游戏
+  tagline: 用 ModAVD 的新引擎运行安卓应用，开窗口使用，也可以无头运行。
   image:
     src: /images/home/hero.webp
     alt: 抱着火山屏幕的 ModAVD 角色
   actions:
     - theme: brand
+      text: 开始使用 Android 17
+      link: /guide/#quick-start
+    - theme: alt
       text: 下载 Windows 版
       link: https://github.com/ModAVD/ModAVD/releases/latest
-    - theme: alt
-      text: 开始使用
-      link: /guide/install
 
 features:
+  - title: Android 17 新引擎
+    details: 使用 Google Play 正式版镜像，自带 Play 商店。0.53.0 新建时要选新引擎；下一版起，Windows 只新建 Android 17。
+    link: /guide/next-engine
+    linkText: 了解新引擎
   - title: 开源免费，没有广告
     details: 代码都在 GitHub 上，不收费，也不弹广告。
     link: https://github.com/ModAVD/ModAVD
@@ -37,12 +41,12 @@ features:
     details: 把那边装好的游戏搬过来，可以选着带上已经下好的资源，少下一些。
     link: /guide/apps
     linkText: 了解更多
-  - title: 新引擎（预览）
-    details: 可选的第二种实例类型：新引擎加 Android 17，第一版支持明日方舟和重返未来：1999。
-    link: /guide/next-engine
-    linkText: 了解更多
-  - title: 复制实例
-    details: 复制出来的实例带着原来的游戏、登录状态和设置。
+  - title: 老实例（安卓 14）
+    details: 已有经典实例可以照常用。想转到 Android 17，可以搬游戏安装包和可读取的资源，不用先删旧实例。
+    link: /guide/next-engine#migrate
+    linkText: 保留或迁移旧实例
+  - title: 复制 Android 17 实例
+    details: 克隆同类实例时保留游戏、登录状态和设置。经典到新引擎是导入游戏，不是克隆。
 ---
 
 ## 界面截图 {#screenshots}
