@@ -22,13 +22,13 @@ The new type draws its screen in a separate window program: open it when you wan
 
 ## What the first release supports {#supported}
 
-- Games: *Arknights* and *Reverse: 1999*. Other games have not been tested.
-- Hardware rendering by default; if the graphics driver has problems you can switch to software rendering, which makes games slow.
+- Games: only *Arknights* and *Reverse: 1999* have been verified to start. *Honkai: Star Rail* and *Arknights: Endfield* are not supported; other games have not been tested.
+- Both hardware and software rendering are supported, hardware by default; if the graphics driver has problems you can switch to software rendering, which makes games slow.
 - Screenshots and taps: the bundled capture library and touch interface can be reused, but the new instance has its own ADB address and instance number, so change them to the new instance's in your automation tool.
 - Memory: 3 GB, 4 GB or 6 GB, 6 GB by default.
 - Typing Chinese in the window with your PC's input method: the host IME is installed and set as default at boot; a keyboard you picked yourself is kept.
-- The Google Play Store is included: the image is Google's official Android 17 Google Play release build (`google_apis_playstore`, user build), and it comes with the Google Play Store and Play services.
-- Importing games from an instance of the existing type, with an estimated time shown first; see [Apps and games](./apps#from-old-instance).
+- The Google Play Store is built in: the image is Google's official Android 17 Google Play release build (`google_apis_playstore`, user build), with the Play Store and Play services included; there is nothing to add or remove separately.
+- Importing games from an old instance on this machine: you can only import from a classic-engine instance in the same root into a new-engine instance, with an estimated time shown first; new-engine instances created with 0.51.x cannot be an import source. A successful import only means the resources were moved over and need not be downloaded again; it does not mean the game's tasks have all been verified. See [Apps and games](./apps#from-old-instance).
 - Cloning an instance of the new type.
 - Data disk prefetch at boot, as on the existing type.
 
