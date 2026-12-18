@@ -17,6 +17,7 @@ const guide: { group: [zh: string, en: string]; pages: Page[] }[] = [
       ['/guide/', '这是什么', 'What is ModAVD'],
       ['/guide/install', '安装', 'Install'],
       ['/guide/upgrade', '升级', 'Upgrade'],
+      ['/guide/upgrade-1-0', '升级到 1.0', 'Upgrade to 1.0'],
     ],
   },
   {
