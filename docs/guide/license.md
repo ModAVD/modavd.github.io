@@ -16,7 +16,7 @@
 | 程序 | 源码 |
 |---|---|
 | 包里的脚本（装执行桥的 `tools\modavd-bridge.ps1`；0.38.1 及更早还有补全组件、收集问题信息、复制配置信息的三个 `.bat` 和三个 `.ps1`） | ModAVD 仓库的 [`package/`](https://github.com/ModAVD/ModAVD/tree/main/package)。0.35.0 及更早的包里的脚本按 Apache License 2.0 发布 |
-| arm64 执行桥（`sdk\emulator\resources\modavd\`） | ModAVD 仓库的 [`bridge/`](https://github.com/ModAVD/ModAVD/tree/main/bridge)，也在同一个 Release 的源码包里 |
+| arm64 执行桥（`sdk\emulator\resources\modavd\`） | 独立发版后的源码见 [ModAVDBridge Releases](https://github.com/ModAVD/ModAVDBridge/releases)；旧包的对应源码见该版 ModAVD 的源码包 |
 | 管理器 `ModAVD.exe` 和命令行 `tools\modavd.exe` | [ModAVD/ModAVDManager](https://github.com/ModAVD/ModAVDManager) |
 | 宿主输入法 `components\modavd-ime.apk` | [ModAVD/ModAVDHostIME](https://github.com/ModAVD/ModAVDHostIME) |
 
@@ -39,7 +39,7 @@
 
 | 组件 | 版本 | 许可证 | 来源 |
 |---|---|---|---|
-| [InstallerX-Revived](https://github.com/wxxsfxyzm/InstallerX-Revived)（`components\installerx-revived.apk`，0.44.0 起） | 26.09 | GPL-3.0-only | 随包，上游 Release 原包，没有改动；装进有执行桥的实例作系统安装器（见 [arm64 执行桥](./apps#installerx)）。对应源码 `InstallerX-Revived-26.09-816ea54141c4.tar.xz` 在同一个 Release 的源码包里 |
+| [InstallerX-Revived](https://github.com/wxxsfxyzm/InstallerX-Revived)（`components\installerx-revived.apk`，0.44.0 起） | 26.09 | GPL-3.0-only | 随包，上游 Release 原包，没有改动；装进有执行桥的实例作系统安装器（见 [arm64 执行桥](./apps#installerx)）。对应源码可从 [ModAVDInstallerX 镜像](https://github.com/ModAVD/ModAVDInstallerX/releases) 下载 |
 | KernelSU 内核模块 `kernelsu.ko`（0.44.0 起） | KernelSU 3.3.1 | GPL-2.0-only | 不随包，用到时从 [ModAVD/ModAVDKernelSU](https://github.com/ModAVD/ModAVDKernelSU/releases) 的 Release 下载。对应源码和补丁见那个仓库的 THIRD_PARTY.md |
 | `ksuinit`、`ksud`、`KernelSU.apk`、`meta-overlayfs.zip`（0.44.0 起） | KernelSU 3.3.1、meta-overlayfs 1.3.1 | `ksuinit`、`ksud`、`KernelSU.apk`：GPL-3.0-or-later（KernelSU 仓库里 `kernel` 目录以外的部分都是它）；`meta-overlayfs.zip`：GPL-3.0（它的仓库只写了 GPL-3.0，没写是 only 还是 or-later） | 不随包，用到时从 [KernelSU](https://github.com/tiann/KernelSU) 和 [meta-overlayfs](https://github.com/KernelSU-Modules-Repo/meta-overlayfs) 的 Release 下载 |
 

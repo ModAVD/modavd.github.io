@@ -18,18 +18,18 @@ ModAVD是基于 AOSP Android Emulator 37.2.10 的安卓模拟器，加了一批�
 | 部分 | 在包里的位置 | 仓库 |
 |---|---|---|
 | 模拟器本体（打过补丁的 AOSP Emulator） | `sdk\emulator\` | [ModAVD](https://github.com/ModAVD/ModAVD) 的 `patches/` |
-| arm64 执行桥 | `sdk\emulator\resources\modavd\` | ModAVD 的 `bridge/` |
+| arm64 执行桥 | `sdk\emulator\resources\modavd\` | [ModAVDBridge](https://github.com/ModAVD/ModAVDBridge) |
 | 装执行桥的脚本 | `tools\modavd-bridge.ps1` | ModAVD 的 `package/` |
 | 管理器和命令行（含补全组件、导出日志、复制配置信息） | `ModAVD.exe`、`tools\modavd.exe` | [ModAVDManager](https://github.com/ModAVD/ModAVDManager) |
 | 宿主输入法 | `components\modavd-ime.apk` | [ModAVDHostIME](https://github.com/ModAVD/ModAVDHostIME) |
 | 截图库，MAA 这类工具从 ModAVD 根目录的 `extras\` 载入它来截图和点击 | `extras\modavd_extras.dll` | [ModAVDExtras](https://github.com/ModAVD/ModAVDExtras) |
 | MuMu 兼容外壳，给只认 MuMu 截图接口的工具用（比如 v6.23.0 以前的 MAA）：把 MuMu 路径填成 `<ModAVD 根目录>\mumu-shim` | `mumu-shim\shell\sdk\external_renderer_ipc.dll` | ModAVDExtras |
-| 系统安装器，给实例里安装 APK 用（InstallerX-Revived，第三方） | `components\installerx-revived.apk` | 上游 [InstallerX-Revived](https://github.com/wxxsfxyzm/InstallerX-Revived) |
+| 系统安装器，给实例里安装 APK 用（第三方 InstallerX-Revived） | `components\installerx-revived.apk` | [ModAVDInstallerX 镜像](https://github.com/ModAVD/ModAVDInstallerX/releases)，来自上游 [InstallerX-Revived](https://github.com/wxxsfxyzm/InstallerX-Revived) |
 | [应用列表桌面](./install#home-screen) | `components\com.modavd.applist_<版本码>.apk` | [ModAVDLauncher](https://github.com/ModAVD/ModAVDLauncher) |
 | 许可证和第三方组件声明 | `LICENSES\` | — |
 | 包清单：版本、构建号、上游版本，和包里每个文件的大小、SHA-256 | `modavd-manifest.json` | 发版时生成 |
 
-- 管理器、截图库、输入法、KernelSU 模块都跟着整包发版：上次发版以后仓库里有新提交的，这一版重新发，版本号就取这一版 ModAVD 的版本号；没有新提交的沿用上一版的版本。
+- 截图库、输入法、KernelSU 模块、桌面、执行桥（含启动预读）各有自己的版本号，由各仓库的 CI 发布。管理器也由自己的 CI 发布，但版本必须与 ModAVD 整包一致。见[组件仓库与发版](../develop/overview#component-releases)。
 - 平时只用整包就行。Mirror 酱也只更新 ModAVD 整包。
 
 ## 适用环境

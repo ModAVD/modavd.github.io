@@ -139,7 +139,7 @@ flowchart TD
 ```
 
 - **The arm64 execution bridge**:
-  - Some games (currently the channel builds of *Onmyoji* and the Chinese server of *Ruyuan*) crash as soon as they enter the game under the stock translation layer. The bridge is two libraries in `bridge/` of the ModAVD repository: one replaces the native bridge entry, the other is the bridge itself.
+  - Some games (currently the channel builds of *Onmyoji* and the Chinese server of *Ruyuan*) crash as soon as they enter the game under the stock translation layer. The bridge is two libraries in the `bridge/` folder of ModAVDBridge: one replaces the native bridge entry, the other is the bridge itself.
   - When Android initializes the translation layer for each newly started app process, the entry splits by package name: apps not on the list fall back to the stock translation layer immediately; for apps on the list, the bridge takes over the path "native x86 code calls arm64 code through the GOT".
   - The files are installed in the instance's own system disk overlays and do not touch Google's original images. When the emulator patch sees the boot marker in the instance directory, it boots with a writable system.
   - For the principle and for development, see [The arm64 execution bridge](./bridge).
@@ -149,7 +149,7 @@ flowchart TD
 - **KernelSU** (experimental):
   - It does not change the shared images. It generates a separate ramdisk for this instance: `/init` is replaced with ksuinit, `kernelsu.ko` is put in, and at boot `-ramdisk` points to it.
   - `ksud` and the manager app are installed in `/data`.
-  - The modules come from ModAVDKernelSU and the other files from upstream KernelSU, all downloaded on demand with hashes checked.
+  - ModAVDKernelSU publishes the kernel modules and mirrors original upstream KernelSU files under `upstream-v` tags. The manager still verifies the hashes of the files it downloads.
 - **Per-app proxy**: `modavd-proxyd` runs as root in the guest and uses iptables and policy routing to intercept the traffic of the apps on the list; see [Network and per-app proxy](./network).
 - **Post-boot setup**: the Vulkan and translation layer library patches (a patched copy is mounted over the original file; the image is untouched), scheduling, the screenshot repaint, the network fast path and more are scripts the manager pushes into the guest; see [Startup and shutdown](./boot#after-boot).
 
@@ -161,11 +161,11 @@ Each release ships a single zip (`ModAVD-<version>-win-x64.zip`); extracting it 
 |---|---|---|
 | `ModAVD.exe`, `tools\modavd.exe` | The manager, the CLI | ModAVDManager |
 | `sdk\emulator\` | The patched emulator | `patches/` in ModAVD (the source repositories ModAVDQemu, ModAVDGfxstream, ModAVDCrashpad) |
-| `sdk\emulator\resources\modavd\` | The bridge's libraries and init scripts | `bridge/` in ModAVD |
+| `sdk\emulator\resources\modavd\` | The bridge libraries and init scripts | [ModAVDBridge](https://github.com/ModAVD/ModAVDBridge) |
 | `tools\modavd-bridge.ps1` | Installs, uninstalls and checks the bridge | `package/` in ModAVD |
 | `components\modavd-ime.apk` | The host IME | ModAVDHostIME |
-| `components\installerx-revived.apk` | A third-party app, hash pinned in the ModAVD repository | The upstream original package |
-| `components\com.modavd.applist_<version code>.apk` (the app-list launcher) | Built by ModAVD (ModAVDLauncher, MIT), numbered on its own, hash pinned in the ModAVD repository | The officially signed APK from its own repository |
+| `components\installerx-revived.apk` | Third-party installer | Upstream mirror in [ModAVDInstallerX](https://github.com/ModAVD/ModAVDInstallerX/releases) |
+| `components\com.modavd.applist_<version code>.apk` (app-list launcher) | Independently versioned, officially signed APK (MIT) | [ModAVDLauncher](https://github.com/ModAVD/ModAVDLauncher) |
 | `extras\modavd_extras.dll`, `mumu-shim\…` | The capture library, the MuMu-compatible shell | ModAVDExtras |
 | `LICENSES\`, `modavd-manifest.json` | Licenses; the size and hash of every file, checked when updating | Generated at packaging time |
 

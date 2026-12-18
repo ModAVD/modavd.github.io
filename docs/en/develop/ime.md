@@ -15,7 +15,7 @@ For the hardware requirements (building only and verifying with an instance), se
 
 ## Signing
 
-- The official build is signed only by the maintainer on the maintainer's machine, and the official key never goes into CI;
+- The official APK is signed by the release workflow from main, using the restricted `release-signing` environment. The launcher uses the same CI signing model in its own repository;
 - A build you make yourself uses an automatically generated development key (`out\keys\dev.p12`), and keys never go into git;
 - When installed on a ModAVD instance, it is replaced by the official build unless your `versionCode` is higher; when the signatures differ, the manager uninstalls first and then installs.
 
@@ -29,7 +29,7 @@ Changing the protocol means changing both the host and the guest side: the host 
 
 ## Versioning
 
-Numbered separately. The tag is `v1.x.y`, and the APK's `versionName` is the same as the numeric part of the tag. When the APK's content changes, `versionCode` goes up by one.
+The IME has its own version. The `vX.Y.Z` tag matches the APK version name; `versionCode = major × 10000 + minor × 100 + patch` (for example, 1.1.0 is 10100).
 
 ## Signing certificate of the official APK
 

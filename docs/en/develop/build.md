@@ -12,7 +12,9 @@ These figures describe different builds, not their peak disk use. The window sec
 
 The new engine is much smaller than the classic one: it has no interface to build (the classic engine builds the Qt interface for three platforms), its dependencies come as one prebuilt package, and Bazel does not pile debug symbols up locally.
 
-Version numbers: rebuilding the new engine moves the middle digit; changing only the window program, the manager or components moves the last one ([ModAVD#667](https://github.com/ModAVD/ModAVD/pull/667)). Do not mix source and binaries from different versions.
+Full-package version numbers: rebuilding the new engine moves the middle digit; changing only the window program, the manager or components moves the last one ([ModAVD#667](https://github.com/ModAVD/ModAVD/pull/667)). Do not mix source and binaries from different versions.
+
+These instructions build the emulator and window, not the independently released components. For local builds of the manager, IME, launcher, capture library, KernelSU modules, or bridge and boot prefetch, use the [component repository READMEs](./overview#component-releases). Full-package assembly consumes their published artifacts.
 
 ## The new engine {#next}
 

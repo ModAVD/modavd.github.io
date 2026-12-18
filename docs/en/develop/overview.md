@@ -9,7 +9,7 @@ For how to take part (credit, licensing, how to submit), [Contributing to ModAVD
 | Area | Repository / directory | Main language | Difficulty | What GitHub CI can verify |
 |---|---|---|---|---|
 | [Emulator](./emulator) (qemu / gfxstream / crashpad patches) | `patches/` and `manifests/` of [ModAVD](https://github.com/ModAVD/ModAVD); the patched source is in [ModAVDQemu](https://github.com/ModAVD/ModAVDQemu), [ModAVDGfxstream](https://github.com/ModAVD/ModAVDGfxstream) and [ModAVDCrashpad](https://github.com/ModAVD/ModAVDCrashpad) (one `release/0.<N>` branch per version, for example `release/0.47`) | C / C++ | High | Only replays the patches and compares the source tree; does not build |
-| [arm64 execution bridge](./bridge) | `bridge/` of ModAVD | C++ (NDK) | High | Nothing |
+| [arm64 execution bridge](./bridge) and boot prefetch | [ModAVDBridge](https://github.com/ModAVD/ModAVDBridge) | C++ (NDK) | High | Build, binary checks and tests; game regression runs separately |
 | [The manager and CLI](./manager) | [ModAVDManager](https://github.com/ModAVD/ModAVDManager) | Go; the pages are plain JS / CSS | Medium | Unit tests, build, reproducible-build check |
 | [The host IME](./ime) | [ModAVDHostIME](https://github.com/ModAVD/ModAVDHostIME) | Java (Android) | Medium to low | Protocol self-test, APK build, release check |
 | [Bundled scripts](./package) | `package/` of ModAVD | PowerShell | Medium to low | Privacy scan |
@@ -18,6 +18,23 @@ For how to take part (credit, licensing, how to submit), [Contributing to ModAVD
 | [AUTO-MAS integration](./automas) | [AUTO-MAS](https://github.com/AUTO-MAS-Project/AUTO-MAS) | Python, front end | Medium | AUTO-MAS's own CI |
 | [Testing on real games, compatibility reports](./testing) | [Open an issue](https://github.com/ModAVD/ModAVD/issues) with the configuration output | — | Low to medium | Nothing |
 | [Making a new game work](./adapt-game) (won't start, runs poorly) | Once the cause is found, it ends up in the bridge, the emulator itself or the automation scripts | Depends on the cause | Medium to high | Nothing |
+
+## Component repositories and releases {#component-releases}
+
+| Component | Source and how to build it | Published artifacts |
+|---|---|---|
+| Manager and CLI | [ModAVDManager](https://github.com/ModAVD/ModAVDManager) | [Releases](https://github.com/ModAVD/ModAVDManager/releases), same version as the full package |
+| Capture library and compatibility shell | [ModAVDExtras](https://github.com/ModAVD/ModAVDExtras) | [Releases](https://github.com/ModAVD/ModAVDExtras/releases) |
+| Host IME | [ModAVDHostIME](https://github.com/ModAVD/ModAVDHostIME) | [Releases](https://github.com/ModAVD/ModAVDHostIME/releases) |
+| KernelSU modules for ModAVD | [ModAVDKernelSU](https://github.com/ModAVD/ModAVDKernelSU) | [Releases](https://github.com/ModAVD/ModAVDKernelSU/releases) |
+| App-list launcher | [ModAVDLauncher](https://github.com/ModAVD/ModAVDLauncher) | [Releases](https://github.com/ModAVD/ModAVDLauncher/releases) |
+| Execution bridge and boot prefetch | [ModAVDBridge](https://github.com/ModAVD/ModAVDBridge) | [Releases](https://github.com/ModAVD/ModAVDBridge/releases) |
+
+Follow the README in the component repository for local build and test steps. The maintainer starts its release workflow from `main`; CI builds the artifacts and publishes an immutable GitHub Release. Release CI signs the official IME and launcher APKs. The full-package workflow assembles published artifacts rather than rebuilding the components. The manager must already be published at the same version as the package.
+
+Third-party mirrors are separate from builds maintained by ModAVD: [ModAVDInstallerX](https://github.com/ModAVD/ModAVDInstallerX/releases) keeps the upstream tag, and [ModAVDKernelSU](https://github.com/ModAVD/ModAVDKernelSU/releases) uses `upstream-v` tags for original upstream KernelSU files.
+
+The planned package workflow will resolve the latest eligible releases once per release run, unless a component is explicitly held at an older version. It will save the actual versions in `release/<version>.components.json` and finish the announcement with a **Component updates** section that lists each changed component's old and new versions and what changed. This is planned in [ModAVD #737](https://github.com/ModAVD/ModAVD/pull/737), not active in the already published package.
 
 ## Requirements for all areas
 

@@ -46,4 +46,4 @@ x86_64 镜像靠 Google 的转译层跑 arm64 应用：系统库保持原生 x86
 - 不想用时，正常关机后在「更多操作」里选「停用执行桥」，恢复原厂转译。
 - 开机回到原厂路径并标为待恢复时，卡片按钮是「恢复并开机」。它会用原厂转译开机，不删应用数据。只有告警、没有待恢复时，仍可在下次冷启动重试。
 
-源码在 ModAVD 仓库的 [`bridge/`](https://github.com/ModAVD/ModAVD/tree/main/bridge)，按 AGPL-3.0-or-later 发布。
+源码在 ModAVDBridge 仓库的 [`bridge/`](https://github.com/ModAVD/ModAVDBridge/tree/main/bridge)，按 AGPL-3.0-or-later 发布。

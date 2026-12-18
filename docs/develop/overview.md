@@ -9,7 +9,7 @@ ModAVD 是 AOSP Android Emulator 加一批补丁，WHPX 加速，gfxstream 渲�
 | 分区 | 仓库 / 目录 | 主要语言 | 难度 | GitHub CI 能验证到哪 |
 |---|---|---|---|---|
 | [模拟器本体](./emulator)（qemu / gfxstream / crashpad 补丁） | [ModAVD](https://github.com/ModAVD/ModAVD) 的 `patches/`、`manifests/`；打好补丁的源码在 [ModAVDQemu](https://github.com/ModAVD/ModAVDQemu)、[ModAVDGfxstream](https://github.com/ModAVD/ModAVDGfxstream)、[ModAVDCrashpad](https://github.com/ModAVD/ModAVDCrashpad)（每个版本一个 `release/0.<N>` 分支，比如 `release/0.47`） | C / C++ | 高 | 只回放补丁、比对源码树；不编译 |
-| [arm64 执行桥](./bridge) | ModAVD 的 `bridge/` | C++（NDK） | 高 | 不能 |
+| [arm64 执行桥](./bridge)和启动预读 | [ModAVDBridge](https://github.com/ModAVD/ModAVDBridge) | C++（NDK） | 高 | 编译、二进制检查和单测；游戏回归另测 |
 | [管理器和命令行](./manager) | [ModAVDManager](https://github.com/ModAVD/ModAVDManager) | Go，页面是原生 JS / CSS | 中 | 单元测试、构建、可复现核对 |
 | [宿主输入法](./ime) | [ModAVDHostIME](https://github.com/ModAVD/ModAVDHostIME) | Java（Android） | 中低 | 协议自测、APK 构建、发布核对 |
 | [随包脚本](./package) | ModAVD 的 `package/` | PowerShell | 中低 | 隐私扫描 |
@@ -18,6 +18,23 @@ ModAVD 是 AOSP Android Emulator 加一批补丁，WHPX 加速，gfxstream 渲�
 | [AUTO-MAS 对接](./automas) | [AUTO-MAS](https://github.com/AUTO-MAS-Project/AUTO-MAS) | Python、前端 | 中 | 按 AUTO-MAS 自己的 CI |
 | [游戏实测、兼容性报告](./testing) | [新开 issue](https://github.com/ModAVD/ModAVD/issues)，附配置信息 | — | 低到中 | 不能 |
 | [适配新游戏](./adapt-game)（起不来、跑不好） | 查清原因后落在执行桥、本体或自动化脚本 | 看原因 | 中到高 | 不能 |
+
+## 组件仓库与发版 {#component-releases}
+
+| 组件 | 源码和构建说明 | 发布附件 |
+|---|---|---|
+| 管理器和命令行 | [ModAVDManager](https://github.com/ModAVD/ModAVDManager) | [Releases](https://github.com/ModAVD/ModAVDManager/releases)，与整包同版 |
+| 截图库及兼容外壳 | [ModAVDExtras](https://github.com/ModAVD/ModAVDExtras) | [Releases](https://github.com/ModAVD/ModAVDExtras/releases) |
+| 宿主输入法 | [ModAVDHostIME](https://github.com/ModAVD/ModAVDHostIME) | [Releases](https://github.com/ModAVD/ModAVDHostIME/releases) |
+| ModAVD 的 KernelSU 模块 | [ModAVDKernelSU](https://github.com/ModAVD/ModAVDKernelSU) | [Releases](https://github.com/ModAVD/ModAVDKernelSU/releases) |
+| 应用列表桌面 | [ModAVDLauncher](https://github.com/ModAVD/ModAVDLauncher) | [Releases](https://github.com/ModAVD/ModAVDLauncher/releases) |
+| 执行桥和启动预读 | [ModAVDBridge](https://github.com/ModAVD/ModAVDBridge) | [Releases](https://github.com/ModAVD/ModAVDBridge/releases) |
+
+本地构建和测试看各组件仓库的 README。维护者在组件仓库的 `main` 启动发版流程，由 CI 编译并发布不可变的 GitHub Release。输入法和桌面的正式 APK 由发版 CI 签名。整包只组装已发布的附件，不再重编这些组件；管理器必须先发与整包同号的版本。
+
+第三方镜像不等于 ModAVD 自编产物：[ModAVDInstallerX](https://github.com/ModAVD/ModAVDInstallerX/releases) 沿用上游标签，[ModAVDKernelSU](https://github.com/ModAVD/ModAVDKernelSU/releases) 用 `upstream-v` 标签镜像上游 KernelSU 的原样文件。
+
+计划中的整包流程会在每轮发版开始时选定最新符合条件的 Release，也允许显式暂缓某个组件。最终采用的版本会记在 `release/<版本>.components.json`，公告末尾会有「组件更新」一节，列出变动组件的旧版本、新版本和更新内容。这是 [ModAVD #737](https://github.com/ModAVD/ModAVD/pull/737) 中的计划，已发布的整包还不使用这套流程。
 
 ## 所有分区都适用的要求
 

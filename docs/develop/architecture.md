@@ -139,7 +139,7 @@ flowchart TD
 ```
 
 - **arm64 执行桥**：
-  - 有的游戏（目前是阴阳师各渠道包和如鸢国服）在原版转译层下一进游戏就崩。执行桥是 ModAVD 仓库 `bridge/` 里的两个库：一个替换 native bridge 的入口，一个是执行桥本体。
+  - 有的游戏（目前是阴阳师各渠道包和如鸢国服）在原版转译层下一进游戏就崩。执行桥是 ModAVDBridge 的 `bridge/` 里的两个库：一个替换 native bridge 的入口，一个是执行桥本体。
   - 安卓为每个新启动的应用进程初始化转译层时，入口按包名分流：名单外的应用立刻退回原版转译层；名单里的由执行桥接管「原生 x86 代码经 GOT 调 arm64 代码」这条路。
   - 文件装在实例自己的系统盘覆盖层里，不动 Google 的原始镜像。模拟器补丁看到实例目录里的开机标记，就以可写系统开机。
   - 原理和开发见[执行桥](./bridge)。
@@ -149,7 +149,7 @@ flowchart TD
 - **KernelSU**（实验）：
   - 不改共用镜像。给这台实例单独生成一份 ramdisk：把 `/init` 换成 ksuinit，放入 `kernelsu.ko`，开机时用 `-ramdisk` 指过去。
   - `ksud` 和管理器应用装在 `/data`。
-  - 模块来自 ModAVDKernelSU，其余文件来自上游 KernelSU，都按需下载、核对哈希。
+  - 内核模块由 ModAVDKernelSU 发布，上游 KernelSU 原样文件也在这里用 `upstream-v` 标签镜像。管理器仍按原有哈希核对下载的文件。
 - **按应用代理**：`modavd-proxyd` 在客体里以 root 运行，用 iptables 和策略路由截下名单里应用的流量，见[网络和按应用代理](./network)。
 - **开机后的设置**：Vulkan 和转译层的库补丁（挂一份补丁副本到原文件上，镜像不动）、调度、截图重绘、网络快路径等，都是管理器推进客体的脚本，见[开机和关机](./boot#after-boot)。
 
@@ -161,11 +161,11 @@ flowchart TD
 |---|---|---|
 | `ModAVD.exe`、`tools\modavd.exe` | 管理器、命令行 | ModAVDManager |
 | `sdk\emulator\` | 打过补丁的模拟器 | ModAVD 的 `patches/`（源码仓库 ModAVDQemu、ModAVDGfxstream、ModAVDCrashpad） |
-| `sdk\emulator\resources\modavd\` | 执行桥的库和 init 脚本 | ModAVD 的 `bridge/` |
+| `sdk\emulator\resources\modavd\` | 执行桥的库和 init 脚本 | [ModAVDBridge](https://github.com/ModAVD/ModAVDBridge) |
 | `tools\modavd-bridge.ps1` | 装、卸、核对执行桥 | ModAVD 的 `package/` |
 | `components\modavd-ime.apk` | 宿主输入法 | ModAVDHostIME |
-| `components\installerx-revived.apk` | 第三方应用，哈希钉在 ModAVD 仓库 | 上游原包 |
-| `components\com.modavd.applist_<版本码>.apk`（应用列表桌面） | ModAVD 自研（ModAVDLauncher，MIT），独立编号，哈希钉在 ModAVD 仓库 | 独立仓里正式签名的 APK |
+| `components\installerx-revived.apk` | 第三方安装器 | [ModAVDInstallerX](https://github.com/ModAVD/ModAVDInstallerX/releases) 的上游镜像 |
+| `components\com.modavd.applist_<版本码>.apk`（应用列表桌面） | 独立编号、正式签名的 APK（MIT） | [ModAVDLauncher](https://github.com/ModAVD/ModAVDLauncher) |
 | `extras\modavd_extras.dll`、`mumu-shim\…` | 截图库、MuMu 兼容外壳 | ModAVDExtras |
 | `LICENSES\`、`modavd-manifest.json` | 许可证；每个文件的大小和哈希，更新时核对 | 打包时生成 |
 

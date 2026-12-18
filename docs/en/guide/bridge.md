@@ -46,4 +46,4 @@ Once enabled, the bridge applies by default only to the official CN build of *Ar
 - To switch back to the stock translator, shut the instance down normally and choose “Disable the execution bridge” under “More actions”.
 - If boot falls back to the stock translator and the instance is marked for recovery, its card offers “Restore and start”. This starts with the stock translator without deleting app data. If there is only a warning and recovery is not pending, the next cold boot can retry.
 
-The source is in the [`bridge/`](https://github.com/ModAVD/ModAVD/tree/main/bridge) folder of the ModAVD repository, released under AGPL-3.0-or-later.
+The source is in the [`bridge/`](https://github.com/ModAVD/ModAVDBridge/tree/main/bridge) folder of ModAVDBridge, under AGPL-3.0-or-later.

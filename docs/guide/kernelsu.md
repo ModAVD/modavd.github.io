@@ -30,4 +30,4 @@ KernelSU 让安卓里的应用拿到 root，还能装 KernelSU 模块。ModAVD �
 - 要连 KernelSU 专用的数据和应用一起清掉，勾上「同时清理管理器安装的 KernelSU 数据和应用（保留共享模块目录）」，或运行 `ksu <i> uninstall --purge --yes`。
 - 启用后开不了机时，先关机，再照上面移除。
 
-内核模块来自 [ModAVD/ModAVDKernelSU](https://github.com/ModAVD/ModAVDKernelSU/releases) 的正式发布，按 ModAVD 系统镜像的内核编译；另外四个文件取自 KernelSU 和 meta-overlayfs 的正式发布。这五个文件都不在整包里，用到时才下载。许可证见[许可证与源码](./license#third-party-apps)。
+内核模块来自 [ModAVD/ModAVDKernelSU](https://github.com/ModAVD/ModAVDKernelSU/releases) 的正式发布，按 ModAVD 系统镜像的内核编译；另外四个文件来自 KernelSU 和 meta-overlayfs。ModAVD 也在同一个仓库用 `upstream-v` 标签镜像上游 KernelSU 的原样文件；旧版管理器可能仍直接从上游下载。这五个文件都不在整包里，用到时才下载。许可证见[许可证与源码](./license#third-party-apps)。
