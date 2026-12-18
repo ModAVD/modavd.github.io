@@ -1,5 +1,9 @@
 # Upgrade
 
+::: warning Upgrading to 1.0
+The manual overwrite steps below apply only to full packages with a compatible layout. To move to 1.0 on Windows, see [Upgrade to 1.0](./upgrade-1-0) first. Do not extract the 1.0 package over an old root.
+:::
+
 To upgrade, shut down all instances, then extract the whole new Release package into the old root folder (for example `D:\ModAVD`), overwriting files with the same names. Instances, games and login state are all in `avd\`. The new package does not contain that folder, so it is not touched, and you do not need to add anything again in AUTO-MAS.
 
 The package root has `ModAVD.exe` (the manager), and `tools\` has `modavd.exe` (the CLI) and `modavd-bridge.ps1`; `components\` has the host IME `modavd-ime.apk` and more. If you replace only `sdk\emulator\`, you miss them.
@@ -33,7 +37,7 @@ The package root has `ModAVD.exe` (the manager), and `tools\` has `modavd.exe` (
 The 0.53.0 updater expects the original package layout. The updater in the **next release** also recognizes a package with its window program in a separate `window/` directory. The old layout still works. Use the matching full package when upgrading, rather than replacing just the window program.
 
 - If a release specifies a minimum updater version newer than yours, the next updater will stop and point you to the required full package. Upgrade to that version first, then update to the target release.
-- On Windows, the next updater will refuse a new-engine-only package when the root still has classic (Android 14) instances. Keep a compatible package if you still use them. To try a new-engine-only package, install it in a different folder rather than manually overwriting the old root.
+- When moving to 1.0 on Windows, use an updater that supports this layout to preserve the classic engine in an existing root. Do not overwrite it by hand. See [the upgrade path and what happens to existing Android 14 instances](./upgrade-1-0#existing-android-14).
 - Updating with a compatible package does not delete existing instances, installed Android 14 images or downloaded Play Store components.
 
 ## Home screen after an upgrade {#home-screen}
@@ -65,7 +69,7 @@ AUTO-MAS checks the emulator's version number (`Pkg.BuildId`). If it is too old,
 
 ## How to read the version number
 
-The version number is written as `0.<Y>.<Z>`:
+These examples cover 0.x version numbers. For a 1.0 installation, check the package version shown in the manager.
 
 - 0 means it is still in the beta stage;
 - the middle number Y goes up only when the emulator is rebuilt;
