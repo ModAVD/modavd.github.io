@@ -34,7 +34,7 @@ ModAVD 是 AOSP Android Emulator 加一批补丁，WHPX 加速，gfxstream 渲�
 
 第三方镜像不等于 ModAVD 自编产物：[ModAVDInstallerX](https://github.com/ModAVD/ModAVDInstallerX/releases) 沿用上游标签，[ModAVDKernelSU](https://github.com/ModAVD/ModAVDKernelSU/releases) 用 `upstream-v` 标签镜像上游 KernelSU 的原样文件。
 
-计划中的整包流程会在每轮发版开始时选定最新符合条件的 Release，也允许显式暂缓某个组件。最终采用的版本会记在 `release/<版本>.components.json`，公告末尾会有「组件更新」一节，列出变动组件的旧版本、新版本和更新内容。这是 [ModAVD #737](https://github.com/ModAVD/ModAVD/pull/737) 中的计划，已发布的整包还不使用这套流程。
+ModAVD 主仓的[整包发版流程](https://github.com/ModAVD/ModAVD/blob/main/RELEASING.md)在每轮发版开始时选定各组件最新符合条件的 Release；要暂缓某个组件，可在组件配置中为它指定标签。发版链记录实际选用的版本，续跑和组包复用同一次选版结果，发版提交把记录写入 `release/<版本>.components.json`。组件有变动时，公告末尾的「组件更新」列出变动组件的旧版本、新版本和更新内容。
 
 ## 所有分区都适用的要求
 

@@ -34,7 +34,7 @@ Follow the README in the component repository for local build and test steps. Th
 
 Third-party mirrors are separate from builds maintained by ModAVD: [ModAVDInstallerX](https://github.com/ModAVD/ModAVDInstallerX/releases) keeps the upstream tag, and [ModAVDKernelSU](https://github.com/ModAVD/ModAVDKernelSU/releases) uses `upstream-v` tags for original upstream KernelSU files.
 
-The planned package workflow will resolve the latest eligible releases once per release run, unless a component is explicitly held at an older version. It will save the actual versions in `release/<version>.components.json` and finish the announcement with a **Component updates** section that lists each changed component's old and new versions and what changed. This is planned in [ModAVD #737](https://github.com/ModAVD/ModAVD/pull/737), not active in the already published package.
+The [ModAVD package release workflow](https://github.com/ModAVD/ModAVD/blob/main/RELEASING.en.md) resolves the latest eligible release for each component at the start of the run. To hold a component back, set an explicit tag in the component configuration. The chain records the selected versions, reuses the same selection when it resumes and assembles the package, and writes the record to `release/<version>.components.json` in the release commit. When components change, the announcement ends with **Component updates**, listing what changed and each affected component's old and new versions.
 
 ## Requirements for all areas
 
