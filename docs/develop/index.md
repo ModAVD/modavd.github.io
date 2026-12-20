@@ -43,12 +43,12 @@ issue、PR、评论和提交说明用中文或英文都可以。
 - 从自己的 fork 开 PR。新注册的 GitHub 账号第一次提 PR 时，CI 要维护者批准后才会跑。
 - 本站和各仓库 README 里写错、写得不清楚的地方：直接提 PR，见[文档和本站](./docs)。
 - 随包脚本 `package/`：可以提 PR，合进来后随下一版发出。要守的写法见[随包脚本](./package)。
-- arm64 执行桥 `bridge/`：改动先开 issue 商量。它直接影响游戏能不能启动，每一版都要在装了桥的实例上实跑游戏回归。
-- 管理器和命令行在 [ModAVDManager](https://github.com/ModAVD/ModAVDManager)，宿主输入法在 [ModAVDHostIME](https://github.com/ModAVD/ModAVDHostIME)，发版前回归（端到端测试）在 [ModAVDE2E](https://github.com/ModAVD/ModAVDE2E)：PR 提到那边，issue 还是在 ModAVD 仓库提；署名和许可规矩与本页相同。
+- arm64 执行桥和启动预读在 [ModAVDBridge](https://github.com/ModAVD/ModAVDBridge)。执行桥改动先开 issue 商量，它会影响游戏能不能启动；在实例上跑对应的游戏用例。
+- 改组件就在[对应的组件仓库](./overview#component-releases)提 PR。用户看得见的改动照旧写 `changelog.d/`。合入后由维护者发组件版本；组件发布并被选用后，由下一版整包带上。回归套件的 PR 提到 [ModAVDE2E](https://github.com/ModAVD/ModAVDE2E)。issue 仍在 ModAVD 仓库提，署名和许可规矩与本页相同。
 - ModAVD 仓库的 `patches/`、`manifests/`、`release/` 是发版工具（`tools/pubrel/`）导出的：PR 不直接改这些，有问题先开 issue。
 - ModAVD 仓库的发版和编译工具 `tools/`、CI 检查 `scripts/`（发版工具也用这一份）：改动先开 issue 商量。
 - 新加或修改 workflow：第三方 action 钉到 40 位提交 SHA，不用 `pull_request_target`，不用自托管 runner。`mirrorchyan_*.yml` 由 Mirror 酱官方维护，照原样保留。
-- 不收编译 CI：源码加编译产物，新引擎约 27 GiB、经典引擎上百 GB，GitHub 的免费机器跑不了；自托管 runner 又会让外部 PR 在那台机器上执行任意命令。想帮忙验证构建，照[从源码构建](./build)在自己的电脑上编，把结果贴到 issue。
+- 模拟器本体不在 GitHub CI 编译，源码和产物会超出可用空间。这个限制不适用于独立构建的组件。想帮忙验证本体构建，照[从源码构建](./build)在自己的电脑上编，把结果贴到 issue。
 
 模拟器补丁怎么交，见[模拟器本体](./emulator)。
 

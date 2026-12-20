@@ -2,60 +2,34 @@
 
 ModAVD 由四部分组成：
 
-- **打过补丁的 AOSP 模拟器**：qemu、gfxstream、crashpad；
+- **模拟器引擎**：Windows 上现在用的是自己编的新引擎（goldfish 启动器、QEMU 11、gfxstream），窗口是单独的程序；已有的 Android 14 实例继续用打过补丁的经典引擎；
 - **管理器和命令行**：开关实例、改设置、下载组件；
-- **装进客体安卓的组件**：执行桥、宿主输入法、按应用代理的守护程序等；
+- **装进客体安卓的组件**：KernelSU 模块、宿主输入法、应用列表桌面、按应用代理的守护程序、可选的执行桥等；
 - **截图库和 MuMu 兼容外壳**：MAA 这类工具经截图库截图、点击；只认 MuMu 截图接口的工具经外壳截图。
 
-这一页讲它们怎么连在一起；每一块的细节见本组其他几页。
+这一页讲 Windows 上它们怎么连在一起；每一块的细节见本组其他几页。引擎和客体怎么分层、Linux 和 macOS 各用什么，见[各平台的引擎和客体](./platforms)。
 
-```mermaid
-flowchart TD
-  subgraph users["用的人和工具"]
-    U["用户"] --> EDGE["Edge 应用窗口"]
-    AM["AUTO-MAS / 脚本"]
-    AI["AI 助手"]
-    MAA["MAA / MaaFramework"]
-  end
-  subgraph mgr["ModAVD 管理器（ModAVDManager）"]
-    UI["ModAVD.exe<br/>页面服务，只听 127.0.0.1"]
-    CLI["tools\modavd.exe<br/>命令行"]
-    MCP["modavd mcp<br/>stdio"]
-    CORE["emu.Manager<br/>共用的核心"]
-    UI --> CORE
-    CLI --> CORE
-    MCP --> CORE
-  end
-  EDGE --> UI
-  AM --> CLI
-  AI --> MCP
-  CORE -->|"经中间进程拉起，<br/>不在管理器的进程树里"| EMU["emulator.exe<br/>启动器"]
-  EMU --> QEMU["qemu-system-x86_64<br/>（无头时用 -headless 版）"]
-  QEMU <--> WHPX["Windows 虚拟机监控程序平台"]
-  QEMU --> GPU["宿主显卡"]
-  QEMU --> CRASH["crashpad_handler<br/>崩溃转储只留在本机"]
-  CORE -->|"私有 adb server"| GUEST["客体安卓 14<br/>和里面的组件"]
-  QEMU <--> GUEST
-  QEMU --> SHM[("截图共享内存")]
-  SHM --> EXT["截图库 / MuMu 兼容外壳<br/>（ModAVDExtras）"]
-  EXT --> MAA
-  MAA -.->|"点击走截图库（模拟器控制台）或 MaaTouch"| GUEST
-```
+<OverallArch lang="zh" />
+
+图里画的是 Android 17 实例。自动化工具的点击走截图库（模拟器控制台）或 MaaTouch。
 
 ## 宿主上的进程 {#processes}
 
 - **管理器** `ModAVD.exe`：
-  - 起一个只听 `127.0.0.1` 随机端口的服务，再用 Edge 的应用模式开窗口；找不到 Edge 时用默认浏览器。
+  - 起一个只听 `127.0.0.1` 随机端口的服务，再开一个窗口显示页面：先开 Wails 的原生窗口；开不了，或者设了 `MODAVD_UI_WINDOW=edge`，就用 Edge 的应用模式；找不到 Edge 时用默认浏览器。
   - 页面嵌在程序里。服务只认本机的 Host、每次启动随机生成的登录 cookie 和本站 Origin，所以它只给自己的页面用。
   - 一个根目录只开一个管理器，再双击只是把窗口重新打开。Windows 上关窗口后留在托盘。
 - **命令行** `tools\modavd.exe`：给脚本、AUTO-MAS 用；`modavd mcp` 是给 AI 助手用的 MCP 服务，走 stdio。
 - **共用的核心**：管理器、命令行、MCP 都是 `internal/emu` 里 `emu.Manager` 上的薄薄一层，同一个操作三边行为一样。
-- **模拟器**：
-  - `emulator.exe` 只是启动器：它拼好参数拉起 `qemu-system-x86_64.exe`（无头时是 `-headless` 版），然后一直等它退出。
-  - 管理器经一个中间进程拉起它，所以命令行被 Ctrl+C、MCP 客户端断开、管理器退出，都不影响实例。
+- **新引擎**（Android 17 实例）：
+  - `sdk\emulator\engine-next\emulator.exe` 是启动器：它拼好参数拉起 `bin\qemu-system-x86_64.exe`。引擎一律不带窗口运行。
+  - 要窗口时，管理器另外拉起 `fishtank.exe`，它连到这台实例的控制台端口，显示画面、送输入，按键映射也在它里面。
+  - 引擎自己的临时目录和发现目录按根目录隔开，放在 `<根>\runtime\next\` 下，两个根目录的实例互不干扰。
+- **经典引擎**（已有的 Android 14 实例）：`sdk\emulator\emulator.exe` 拉起 `qemu-system-x86_64.exe`（无头时是 `-headless` 版），窗口和虚拟机在同一个进程里。
+- 管理器经一个中间进程拉起引擎，所以命令行被 Ctrl+C、MCP 客户端断开、管理器退出，都不影响实例。
 - **辅助进程**：每台开着的实例还挂着开机守护（客体自己重启时补做开机后的设置）；带窗口开机时有开机遮罩；有一个 logcat 采集进程。见[开机和关机](./boot)。
 - **adb server**：ModAVD 用自己的 adb server（20050），给脚本另开一个（20049），都不碰默认的 5037。
-- **端口**：实例 `i` 的控制台端口是 `20000 + 10 × i`，adb 加 1，gRPC 加 2（`mas-avd.json` 的 `portBase` 可以改）。截图共享内存、宿主输入法的控制台命令都经控制台端口。
+- **端口**：实例 `i` 的控制台端口是 `20000 + 10 × i`，adb 加 1，gRPC 加 2（`mas-avd.json` 的 `portBase` 可以改）。编号 5 不用，它的端口和自己的 adb server 撞了。
 
 ## 管理器内部 {#manager}
 
@@ -71,16 +45,17 @@ flowchart LR
   cli --> components
   ui --> update
   cli --> update
+  emu --> engine["engine<br/>各引擎的差别"]
   emu --> avd["avd<br/>实例文件、config.ini"]
   emu --> root["root<br/>根目录、mas-avd.json、端口"]
   emu --> adb["adb<br/>私有 adb server"]
-  emu --> host["host / win<br/>进程、锁、窗口"]
+  emu --> host["host / win / linux / macos<br/>进程、锁、窗口"]
   emu --> guest["guest<br/>客体脚本"]
   emu --> appproxy["appproxy<br/>按应用代理"]
   emu --> kernelsu
-  emu --> playstore
 ```
 
+- `engine` 是一张表：每种引擎的启动器、QEMU 的位置、系统镜像、数据盘文件名、支持哪些功能。共用的代码按实例的引擎类型查这张表，不在别处写死。
 - `avd`、`root` 管磁盘上的东西：根目录布局、`mas-avd.json`（写法和 AUTO-MAS 一致，两边建的实例可以互相开）、每台实例的 `config.ini`。见[磁盘和数据](./storage)。
 - `guest` 里是推进客体跑的 shell 脚本；`appproxy` 里有客体里跑的代理守护程序（Go 写的，编成 linux/amd64 嵌进 exe）。
 - `components` 是「补全组件」：从 Google 的下载点（依次试国内镜像和 `dl.google.com`）下 platform-tools 和系统镜像，核对大小和哈希后放进 `sdk\`。
@@ -89,9 +64,21 @@ flowchart LR
 
 ## 模拟器 {#emulator}
 
-基于 AOSP Android Emulator 37.2.10，我们的补丁按 qemu、gfxstream、crashpad 三个项目放在 ModAVD 仓库的 `patches/`。按主题粗分：
+两套引擎的补丁都在 ModAVD 仓库的 `patches/`。
 
-| 主题 | qemu（约 160 条） | 例子 |
+**新引擎**（Android 17 实例）基于 AOSP 的新一代模拟器：启动器和安卓专用的那一层在 goldfish，虚拟机是上游 QEMU 11。补丁在 `patches/next/`，现在一共 18 条：
+
+| 项目 | 条数 | 做什么 |
+|---|---:|---|
+| goldfish | 12 | 不联网、不上报（不下载特性开关、不查更新、不传统计和崩溃）；数据盘直写、把客体的 discard 传到 qcow2、不做多余的宿主刷盘；把主屏画面放进截图共享内存；把控制台发来的多点触控送到主屏；修 ext4 扩容；暂停时不丢 Esc 的松开；把 Vulkan 叠加层的排除项传给 QEMU |
+| qemu | 3 | 宿主的 WHPX 缺少补充接口时照常运行；内存气球在 Windows 上把客体报告的空闲页还给系统 |
+| gfxstream | 3 | Vulkan 暂存区按需增长、失败时清掉输出；记下宿主显卡和合成缓冲的诊断信息 |
+
+窗口程序 `fishtank.exe` 从经典引擎的源码树单独编。怎么编见[从源码构建](./build)，迁移经过见[迁到新一代官方模拟器](./nextgen)。
+
+**经典引擎**（已有的 Android 14 实例）基于 AOSP Android Emulator 37.2.10，补丁按 qemu、gfxstream、crashpad 三个项目放。它固定在 0.53.0，不再重编。下表是早先按主题粗分的统计，之后又加了一些，现在 qemu 是 194 条：
+
+| 主题 | qemu（约 160 条时） | 例子 |
 |---|---:|---|
 | 界面：精简标题栏、安全关机、旋转、图标 | 49 | Windows 注销时先让安卓关机 |
 | 磁盘：数据盘、块层、Windows 文件层 | 17 | 虚拟盘直写、discard 和打洞回收 |
@@ -103,55 +90,41 @@ flowchart LR
 | 网络：slirp、Windows 主循环 | 7 | TCP 缓冲 128 KiB |
 | 日志、输入法和按键、构建、其他 | 16 | `modavd_ime` 通道、执行桥实例以可写系统开机 |
 
-gfxstream 约 100 条，主要是 Vulkan / GLES 兼容和加固、ASTC 转 BC3、内存占用、画面读回，见[画面和截图](./graphics)。crashpad 只有 1 条：修好 Windows 上读模块版本的函数，免得模拟器崩溃时 crashpad 自己先死、不留转储。
+gfxstream 现在 117 条，主要是 Vulkan / GLES 兼容和加固、ASTC 转 BC3、内存占用、画面读回，见[画面和截图](./graphics)。crashpad 只有 1 条：修好 Windows 上读模块版本的函数，免得模拟器崩溃时 crashpad 自己先死、不留转储。
 
-- **qemu 进程里的线程**：
+- **经典引擎 qemu 进程里的线程**：
   - 每个虚拟 CPU 一个线程，跑在 WHPX 上；
   - QEMU 主循环（网络的 slirp 在这里）；
   - 块 I/O 线程池；
   - gfxstream 的渲染线程（每个客体渲染上下文一个）、读回线程、post 线程；
   - 带窗口时还有 Qt 界面。
-- **崩溃**：
+- **经典引擎的崩溃处理**：
   - crashpad_handler 是单独的进程，不给上传地址，转储只留在本机临时目录下，默认保留最新 5 份（`ANDROID_EMU_CRASH_REPORTS_TO_KEEP` 可改）。
   - 卡死检测默认只记录、存一份转储，不结束进程（`ANDROID_EMU_HANG_CRASH=1` 恢复上游行为）。
 - 打包时还拿掉了一批用不到的文件（驱动、ARM 版 qemu 等），清单在 ModAVD 仓库的 `tools/pubrel/config/sdk-inventory.csv`。
-- 怎么改补丁、怎么编见[模拟器本体](./emulator)和[从源码构建](./build)；和官方版的差别见[和官方模拟器有什么不同](../guide/changes)。
+- 怎么改补丁见[模拟器本体](./emulator)；和官方版的差别见[和官方模拟器有什么不同](../guide/changes)。
 
 ## 客体里的组件 {#guest}
 
-```mermaid
-flowchart TD
-  subgraph sys["系统盘覆盖层（装了执行桥的实例才可写）"]
-    NB["libmodavd_bridge.so / libmodavd_gate.so<br/>arm64 执行桥"]
-    IX["InstallerX-Revived<br/>系统安装器"]
-    PS["Google Play 商店（可选）"]
-  end
-  subgraph data["/data"]
-    IME["org.modavd.ime<br/>宿主输入法"]
-    PX["modavd-proxyd<br/>按应用代理"]
-    SH["开机后的设置脚本<br/>（/data/local/tmp）"]
-    KSU["KernelSU 的 ksud 和管理器应用（可选）"]
-  end
-  ART["ART / libnativebridge"] --> NB
-  NB --> TR["原版转译层 libndk_translation"]
-  IME <-->|"modavd_ime 通道"| QEMU["qemu"]
-  RD["实例自己的 ramdisk<br/>（启用 KernelSU 时）"] --> KSU
-```
+Android 17 实例用的是 Google Play 版的系统镜像，镜像文件不改，下面这些都是按实例加的：
 
-- **arm64 执行桥**：
-  - 有的游戏（目前是阴阳师各渠道包和如鸢国服）在原版转译层下一进游戏就崩。执行桥是 ModAVD 仓库 `bridge/` 里的两个库：一个替换 native bridge 的入口，一个是执行桥本体。
-  - 安卓为每个新启动的应用进程初始化转译层时，入口按包名分流：名单外的应用立刻退回原版转译层；名单里的由执行桥接管「原生 x86 代码经 GOT 调 arm64 代码」这条路。
-  - 文件装在实例自己的系统盘覆盖层里，不动 Google 的原始镜像。模拟器补丁看到实例目录里的开机标记，就以可写系统开机。
-  - 原理和开发见[执行桥](./bridge)。
-- **InstallerX-Revived**：原版安装器在「更新完成」弹窗里只显示类名和默认图标，所以换掉它。它装在系统盘覆盖层的 `priv-app` 里，所以和执行桥一起装。
-- **Google Play 商店**：从 Google 的带商店镜像里，在用户本机取出 5 个文件，核对哈希后拷进系统盘覆盖层。它要可写系统，所以依赖执行桥；装了商店的实例不能卸桥。见 [Google Play 商店](../guide/playstore)。
-- **宿主输入法**：`org.modavd.ime` 是一个没有界面的输入法，打开 `modavd_ime` 通道和模拟器通信，把 Windows 输入法打的字交给当前编辑框。它不拦按键，`adb shell input` 照旧直达应用。开机后的设置里按需装上，详见[宿主输入法](./ime)。
-- **KernelSU**（实验）：
-  - 不改共用镜像。给这台实例单独生成一份 ramdisk：把 `/init` 换成 ksuinit，放入 `kernelsu.ko`，开机时用 `-ramdisk` 指过去。
-  - `ksud` 和管理器应用装在 `/data`。
-  - 模块来自 ModAVDKernelSU，其余文件来自上游 KernelSU，都按需下载、核对哈希。
+- **KernelSU 模块**：
+  - 文件随包带（ksuinit、ksud、内核模块 `kernelsu.ko`）。管理器给每台实例生成自己的 ramdisk，开机时用 `-ramdisk` 指过去，内核模块就装进了这台实例。
+  - ModAVD 自己的 KernelSU 模块在应用进程启动之前挂上需要的补丁；要 root 才能做的开机设置也由它做。
+  - 默认不给应用 root，要给得在管理器里按应用开。
+- **arm64 执行桥**（可选）：有的游戏在镜像自带的转译层下一进游戏就崩，执行桥按包名接管它们的那条调用路径。它的两个库经 KernelSU 模块装进实例。原理和开发见[执行桥](./bridge)。
+- **Google Play 商店**：镜像自带，不用另装。
+- **宿主输入法**：`org.modavd.ime` 是一个没有界面的输入法。窗口程序经这台实例的 adb 连到它，把 Windows 输入法打的字交给当前编辑框。它不拦按键，`adb shell input` 照旧直达应用。详见[宿主输入法](./ime)。
+- **应用列表桌面**和 **InstallerX-Revived**：新建实例时装上。原版安装器在「更新完成」弹窗里只显示类名和默认图标，所以换掉它。
 - **按应用代理**：`modavd-proxyd` 在客体里以 root 运行，用 iptables 和策略路由截下名单里应用的流量，见[网络和按应用代理](./network)。
-- **开机后的设置**：Vulkan 和转译层的库补丁（挂一份补丁副本到原文件上，镜像不动）、调度、截图重绘、网络快路径等，都是管理器推进客体的脚本，见[开机和关机](./boot#after-boot)。
+- **开机后的设置**：调度、截图重绘、网络快路径等，都是管理器推进客体的脚本，见[开机和关机](./boot#after-boot)。
+
+已有的 Android 14 实例是另一套做法：
+
+- 执行桥、InstallerX-Revived 和可选的 Google Play 商店装在实例自己的系统盘覆盖层里，不动 Google 的原始镜像；模拟器补丁看到实例目录里的开机标记，就以可写系统开机。
+- 宿主输入法经模拟器补丁加的 `modavd_ime` 通道通信。
+- KernelSU 是实验功能：同样给实例单独生成 ramdisk，内核模块在启用时下载。
+- Vulkan 和转译层的库补丁是挂一份补丁副本到原文件上，镜像不动。
 
 ## 包里有什么、各来自哪 {#package}
 
@@ -160,18 +133,19 @@ flowchart TD
 | 路径 | 是什么 | 来自 |
 |---|---|---|
 | `ModAVD.exe`、`tools\modavd.exe` | 管理器、命令行 | ModAVDManager |
-| `sdk\emulator\` | 打过补丁的模拟器 | ModAVD 的 `patches/`（源码仓库 ModAVDQemu、ModAVDGfxstream、ModAVDCrashpad） |
-| `sdk\emulator\resources\modavd\` | 执行桥的库和 init 脚本 | ModAVD 的 `bridge/` |
-| `tools\modavd-bridge.ps1` | 装、卸、核对执行桥 | ModAVD 的 `package/` |
+| `sdk\emulator\engine-next\` | 新引擎 | ModAVD 的 `patches/next/` |
+| `sdk\emulator\engine-next\kernelsu\` | KernelSU 的 ksuinit、ksud 和内核模块 | [ModAVDKernelSU](https://github.com/ModAVD/ModAVDKernelSU) |
+| `sdk\emulator\engine-next\bridge-next\` | 新引擎用的执行桥库 | [ModAVDBridge](https://github.com/ModAVD/ModAVDBridge) |
+| `sdk\emulator\` 里其余的 | 经典引擎，和窗口程序 `fishtank.exe` | ModAVD 的 `patches/`（源码仓库 ModAVDQemu、ModAVDGfxstream、ModAVDCrashpad） |
+| `sdk\emulator\resources\modavd\` | 经典引擎用的执行桥库、init 脚本和启动预读 | [ModAVDBridge](https://github.com/ModAVD/ModAVDBridge) |
+| `tools\modavd-bridge.ps1` | 装、卸、核对经典引擎的执行桥 | ModAVD 的 `package/` |
 | `components\modavd-ime.apk` | 宿主输入法 | ModAVDHostIME |
-| `components\installerx-revived.apk` | 第三方应用，哈希钉在 ModAVD 仓库 | 上游原包 |
-| `components\com.modavd.applist_<版本码>.apk`（应用列表桌面） | ModAVD 自研（ModAVDLauncher，MIT），独立编号，哈希钉在 ModAVD 仓库 | 独立仓里正式签名的 APK |
+| `components\installerx-revived.apk` | 第三方安装器 | [ModAVDInstallerX](https://github.com/ModAVD/ModAVDInstallerX/releases) 的上游镜像 |
+| `components\com.modavd.applist_<版本码>.apk`（应用列表桌面） | 独立编号、正式签名的 APK（MIT） | [ModAVDLauncher](https://github.com/ModAVD/ModAVDLauncher) |
 | `extras\modavd_extras.dll`、`mumu-shim\…` | 截图库、MuMu 兼容外壳 | ModAVDExtras |
+| `ModAVD-NuxtUI(beta).exe`、`ModAVD-FlutterUI(beta).exe`、`ui\flutter\` | 社区版的管理器界面 | [ModAVD-NuxtUI](https://github.com/ModAVD/ModAVD-NuxtUI)、[ModAVD-FlutterUI](https://github.com/ModAVD/ModAVD-FlutterUI) |
 | `LICENSES\`、`modavd-manifest.json` | 许可证；每个文件的大小和哈希，更新时核对 | 打包时生成 |
 
-- 不在包里、在用户机器上按需下载的：
-  - adb 和系统镜像（「补全组件」，放进 `sdk\platform-tools`、`sdk\system-images`）；
-  - Google Play 商店的文件（`sdk\playstore`）；
-  - KernelSU（`sdk\kernelsu`）。
+- 不在包里、在用户机器上按需下载的：adb 和 Android 17 的系统镜像（「补全组件」，放进 `sdk\platform-tools`、`sdk\system-images`）。Android 14 的镜像和商店文件不再提供下载，已经下好的照常能用。
 - 源码另发一个 `ModAVD-<版本>-sources.zip`。
-- **版本**：管理器、截图库、输入法、KernelSU 模块都跟着整包发版。这一版有新提交的组件重新出一版，版本号取整包的版本号；没有新提交的沿用上一版。打包时核对每个组件文件和它所在仓库那个版本记下的哈希一致。发版流程见 ModAVD 仓库的 `RELEASING.md`。
+- **版本**：截图库、输入法、KernelSU 模块、桌面、执行桥各自编号、各自发 Release；管理器的版本号和整包相同。整包发版时取各组件已经发布的包来组装，`modavd-manifest.json` 的 `components` 记下每个组件来自哪个仓库、哪个版本，以及文件的哈希。发版流程见 ModAVD 仓库的 `RELEASING.md`。

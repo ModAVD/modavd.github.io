@@ -84,11 +84,11 @@ When a script needs the ports of an instance, take them from `ports` and `serial
 
 ## Versioning
 
-The manager is numbered and released separately. When the ModAVD package is released, it pins the manager version and hash at that time, and the copy inside the package changes together with the package. The manager does not update itself: `modavd update` updates the whole ModAVD root folder (from GitHub or MirrorChyan, going online only when you run it by hand), and a manager downloaded on its own has to be replaced by hand.
+The manager is built and published by CI in ModAVDManager, but its version must match the full ModAVD package. Publish the matching manager first; the bundle uses that Release rather than building its own copy. The manager does not update itself: `modavd update` updates the full ModAVD root.
 
 ## Downloading separately
 
-The manager has its own version number and is released separately on [ModAVDManager Releases](https://github.com/ModAVD/ModAVDManager/releases).
+Matching standalone builds are available on [ModAVDManager Releases](https://github.com/ModAVD/ModAVDManager/releases).
 
 - Normally just use the copy that comes in the ModAVD package; it is replaced together with the package when you upgrade.
 - A separately downloaded package can go in any folder; point it at the ModAVD root folder with `--root` or `MODAVD_ROOT`. Do not extract it into the ModAVD root folder and overwrite the files from the package.

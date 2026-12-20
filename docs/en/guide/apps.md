@@ -2,7 +2,7 @@
 
 ## Importing games from an existing instance {#from-old-instance}
 
-Use **Import games** to move games from a classic Android 14 instance to Android 17 in the same ModAVD root. It moves **app packages and readable game resources** (`Android/data` and `Android/obb`), **not sign-in state or app-private directories**. Do not delete the old instance first.
+Use **Import games** to move games from a classic Android 14 instance to Android 17 in the same ModAVD root. It moves **app packages and readable game resources** (`Android/data` and `Android/obb`), **not sign-in state or app-private directories**. When you first open the game, it may still update or repair some resources, but you don't need to download the installation package again. Do not delete the old instance first.
 
 1. Create and start an Android 17 instance. On 0.53.0, choose “New engine (preview)” when creating it.
 2. On the destination instance, use **More actions** → **Import games from an emulator…**. Select the local classic instance and the games to move. Keep the game closed on both sides during import.

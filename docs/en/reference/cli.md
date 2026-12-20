@@ -38,6 +38,7 @@ Choose the display preset in the manager’s create or instance settings form, w
 Create an instance. The classic engine supports installing the arm64 execution bridge by default. In the next release, [install the new-engine bridge separately](../guide/bridge#next-bridge). `--count N` creates N instances at once; `--resume N` redoes the initialization of one whose creation failed or was interrupted. When `--index` is omitted, the next release takes a free slot after the highest existing number if possible, otherwise it fills an earlier gap.
 
 ```
+# --fps F: Classic: 15, 30 or 60 Hz; other positive integers round down, with a 15 Hz minimum
 modavd create [--index N | --count N] [--title T] [--memory 6G] [--cpu N] [--data-gb auto|N] [--fps F] [--resolution 1080|720] [--dpi auto|N] [--orientation landscape|portrait] [--language host|preserve|language] [--timezone host|preserve|IANA] [--no-bridge] [--engine next] [--timeout 1200]
 modavd create --resume N
 ```
@@ -49,7 +50,7 @@ modavd create --resume N
 | `--memory 6G` | Memory, 6 GB by default |
 | `--cpu N` | Cores, 6 by default |
 | `--data-gb auto\|N` | Data disk: `auto` sets automatic mode; `N` sets a size. The new engine has supported automatic growth since 0.53.0. The disk status shows how far the instance can actually grow |
-| `--fps F` | Target refresh rate, 60 Hz by default. See below for the next new-engine presets |
+| `--fps F` | Target refresh rate, 60 Hz by default. Classic uses 15, 30 or 60 Hz; other positive integers round down to a preset, with a minimum of 15 Hz. See below for the next new-engine presets |
 | `--resolution 1080\|720` | Resolution, see [Resolution and DPI](#resolution) |
 | `--dpi auto\|N` | DPI, see [Resolution and DPI](#resolution) |
 | `--orientation landscape\|portrait` | Orientation, see [Resolution and DPI](#resolution) |
@@ -67,6 +68,7 @@ modavd create --resume N
 Change the instance settings, the diagnostic mode and the boss key: the diagnostic mode and the boss key apply at once, the other changes take effect on the next start.
 
 ```
+# --fps F: Classic: 15, 30 or 60 Hz; other positive integers round down, with a 15 Hz minimum
 modavd set <i> [--title T] [--memory M] [--cpu N] [--fps F] [--resolution 1080|720] [--dpi auto|N] [--orientation landscape|portrait] [--data-gb auto|N] [--language host|preserve|language] [--timezone host|preserve|IANA] [--diagnostics on|off] [--sound always|window|off] [--app-keepalive on|off] [--boss-key combination|none]
 ```
 
@@ -75,7 +77,7 @@ modavd set <i> [--title T] [--memory M] [--cpu N] [--fps F] [--resolution 1080|7
 | `--title T` | Instance title |
 | `--memory M` | Memory |
 | `--cpu N` | Cores |
-| `--fps F` | Target refresh rate, with the same presets as `create` |
+| `--fps F` | Target refresh rate. Classic uses 15, 30 or 60 Hz; other positive integers round down to a preset, with a minimum of 15 Hz. The new engine uses the same presets as `create` |
 | `--resolution 1080\|720` | Resolution, see [Resolution and DPI](#resolution) |
 | `--dpi auto\|N` | DPI, see [Resolution and DPI](#resolution) |
 | `--orientation landscape\|portrait` | Orientation, see [Resolution and DPI](#resolution) |

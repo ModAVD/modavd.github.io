@@ -43,11 +43,11 @@ x86_64 镜像靠 Google 的转译层跑 arm64 应用：系统库保持原生 x86
 
 ## 新引擎的可选执行桥 {#next-bridge}
 
-**下一版**的 Windows 新引擎 Google Play 实例也可装桥。需要启用 KernelSU，且整包带齐新引擎的两件执行桥库。带库不等于给实例装桥：用 `modavd bridge <编号> install` 为指定实例安装。复制实例不会继承启用状态。
+**下一版**的 Windows 新引擎 Google Play 实例也可装桥。需要启用 KernelSU，且整包带齐新引擎的两件执行桥库。带库不等于给实例装桥。先正常关机，再对该实例运行 `modavd bridge <编号> install`。管理器会启动它、核对执行桥是否加载，再正常关机。复制实例不会继承启用状态。
 
 启用后默认只对明日方舟官服（`com.hypergryph.arknights`）生效，不沿用经典引擎的游戏名单。没有装桥的实例照常用原厂转译。
 
 - 不想用时，正常关机后在「更多操作」里选「停用执行桥」，恢复原厂转译。
 - 开机回到原厂路径并标为待恢复时，卡片按钮是「恢复并开机」。它会用原厂转译开机，不删应用数据。只有告警、没有待恢复时，仍可在下次冷启动重试。
 
-源码在 ModAVD 仓库的 [`bridge/`](https://github.com/ModAVD/ModAVD/tree/main/bridge)，按 AGPL-3.0-or-later 发布。
+源码在 ModAVDBridge 仓库的 [`bridge/`](https://github.com/ModAVD/ModAVDBridge/tree/main/bridge)，按 AGPL-3.0-or-later 发布。

@@ -23,7 +23,7 @@ The collection only reads and does not write: it does not shut down or restart a
 | `mas\` | The logs in AUTO-MAS's `debug` folder |
 | `live\` | A running instance: a screenshot, the system properties (getprop), the current window, and the Android crash log |
 
-**Next release:** New-engine problem reports include recent shutdown timings for the selected instances and, to help diagnose ADB authorization, the type of account running ADB and public-key fingerprints. They do not copy the keys. Gathering fresh live logs keeps the logs already collected. Regular instances share a limit, and collection stops adding live logs when it is reached.
+**Next release:** New-engine problem reports include recent shutdown timings for the selected instances and, to help diagnose ADB authorization, the type of account running ADB and public-key fingerprints. They do not copy the keys. In each report, regular instances share a 300 MiB limit for emulator logs, Android logs (logcat), and execution bridge logs combined. Fresh live logcat snapshots use only the remaining space. Logs already collected are kept, and no more snapshots are added once the limit is reached.
 
 It does **not** take: the instances' disk images (all the game data is in them), and AUTO-MAS's `config` and `data` folders (they hold encrypted account passwords).
 

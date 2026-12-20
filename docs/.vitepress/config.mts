@@ -76,6 +76,7 @@ const develop: { group: [zh: string, en: string]; pages: Page[] }[] = [
     group: ['架构', 'Architecture'],
     pages: [
       ['/develop/architecture', '整体架构', 'Overall architecture'],
+      ['/develop/platforms', '各平台的引擎和客体', 'Engine and guest on each platform'],
       ['/develop/boot', '开机和关机', 'Startup and shutdown'],
       ['/develop/graphics', '画面和截图', 'Graphics and screenshots'],
       ['/develop/network', '网络和按应用代理', 'Network and per-app proxy'],

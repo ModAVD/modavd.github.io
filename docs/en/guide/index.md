@@ -25,18 +25,18 @@ A Release package contains the following:
 | Part | Location in the package | Repository |
 |---|---|---|
 | The emulator itself (the patched AOSP Emulator) | `sdk\emulator\` | `patches/` in [ModAVD](https://github.com/ModAVD/ModAVD) |
-| Classic arm64 execution bridge | `sdk\emulator\resources\modavd\` | `bridge/` in ModAVD; see [the optional new-engine bridge](./bridge#next-bridge) separately |
+| Classic arm64 execution bridge | `sdk\emulator\resources\modavd\` | [ModAVDBridge](https://github.com/ModAVD/ModAVDBridge); see [the optional new-engine bridge](./bridge#next-bridge) separately |
 | The script that installs the bridge | `tools\modavd-bridge.ps1` | `package/` in ModAVD |
 | The manager and the CLI (including fetching the components, exporting logs and copying the configuration info) | `ModAVD.exe`, `tools\modavd.exe` | [ModAVDManager](https://github.com/ModAVD/ModAVDManager) |
 | The host IME | `components\modavd-ime.apk` | [ModAVDHostIME](https://github.com/ModAVD/ModAVDHostIME) |
 | The capture library; tools such as MAA load it from `extras\` in the ModAVD root directory to take screenshots and tap | `extras\modavd_extras.dll` | [ModAVDExtras](https://github.com/ModAVD/ModAVDExtras) |
 | The MuMu compatibility shell, for tools that only know MuMu's screenshot interface (such as MAA before v6.23.0): set the MuMu path to `<ModAVD root>\mumu-shim` | `mumu-shim\shell\sdk\external_renderer_ipc.dll` | ModAVDExtras |
-| The system installer, for installing APKs inside instances (InstallerX-Revived, third-party) | `components\installerx-revived.apk` | upstream [InstallerX-Revived](https://github.com/wxxsfxyzm/InstallerX-Revived) |
+| The system installer for APKs in an instance (third-party InstallerX-Revived) | `components\installerx-revived.apk` | [ModAVDInstallerX mirror](https://github.com/ModAVD/ModAVDInstallerX/releases), from [InstallerX-Revived](https://github.com/wxxsfxyzm/InstallerX-Revived) |
 | [App grid on the home screen](./install#home-screen) | `components\com.modavd.applist_<version code>.apk` | [ModAVDLauncher](https://github.com/ModAVD/ModAVDLauncher) |
 | Licenses and third-party component notices | `LICENSES\` | — |
 | The package manifest: the version, the build number, the upstream version, and the size and SHA-256 of every file in the package | `modavd-manifest.json` | generated at release time |
 
-- The manager, the capture library, the IME and the KernelSU module all follow the full package: when their repositories have new commits since the last release, this version re-releases them and takes the same version number as this ModAVD version; when there are no new commits, the previous version is kept.
+- The capture library, IME, KernelSU module, launcher, and bridge (including boot prefetch) have their own versions and CI releases. The manager also has a CI release, but its version must match the full ModAVD package. See [component repositories and releases](../develop/overview#component-releases).
 - For everyday use, the full package is all you need. MirrorChyan also updates only the full ModAVD package.
 
 ## Requirements

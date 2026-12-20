@@ -38,6 +38,8 @@ Also list "Google Play services" (`com.google.android.gms`). When it is not in t
 
 To turn it off, untick "Listed apps use the proxy" and save. The address and the list are kept, so you do not need to enter them again next time.
 
+**Next release: instance startup.** A new-engine Google Play instance with per-app proxy enabled stays in **Starting**, not **Running**, until the manager confirms the proxy is active for this boot. A previous boot's status is not enough. When connecting to a running instance, the manager warns about and skips unreadable old service records.
+
 ## The cat-head mark on the card {#mark}
 
 While the setting is on and the list is not empty, a cat-head mark sits to the right of the instance name, in both the card and the list view. Hover over it to see the details; click it to open the setting.
@@ -51,8 +53,6 @@ While all is well, the cat head looks like the other marks next to the name, wit
 | No color | The instance is off (it shows how many apps go through which proxy from the next boot); it is starting or stopping; the manager is asking the instance for its state; or it is in effect: N apps (M not installed yet) → proxy address, with "UDP 不通" (no UDP) added when the proxy does not carry UDP |
 | Yellow | Worth a look, but the listed apps most likely still work: some rules are missing and being put back; the last connection through the proxy failed, but this computer can reach the proxy; or the state could not be read this time |
 | Red | The listed apps have **no network or go direct** right now: the proxy cannot be reached; the proxy program in the instance is not running; the rules cannot be put in place; or the setting was saved but did not take effect |
-
-**Next release:** On the new engine, the proxy only shows as online after it has been confirmed for the current boot. An earlier boot's state cannot confirm that it is active now. When connecting to a running instance, the manager warns about and skips unreadable old service records.
 
 ## The CLI and HTTP API {#cli}
 
