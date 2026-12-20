@@ -2,15 +2,15 @@
 
 Android 17 (API 37) instances use Google's next-generation emulator engine and the Google Play release image. Start with the [quick start](./#quick-start) if this is your first installation.
 
-In **0.53.0**, choose “New engine (preview)” when creating an instance. **Starting with the next release, Windows only creates Android 17 instances.** Classic Android 14 instances already created still work and can share the same root folder. See [Existing Android 14 instances](#migrate) to keep them or to move games.
+**From 0.54.0, Windows only creates Android 17 instances.** Classic Android 14 instances already created still work and can share the same root folder. See [Existing Android 14 instances](#migrate) to keep them or to move games. On 0.53.0, choose “New engine (preview)” when creating an instance.
 
 ## Differences from the existing type {#differences}
 
 | Item | New-engine instance | Existing classic instance |
 | --- | --- | --- |
 | Android version | Android 17 (API 37) | Android 14 (API 34, classic engine) |
+| Creating on Windows from 0.54.0 | Only choice | No new classic instances; existing ones still work |
 | Creating on Windows in 0.53.0 | Choose “New engine (preview)” | Can still be created |
-| Creating on Windows in the next release | Only choice | No new classic instances; existing ones still work |
 
 The new type draws its screen in a separate window program: open it when you want a window, or attach it after the instance has started; closing the window is a safe shutdown.
 
@@ -28,25 +28,25 @@ The new type draws its screen in a separate window program: open it when you wan
 
 ## Creating one {#create}
 
-**Next Windows release:** [Fetch components](./install#_2-fetch-the-google-components) uses Android 17 by default. The manager will create Android 17 only, as will `modavd create`, HTTP `POST /api/instances`, and creation via MCP. Existing scripts can keep using `--engine next`; `--engine classic` will no longer be accepted. Cloning a classic instance also creates an Android 14 instance and will no longer be available. Cloning Android 17 instances is unchanged. Existing Android 14 instances can still be started, stopped and configured, and you can import their games into Android 17.
+**Windows from 0.54.0:** [Fetch components](./install#_2-fetch-the-google-components) uses Android 17 by default. The manager creates Android 17 only, as do `modavd create`, HTTP `POST /api/instances`, and creation via MCP. Existing scripts can keep using `--engine next`; `--engine classic` is no longer accepted. Cloning a classic instance also creates an Android 14 instance and is no longer available. Cloning Android 17 instances is unchanged. Existing Android 14 instances can still be started, stopped and configured, and you can import their games into Android 17.
 
 - **Manager in 0.53.0:** choose “New engine (preview)” in the create-instance form.
-- **CLI in 0.53.0:** run `modavd create --engine next`. Only classic instances can use the execution bridge in this release. The next release will offer [optional bridge installation](./bridge#next-bridge) for eligible new-engine instances; creating one will not install it. Version 0.53.0 added disk growth, compaction and space reclamation for the new engine. See the [release notes](https://github.com/ModAVD/ModAVD/releases/tag/v0.53.0).
+- **CLI in 0.53.0:** run `modavd create --engine next`. In 0.53.0 only classic instances can use the execution bridge. From 0.54.0, eligible new-engine instances can have the [bridge installed separately](./bridge#next-bridge); creating one does not install it. Version 0.53.0 added disk growth, compaction and space reclamation for the new engine. See the [release notes](https://github.com/ModAVD/ModAVD/releases/tag/v0.53.0).
 - Before the first use you need to download the Android 17 Google Play release system image, about 2.2 GB. The create form offers a download entry; on the CLI it is `modavd components fetch --engine next`.
-- During creation the manager starts the instance to initialize it, then shuts it down. In the **next release**, ADB recovery can run on any new-engine boot, not just during setup. It triggers only after 10 continuous seconds of ADB returning `unauthorized`. If another instance on the same private ADB server is online, the manager reports an error instead of restarting the server. Shut those instances down normally before retrying. Otherwise, the manager restarts the private server once. If authorization still fails after the restart, the manager reports why. If the emulator exits on its own during creation, the manager reports a failure rather than a cancellation. To investigate, [export a problem report](./feedback).
+- During creation the manager starts the instance to initialize it, then shuts it down. From **0.54.0**, ADB recovery can run on any new-engine boot, not just during setup. It triggers only after 10 continuous seconds of ADB returning `unauthorized`. If another instance on the same private ADB server is online, the manager reports an error instead of restarting the server. Shut those instances down normally before retrying. Otherwise, the manager restarts the private server once. If authorization still fails after the restart, the manager reports why. If the emulator exits on its own during creation, the manager reports a failure rather than a cancellation. To investigate, [export a problem report](./feedback).
 
 ## Instance resources and idle memory {#resources}
 
-In 0.53.0, the new engine offers 3, 4 or 6 GB of memory and defaults to 6 GB. Starting with the **next release**, you can enter 1–6 CPU cores and 1024–6144 MB when creating or configuring an instance. For example, enter 1536 MB for memory. Choose a target refresh rate from presets between 15 and 500 Hz. The defaults are 6 cores, 6144 MB and 60 Hz. Presets apply when you set a new target; an existing valid target will not be overwritten. These settings are not measured game frame rates. See [CLI options](../reference/cli#create).
+From **0.54.0**, you can enter 1–6 CPU cores and 1024–6144 MB when creating or configuring an instance. For example, enter 1536 MB for memory. Choose a target refresh rate from presets between 15 and 500 Hz. The defaults are 6 cores, 6144 MB and 60 Hz. Presets apply when you set a new target; an existing valid target will not be overwritten. These settings are not measured game frame rates. See [CLI options](../reference/cli#create). In 0.53.0, the new engine offers only 3, 4 or 6 GB of memory and defaults to 6 GB.
 
-In the **next release**, Windows new-engine Google Play instances can return memory pages Android reports as free to Windows when KernelSU is enabled and the bundled engine supports free-page reporting. This does not shrink the instance's configured memory or the host's committed memory. To disable only this feature, set `next_balloon = "off"` under `[guest]` in the instance's `modavd.toml`, then cold-boot it. You do not need to turn off KernelSU. Leaving it out or using `"auto"` follows the release default.
+From **0.54.0**, Windows new-engine Google Play instances can return memory pages Android reports as free to Windows when KernelSU is enabled and the bundled engine supports free-page reporting. This does not shrink the instance's configured memory or the host's committed memory. To disable only this feature, set `next_balloon = "off"` under `[guest]` in the instance's `modavd.toml`, then cold-boot it. You do not need to turn off KernelSU. Leaving it out or using `"auto"` follows the release default.
 
 ## KernelSU comes with the package {#kernelsu}
 
 - The ModAVD package includes KernelSU (ksud, ksuinit and the kernel module); creating and booting instances needs no network download. There is no `su` in the system image.
 - At boot, the manager uses it for the settings ModAVD itself needs root for, such as the system library fixes some games need for compatibility.
 - In 0.53.0, apps in Google Play instances do not get root by default. If needed, use “Allow root access for apps…” under “More actions”, then grant it to specific apps in the bundled KernelSU manager app.
-- The **next release** keeps a KernelSU manager app you upgraded. Use “Check KernelSU Manager status” under “More actions”, or run `modavd app-root <index> status`. If it cannot be checked, the status is unknown; the list no longer polls for the app. A pending grant cleanup remains visible if the configuration is invalid. A likely typo or a key in the wrong section will not trigger automatic revocation and restart.
+- From **0.54.0**, ModAVD keeps a KernelSU manager app you upgraded. Use “Check KernelSU Manager status” under “More actions”, or run `modavd app-root <index> status`. If it cannot be checked, the status is unknown; the list no longer polls for the app. A pending grant cleanup remains visible if the configuration is invalid. A likely typo or a key in the wrong section will not trigger automatic revocation and restart.
 
 For a completely stock system, write this in `modavd.toml` in the instance folder:
 
@@ -88,9 +88,9 @@ Also:
 
 ## Existing Android 14 instances {#migrate}
 
-You can still start, stop and configure existing classic instances and use the images and components already installed. The next Windows release no longer creates or clones classic instances, or downloads Android 14 images. Do not overwrite a root that has classic instances with a new-engine-only package; see [upgrade checks](./upgrade#update-guards).
+You can still start, stop and configure existing classic instances and use the images and components already installed. From 0.54.0, Windows no longer creates or clones classic instances, or downloads Android 14 images. When updating to a new-engine-only package, the 0.54.0 updater keeps the classic engine that is already installed, so old instances still start. Do not manually copy a new-engine-only package over a root that has classic instances. The 0.53.0 updater refuses such a package. See [upgrade checks](./upgrade#update-guards).
 
-- **Keep using it:** You do not need to convert or delete the instance. In the next Windows release, the graphical manager shows the migration prompt once per Windows user when starting a classic instance, not once per instance. Close the prompt to keep using it; startup is not paused.
+- **Keep using it:** You do not need to convert or delete the instance. From 0.54.0, on Windows the graphical manager shows the migration prompt once per Windows user when starting a classic instance, not once per instance. Close the prompt to keep using it; startup is not paused.
 - **Move to Android 17:** Create and start an Android 17 instance in the same ModAVD root. Open its **More actions** → **Import games from an emulator…**, and select the local classic instance and the games. See [Import games](./apps#from-old-instance).
 - Import moves app packages and readable game resources, not sign-in state or saves in app-private storage. Sign in yourself and check your games and resources in the new instance before deciding whether to remove the old one. The two instances have separate data; this does not convert an old instance in place.
 

@@ -20,7 +20,7 @@ In the manager, a failure shows the reason under the item, and the button become
 | 取不到许可协议全文 / 所有镜像都没下成 (cannot get the license text / no mirror worked) | Check your network and try again. The parts already downloaded are kept. You can also choose another download source |
 | 下载源这次给的许可协议和你在管理器里同意的那份不一样 (the source gave a license text different from the one you agreed to in the manager) | Nothing was downloaded. Click **Fetch components** again, read the current text and agree again |
 
-The **next release** will no longer offer Android 14 image downloads. If an existing classic instance's image is missing or damaged, **Fetch components** will not download it again or replace it with Android 17. The Android 14 file below is for the classic engine in 0.53.0 only.
+**From 0.54.0**, Android 14 image downloads are no longer offered. If an existing classic instance's image is missing or damaged, **Fetch components** does not download it again or replace it with Android 17. The Android 14 file below is for the classic engine in 0.53.0 only.
 
 If downloads for the classic engine in 0.53.0 are too slow or keep failing, you can download the two files below by hand with a browser or a download tool, put them in the folder's `downloads\` **without renaming them**, and click **Fetch components** again (or run `tools\modavd.exe components fetch`). It still needs the network once to get the license text. It then checks the two files and uses them if they pass. After installing, it deletes these two zip files from `downloads\`.
 

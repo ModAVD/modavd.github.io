@@ -21,7 +21,7 @@ The package root has `ModAVD.exe` (the manager), and `tools\` has `modavd.exe` (
 
 ## Steps
 
-The next Windows release creates Android 17 instances only. If you have classic instances, do not delete them or fetch the old image again just to upgrade. To keep them or to move games, see [Existing Android 14 instances](./next-engine#migrate) and check [update compatibility](#update-guards) below first.
+From 0.54.0, Windows creates Android 17 instances only. If you have classic instances, do not delete them or fetch the old image again just to upgrade. To keep them or to move games, see [Existing Android 14 instances](./next-engine#migrate) and check [update compatibility](#update-guards) below first.
 
 1. Shut down all instances: the ones started in AUTO-MAS and the ones started in the manager `ModAVD.exe`. If `ModAVD.exe` is open, close its window too. Wait half a minute, because the emulator's helper processes take over ten seconds to exit. Check in Task Manager that there is no `qemu-system-x86_64` process.
 2. Download the new Release package. The zip has no outer folder, so `sdk\`, `tools\` and the rest sit directly at the root of the zip.
@@ -32,10 +32,10 @@ The next Windows release creates Android 17 instances only. If you have classic 
 
 ## Compatibility checks for updates {#update-guards}
 
-The 0.53.0 updater expects the original package layout. The updater in the **next release** also recognizes a package with its window program in a separate `window/` directory. The old layout still works. Use the matching full package when upgrading, rather than replacing just the window program.
+The 0.53.0 updater expects the original package layout. The updater from **0.54.0** also recognizes a package with its window program in a separate `window/` directory. The old layout still works. Use the matching full package when upgrading, rather than replacing just the window program.
 
-- If a release specifies a minimum updater version newer than yours, the next updater will stop and point you to the required full package. Upgrade to that version first, then update to the target release.
-- On Windows, the next updater will refuse a new-engine-only package when the root still has classic (Android 14) instances. Keep a compatible package if you still use them. To try a new-engine-only package, install it in a different folder rather than manually overwriting the old root.
+- If a release specifies a minimum updater version newer than yours, the updater from 0.54.0 stops and points you to the required full package. Upgrade to that version first, then update to the target release.
+- On Windows, when the root still has classic (Android 14) instances, the 0.54.0 updater keeps the classic engine that is already installed while updating to a new-engine-only package, shows its progress, and the old instances still start. The 0.53.0 updater refuses such a package, so first move to the required version as described in the previous item. Do not manually copy a new-engine-only package over the old root. To try one, install it in a different folder.
 - Updating with a compatible package does not delete existing instances, installed Android 14 images or downloaded Play Store components.
 
 ## Home screen after an upgrade {#home-screen}

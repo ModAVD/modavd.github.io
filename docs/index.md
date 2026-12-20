@@ -18,7 +18,7 @@ hero:
 
 features:
   - title: Android 17 新引擎
-    details: 使用 Google Play 正式版镜像，自带 Play 商店。0.53.0 新建时要选新引擎；下一版起，Windows 只新建 Android 17。
+    details: 使用 Google Play 正式版镜像，自带 Play 商店。0.54.0 起，Windows 只新建 Android 17；0.53.0 新建时要选新引擎。
     link: /guide/next-engine
     linkText: 了解新引擎
   - title: 开源免费，没有广告

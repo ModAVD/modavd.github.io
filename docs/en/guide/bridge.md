@@ -1,6 +1,6 @@
 # The arm64 execution bridge
 
-The bridge helps some arm64-only games run in x86_64 ModAVD. It is an **optional feature for Android 17 in the next Windows release**; start with the [new-engine bridge](#next-bridge). Version 0.53.0 still has only the [classic bridge](#classic-bridge).
+The bridge helps some arm64-only games run in x86_64 ModAVD. It is an **optional feature for Android 17 on Windows from 0.54.0**; start with the [new-engine bridge](#next-bridge). Version 0.53.0 has only the [classic bridge](#classic-bridge).
 
 ## Classic bridge for existing instances {#classic-bridge}
 
@@ -43,7 +43,7 @@ Before going back to a version earlier than 0.36.0, uninstall the bridge on ever
 
 ## Optional bridge on the new engine {#next-bridge}
 
-Starting with the **next release**, Windows new-engine Google Play instances can use the bridge too. KernelSU must be enabled and the release package must include both new-engine bridge libraries. Bundled libraries do not install the bridge in any instance. Shut down the target instance before running `modavd bridge <index> install`. The manager starts it, checks that the bridge loaded, then shuts it down normally. Cloning does not carry over that choice.
+From **0.54.0**, Windows new-engine Google Play instances can use the bridge too. KernelSU must be enabled and the release package must include both new-engine bridge libraries. Bundled libraries do not install the bridge in any instance. Shut down the target instance before running `modavd bridge <index> install`. The manager starts it, checks that the bridge loaded, then shuts it down normally. Cloning does not carry over that choice.
 
 Once enabled, the bridge applies by default only to the official CN build of *Arknights* (`com.hypergryph.arknights`), not the classic engine's game list. Instances without the bridge keep using the stock translator.
 

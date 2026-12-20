@@ -18,7 +18,7 @@ hero:
 
 features:
   - title: New engine with Android 17
-    details: Uses the Google Play release image with the Play Store built in. In 0.53.0, select the new engine when creating an instance. Starting with the next release, Windows only creates Android 17 instances.
+    details: Uses the Google Play release image with the Play Store built in. From 0.54.0, Windows only creates Android 17 instances. In 0.53.0, select the new engine when creating an instance.
     link: /en/guide/next-engine
     linkText: Explore the new engine
   - title: Open source and ad-free

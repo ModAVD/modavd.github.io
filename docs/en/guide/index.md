@@ -14,7 +14,7 @@ For the differences from the official emulator, item by item, see [How ModAVD di
 ## Quick start {#quick-start}
 
 1. Follow [Install](./install) to extract the Windows package and turn on virtualization.
-2. Open `ModAVD.exe` and fetch adb and the Android 17 Google Play image. In 0.53.0, choose “New engine (preview)” in **Create instance** and follow the form's download prompt. In the next Windows release, fetching components and creating an instance already use Android 17 by default.
+2. Open `ModAVD.exe` and fetch adb and the Android 17 Google Play image. From 0.54.0, fetching components and creating an instance on Windows already use Android 17 by default. On 0.53.0, choose “New engine (preview)” in **Create instance** and follow the form's download prompt.
 3. When creation finishes, click **Start**. Install apps from the Play Store or a trusted source in the instance. Sign in inside the game or app yourself.
 4. To move games from an existing Android 14 instance, keep the old instance and use [Import games](./apps#from-old-instance) in the new one. It moves app packages and readable game resources, not sign-in state.
 

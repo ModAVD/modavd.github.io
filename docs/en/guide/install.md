@@ -1,6 +1,6 @@
 # Install
 
-This page takes you through creating a new-engine Android 17 instance on Windows. In 0.53.0, select “New engine (preview)” when creating it. Starting with the next release, Windows only creates Android 17 instances. There is no need to delete or recreate an Android 14 instance; see [Existing Android 14 instances](./next-engine#migrate).
+This page takes you through creating a new-engine Android 17 instance on Windows. From 0.54.0, Windows only creates Android 17 instances. On 0.53.0, select “New engine (preview)” when creating it. There is no need to delete or recreate an Android 14 instance; see [Existing Android 14 instances](./next-engine#migrate).
 
 You can install and use ModAVD with the bundled manager. Administrator rights are only needed to turn on the Windows feature.
 
@@ -40,7 +40,7 @@ The extracted folder contains:
 
 ## 2. Fetch the Google components
 
-Android 17 uses the Google Play image, with the Play Store built in. adb and the system image download from the official sources on your computer. The **next Windows release** stops downloading Android 14 images and the Play Store components extracted from them. Old instances can still use components already installed. Use either method below to fetch Android 17:
+Android 17 uses the Google Play image, with the Play Store built in. adb and the system image download from the official sources on your computer. **From 0.54.0**, Windows stops downloading Android 14 images and the Play Store components extracted from them. Old instances can still use components already installed. Use either method below to fetch Android 17:
 
 - **In the manager**: double-click `ModAVD.exe` and click **Fetch components** under **Components**. In 0.53.0, choose “New engine (preview)” in **Create instance** and follow the form's download prompt if the Android 17 image is missing.
 - **On the command line**: type `cmd` in the folder's address bar, press Enter, and run `tools\modavd.exe components fetch`. Add `--engine next` on 0.53.0 so it does not fetch the classic image by default.
@@ -77,7 +77,7 @@ If it still does not work, CPU virtualization is most likely turned off in the B
 
 ## 4. Create and start an instance
 
-Double-click `ModAVD.exe` in the extracted folder and click **Create instance**. Select “New engine (preview)” if you are still on **0.53.0**. In the **next Windows release**, creating an instance already gives you Android 17. When it is ready, click **Start** on its card. See [New engine](./next-engine#create) for commands and other creation entry points.
+Double-click `ModAVD.exe` in the extracted folder and click **Create instance**. From 0.54.0 on Windows, creating an instance already gives you Android 17. If you are still on **0.53.0**, select “New engine (preview)”. When it is ready, click **Start** on its card. See [New engine](./next-engine#create) for commands and other creation entry points.
 
 <a id="connect-auto-mas-optional"></a>To connect automation tools such as AUTO-MAS, see [Connecting automation tools](./automation).
 
@@ -96,7 +96,7 @@ From 0.50.0, the package comes with the app grid home screen (ModAVDLauncher). W
 
 ### Install a game {#install-game}
 
-**Next release:** After a new-engine instance boots, eligible apps such as browsers and file managers can install APKs even without KernelSU. Existing settings you allowed or denied are kept. In 0.53.0, you may still need to allow the app you downloaded with to install unknown apps in Android settings.
+**From 0.54.0:** After a new-engine instance boots, eligible apps such as browsers and file managers can install APKs even without KernelSU. Existing settings you allowed or denied are kept. In 0.53.0, you may need to allow the app you downloaded with to install unknown apps in Android settings.
 
 1. Open Chrome from the home screen. Download the Android installer from the game's official site and install it. If Android asks for permission, check the source of the installer before allowing Chrome to install apps.
 2. Click **○** in the title bar, open the game from the home screen, sign in and download the initial game data. When you are done, shut down the instance in the manager or AUTO-MAS.

@@ -1,6 +1,6 @@
 # arm64 执行桥
 
-在 x86_64 的 ModAVD 里，执行桥用于一部分只有 arm64 版本的游戏。**Windows 下一版的 Android 17 实例可选装**，先看[新引擎执行桥](#next-bridge)。0.53.0 仍只有经典执行桥，见[老实例](#classic-bridge)。
+在 x86_64 的 ModAVD 里，执行桥用于一部分只有 arm64 版本的游戏。**Windows 0.54.0 起，Android 17 实例可选装**，先看[新引擎执行桥](#next-bridge)。0.53.0 只有经典执行桥，见[老实例](#classic-bridge)。
 
 ## 老实例的经典执行桥 {#classic-bridge}
 
@@ -43,7 +43,7 @@ x86_64 镜像靠 Google 的转译层跑 arm64 应用：系统库保持原生 x86
 
 ## 新引擎的可选执行桥 {#next-bridge}
 
-**下一版**的 Windows 新引擎 Google Play 实例也可装桥。需要启用 KernelSU，且整包带齐新引擎的两件执行桥库。带库不等于给实例装桥。先正常关机，再对该实例运行 `modavd bridge <编号> install`。管理器会启动它、核对执行桥是否加载，再正常关机。复制实例不会继承启用状态。
+**0.54.0 起**，Windows 新引擎 Google Play 实例也可装桥。需要启用 KernelSU，且整包带齐新引擎的两件执行桥库。带库不等于给实例装桥。先正常关机，再对该实例运行 `modavd bridge <编号> install`。管理器会启动它、核对执行桥是否加载，再正常关机。复制实例不会继承启用状态。
 
 启用后默认只对明日方舟官服（`com.hypergryph.arknights`）生效，不沿用经典引擎的游戏名单。没有装桥的实例照常用原厂转译。
 

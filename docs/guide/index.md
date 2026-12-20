@@ -14,7 +14,7 @@ ModAVD 是基于 Google 开源 Android Emulator 的安卓模拟器。本指南�
 ## 快速上手 {#quick-start}
 
 1. 按[安装](./install)解压 Windows 整包并开启虚拟化。
-2. 打开 `ModAVD.exe`，补全 adb 和 Android 17 Google Play 镜像。用 0.53.0 时，在「新建实例」里先选「新引擎（预览）」，按表单提示下载 Android 17；下一版 Windows 的补全组件和新建默认就是 Android 17。
+2. 打开 `ModAVD.exe`，补全 adb 和 Android 17 Google Play 镜像。0.54.0 起，Windows 的补全组件和新建默认就是 Android 17；用 0.53.0 时，在「新建实例」里先选「新引擎（预览）」，按表单提示下载 Android 17。
 3. 新建完成后点「开机」。在实例里用 Play 商店或可信来源安装应用；登录在游戏或应用中自行完成。
 4. 要搬已有安卓 14 实例里的游戏，先保留旧实例，再在新实例里用[导入游戏](./apps#from-old-instance)。搬的是安装包和可读的游戏资源，不是登录状态。
 
