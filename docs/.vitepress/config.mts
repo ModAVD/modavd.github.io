@@ -24,7 +24,7 @@ const guide: { group: [zh: string, en: string]; pages: Page[] }[] = [
     group: ['日常使用', 'Everyday use'],
     pages: [
       ['/guide/manager', '管理器', 'The manager'],
-      ['/guide/next-engine', '新引擎（预览）', 'New engine (preview)'],
+      ['/guide/next-engine', 'Android 17（新引擎）', 'Android 17 (new engine)'],
       ['/guide/apps', '应用和游戏', 'Apps and games'],
       ['/guide/playstore', 'Google Play 商店', 'Google Play Store'],
       ['/guide/bridge', 'arm64 执行桥', 'The arm64 execution bridge'],
@@ -77,6 +77,7 @@ const develop: { group: [zh: string, en: string]; pages: Page[] }[] = [
     group: ['架构', 'Architecture'],
     pages: [
       ['/develop/architecture', '整体架构', 'Overall architecture'],
+      ['/develop/platforms', '各平台的引擎和客体', 'Engine and guest on each platform'],
       ['/develop/boot', '开机和关机', 'Startup and shutdown'],
       ['/develop/graphics', '画面和截图', 'Graphics and screenshots'],
       ['/develop/network', '网络和按应用代理', 'Network and per-app proxy'],

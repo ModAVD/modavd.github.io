@@ -3,20 +3,24 @@ layout: home
 
 hero:
   name: ModAVD
-  text: Run Android apps and games on Windows
-  tagline: ModAVD is an Android emulator for Windows, with more platforms planned.
+  text: Run Android 17 apps and games on Windows
+  tagline: Use ModAVD's new engine with a window or run it headless.
   image:
     src: /images/home/hero.webp
     alt: The ModAVD character holding a screen with a volcano
   actions:
     - theme: brand
+      text: Get started with Android 17
+      link: /en/guide/#quick-start
+    - theme: alt
       text: Download for Windows
       link: https://github.com/ModAVD/ModAVD/releases/latest
-    - theme: alt
-      text: Get started
-      link: /en/guide/install
 
 features:
+  - title: New engine with Android 17
+    details: Uses the Google Play release image with the Play Store built in. From 0.54.0, Windows only creates Android 17 instances. In 0.53.0, select the new engine when creating an instance.
+    link: /en/guide/next-engine
+    linkText: Explore the new engine
   - title: Open source and ad-free
     details: The code is on GitHub. It's free and shows no ads.
     link: https://github.com/ModAVD/ModAVD
@@ -37,12 +41,12 @@ features:
     details: Move the games installed there, and optionally the resources they already downloaded, so there is less to download again.
     link: /en/guide/apps
     linkText: Learn more
-  - title: New engine (preview)
-    details: "An optional second instance type, the new engine with Android 17; the first release supports Arknights and Reverse: 1999."
-    link: /en/guide/next-engine
-    linkText: Learn more
-  - title: Clone instances
-    details: A cloned instance comes with the original instance's games, sign-in state, and settings.
+  - title: Existing Android 14 instances
+    details: Keep using existing classic instances as before. To move to Android 17, import games and their readable resources without deleting the old instance first.
+    link: /en/guide/next-engine#migrate
+    linkText: Keep or migrate old instances
+  - title: Clone Android 17 instances
+    details: A clone on the same engine keeps games, sign-in state and settings. Moving from classic to the new engine uses game import, not cloning.
 ---
 
 ## Screenshots {#screenshots}

@@ -1,16 +1,20 @@
 # Google Play Store
 
-Classic instances use Google's Android 14 “Google APIs” image. It comes with Google Play services but not the Play Store. This page explains how to add or remove the store on those instances. Android 17 includes the Play Store in its image and does not need these separate components; see [New engine](./next-engine).
+Android 17 new-engine instances include the Google Play Store and Play services. After boot, open the Play Store from the app list. You do not need the classic components below; see [Android 17](./next-engine).
 
-**Next release (not yet released):** ModAVD will no longer download the store components extracted from an Android 14 image. Existing classic instances can still use components already downloaded to install or uninstall the store. If there are no classic instances, the component panel will not show the separate store components. Download instructions below apply to 0.53.0 only.
+## Play Store on existing Android 14 instances {#classic}
+
+Classic instances use Google's Android 14 “Google APIs” image. It comes with Google Play services but not the Play Store. The steps below cover adding or removing the store on those instances.
+
+**From 0.54.0**, Windows stops downloading the Play Store components extracted from an Android 14 image. Existing classic instances can still use components already downloaded to install or uninstall the store. If there are no classic instances, the component panel does not show the separate store components. The Windows download steps below apply to 0.53.0. Other hosts keep their classic component options.
 
 ::: warning Read the risks first
-See [Risks](#risks) at the end of this page. Do not try this first on a classic instance that holds game data you care about. In the next release, you will no longer be able to create a classic instance to try it.
+See [Risks](#risks) at the end of this page. Do not try this first on a classic instance that holds game data you care about. From 0.54.0, Windows can no longer create a classic instance to try it.
 :::
 
 ## With the manager
 
-The existing classic instance needs the execution bridge; see [How it relates to the bridge and the host IME](#how-it-relates-to-the-bridge-and-the-host-ime). In the next release, if the root already contains the five files, start at step 3 below without downloading anything.
+The existing classic instance needs the execution bridge; see [How it relates to the bridge and the host IME](#how-it-relates-to-the-bridge-and-the-host-ime). From 0.54.0, if the root already contains the five files, start at step 3 below without downloading anything.
 
 1. In the instance card's "More actions" menu, choose "Add Google Play Store…".
 2. **Download step for 0.53.0 only:** If the root folder does not have the five files from [the table below](#what-gets-installed) yet, the manager first opens "Components" in the top bar and takes you to the "Google Play Store service" row under "Optional components" (you can also open "Components" yourself to get there). Pick one:
@@ -22,12 +26,12 @@ The existing classic instance needs the execution bridge; see [How it relates to
 4. Open "Play Store" from the app list in the instance's window and tap "Sign in". If you reach Google's sign-in page, the store is installed. Read [Register the device](#register-the-device) before you sign in.
 
 - Once it is installed, the instance's "More actions" menu shows "Remove Google Play Store…" and "Copy GSF ID".
-- In 0.53.0, instance cards and `list` indicate that the store is installed. The next release will remove the “G” mark from cards and lists and remove the Play Store note from `list`, without removing the instance's install and uninstall actions.
+- In 0.53.0, instance cards and `list` indicate that the store is installed. From 0.54.0 the “G” mark is removed from cards and lists and the Play Store note from `list`, but the instance's install and uninstall actions remain.
 - Once the instance is online, the store updates itself and Play services to the latest versions, which downloads a few hundred MB. The store closes itself when that update is installed; open it again a minute or two later.
 
 ## With the command line
 
-In the ModAVD folder, use `tools\modavd.exe`. `<i>` is the instance number. The commands to fetch the five files below are for 0.53.0. In the next release, if the files are already installed, start with `playstore <i> install`.
+In the ModAVD folder, use `tools\modavd.exe`. `<i>` is the instance number. The commands to fetch the five files below are for 0.53.0. From 0.54.0, if the files are already installed, start with `playstore <i> install`.
 
 ```powershell
 # 0.53.0: put the five files in the root folder, either way
@@ -93,7 +97,7 @@ In the instance's "More actions" menu, choose "Remove Google Play Store…", or 
 
 ## Manual install
 
-These instructions are for classic instances in 0.53.0. They are not a download workaround for missing Android 14 images or Play Store components in the next release.
+These instructions are for classic instances in 0.53.0. They are not a download workaround for missing Android 14 images or Play Store components from 0.54.0.
 
 If the manager and the command line don't work for you, you can install the store by hand with the steps below. It puts in the same five files at the same places.
 

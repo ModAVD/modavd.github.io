@@ -1,6 +1,6 @@
 # The arm64 execution bridge
 
-**What to change**: the layer that lets games that only have an arm64 build (currently 8 packages: the official *Onmyoji* build `com.netease.onmyoji` and its 6 channel builds, plus `com.lingxigames.yuan.cn`, the CN build of 如鸢) run on the x86_64 image. It is in the [`bridge/`](https://github.com/ModAVD/ModAVD/tree/main/bridge) folder of the ModAVD repository:
+**What to change**: the layer that lets games that only have an arm64 build (currently 8 packages: the official *Onmyoji* build `com.netease.onmyoji` and its 6 channel builds, plus `com.lingxigames.yuan.cn`, the CN build of 如鸢) run on the x86_64 image. It is in the [`bridge/`](https://github.com/ModAVD/ModAVDBridge/tree/main/bridge) folder of [ModAVDBridge](https://github.com/ModAVD/ModAVDBridge), which also contains boot prefetch:
 
 | Directory | Output | What it does |
 | --- | --- | --- |
@@ -43,6 +43,8 @@ Verification needs a running instance with *Onmyoji* installed. For the hardware
 
 ## Build
 
+Run the commands below from the ModAVDBridge repository root. See its [README](https://github.com/ModAVD/ModAVDBridge#readme) for building the complete component, including boot prefetch.
+
 ```powershell
 $env:ANDROID_NDK_ROOT = '<NDK r27c dir>'
 pwsh -File bridge\scripts\build-companion.ps1 [-OutDir <dir>]
@@ -74,6 +76,6 @@ For how users install and uninstall the bridge, see [Components: the arm64 execu
 
 ## Delivery
 
-Open an issue first to discuss the change. It directly affects whether games can start. The maintainer rebuilds the payload and pins its hash; it ships with the next version.
+Discuss changes in an issue first, then open a PR in ModAVDBridge. Once merged, the maintainer publishes a separately versioned component through CI. The ModAVD package uses the published artifacts; it no longer rebuilds the bridge.
 
 For which model to pick when you use AI tools, see [Using AI tools](./ai#choosing-a-model-by-task).

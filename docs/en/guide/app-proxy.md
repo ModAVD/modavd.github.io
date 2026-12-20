@@ -38,7 +38,7 @@ Also list "Google Play services" (`com.google.android.gms`). When it is not in t
 
 To turn it off, untick "Listed apps use the proxy" and save. The address and the list are kept, so you do not need to enter them again next time.
 
-**Next release: instance startup.** A new-engine Google Play instance with per-app proxy enabled stays in **Starting**, not **Running**, until the manager confirms the proxy is active for this boot. A previous boot's status is not enough. When connecting to a running instance, the manager warns about and skips unreadable old service records.
+**From 0.54.0: instance startup.** A new-engine Google Play instance with per-app proxy enabled stays in **Starting**, not **Running**, until the manager confirms the proxy is active for this boot. A previous boot's status is not enough. When connecting to a running instance, the manager warns about and skips unreadable old service records.
 
 ## The cat-head mark on the card {#mark}
 

@@ -29,13 +29,13 @@ AUTO-MAS 的两档配套见 [AUTO-MAS#1837](https://github.com/AUTO-MAS-Project/
 | `info <i>` / `status <i>` | 一台实例的详细信息 / 状态 |
 | `regional <i>` | 查看实例语言和时区（Windows）：分别显示管理器设置、宿主值和安卓当前值 |
 | `delete <i> --yes` | 删除已关机的实例，连同游戏数据 |
-| `clone <i> [--title T]` | 把一台已关机的实例复制成一台新实例（连同游戏、登录状态和设置）；0.53.0 用最小空闲编号，下一版优先排在现有实例之后；其余设置照源实例 |
+| `clone <i> [--title T]` | 把一台已关机的实例复制成一台新实例（连同游戏、登录状态和设置）；0.54.0 起优先排在现有实例之后，0.53.0 用最小空闲编号；其余设置照源实例 |
 
 ### create
 
-**下一版 Windows（尚未发布）**：`modavd create` 不带 `--engine` 时新建 Android 17，`--engine next` 仍有效。`--engine classic` 会报用法错误（退出码 2）：「不再支持新建安卓 14 实例，已有的安卓 14 实例照常能用」。HTTP 和 MCP 的新建接口也只支持 Android 17。`clone` 不再复制经典实例，复制新引擎实例不变。
+**0.54.0 起的 Windows**：`modavd create` 不带 `--engine` 时新建 Android 17，`--engine next` 仍有效。`--engine classic` 会报用法错误（退出码 2）：「不再支持新建安卓 14 实例，已有的安卓 14 实例照常能用」。HTTP 和 MCP 的新建接口也只支持 Android 17。`clone` 不再复制经典实例，复制新引擎实例不变。
 
-新建实例。经典引擎支持默认装 arm64 执行桥；下一版新引擎的桥须[单独装](../guide/bridge#next-bridge)。`--count N` 一次建 N 台；`--resume N` 重做新建失败（或被打断）那台的初始化。不带 `--index` 时，下一版优先用最大现有编号之后的空位，没有才回头补空位。
+新建实例。经典引擎支持默认装 arm64 执行桥；0.54.0 起新引擎的桥须[单独装](../guide/bridge#next-bridge)。`--count N` 一次建 N 台；`--resume N` 重做新建失败（或被打断）那台的初始化。不带 `--index` 时，0.54.0 起优先用最大现有编号之后的空位，没有才回头补空位。
 
 ```
 # --fps F: 经典引擎：15、30 或 60 Hz；其余正整数向下取档，最低 15 Hz
@@ -50,18 +50,18 @@ modavd create --resume N
 | `--memory 6G` | 内存，默认 6 GB |
 | `--cpu N` | 核数，默认 6 |
 | `--data-gb auto\|N` | 数据盘：`auto` 是自动模式，`N` 指定大小。新引擎从 0.53.0 起支持自动扩盘；实际可扩的大小以实例的磁盘状态为准 |
-| `--fps F` | 目标刷新率，默认 60 Hz。经典引擎：15、30 或 60 Hz；其余正整数向下取档，最低 15 Hz。下一版新引擎的档位见下 |
+| `--fps F` | 目标刷新率，默认 60 Hz。经典引擎：15、30 或 60 Hz；其余正整数向下取档，最低 15 Hz。0.54.0 起新引擎的档位见下 |
 | `--resolution 1080\|720` | 分辨率，见[分辨率和 DPI](#resolution) |
 | `--dpi auto\|N` | DPI，见[分辨率和 DPI](#resolution) |
 | `--orientation landscape\|portrait` | 方向，见[分辨率和 DPI](#resolution) |
 | `--language host\|preserve\|语言` | 语言 |
 | `--timezone host\|preserve\|IANA` | 时区 |
 | `--no-bridge` | 这次不带 arm64 执行桥（经典引擎；新引擎不会自动装） |
-| `--engine next` | 建新引擎（预览）的实例；0.53.0 默认是经典引擎，见[新引擎（预览）](../guide/next-engine) |
+| `--engine next` | 建新引擎（预览）的实例；0.53.0 默认是经典引擎，见[Android 17（新引擎）](../guide/next-engine) |
 | `--timeout 1200` | 整个过程最多等多少秒，默认 1200 |
 | `--resume N` | 重做新建失败（或被打断）那台的初始化 |
 
-**下一版 Windows 新引擎**：`create` 和 `set` 可填 1–6 核与 1024–6144 MB，例如 `--cpu 3 --memory 1536`。`--fps F` 从 15、30、60、75、90、100、120、144、165、180、200、240、280、300、360、480、500 Hz 中选。旧实例已有的合法值不会自动改；经典引擎的设置规则不变。档位是目标刷新率，不是实测帧率。
+**0.54.0 起的 Windows 新引擎**：`create` 和 `set` 可填 1–6 核与 1024–6144 MB，例如 `--cpu 3 --memory 1536`。`--fps F` 从 15、30、60、75、90、100、120、144、165、180、200、240、280、300、360、480、500 Hz 中选。旧实例已有的合法值不会自动改；经典引擎的设置规则不变。档位是目标刷新率，不是实测帧率。
 
 ### set
 
@@ -89,7 +89,7 @@ modavd set <i> [--title T] [--memory M] [--cpu N] [--fps F] [--resolution 1080|7
 | `--app-keepalive on\|off` | [应用保活](../guide/apps#应用保活) |
 | `--boss-key 组合\|none` | [老板键](../guide/manager#老板键和托盘)，马上生效 |
 
-**下一版**：新引擎 Google Play 实例的扩容预检只抵扣已确认属于本实例的中断扩容副本占用。预检不删文件；可安全清理的副本在下次开机时清理，KernelSU 关闭也能清理。归属不明的文件保持原样。
+**0.54.0 起**：新引擎 Google Play 实例的扩容预检只抵扣已确认属于本实例的中断扩容副本占用。预检不删文件；可安全清理的副本在下次开机时清理，KernelSU 关闭也能清理。归属不明的文件保持原样。
 
 ## 运行
 
@@ -135,7 +135,7 @@ modavd stop --all [--force]
 | `gles32 <i> on\|off\|status` | 实验功能：让实例报告 GLES 3.2（只改报的版本） |
 | `disk <i> trim\|info\|compact` | 磁盘回收：`trim` 在客体里触发一次回收，把已删文件占的空间还给宿主（实例要开着）；`info` 看数据盘大小；`compact` 在关机状态下整理数据盘 |
 
-**下一版**：符合条件的新引擎实例可用 `bridge <i> install`、`uninstall` 和 `restore` 安装、停用或恢复原厂转译，见[新引擎执行桥](../guide/bridge#next-bridge)。`app-root <i> status` 按需查询管理应用状态，核不到时返回未知。
+**0.54.0 起**：符合条件的新引擎实例可用 `bridge <i> install`、`uninstall` 和 `restore` 安装、停用或恢复原厂转译，见[新引擎执行桥](../guide/bridge#next-bridge)。`app-root <i> status` 按需查询管理应用状态，核不到时返回未知。
 
 ### 按应用走代理 {#proxy}
 
@@ -162,7 +162,7 @@ tools\modavd.exe proxy 3 off                                      # 关掉，地
 
 ### components
 
-**下一版 Windows**：`components fetch`（可带 `--engine next`）不再下载 Android 14 镜像或它的商店组件；`fetch --engine classic` 会报用法错误。已有经典实例仍能使用已经下载的镜像和商店组件，也可用 `components import-playstore` 导入已有文件；经典 KernelSU 仍能单独下载。
+**0.54.0 起的 Windows**：`components fetch`（可带 `--engine next`）不再下载 Android 14 镜像或它的商店组件；`fetch --engine classic` 会报用法错误。已有经典实例仍能使用已经下载的镜像和商店组件，也可用 `components import-playstore` 导入已有文件；经典 KernelSU 仍能单独下载。
 
 查看组件状态、选下载源、补全 Google 组件。只有 Windows 有组件清单，其他系统返回 `unsupported`。
 
@@ -178,7 +178,7 @@ modavd components import-playstore <文件或文件夹>…
 
 - `source` 选下载源：`auto`、`googledownloads_cn`、`tencent` 或 `google`。
 - `fetch` 先显示许可协议，输入 `y` 才下载；`--json` 时必须带 `--accept-license`。
-- `fetch --engine next` 补新引擎要的 Android 17 系统镜像，见[新引擎（预览）](../guide/next-engine)。
+- `fetch --engine next` 补新引擎要的 Android 17 系统镜像，见[Android 17（新引擎）](../guide/next-engine)。
 - `fetch --kernelsu` 下载经典实例的 [KernelSU](../guide/kernelsu) 的五个组件文件，`import-ksu` 从文件或文件夹导入。0.53.0 的 `fetch --play-store` 和 `import-playstore` 同理，对象是经典实例的 [Google Play 商店](../guide/playstore)。
 
 ## 游戏导入
@@ -188,7 +188,7 @@ modavd components import-playstore <文件或文件夹>…
 | `game-sources`、`game-apps <类型> <源>`、`game-files <类型> <源> <包名> [路径]`、`import-game <类型> <源> <目标> <包名> [--data 路径] [--overwrite]` | 从 MuMu 或雷电导入游戏，类型是 `mumu` 或 `ldplayer`，见[应用和游戏](../guide/apps) |
 | `game-sources --target <新实例编号>`、`game-apps modavd <老实例编号> --target <新实例编号>`、`game-files modavd <老实例编号> <包名> [路径] --target <新实例编号>`、`import-game modavd <老实例编号> <新实例编号> <包名>` | 从本机老实例导入到新引擎实例，见[应用和游戏](../guide/apps#from-old-instance)。`game-sources` 不带 `--target` 不列本机老实例；`--data` 不能用，搬的是整个 `Android/data` 和 `Android/obb` |
 
-**下一版**：雷电 14 和 9 同时安装时，使用 `game-sources` 给出的 `编号@安装标识` 选源。只传编号继续优先用雷电 14。本机导入若跳过无权读取的资源目录，CLI 会列出这些目录，见[应用和游戏](../guide/apps#from-old-instance)。
+**0.54.0 起**：雷电 14 和 9 同时安装时，使用 `game-sources` 给出的 `编号@安装标识` 选源。只传编号继续优先用雷电 14。本机导入若跳过无权读取的资源目录，CLI 会列出这些目录，见[应用和游戏](../guide/apps#from-old-instance)。
 
 ## 电脑检查、诊断和日志
 

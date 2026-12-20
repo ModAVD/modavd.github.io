@@ -1,6 +1,10 @@
 # The arm64 execution bridge
 
-It lets games that only have an arm64 build and use app hardening run on ModAVD's x86_64 system image. In 0.53.0, the bridge is only for the classic engine and applies by default to 8 packages: the official *Onmyoji* build `com.netease.onmyoji` and its 6 channel builds, plus `com.lingxigames.yuan.cn`, the CN build of 如鸢. From 0.36.0 it ships with the main Release package, installed in `sdk\emulator\resources\modavd\`.
+The bridge helps some arm64-only games run in x86_64 ModAVD. It is an **optional feature for Android 17 on Windows from 0.54.0**; start with the [new-engine bridge](#next-bridge). Version 0.53.0 has only the [classic bridge](#classic-bridge).
+
+## Classic bridge for existing instances {#classic-bridge}
+
+The classic bridge applies by default to 8 packages: the official *Onmyoji* build `com.netease.onmyoji` and its 6 channel builds, plus `com.lingxigames.yuan.cn`, the CN build of 如鸢. From 0.36.0 it ships with the main Release package, installed in `sdk\emulator\resources\modavd\`.
 
 ::: info It does not touch the game
 The bridge **does not modify, patch or bypass the game or its hardening libraries, and does not interfere with any integrity or anti-tamper check**. This is compatibility work on the translation layer: it makes the hooks the game installs itself execute and return correctly. Intel Houdini already works this way, and the same game runs on Houdini. The bridge itself does not change Google's translation layer. After boot, the manager separately mounts a patched copy, generated on your machine, over the original path. It only changes how the hint instructions (SEVL, SEV, WFE, WFI) are decoded; the image file is untouched and the modified binary is not distributed.
@@ -14,12 +18,12 @@ A game's hardening library redirects the entry points of some functions in the s
 
 ## Only for games on the list
 
-- The list is currently 8 packages: the official *Onmyoji* build `com.netease.onmyoji` and its 6 channel builds, plus `com.lingxigames.yuan.cn`, the CN build of 如鸢.
+- The classic bridge’s list is currently 8 packages: the official *Onmyoji* build `com.netease.onmyoji` and its 6 channel builds, plus `com.lingxigames.yuan.cn`, the CN build of 如鸢.
 - For apps not on the list, after the process starts, everything the bridge changed is reverted, so they behave the same as when the bridge is not installed.
 
 ## Installing into an instance
 
-- **From 0.36.0 you do not need to install it yourself**: when you start an instance with the manager `ModAVD.exe` or the CLI `tools\modavd.exe start`, both new and existing instances get the bridge automatically. If the bridge is not installed after the startup sequence finishes, it is installed; if it does not take effect, the instance is shut down and cold-booted, up to three rounds. The first boot takes 1–2 minutes longer.
+- **Classic instances have not needed manual installation since 0.36.0**: when you start an instance with the manager `ModAVD.exe` or the CLI `tools\modavd.exe start`, both new and existing instances get the bridge automatically. If the bridge is not installed after the startup sequence finishes, it is installed; if it does not take effect, the instance is shut down and cold-booted, up to three rounds. The first boot takes 1–2 minutes longer.
 - Once it is installed, start instances as usual (from the manager, the CLI or AUTO-MAS); the bridge stays in place.
 - An instance that has only ever been started by AUTO-MAS and never by the manager is not installed automatically in this version: start it once with the manager.
 - The bridge is installed in the instance's own system / vendor overlay and does not touch Google's original image.
@@ -30,7 +34,7 @@ The system installer in the instance is replaced by InstallerX-Revived; see [App
 
 ## If you do not want the bridge
 
-- When creating an instance, use `tools\modavd.exe create --no-bridge`;
+- When creating a classic instance, use `tools\modavd.exe create --no-bridge`;
 - For an existing instance, run `tools\modavd.exe bridge <index> uninstall`; after that, starts no longer install it automatically (run `install` again to restore it);
 - `start --no-bridge` applies to that one start only;
 - For a read-only check, use `bridge <index> verify` (the instance must be running).
@@ -39,11 +43,11 @@ Before going back to a version earlier than 0.36.0, uninstall the bridge on ever
 
 ## Optional bridge on the new engine {#next-bridge}
 
-Starting with the **next release**, Windows new-engine Google Play instances can use the bridge too. KernelSU must be enabled and the release package must include both new-engine bridge libraries. Bundled libraries do not install the bridge in any instance. Shut down the target instance before running `modavd bridge <index> install`. The manager starts it, checks that the bridge loaded, then shuts it down normally. Cloning does not carry over that choice.
+From **0.54.0**, Windows new-engine Google Play instances can use the bridge too. KernelSU must be enabled and the release package must include both new-engine bridge libraries. Bundled libraries do not install the bridge in any instance. Shut down the target instance before running `modavd bridge <index> install`. The manager starts it, checks that the bridge loaded, then shuts it down normally. Cloning does not carry over that choice.
 
 Once enabled, the bridge applies by default only to the official CN build of *Arknights* (`com.hypergryph.arknights`), not the classic engine's game list. Instances without the bridge keep using the stock translator.
 
 - To switch back to the stock translator, shut the instance down normally and choose “Disable the execution bridge” under “More actions”.
 - If boot falls back to the stock translator and the instance is marked for recovery, its card offers “Restore and start”. This starts with the stock translator without deleting app data. If there is only a warning and recovery is not pending, the next cold boot can retry.
 
-The source is in the [`bridge/`](https://github.com/ModAVD/ModAVD/tree/main/bridge) folder of the ModAVD repository, released under AGPL-3.0-or-later.
+The source is in the [`bridge/`](https://github.com/ModAVD/ModAVDBridge/tree/main/bridge) folder of ModAVDBridge, under AGPL-3.0-or-later.

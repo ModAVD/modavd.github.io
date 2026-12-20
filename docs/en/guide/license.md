@@ -16,7 +16,7 @@ From 0.36.0, the programs in this table are under the GNU Affero General Public 
 | Program | Source |
 |---|---|
 | The scripts in the package (`tools\modavd-bridge.ps1`, which installs the bridge; 0.38.1 and earlier also have three `.bat` and three `.ps1` files for fetching the Google components, collecting a problem report and copying system and game info) | [`package/`](https://github.com/ModAVD/ModAVD/tree/main/package) in the ModAVD repository. The scripts in packages from 0.35.0 and earlier are published under the Apache License 2.0 |
-| The arm64 execution bridge (`sdk\emulator\resources\modavd\`) | [`bridge/`](https://github.com/ModAVD/ModAVD/tree/main/bridge) in the ModAVD repository, and also in the source bundle of the same Release |
+| The arm64 execution bridge (`sdk\emulator\resources\modavd\`) | For separately released builds, use [ModAVDBridge Releases](https://github.com/ModAVD/ModAVDBridge/releases); older packages provide the matching source in the ModAVD source bundle |
 | The manager `ModAVD.exe` and the CLI `tools\modavd.exe` | [ModAVD/ModAVDManager](https://github.com/ModAVD/ModAVDManager) |
 | The host IME `components\modavd-ime.apk` | [ModAVD/ModAVDHostIME](https://github.com/ModAVD/ModAVDHostIME) |
 
@@ -39,7 +39,7 @@ They contain third-party components such as QEMU (GPL-2.0), FFmpeg (GPL-2.0 or l
 
 | Component | Version | License | Where it comes from |
 |---|---|---|---|
-| [InstallerX-Revived](https://github.com/wxxsfxyzm/InstallerX-Revived) (`components\installerx-revived.apk`, from 0.44.0) | 26.09 | GPL-3.0-only | In the package: the unmodified upstream Release build, installed as the system installer on instances with the execution bridge (see [the arm64 execution bridge](./apps#installerx)). The corresponding source `InstallerX-Revived-26.09-816ea54141c4.tar.xz` is in the source bundle of the same Release |
+| [InstallerX-Revived](https://github.com/wxxsfxyzm/InstallerX-Revived) (`components\installerx-revived.apk`, from 0.44.0) | 26.09 | GPL-3.0-only | In the package: the unmodified upstream Release build, installed as the system installer on instances with the execution bridge (see [the arm64 execution bridge](./apps#installerx)). The corresponding source is available from the [ModAVDInstallerX mirror](https://github.com/ModAVD/ModAVDInstallerX/releases) |
 | The KernelSU kernel module `kernelsu.ko` (from 0.44.0) | KernelSU 3.3.1 | GPL-2.0-only | Not in the package; downloaded from the Releases of [ModAVD/ModAVDKernelSU](https://github.com/ModAVD/ModAVDKernelSU/releases) when you use it. For its corresponding source and patches, see THIRD_PARTY.md in that repository |
 | `ksuinit`, `ksud`, `KernelSU.apk`, `meta-overlayfs.zip` (from 0.44.0) | KernelSU 3.3.1, meta-overlayfs 1.3.1 | `ksuinit`, `ksud`, `KernelSU.apk`: GPL-3.0-or-later (everything in the KernelSU repository outside the `kernel` folder); `meta-overlayfs.zip`: GPL-3.0 (its repository says just GPL-3.0, without -only or -or-later) | Not in the package; downloaded from the Releases of [KernelSU](https://github.com/tiann/KernelSU) and [meta-overlayfs](https://github.com/KernelSU-Modules-Repo/meta-overlayfs) when you use it |
 

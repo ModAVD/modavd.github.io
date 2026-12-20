@@ -1,5 +1,19 @@
 # Apps and games
 
+## Importing games from an existing instance {#from-old-instance}
+
+Use **Import games** to move games from a classic Android 14 instance to Android 17 in the same ModAVD root. It moves **app packages and readable game resources** (`Android/data` and `Android/obb`), **not sign-in state or app-private directories**. When you first open the game, it may still update or repair some resources, but you don't need to download the installation package again. Do not delete the old instance first.
+
+1. Create and start an Android 17 instance. From 0.54.0, every new instance is Android 17; on 0.53.0, choose “New engine (preview)” when creating it.
+2. On the destination instance, use **More actions** → **Import games from an emulator…**. Select the local classic instance and the games to move. Keep the game closed on both sides during import.
+3. Check the result. Sign in yourself in the new instance and verify the games and resources before deciding whether to remove the old one. Let the game download any missing resources.
+
+- There is only one direction: existing type → new type.
+- Both instances must be **running at the same time**: the manager starts the ones it needs and shuts down the one it started when it is done. So the computer needs enough memory for two instances at once, and the new instance's data disk and the computer's disk need enough room. If not, the manager stops and tells you how much is needed, how much you have and how much is missing.
+- A game's resources are usually a dozen or more GB, and a move takes about a dozen minutes; you can cancel it. When you pick several games at once, one failure does not affect the others.
+- When it is done it lists how much was moved for each game and whether any files were skipped. **From 0.54.0:** Source resource directories confirmed unreadable due to permissions are skipped. The APK and readable resources still move. The result reports a partial import. Activity details and CLI output list the skipped directories. The game may need to download those resources again. Other errors, such as a dropped transfer, still fail the import. Source permissions are not changed.
+- CLI: `game-sources --target <new instance number>` lists the sources (without `--target` it lists only MuMu and LDPlayer, not the old instances on this computer), `game-apps modavd <old instance number> --target <new instance number>` shows the games that can be moved, and `import-game modavd <old instance number> <new instance number> <package>` moves one.
+
 ## Keep background apps
 
 An instance's settings have a “Keep background apps” switch. It takes effect at the next boot.
@@ -28,19 +42,8 @@ Windows only.
 4. Keep the game closed on both sides while importing. When it is done you can close the source instance yourself.
 
 - The game may still have to download some resources; sign in again inside the game on ModAVD.
-- In 0.53.0, LDPlayer 14 takes priority when 14 and 9 are both installed. The **next release** lists both installations, with version and installation details to distinguish matching names or numbers. Resource browsing, time estimates and the actual import follow the installation you select. LDPlayer 9 resource listing and size estimates also work. In the CLI, use the `index@installation-id` from `game-sources`; a bare index still prefers 14.
+- From 0.54.0, when LDPlayer 14 and 9 are both installed, both are listed, with version and installation details to distinguish matching names or numbers. Resource browsing, time estimates and the actual import follow the installation you select. LDPlayer 9 resource listing and size estimates also work. In the CLI, use the `index@installation-id` from `game-sources`; a bare index still prefers 14. 0.53.0 reads only 14 when both are installed.
 - CLI: `game-sources` lists MuMu and LDPlayer instances, `game-apps <type> <source>` and `game-files <type> <source> <package> [path]` show apps and resources, and `import-game <type> <source> <target> <package> [--data path]` imports. The type is `mumu` or `ldplayer`; `--data` can be given several times. For example, to import the downloaded *Arknights* resources from LDPlayer instance 1 into the running ModAVD instance 2: `modavd import-game ldplayer 1 2 com.hypergryph.arknights --data files/Bundles`.
-
-## Importing games from an existing instance {#from-old-instance}
-
-Move the games installed in an existing-type instance to a new-type instance (see [New engine (preview)](./next-engine) for the two types). It moves the **installation packages and game resources** (the copy in `Android/data` and `Android/obb`) but **not the sign-in state**, so sign in once more in the new instance afterwards.
-
-- There is only one direction: existing type → new type.
-- Both instances must be **running at the same time**: the manager starts the ones it needs and shuts down the one it started when it is done. So the computer needs enough memory for two instances at once, and the new instance's data disk and the computer's disk need enough room. If not, the manager stops and tells you how much is needed, how much you have and how much is missing.
-- A game's resources are usually a dozen or more GB, and a move takes about a dozen minutes; you can cancel it. When you pick several games at once, one failure does not affect the others.
-- When it is done it lists how much was moved for each game and whether any files were skipped. **Next release:** Source resource directories confirmed unreadable due to permissions are skipped. The APK and readable resources still move. The result reports a partial import. Activity details and CLI output list the skipped directories. The game may need to download those resources again. Other errors, such as a dropped transfer, still fail the import. Source permissions are not changed.
-- Manager: in the new instance's “Import games”, choose the local old instance as the source.
-- CLI: `game-sources --target <new instance number>` lists the sources (without `--target` it lists only MuMu and LDPlayer, not the old instances on this computer), `game-apps modavd <old instance number> --target <new instance number>` shows the games that can be moved, and `import-game modavd <old instance number> <new instance number> <package>` moves one.
 
 ## The system installer is replaced by InstallerX-Revived {#installerx}
 

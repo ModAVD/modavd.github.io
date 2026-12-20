@@ -84,11 +84,11 @@ CI 在 PR 上跑：
 
 ## 版本
 
-管理器单独编号、单独发版。ModAVD 整包发版时钉住当时的管理器版本和哈希，整包里的那份跟着整包一起换。管理器不自更新：`modavd update` 更新的是整个 ModAVD 根目录（来源 GitHub 或 Mirror 酱，只在手动运行时联网），单独下载的管理器要手动替换。
+管理器在 ModAVDManager 仓库由 CI 编译发布，但版本号必须与 ModAVD 整包一致。先发同号的管理器，整包使用那一版 Release 的附件，不再自己编一份。管理器不单独自更新：`modavd update` 更新的是整个 ModAVD 根目录。
 
 ## 单独下载
 
-管理器有自己的版本号，在 [ModAVDManager 的 Releases](https://github.com/ModAVD/ModAVDManager/releases) 单独发布。
+[ModAVDManager 的 Releases](https://github.com/ModAVD/ModAVDManager/releases) 提供同版本的独立下载。
 
 - 平时用 ModAVD 整包里带的那份就行，整包升级时一起换。
 - 单独下载的包可以放在任意目录，用 `--root` 或 `MODAVD_ROOT` 指向 ModAVD 根目录；不要把它解压到 ModAVD 根目录、覆盖整包里的文件。

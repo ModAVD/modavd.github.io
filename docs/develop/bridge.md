@@ -1,6 +1,6 @@
 # arm64 执行桥
 
-**改什么**：让只有 arm64 版本的游戏（目前是 8 个包：《阴阳师》的 `com.netease.onmyoji` 和它的 6 个渠道包，再加《如鸢》国服 `com.lingxigames.yuan.cn`）在 x86_64 镜像上跑起来的一层，在 ModAVD 仓库的 [`bridge/`](https://github.com/ModAVD/ModAVD/tree/main/bridge)：
+**改什么**：让只有 arm64 版本的游戏（目前是 8 个包：《阴阳师》的 `com.netease.onmyoji` 和它的 6 个渠道包，再加《如鸢》国服 `com.lingxigames.yuan.cn`）在 x86_64 镜像上跑起来的一层，在 [ModAVDBridge](https://github.com/ModAVD/ModAVDBridge) 的 [`bridge/`](https://github.com/ModAVD/ModAVDBridge/tree/main/bridge)：
 
 | 目录 | 产物 | 做什么 |
 | --- | --- | --- |
@@ -43,6 +43,8 @@ shim 通过 native bridge 接口的 `getSignalHandler(SIGSEGV)` 把伴生库的�
 
 ## 构建
 
+下面的命令在 ModAVDBridge 仓库根目录运行。要构建包括启动预读在内的完整组件，见该仓库的 [README](https://github.com/ModAVD/ModAVDBridge#readme)。
+
 ```powershell
 $env:ANDROID_NDK_ROOT = '<NDK r27c 的目录>'
 pwsh -File bridge\scripts\build-companion.ps1 [-OutDir <目录>]
@@ -74,6 +76,6 @@ pwsh -File bridge\scripts\build-nbshim.ps1 [-OutDir <目录>]
 
 ## 交付
 
-改动先开 issue 商量。它直接影响游戏能不能启动。载荷由维护者重编、固定哈希，随下一版发。
+改动先开 issue 商量，再到 ModAVDBridge 提 PR。合入后由维护者通过 CI 发布独立版本；ModAVD 整包使用已发布的附件，不再重编执行桥。
 
 用 AI 工具协助时选什么模型，见[用 AI 工具协助](./ai#按活选模型)。
