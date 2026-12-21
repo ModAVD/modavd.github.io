@@ -25,6 +25,7 @@ A game that has an automation script and tasks that do not consume resources can
 
 | Release | Date | Frame rate | Resource use | Notes |
 |---|---|---|---|---|
+| 0.56.0 | 2026-12-22 | Yes | Yes | Arknights dailies only; window program rebuilt, new engine reused from 0.55.0 |
 | 0.53.0 | 2026-12-17 | Yes | Yes | Arknights and Reverse: 1999; other games out of scope; separate targeted fix checks |
 | 0.51.0 | 2026-12-15 | None | None | Classic rendering components unchanged, window and shutdown paths changed; functional regression only this round, performance not measured; first release of the new engine (preview), smoke-tested |
 | 0.50.0 | 2026-12-13 | Yes | Yes | Full task chains; host free memory got tight at one point; few samples in the 1999 battle segment |
@@ -45,6 +46,34 @@ A game that has an automation script and tasks that do not consume resources can
 | 0.38.2 | 2026-11-06 | None | None | Functional regression only |
 | 0.38.1 | 2026-11-05 | None | None | Functional regression only |
 | 0.38.0 | 2026-11-05 | Yes (summary values) | Partly | No P10 |
+
+## 0.56.0 (2026-12-22)
+
+**Conditions**: the released 0.56.0 Windows x64 package (ZIP SHA-256 prefix `0048ff0d`). This release rebuilt the window program and moved to manager 1.1.0; the new engine is the one built for 0.55.0. The game ran on a new-engine instance (Android 17 Google Play) at 720p, 60 Hz, with 4 GB of memory and 4 cores. Arknights was set to low graphics and 30 fps in the game, so the frame rates below are for reference only and are not compared with other releases.
+
+### Frame rate and resource use by phase (0.56.0)
+
+Arknights dailies (MAA 6.23.5) finished every task in 14.9 minutes. Phases with three or fewer samples are illustrative only. Full-run median host GPU 3D use was 9.4%.
+
+| Scenario | Samples | FPS (median / P10 / 1% low) | QEMU cores (median / max) | QEMU private commit GB (median / max) | Guest available memory MB (min / median) |
+|---|---:|---|---|---|---|
+| Arknights dailies · full run | 30 | 60.9 / 36.5 / 27.8 | 1.91 / 2.72 | 6.3 / 6.5 | 660 / 815 |
+| Dailies · startup | 3 | 49.8 / 43.0 / 18.5 | 2.33 / 2.72 | 5.6 / 6.0 | 1125 / 1153 |
+| Dailies · sanity farming | 5 | 36.6 / 28.2 / 15.2 | 1.86 / 1.96 | 6.0 / 6.2 | 1039 / 1058 |
+| Dailies · base | 18 | 61.2 / 59.4 / 52.6 | 1.91 / 2.13 | 6.4 / 6.5 | 735 / 789 |
+
+Two cold starts to the game's home screen took 60.9 and 62.2 seconds; the single 0.55.0 measurement was 63.4 seconds.
+
+### Functional regression (0.56.0)
+
+- **Passed**:
+  - upgrade from 0.55.2, with both community managers kept;
+  - creating an instance, a clean data disk after both ways of shutting down, a 1 GiB data check, and the component download;
+  - the title-bar volume control: opening it, changing the level, muting, restoring the previous level, and no button when sound is off;
+  - resizing, minimising and restoring, rotating the window, and opening the key-mapping panel;
+  - the usage count is recorded once a month, and not at all once it is turned off.
+- **Faults in the test scripts**: the data-disk growth and IME suite items did not pass. The first runs its steps in the wrong order, and growing the disk works in the right order. The second uses the classic engine's input channel; the new engine's channel was tested separately and can enter and delete text.
+- **Not tested**: Android 14 instances, other games, and importing games from LDPlayer.
 
 ## 0.53.0 (2026-12-17)
 
