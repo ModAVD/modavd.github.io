@@ -70,6 +70,6 @@ The three platforms are meant to converge on one set of parts: a shared manager;
 - **Linux needs KernelSU first**: the translator, the execution bridge and the boot-time setup that needs root all go through the module.
 - **The translator does not need its own image.** Which translator is used is only decided before app processes start, so the KernelSU module can mount a different translator onto the Play image. Whether to switch to Digitalis is decided after testing on real instances.
 - **Window**: on Windows `fishtank.exe` becomes a standalone package that no longer borrows libraries from the classic engine's directory; the Linux window joins the same patch series and is built per platform.
-- **Classic engine**: from 1.0 the Windows package no longer carries it; an installed copy is kept on update, and old instances still start.
+- **Classic engine**: from 0.56.1 the Windows package no longer carries it; an installed copy is kept on update, and old instances still start.
 - **Releases and builds**: each platform publishes its own releases in the main repository, told apart by tag prefix; the engine, the window and packaging all move to GitHub builds, and only device tests stay local.
 - **macOS**: the engine, the window and the guest image are undecided.
