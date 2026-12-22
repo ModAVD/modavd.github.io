@@ -1,6 +1,12 @@
 # Upgrade
 
-To upgrade, shut down all instances, then extract the whole new Release package into the old root folder (for example `D:\ModAVD`), overwriting files with the same names. Instances, games and login state are all in `avd\`. The new package does not contain that folder, so it is not touched, and you do not need to add anything again in AUTO-MAS.
+::: warning From 0.56.1: update in the manager
+From 0.56.1, the Windows package no longer includes the classic engine, which only Android 14 instances use. If your root folder has Android 14 instances, update in the manager: it keeps the classic engine you already have, and those instances still start. **Do not overwrite by hand, and do not extract to a new folder and move the old instances there**, or they will not start. Without Android 14 instances, either way works; by hand, delete the old `sdk\emulator\` first.
+:::
+
+Versions from 0.54.0 can update straight to 0.56.1 in the manager. 0.53.0 and earlier cannot: first switch to the full [0.56.0](https://github.com/ModAVD/ModAVD/releases/tag/v0.56.0) package by hand with the steps below (it still includes the classic engine), then update in the manager. If the classic engine is damaged or was deleted by mistake, restore it from the 0.56.0 package too.
+
+To upgrade by hand, shut down all instances, then extract the whole new Release package into the old root folder (for example `D:\ModAVD`), overwriting files with the same names. Instances, games and login state are all in `avd\`. The new package does not contain that folder, so it is not touched, and you do not need to add anything again in AUTO-MAS.
 
 The package root has `ModAVD.exe` (the manager), and `tools\` has `modavd.exe` (the CLI) and `modavd-bridge.ps1`; `components\` has the host IME `modavd-ime.apk` and more. If you replace only `sdk\emulator\`, you miss them.
 
@@ -35,7 +41,7 @@ From 0.54.0, Windows creates Android 17 instances only. If you have classic inst
 The 0.53.0 updater expects the original package layout. The updater from **0.54.0** also recognizes a package with its window program in a separate `window/` directory. The old layout still works. Use the matching full package when upgrading, rather than replacing just the window program.
 
 - If a release specifies a minimum updater version newer than yours, the updater from 0.54.0 stops and points you to the required full package. Upgrade to that version first, then update to the target release.
-- On Windows, when the root still has classic (Android 14) instances, the 0.54.0 updater keeps the classic engine that is already installed while updating to a new-engine-only package, shows its progress, and the old instances still start. The 0.53.0 updater refuses such a package, so first move to the required version as described in the previous item. Do not manually copy a new-engine-only package over the old root. To try one, install it in a different folder.
+- On Windows, when the root still has classic (Android 14) instances, the 0.54.0 updater keeps the classic engine that is already installed while updating to a new-engine-only package, shows its progress, and the old instances still start. The 0.53.0 updater refuses such a package, so first move to the required version as described in the previous item. Do not manually copy a new-engine-only package (every package from 0.56.1) over a root that has classic instances.
 - Updating with a compatible package does not delete existing instances, installed Android 14 images or downloaded Play Store components.
 
 ## Home screen after an upgrade {#home-screen}
