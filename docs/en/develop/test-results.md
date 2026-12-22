@@ -25,6 +25,7 @@ A game that has an automation script and tasks that do not consume resources can
 
 | Release | Date | Frame rate | Resource use | Notes |
 |---|---|---|---|---|
+| 0.56.1 | 2026-12-22 | No | No | Classic engine removed from the package; new engine, window and manager reused from 0.56.0; only updates and boots tested |
 | 0.56.0 | 2026-12-22 | Yes | Yes | Arknights dailies only; window program rebuilt, new engine reused from 0.55.0 |
 | 0.53.0 | 2026-12-17 | Yes | Yes | Arknights and Reverse: 1999; other games out of scope; separate targeted fix checks |
 | 0.51.0 | 2026-12-15 | None | None | Classic rendering components unchanged, window and shutdown paths changed; functional regression only this round, performance not measured; first release of the new engine (preview), smoke-tested |
@@ -46,6 +47,15 @@ A game that has an automation script and tasks that do not consume resources can
 | 0.38.2 | 2026-11-06 | None | None | Functional regression only |
 | 0.38.1 | 2026-11-05 | None | None | Functional regression only |
 | 0.38.0 | 2026-11-05 | Yes (summary values) | Partly | No P10 |
+
+## 0.56.1 (2026-12-22)
+
+**Conditions**: the released 0.56.1 Windows x64 package (ZIP SHA-256 prefix `fdf136b8`), down from 602 MB to 338 MB. This release removes the classic engine from the package. The new engine, window program and manager are those of 0.56.0, so games and performance were not tested again. The tests used the release candidate, whose 342 files are identical to those in the released package. Updates went through the manager's own process, with only the download address pointed at the local machine.
+
+- Update from 0.54.0 with an Android 14 instance: the 276 classic engine files kept are unchanged, the old instance booted with a window in 21 seconds, and the data written before the update was still there;
+- Update from 0.56.0 without Android 14 instances: the classic engine was removed;
+- Root folder with only the new engine: a new Android 17 instance was created, booted with a window, shut down and booted again without problems;
+- Not tested: extracting the package into an empty folder as a fresh install.
 
 ## 0.56.0 (2026-12-22)
 
