@@ -112,7 +112,7 @@ Android 17 实例用的是 Google Play 版的系统镜像，镜像文件不改�
   - 文件随包带（ksuinit、ksud、内核模块 `kernelsu.ko`）。管理器给每台实例生成自己的 ramdisk，开机时用 `-ramdisk` 指过去，内核模块就装进了这台实例。
   - ModAVD 自己的 KernelSU 模块在应用进程启动之前挂上需要的补丁；要 root 才能做的开机设置也由它做。
   - 默认不给应用 root，要给得在管理器里按应用开。
-- **arm64 执行桥**（可选）：有的游戏在镜像自带的转译层下一进游戏就崩，执行桥按包名接管它们的那条调用路径。它的两个库经 KernelSU 模块装进实例。原理和开发见[执行桥](./bridge)。
+- **arm64 执行桥**（可选）：有的游戏在镜像自带的转译层下一进游戏就崩，执行桥按包名接管它们的那条调用路径。它的两个库经 KernelSU 模块装进实例。已停止开发，原理见[执行桥](./bridge)。
 - **Google Play 商店**：镜像自带，不用另装。
 - **宿主输入法**：`org.modavd.ime` 是一个没有界面的输入法。窗口程序经这台实例的 adb 连到它，把 Windows 输入法打的字交给当前编辑框。它不拦按键，`adb shell input` 照旧直达应用。详见[宿主输入法](./ime)。
 - **应用列表桌面**和 **InstallerX-Revived**：新建实例时装上。原版安装器在「更新完成」弹窗里只显示类名和默认图标，所以换掉它。
@@ -135,9 +135,9 @@ Android 17 实例用的是 Google Play 版的系统镜像，镜像文件不改�
 | `ModAVD.exe`、`tools\modavd.exe` | 管理器、命令行 | ModAVDManager |
 | `sdk\emulator\engine-next\` | 新引擎 | ModAVD 的 `patches/next/` |
 | `sdk\emulator\engine-next\kernelsu\` | KernelSU 的 ksuinit、ksud 和内核模块 | [ModAVDKernelSU](https://github.com/ModAVD/ModAVDKernelSU) |
-| `sdk\emulator\engine-next\bridge-next\` | 新引擎用的执行桥库 | [ModAVDBridge](https://github.com/ModAVD/ModAVDBridge) |
+| `sdk\emulator\engine-next\bridge-next\` | 新引擎用的执行桥库 | [ModAVDBridge](https://github.com/ModAVD/ModAVDBridge)（已归档） |
 | `sdk\emulator\` 里其余的 | 经典引擎，和窗口程序 `fishtank.exe` | ModAVD 的 `patches/`（源码仓库 ModAVDQemu、ModAVDGfxstream、ModAVDCrashpad） |
-| `sdk\emulator\resources\modavd\` | 经典引擎用的执行桥库、init 脚本和启动预读 | [ModAVDBridge](https://github.com/ModAVD/ModAVDBridge) |
+| `sdk\emulator\resources\modavd\` | 经典引擎用的执行桥库、init 脚本和启动预读 | [ModAVDBridge](https://github.com/ModAVD/ModAVDBridge)（已归档） |
 | `tools\modavd-bridge.ps1` | 装、卸、核对经典引擎的执行桥 | ModAVD 的 `package/` |
 | `components\modavd-ime.apk` | 宿主输入法 | ModAVDHostIME |
 | `components\installerx-revived.apk` | 第三方安装器 | [ModAVDInstallerX](https://github.com/ModAVD/ModAVDInstallerX/releases) 的上游镜像 |

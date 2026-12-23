@@ -9,7 +9,7 @@ For how to take part (credit, licensing, how to submit), [Contributing to ModAVD
 | Area | Repository / directory | Main language | Difficulty | What GitHub CI can verify |
 |---|---|---|---|---|
 | [Emulator](./emulator) (qemu / gfxstream / crashpad patches) | `patches/` and `manifests/` of [ModAVD](https://github.com/ModAVD/ModAVD); the patched source is in [ModAVDQemu](https://github.com/ModAVD/ModAVDQemu), [ModAVDGfxstream](https://github.com/ModAVD/ModAVDGfxstream) and [ModAVDCrashpad](https://github.com/ModAVD/ModAVDCrashpad) (one `release/0.<N>` branch per version, for example `release/0.47`) | C / C++ | High | Only replays the patches and compares the source tree; does not build |
-| [arm64 execution bridge](./bridge) and boot prefetch | [ModAVDBridge](https://github.com/ModAVD/ModAVDBridge) | C++ (NDK) | High | Build, binary checks and tests; game regression runs separately |
+| [arm64 execution bridge](./bridge) and boot prefetch | [ModAVDBridge](https://github.com/ModAVD/ModAVDBridge) (archived, no more changes) | C++ (NDK) | — | — |
 | [The manager and CLI](./manager) | [ModAVDManager](https://github.com/ModAVD/ModAVDManager) | Go; the pages are plain JS / CSS | Medium | Unit tests, build, reproducible-build check |
 | [The host IME](./ime) | [ModAVDHostIME](https://github.com/ModAVD/ModAVDHostIME) | Java (Android) | Medium to low | Protocol self-test, APK build, release check |
 | [Bundled scripts](./package) | `package/` of ModAVD | PowerShell | Medium to low | Privacy scan |
@@ -17,7 +17,7 @@ For how to take part (credit, licensing, how to submit), [Contributing to ModAVD
 | [Documentation and this site](./docs) | This site's repository [modavd.github.io](https://github.com/ModAVD/modavd.github.io), and the READMEs of the repositories | Markdown | Low | Builds the site, checks dead links, privacy scan |
 | [AUTO-MAS integration](./automas) | [AUTO-MAS](https://github.com/AUTO-MAS-Project/AUTO-MAS) | Python, front end | Medium | AUTO-MAS's own CI |
 | [Testing on real games, compatibility reports](./testing) | [Open an issue](https://github.com/ModAVD/ModAVD/issues) with the configuration output | — | Low to medium | Nothing |
-| [Making a new game work](./adapt-game) (won't start, runs poorly) | Once the cause is found, it ends up in the bridge, the emulator itself or the automation scripts | Depends on the cause | Medium to high | Nothing |
+| [Making a new game work](./adapt-game) (won't start, runs poorly) | Once the cause is found, it ends up in the translator, the emulator itself or the automation scripts | Depends on the cause | Medium to high | Nothing |
 
 ## Component repositories and releases {#component-releases}
 
@@ -28,7 +28,7 @@ For how to take part (credit, licensing, how to submit), [Contributing to ModAVD
 | Host IME | [ModAVDHostIME](https://github.com/ModAVD/ModAVDHostIME) | [Releases](https://github.com/ModAVD/ModAVDHostIME/releases) |
 | KernelSU modules for ModAVD | [ModAVDKernelSU](https://github.com/ModAVD/ModAVDKernelSU) | [Releases](https://github.com/ModAVD/ModAVDKernelSU/releases) |
 | App-list launcher | [ModAVDLauncher](https://github.com/ModAVD/ModAVDLauncher) | [Releases](https://github.com/ModAVD/ModAVDLauncher/releases) |
-| Execution bridge and boot prefetch | [ModAVDBridge](https://github.com/ModAVD/ModAVDBridge) | [Releases](https://github.com/ModAVD/ModAVDBridge/releases) |
+| Execution bridge and boot prefetch (archived; the package keeps using 1.0.0) | [ModAVDBridge](https://github.com/ModAVD/ModAVDBridge) | [Releases](https://github.com/ModAVD/ModAVDBridge/releases) |
 
 Follow the README in the component repository for local build and test steps. The maintainer tags a component commit that is already on `main`. CI builds the artifacts and publishes an immutable GitHub Release. Release CI signs the official IME and launcher APKs. The full-package workflow assembles published artifacts rather than rebuilding the components. The independent manager uses its own stable tag: Windows x64 is required; check each release's assets for macOS ARM64 and Linux x64. Historical manager releases through 0.55.0 kept the package version.
 
@@ -71,7 +71,6 @@ The area pages no longer each carry their own hardware section; it is all collec
 | Area | CPU | RAM | Free disk space |
 |---|---|---|---|
 | [The emulator itself](./emulator) | 16 cores, 32 threads / 8 cores, 16 threads | 32 GB / 16 GB | 150 GB (SSD) / 120 GB; rebuilding the classic engine needs 200 GB / 140 GB |
-| [arm64 execution bridge](./bridge) | 8 cores, 16 threads / 6 cores, 12 threads | 32 GB / 16 GB | 50 GB / 35 GB |
 | [The manager and CLI](./manager) | 8 cores, 16 threads / 4 cores, 8 threads | 16 GB / 16 GB | 30 GB / 20 GB |
 | [The host IME](./ime) | 8 cores, 16 threads / 4 cores, 8 threads | 16 GB / 16 GB | 30 GB / 20 GB |
 | [Bundled scripts](./package) | 8 cores, 16 threads / 4 cores, 8 threads | 16 GB / 16 GB | 30 GB / 20 GB |
@@ -83,7 +82,6 @@ The area pages no longer each carry their own hardware section; it is all collec
 A few notes:
 
 - **The emulator itself**: from 0.54 only the new engine and the window program are built; for disk, use the rough figures in [Building from source](./build): once built, the new engine actually uses about 27 GiB and the window program about 25 GB; the new engine's build script keeps 60 GiB of headroom on the disk while it builds, so plan for at least 120 GB free (less if you lower `-MinFreeGB`), and the recommended 150 GB also covers test instances and one game (estimate). Rebuilding the classic engine (normally no longer needed): a full build takes about 1.5 hours on 16 cores; on 8 cores it is estimated at over 3 hours (estimated from the core count, not measured). With 16 GB of RAM, lower the build parallelism and do not run instances while building (estimate). The 140 GB minimum is source plus output at about 110 GB, plus one instance with no games installed; the 200 GB recommended includes build output, test instances and one game. Incremental builds are much faster than full builds.
-- **arm64 execution bridge**: if you only compile, 4 cores and 8 GB of memory are enough (NDK r27c is about 2.2 GB). Verification needs a running instance with *Onmyoji* installed (6 GB of memory and 6 cores for testing; the instance is about 26 GB). For the 6-core / 12-thread minimum the instance gets 6 cores; 4 cores, 8 threads also works, but the instance can only get 4 cores and the frame rate is lower.
 - **The manager and CLI**: only building, running unit tests, and changing the interface with `--dev` needs 4 cores, 8 GB of RAM and 2 GB of disk; the 16 GB in the table is for testing on a real instance.
 - **The host IME**: building only needs the JDK and the two Android SDK components, about 1 GB together; 4 cores and 8 GB of RAM are enough.
 - **Bundled scripts**: to run them for real on an installed ModAVD, you need to start an instance.

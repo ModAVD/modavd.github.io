@@ -15,13 +15,13 @@
 |---|---|---|
 | [管理器和命令行](./manager)、[宿主输入法](./ime) | 写功能、改界面、修输入问题 | [3 档](#tier-3) |
 | [管理器和命令行](./manager) | 改开机流程、并发锁、进程管理或整包更新 | [4 档](#tier-4) |
-| [模拟器本体](./emulator)、[arm64 执行桥](./bridge) | 改 WHPX、gfxstream 同步、ABI、动态链接器或 GOT | [4 档](#tier-4) |
+| [模拟器本体](./emulator) | 改 WHPX、gfxstream 同步、ABI、动态链接器或 GOT | [4 档](#tier-4) |
 | [随包脚本](./package)、[AUTO-MAS 对接](./automas) | 写脚本、改 CI、实现接口 | [3 档](#tier-3) |
 | [AUTO-MAS 对接](./automas) | 处理子进程超时、更新互斥 | [4 档](#tier-4) |
 | [发版前回归](https://github.com/ModAVD/ModAVDE2E)、[游戏实测](./testing) | 按现有用例跑测试、收集日志、汇总数字 | [1 档](#tier-1) |
 | [发版前回归](https://github.com/ModAVD/ModAVDE2E) | 编写或修改自动化用例 | [3 档](#tier-3) |
 | [适配新游戏](./adapt-game) | 读 logcat 和模拟器日志，初步分类 | [2 档](#tier-2) |
-| [适配新游戏](./adapt-game) | 查崩溃、转译层、执行桥或图形问题的根因 | [4 档](#tier-4) |
+| [适配新游戏](./adapt-game) | 查崩溃、转译层或图形问题的根因 | [4 档](#tier-4) |
 | [文档和本站](./docs) | 批量调格式、核对清单 | [1 档](#tier-1) |
 | [文档和本站](./docs) | 撰写、翻译或校对说明 | [2 档](#tier-2) |
 | [文档和本站](./docs) | 改站点代码或构建脚本 | [3 档](#tier-3) |

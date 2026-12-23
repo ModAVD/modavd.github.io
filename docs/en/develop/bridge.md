@@ -1,5 +1,9 @@
 # The arm64 execution bridge
 
+::: warning No longer developed
+The bridge no longer takes changes, and the [ModAVDBridge](https://github.com/ModAVD/ModAVDBridge) repository is archived and read-only. From 0.57.0 the new engine on Windows uses the open-source translator [Digitalis](https://github.com/ModAVD/ModAVDDigitalis) by default and falls back to Google's translator if it cannot be used; neither goes through the bridge. Existing classic-engine instances keep using version 1.0.0 from the package. This page is kept as a technical reference.
+:::
+
 **What to change**: the layer that lets games that only have an arm64 build (currently 8 packages: the official *Onmyoji* build `com.netease.onmyoji` and its 6 channel builds, plus `com.lingxigames.yuan.cn`, the CN build of 如鸢) run on the x86_64 image. It is in the [`bridge/`](https://github.com/ModAVD/ModAVDBridge/tree/main/bridge) folder of [ModAVDBridge](https://github.com/ModAVD/ModAVDBridge), which also contains boot prefetch:
 
 | Directory | Output | What it does |
@@ -39,7 +43,7 @@ The shim hands the companion library's decision function to ART through `getSign
 - Android NDK r27c, about 2.2 GB; if you only compile, 4 cores and 8 GB of memory are enough.
 - The build is deterministic: the same source built in different folders gives outputs that differ only in the build-id.
 
-Verification needs a running instance with *Onmyoji* installed. For the hardware requirements, see the table in [Areas and common requirements](./overview#hardware-by-area).
+Verification needs a running instance with *Onmyoji* installed.
 
 ## Build
 
@@ -76,6 +80,6 @@ For how users install and uninstall the bridge, see [Components: the arm64 execu
 
 ## Delivery
 
-Discuss changes in an issue first, then open a PR in ModAVDBridge. Once merged, the maintainer publishes a separately versioned component through CI. The ModAVD package uses the published artifacts; it no longer rebuilds the bridge.
+The repository is archived: it takes no more PRs and gets no new releases. The ModAVD package keeps using the published 1.0.0 artifacts. For translation problems, open an [issue](https://github.com/ModAVD/ModAVD/issues) in ModAVD.
 
 For which model to pick when you use AI tools, see [Using AI tools](./ai#choosing-a-model-by-task).
