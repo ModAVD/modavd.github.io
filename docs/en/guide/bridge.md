@@ -43,11 +43,13 @@ Before going back to a version earlier than 0.36.0, uninstall the bridge on ever
 
 ## Optional bridge on the new engine {#next-bridge}
 
+The bridge is no longer developed and you normally do not need it: from 0.57.0 the new engine on Windows translates with Digitalis by default and falls back to Google's translator if it cannot be used.
+
 From **0.54.0**, Windows new-engine Google Play instances can use the bridge too. KernelSU must be enabled and the release package must include both new-engine bridge libraries. Bundled libraries do not install the bridge in any instance. Shut down the target instance before running `modavd bridge <index> install`. The manager starts it, checks that the bridge loaded, then shuts it down normally. Cloning does not carry over that choice.
 
-Once enabled, the bridge applies by default only to the official CN build of *Arknights* (`com.hypergryph.arknights`), not the classic engine's game list. Instances without the bridge keep using the stock translator.
+Once enabled, the bridge applies by default only to the official CN build of *Arknights* (`com.hypergryph.arknights`), not the classic engine's game list. Instances without the bridge are not affected.
 
 - To switch back to the stock translator, shut the instance down normally and choose “Disable the execution bridge” under “More actions”.
 - If boot falls back to the stock translator and the instance is marked for recovery, its card offers “Restore and start”. This starts with the stock translator without deleting app data. If there is only a warning and recovery is not pending, the next cold boot can retry.
 
-The source is in the [`bridge/`](https://github.com/ModAVD/ModAVDBridge/tree/main/bridge) folder of ModAVDBridge, under AGPL-3.0-or-later.
+The source is in the [`bridge/`](https://github.com/ModAVD/ModAVDBridge/tree/main/bridge) folder of the archived ModAVDBridge repository, under AGPL-3.0-or-later.

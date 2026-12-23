@@ -1,6 +1,6 @@
 # 适配新游戏
 
-想让一个现在起不来或跑不好的游戏在 ModAVD 上用起来，按下面的顺序做。适配没有单独的代码目录：查清原因以后，改动落在执行桥、模拟器本体或自动化脚本的某一处。以前查过的具体案例见[排查记录](./troubleshooting)。
+想让一个现在起不来或跑不好的游戏在 ModAVD 上用起来，按下面的顺序做。适配没有单独的代码目录：查清原因以后，改动落在转译层、模拟器本体或自动化脚本的某一处。以前查过的具体案例见[排查记录](./troubleshooting)。
 
 ## 准备
 
@@ -33,7 +33,7 @@
 
 | 原因 | 先试（不用重新编译） | 真要改的话改哪 |
 |---|---|---|
-| 只有 arm64，崩在转译层或刚启动就退 | 让执行桥临时对它生效：先确认实例装好了桥，再 `shell su 0 setprop modavd.gate.target <包名>`，然后冷启动游戏。这个属性会整体替换名单，不持久，客体重启就没了。看 logcat 里有没有 `shim-ctor OK`、游戏能不能过 | 能过：PR 把包名加进 `bridge/companion/jni/native_to_guest_companion.cc` 的 `kDefaultGateTargets`。还是不行：这是转译层和执行桥的深水区，开 issue 附上 tombstone 和启动 logcat |
+| 只有 arm64，崩在转译层或刚启动就退 | 在实例设置里换一个「ARM64 转译层」（Digitalis 或 Google），冷启动后再试，看是不是两种都崩 | 开 issue，写明两种转译层各是什么结果，附上 tombstone 和启动 logcat。Digitalis 的改动到 [ModAVDDigitalis](https://github.com/ModAVD/ModAVDDigitalis) 提 PR。[执行桥](./bridge)已停止开发，不再加名单 |
 | 图形：黑屏、花屏、Vulkan 报错、设备丢失 | 图形的环境变量开关（`ANDROID_EMU_VK_ASTC_BC3=0`、`ANDROID_EMU_ASG_AWAKE_SPIN_US=0` 关掉默认打开的两项，见[和官方模拟器有什么不同](../guide/changes#graphics)）；在实例设置里换分辨率（1080p / DPI 280、720p / DPI 240 两档，下次开机生效）；排查时可以用 `modavd bridge <编号> uninstall` 卸桥对比，卸桥会把 GL 传输恢复成原来的 | 模拟器本体的 gfxstream 补丁，见[模拟器本体](./emulator) |
 | 卡顿、掉帧 | 按[卡顿、掉帧怎么查](./performance)先找到瓶颈在哪条线程、哪一段；再对比几个现成的开关：GL 传输 asg / pipe、Vulkan 特性开关 | 瓶颈在图形往返：改本体的 gfxstream；在转译：开 issue 讨论；在游戏主线程本身：先接受，或调低画质 |
 | 检测到模拟器、root，或进游戏后被踢 | — | 不做。ModAVD 不绕过游戏的保护，也不改游戏文件。记下提示原文，开 issue 说明情况就行 |
@@ -43,12 +43,6 @@
 ## 第四步：交付 {#step4}
 
 - 先开 issue「适配：<游戏名>（<渠道>）」，写清前三步查到的东西和打算怎么改。
-- 加执行桥名单：PR 只改 `kDefaultGateTargets`，附上这几样证据：
-  - 加名单前后的启动 logcat；
-  - 名单里原有的游戏（阴阳师）照常；
-  - 一个名单外的游戏照常，日志里有「撤回」那一行。
-
-  载荷由维护者重编、固定哈希，随下一版发。
 - 改图形：照[模拟器本体](./emulator#patches)交补丁。
 - 不要求你跑全套回归，维护者会在自己的机器上编、测。
 

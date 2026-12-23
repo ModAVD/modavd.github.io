@@ -15,7 +15,7 @@ issue、PR、评论和提交说明用中文或英文都可以。
 | Go | 管理器和命令行：建实例、开关机、下载组件、界面（页面是原生 JS / CSS），包括给界面做英文版 | Go 1.26、Windows；只编译和跑单测 4 核、8 GB 内存就够 | [管理器和命令行](./manager)；[管理器的 issue](https://github.com/ModAVD/ModAVD/issues?q=is%3Aissue%20is%3Aopen%20label%3Aarea%3Amanager) |
 | Java（Android） | 宿主输入法：电脑上打字直接送进安卓 | JDK、两件 Android SDK 组件（共约 1 GB） | [宿主输入法](./ime)；[输入法的 issue](https://github.com/ModAVD/ModAVD/issues?q=is%3Aissue%20is%3Aopen%20label%3Aarea%3Ahostime) |
 | PowerShell、Python | 发版前回归（端到端测试）、随包脚本、CI 检查 | PowerShell 7、Python 3.12 | [随包脚本](./package)、[ModAVDE2E](https://github.com/ModAVD/ModAVDE2E)；[回归的 issue](https://github.com/ModAVD/ModAVD/issues?q=is%3Aissue%20is%3Aopen%20label%3Aarea%3Ae2e) |
-| C / C++（QEMU、图形、Vulkan、ARM 转译） | 模拟器本体的补丁、arm64 执行桥 | 自己编新引擎要约 27 GiB、编窗口程序约 25 GB 硬盘（重编经典引擎要约 140 GB，16 核编一次约 1.5 小时，0.54 起不再需要）；只交补丁的话不要求会编 | [模拟器本体](./emulator)、[arm64 执行桥](./bridge) |
+| C / C++（QEMU、图形、Vulkan、ARM 转译） | 模拟器本体的补丁 | 自己编新引擎要约 27 GiB、编窗口程序约 25 GB 硬盘（重编经典引擎要约 140 GB，16 核编一次约 1.5 小时，0.54 起不再需要）；只交补丁的话不要求会编 | [模拟器本体](./emulator) |
 | macOS、Linux | 把 ModAVD 移到别的平台：管理器的平台层、打包、签名 | 对应平台的电脑 | [#27 多平台总体安排](https://github.com/ModAVD/ModAVD/issues/27)；[macOS](https://github.com/ModAVD/ModAVD/issues?q=is%3Aissue%20is%3Aopen%20label%3Aplatform%3Amacos)、[Linux](https://github.com/ModAVD/ModAVD/issues?q=is%3Aissue%20is%3Aopen%20label%3Aplatform%3Alinux) 的 issue |
 
 第一次来，先看标了 [good first issue](https://github.com/ModAVD/ModAVD/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22good%20first%20issue%22) 的：范围小，不用编模拟器，正文里有英文说明。
@@ -43,7 +43,7 @@ issue、PR、评论和提交说明用中文或英文都可以。
 - 从自己的 fork 开 PR。新注册的 GitHub 账号第一次提 PR 时，CI 要维护者批准后才会跑。
 - 本站和各仓库 README 里写错、写得不清楚的地方：直接提 PR，见[文档和本站](./docs)。
 - 随包脚本 `package/`：可以提 PR，合进来后随下一版发出。要守的写法见[随包脚本](./package)。
-- arm64 执行桥和启动预读在 [ModAVDBridge](https://github.com/ModAVD/ModAVDBridge)。执行桥改动先开 issue 商量，它会影响游戏能不能启动；在实例上跑对应的游戏用例。
+- arm64 执行桥已停止开发，[ModAVDBridge](https://github.com/ModAVD/ModAVDBridge) 仓库已归档，不再收 PR。
 - 改组件就在[对应的组件仓库](./overview#component-releases)提 PR。用户看得见的改动照旧写 `changelog.d/`。合入后由维护者发组件版本；组件发布并被选用后，由下一版整包带上。回归套件的 PR 提到 [ModAVDE2E](https://github.com/ModAVD/ModAVDE2E)。issue 仍在 ModAVD 仓库提，署名和许可规矩与本页相同。
 - ModAVD 仓库的 `patches/`、`manifests/`、`release/` 是发版工具（`tools/pubrel/`）导出的：PR 不直接改这些，有问题先开 issue。
 - ModAVD 仓库的发版和编译工具 `tools/`、CI 检查 `scripts/`（发版工具也用这一份）：改动先开 issue 商量。

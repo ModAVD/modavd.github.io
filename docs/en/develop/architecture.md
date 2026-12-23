@@ -112,7 +112,7 @@ Android 17 instances use the Google Play system image. The image files are not m
   - Its files ship in the package (ksuinit, ksud and the kernel module `kernelsu.ko`). The manager generates a ramdisk for each instance and points `-ramdisk` at it on boot, which loads the kernel module into that instance.
   - ModAVD's own KernelSU module mounts the patches that are needed before any app process starts, and also does the boot-time setup that needs root.
   - Apps get no root by default; it has to be turned on per app in the manager.
-- **The arm64 execution bridge** (optional): some games crash as soon as they start under the image's own translator, and the bridge takes over that call path for them by package name. Its two libraries are installed into the instance through the KernelSU module. See [The arm64 execution bridge](./bridge) for how it works and how to develop it.
+- **The arm64 execution bridge** (optional): some games crash as soon as they start under the image's own translator, and the bridge takes over that call path for them by package name. Its two libraries are installed into the instance through the KernelSU module. It is no longer developed; see [The arm64 execution bridge](./bridge) for how it works.
 - **Google Play Store**: comes with the image; nothing to install.
 - **The host IME**: `org.modavd.ime` is an input method with no UI. The window program connects to it through the instance's adb and hands what the Windows IME types to the focused text field. It does not intercept keys, so `adb shell input` still goes straight to the app. See [The host IME](./ime).
 - **The app list launcher** and **InstallerX-Revived**: installed when an instance is created. The stock installer shows only a class name and a default icon in its "update finished" dialog, which is why it is replaced.
@@ -135,9 +135,9 @@ A release is a single zip (`ModAVD-<version>-win-x64.zip`); unpacked, it is the 
 | `ModAVD.exe`, `tools\modavd.exe` | The manager, the CLI | ModAVDManager |
 | `sdk\emulator\engine-next\` | The new engine | `patches/next/` in ModAVD |
 | `sdk\emulator\engine-next\kernelsu\` | KernelSU's ksuinit, ksud and kernel module | [ModAVDKernelSU](https://github.com/ModAVD/ModAVDKernelSU) |
-| `sdk\emulator\engine-next\bridge-next\` | The execution bridge libraries for the new engine | [ModAVDBridge](https://github.com/ModAVD/ModAVDBridge) |
+| `sdk\emulator\engine-next\bridge-next\` | The execution bridge libraries for the new engine | [ModAVDBridge](https://github.com/ModAVD/ModAVDBridge) (archived) |
 | The rest of `sdk\emulator\` | The classic engine, and the window program `fishtank.exe` | `patches/` in ModAVD (source repositories ModAVDQemu, ModAVDGfxstream, ModAVDCrashpad) |
-| `sdk\emulator\resources\modavd\` | The execution bridge libraries, init script and boot prefetch for the classic engine | [ModAVDBridge](https://github.com/ModAVD/ModAVDBridge) |
+| `sdk\emulator\resources\modavd\` | The execution bridge libraries, init script and boot prefetch for the classic engine | [ModAVDBridge](https://github.com/ModAVD/ModAVDBridge) (archived) |
 | `tools\modavd-bridge.ps1` | Installs, removes and verifies the classic engine's execution bridge | `package/` in ModAVD |
 | `components\modavd-ime.apk` | The host IME | ModAVDHostIME |
 | `components\installerx-revived.apk` | The third-party installer | The upstream mirror at [ModAVDInstallerX](https://github.com/ModAVD/ModAVDInstallerX/releases) |
