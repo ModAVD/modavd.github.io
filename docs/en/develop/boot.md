@@ -4,7 +4,7 @@ This page explains what the manager, the CLI and the MCP do in order when they s
 
 ## Who starts it {#who}
 
-- The manager always starts with a window; the CLI's `start <i>` and the MCP's `start_instance` are headless by default, with a window only when `--window` is given. An instance that is already running is not switched to another way.
+- **Start** on a card in the manager opens a window; **Start hidden** in the instance's settings and in the bar of **Select**, and a start from a phone, are headless. The CLI's `start <i>` and the MCP's `start_instance` are headless by default, with a window only when `--window` is given. Starting does not change how an instance that is already running runs; a headless Android 17 instance can be given a window with **Open window** in the manager (Windows only).
 - The emulator is started through an intermediate process and does not hang under the manager's or the CLI's process tree: Ctrl+C on the CLI, an MCP client disconnecting, or the manager exiting does not take the instance down.
 - Each instance has several locks (`<root>\avd\.mas_<i>.<kind>.lock`): one each for starting, stopping, creating and the bridge, so one instance does only one of these things at a time.
 

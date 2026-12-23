@@ -26,7 +26,7 @@ features:
     link: https://github.com/ModAVD/ModAVD
     linkText: 在 GitHub 上查看
   - title: 无窗口运行
-    details: 用命令行或 AUTO-MAS 开机可以不开窗口，适合挂脚本；要看画面就在管理器里带窗口开。
+    details: 在管理器里「后台开机」，或用命令行、AUTO-MAS 开机，可以不开窗口，适合挂脚本；要看画面就在管理器里「查看画面」。
     link: /guide/manager
     linkText: 了解更多
   - title: 接入自动化工具

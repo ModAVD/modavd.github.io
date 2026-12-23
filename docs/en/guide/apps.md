@@ -5,18 +5,18 @@
 Use **Import games** to move games from a classic Android 14 instance to Android 17 in the same ModAVD root. It moves **app packages and readable game resources** (`Android/data` and `Android/obb`), **not sign-in state or app-private directories**. When you first open the game, it may still update or repair some resources, but you don't need to download the installation package again. Do not delete the old instance first.
 
 1. Create and start an Android 17 instance. From 0.54.0, every new instance is Android 17; on 0.53.0, choose “New engine (preview)” when creating it.
-2. On the destination instance, use **More actions** → **Import games from an emulator…**. Select the local classic instance and the games to move. Keep the game closed on both sides during import.
+2. Click **⋯** on the destination instance's card → **Import games**. Select the local classic instance under **Import from**, then the games to move. Keep the game closed on both sides during import.
 3. Check the result. Sign in yourself in the new instance and verify the games and resources before deciding whether to remove the old one. Let the game download any missing resources.
 
 - There is only one direction: existing type → new type.
 - Both instances must be **running at the same time**: the manager starts the ones it needs and shuts down the one it started when it is done. So the computer needs enough memory for two instances at once, and the new instance's data disk and the computer's disk need enough room. If not, the manager stops and tells you how much is needed, how much you have and how much is missing.
 - A game's resources are usually a dozen or more GB, and a move takes about a dozen minutes; you can cancel it. When you pick several games at once, one failure does not affect the others.
-- When it is done it lists how much was moved for each game and whether any files were skipped. **From 0.54.0:** Source resource directories confirmed unreadable due to permissions are skipped. The APK and readable resources still move. The result reports a partial import. Activity details and CLI output list the skipped directories. The game may need to download those resources again. Other errors, such as a dropped transfer, still fail the import. Source permissions are not changed.
+- When it is done it lists how much was moved for each game and whether any files were skipped. **From 0.54.0:** Source resource directories confirmed unreadable due to permissions are skipped. The APK and readable resources still move. The result says some files could not be read and were not imported. **History** in **Problem reports** and the CLI output list the skipped directories. The game may need to download those resources again. Other errors, such as a dropped transfer, still fail the import. Source permissions are not changed.
 - CLI: `game-sources --target <new instance number>` lists the sources (without `--target` it lists only MuMu and LDPlayer, not the old instances on this computer), `game-apps modavd <old instance number> --target <new instance number>` shows the games that can be moved, and `import-game modavd <old instance number> <new instance number> <package>` moves one.
 
 ## Keep background apps
 
-An instance's settings have a “Keep background apps” switch. It takes effect at the next boot.
+An instance's settings have a **Keep apps running** switch under **Running apps**. It takes effect at the next boot.
 
 - Off (the default): when a third-party app has been out of the foreground for 60 seconds, ModAVD stops it; bringing the app back to the foreground before then cancels the timer. The launcher, the active keyboard, system apps and Google services are left alone.
 - On: background apps stay. Turn it on if a game should keep downloading or running in the background.
@@ -37,8 +37,8 @@ A start can carry an app's package name and open that app once the instance is r
 Windows only.
 
 1. Start the ModAVD instance you want to import into (create one first if needed).
-2. In that instance's “More actions”, click “Import games from an emulator…” and pick a MuMu or LDPlayer source instance and the game. A source instance that is not running is started when needed.
-3. Ticking a game copies its installer (with all split APKs) and its OBB files. To bring resources it has already downloaded, expand Android/data and tick resource files or folders; do not tick accounts, saves or settings.
+2. Click **⋯** on that instance's card → **Import games** and pick a MuMu or LDPlayer source instance and the game. A source instance that is not running is started when needed.
+3. Ticking a game copies its installer (with all split APKs) and its OBB files. To bring resources it has already downloaded, expand **Data to import** and tick resource files or folders; the `files` folder is ticked by default, and some games keep saves in it too.
 4. Keep the game closed on both sides while importing. When it is done you can close the source instance yourself.
 
 - The game may still have to download some resources; sign in again inside the game on ModAVD.

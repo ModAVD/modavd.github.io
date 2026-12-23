@@ -58,7 +58,7 @@ flowchart LR
 - `engine` 是一张表：每种引擎的启动器、QEMU 的位置、系统镜像、数据盘文件名、支持哪些功能。共用的代码按实例的引擎类型查这张表，不在别处写死。
 - `avd`、`root` 管磁盘上的东西：根目录布局、`mas-avd.json`（写法和 AUTO-MAS 一致，两边建的实例可以互相开）、每台实例的 `config.ini`。见[磁盘和数据](./storage)。
 - `guest` 里是推进客体跑的 shell 脚本；`appproxy` 里有客体里跑的代理守护程序（Go 写的，编成 linux/amd64 嵌进 exe）。
-- `components` 是「补全组件」：从 Google 的下载点（依次试国内镜像和 `dl.google.com`）下 platform-tools 和系统镜像，核对大小和哈希后放进 `sdk\`。
+- `components` 是「下载组件」：从 Google 的下载点（依次试国内镜像和 `dl.google.com`）下 platform-tools 和系统镜像，核对大小和哈希后放进 `sdk\`。
 - `update` 是整包更新：换 `sdk\emulator` 和程序文件，不动实例。
 - 开发怎么上手见[管理器和命令行](./manager)。
 
@@ -146,6 +146,6 @@ Android 17 实例用的是 Google Play 版的系统镜像，镜像文件不改�
 | `ModAVD-NuxtUI(beta).exe`、`ModAVD-FlutterUI(beta).exe`、`ui\flutter\` | 社区版的管理器界面 | [ModAVD-NuxtUI](https://github.com/ModAVD/ModAVD-NuxtUI)、[ModAVD-FlutterUI](https://github.com/ModAVD/ModAVD-FlutterUI) |
 | `LICENSES\`、`modavd-manifest.json` | 许可证；每个文件的大小和哈希，更新时核对 | 打包时生成 |
 
-- 不在包里、在用户机器上按需下载的：adb 和 Android 17 的系统镜像（「补全组件」，放进 `sdk\platform-tools`、`sdk\system-images`）。Android 14 的镜像和商店文件不再提供下载，已经下好的照常能用。
+- 不在包里、在用户机器上按需下载的：adb 和 Android 17 的系统镜像（「下载组件」，放进 `sdk\platform-tools`、`sdk\system-images`）。Android 14 的镜像和商店文件不再提供下载，已经下好的照常能用。
 - 源码另发一个 `ModAVD-<版本>-sources.zip`。
 - **版本**：截图库、输入法、KernelSU 模块、桌面、执行桥各自编号、各自发 Release；独立管理器也有自己的版本。主页离线读取当前根目录的整包号（确认不了就不显示），CLI 的 `modavd version --json` 报运行中的管理器版本。管理器单独出新版不会触发整包更新。整包发版时取各组件已经发布的包来组装，`modavd-manifest.json` 的 `components` 记下每个组件来自哪个仓库、哪个版本，以及文件的哈希。发版流程见 ModAVD 仓库的 `RELEASING.md`。

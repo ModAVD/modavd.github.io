@@ -28,7 +28,7 @@ It uses `-trimpath -buildvcs=false` and does not write the version number with `
 
 - `gofmt -l .` prints nothing, and `go vet ./...` and `go test ./...` pass;
 - Some tests run AUTO-MAS's original logic with Python 3 and compare it with Go's output byte by byte, so Python 3 must be installed: point the environment variable `MODAVD_TEST_PYTHON` at it; if it is not set, `python` on PATH is used, and if that is not found, those comparison tests are skipped;
-- Testing on a real instance needs a ModAVD root folder: extract the release package, then fetch the Google components;
+- Testing on a real instance needs a ModAVD root folder: extract the release package, then download the Google components;
 - Use newly created instances and a private adb port for these tests;
 - Give root folders for development and testing their own port range: when the same computer also has a root folder in daily use (for example the one AUTO-MAS uses), write `"portBase": 21000` in the `mas-avd.json` of the development root folder. Its instances then count their ports from 21000 and do not fight with the instances of the same number over there. This needs a manager with [ModAVD/ModAVD#75](https://github.com/ModAVD/ModAVD/issues/75).
   - Ports: console = `portBase` + 10 × index, adb is 1 more, gRPC 2 more; the index is still 0–9 without 5. `portBase` can only be 20000 (the default) or a multiple of 100 between 1100 and 65400. With two development root folders open at the same time, give the second another range, for example 23000. Before you pick one, check that no other program uses that range (Syncthing, for example, takes 22000 by default).
@@ -84,11 +84,11 @@ When a script needs the ports of an instance, take them from `ports` and `serial
 
 ## Versioning
 
-The manager is built and published by CI in ModAVDManager, but its version must match the full ModAVD package. Publish the matching manager first; the bundle uses that Release rather than building its own copy. The manager does not update itself: `modavd update` updates the full ModAVD root.
+The manager is built and published by CI in ModAVDManager, with its own version numbers (from 1.0.0), separate from the version of the full ModAVD package. The package uses the files of a published manager Release rather than building its own copy, and several packages can carry the same manager version. The manager does not update itself: `modavd update` updates the full ModAVD root, so a new manager reaches users only with a new package.
 
 ## Downloading separately
 
-Matching standalone builds are available on [ModAVDManager Releases](https://github.com/ModAVD/ModAVDManager/releases).
+Standalone builds are available on [ModAVDManager Releases](https://github.com/ModAVD/ModAVDManager/releases).
 
 - Normally just use the copy that comes in the ModAVD package; it is replaced together with the package when you upgrade.
 - A separately downloaded package can go in any folder; point it at the ModAVD root folder with `--root` or `MODAVD_ROOT`. Do not extract it into the ModAVD root folder and overwrite the files from the package.

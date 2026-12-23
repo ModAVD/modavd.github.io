@@ -7,7 +7,7 @@
 ```mermaid
 flowchart TD
   subgraph root["ModAVD 根目录"]
-    SDK["sdk\<br/>emulator\（ModAVD 的模拟器）<br/>platform-tools\、system-images\（补全组件下载）<br/>playstore\、kernelsu\（可选）"]
+    SDK["sdk\<br/>emulator\（ModAVD 的模拟器）<br/>platform-tools\、system-images\（下载组件时下载）<br/>playstore\、kernelsu\（可选）"]
     AVD["avd\<br/>mas_#60;i#62;.ini<br/>mas_#60;i#62;.avd\"]
     CFG["mas-avd.json<br/>（每台实例的设置）"]
     OTHER["components\、logs\、shader-cache\、<br/>guest-patches\、tools\"]
@@ -69,7 +69,7 @@ flowchart LR
   - 「成功」只表示请求发出去了，不等客体做完。
   - 模拟器这边：virtio-blk 支持了 DISCARD，只在数据盘上打开（粒度 64 KiB，一次最多 64 MiB，设 `ANDROID_EMU_USERDATA_NO_DISCARD=1` 可以关）。
   - Windows 文件层把镜像设成稀疏文件，收到 discard 就打洞，宿主上的占用跟着变小；FAT32、exFAT 上不打洞。
-- **整理磁盘（关着时）**：管理器里叫「整理磁盘」，命令行 `disk <i> compact`。
+- **整理磁盘（关着时）**：管理器里点「释放空间」时做，命令行 `disk <i> compact`。
   - 先 `qemu-img check`，估计能省的不到 16 MiB 或占用的 1% 就跳过；
   - 否则 convert 出新文件，compare 核对内容一致，再原子替换。替换成功以前原盘不动。
   - Windows 上要求 NTFS 或 ReFS。

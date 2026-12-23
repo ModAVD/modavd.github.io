@@ -19,4 +19,4 @@ From v6.23.0 MAA can pick the "ModAVD" connection preset directly: screenshots c
 
 ## Other tools {#other}
 
-For other tools that connect over ADB, use the address you copy from **ADB** at the right end of the configuration line on the manager's instance card. Scripts that start and stop instances or change settings should use the [command line](../reference/cli); AI tools should use [MCP](../reference/mcp). Tools that only know MuMu's screenshot interface can point their MuMu path at `<ModAVD root>\mumu-shim`, so screenshots also go through ModAVD's shared memory; see [Older MAA: set it up as MuMu](./maa#mumu) for how.
+For other tools that connect over ADB, use the address copied by the **A** mark on the manager's instance card. Scripts that start and stop instances or change settings should use the [command line](../reference/cli); AI tools should use [MCP](../reference/mcp). Tools that only know MuMu's screenshot interface can point their MuMu path at `<ModAVD root>\mumu-shim`, so screenshots also go through ModAVD's shared memory; see [Older MAA: set it up as MuMu](./maa#mumu) for how.

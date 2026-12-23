@@ -8,9 +8,9 @@ When Windows refuses to create the virtual machine (the emulator log says `WHPX:
 - If no such game is open, check whether security software is blocking virtualization.
 - With `--json` on the command line, the error's `details.reason` is `hypervisor_access_denied`.
 
-## If fetching the components fails {#components-failed}
+## If downloading the components fails {#components-failed}
 
-In the manager, a failure shows the reason under the item, and the button becomes **Retry** (Retry). The command line prints the same reason.
+In the manager, a failure shows **Download not finished** and the reason on the **Components** page, with **Resume download** and **Change source**. The command line prints the same reason.
 
 | Message | What to do |
 |---|---|
@@ -18,9 +18,9 @@ In the manager, a failure shows the reason under the item, and the button become
 | 这里没有 sdk\emulator\emulator.exe (there is no sdk\emulator\emulator.exe here) | The Release zip was not fully extracted. Extract it again and run it in the extracted folder |
 | 磁盘空间不够 (not enough disk space) | Use a drive with more space |
 | 取不到许可协议全文 / 所有镜像都没下成 (cannot get the license text / no mirror worked) | Check your network and try again. The parts already downloaded are kept. You can also choose another download source |
-| 下载源这次给的许可协议和你在管理器里同意的那份不一样 (the source gave a license text different from the one you agreed to in the manager) | Nothing was downloaded. Click **Fetch components** again, read the current text and agree again |
+| 下载源这次给的许可协议和你在管理器里同意的那份不一样 (the source gave a license text different from the one you agreed to in the manager) | Nothing was downloaded. Click **Download** again, read the current text and agree again |
 
-**From 0.54.0**, Android 14 image downloads are no longer offered. If an existing classic instance's image is missing or damaged, **Fetch components** does not download it again or replace it with Android 17. The Android 14 file below is for the classic engine in 0.53.0 only.
+**From 0.54.0**, Android 14 image downloads are no longer offered. If an existing classic instance's image is missing or damaged, **Download** does not download it again or replace it with Android 17. The Android 14 file below is for the classic engine in 0.53.0 only.
 
 If downloads for the classic engine in 0.53.0 are too slow or keep failing, you can download the two files below by hand with a browser or a download tool, put them in the folder's `downloads\` **without renaming them**, and click **Fetch components** again (or run `tools\modavd.exe components fetch`). It still needs the network once to get the license text. It then checks the two files and uses them if they pass. After installing, it deletes these two zip files from `downloads\`.
 

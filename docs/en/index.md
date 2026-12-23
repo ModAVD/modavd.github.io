@@ -26,7 +26,7 @@ features:
     link: https://github.com/ModAVD/ModAVD
     linkText: View on GitHub
   - title: Run headless
-    details: You can boot without a window from the command line or AUTO-MAS, which suits running scripts; to see the screen, start with a window from the manager.
+    details: Boot without a window with Start hidden in the manager, or from the command line or AUTO-MAS, which suits running scripts; View in the manager shows the screen.
     link: /en/guide/manager
     linkText: Learn more
   - title: Automation tools

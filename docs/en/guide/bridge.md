@@ -49,7 +49,7 @@ From **0.54.0**, Windows new-engine Google Play instances can use the bridge too
 
 Once enabled, the bridge applies by default only to the official CN build of *Arknights* (`com.hypergryph.arknights`), not the classic engine's game list. Instances without the bridge are not affected.
 
-- To switch back to the stock translator, shut the instance down normally and choose “Disable the execution bridge” under “More actions”.
-- If boot falls back to the stock translator and the instance is marked for recovery, its card offers “Restore and start”. This starts with the stock translator without deleting app data. If there is only a warning and recovery is not pending, the next cold boot can retry.
+- To switch back to the stock translator, shut the instance down, open **⋯** → **Execution bridge** and click **Start without it**. Once it is off, the bridge can only be installed again from the command line.
+- If boot falls back to the stock translator and the instance is marked for recovery, its card offers **Start without it**. This starts with the stock translator without deleting app data. If there is only a warning and recovery is not pending, the next cold boot can retry.
 
 The source is in the [`bridge/`](https://github.com/ModAVD/ModAVDBridge/tree/main/bridge) folder of the archived ModAVDBridge repository, under AGPL-3.0-or-later.
