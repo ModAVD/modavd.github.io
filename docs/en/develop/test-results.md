@@ -25,6 +25,7 @@ A game that has an automation script and tasks that do not consume resources can
 
 | Release | Date | Frame rate | Resource use | Notes |
 |---|---|---|---|---|
+| 0.57.0 | 2026-12-23 | Yes | Yes | Arknights dailies only, the first with Digitalis as the default translator; new engine rebuilt, window program reused from 0.56.0 |
 | 0.56.1 | 2026-12-22 | No | No | Classic engine removed from the package; new engine, window and manager reused from 0.56.0; only updates and boots tested |
 | 0.56.0 | 2026-12-22 | Yes | Yes | Arknights dailies only; window program rebuilt, new engine reused from 0.55.0 |
 | 0.53.0 | 2026-12-17 | Yes | Yes | Arknights and Reverse: 1999; other games out of scope; separate targeted fix checks |
@@ -47,6 +48,36 @@ A game that has an automation script and tasks that do not consume resources can
 | 0.38.2 | 2026-11-06 | None | None | Functional regression only |
 | 0.38.1 | 2026-11-05 | None | None | Functional regression only |
 | 0.38.0 | 2026-11-05 | Yes (summary values) | Partly | No P10 |
+
+## 0.57.0 (2026-12-23)
+
+**Conditions**: the released 0.57.0 Windows x64 package (ZIP SHA-256 prefix `ac473acf`). This release rebuilt the new engine, moved to manager 1.2.2, and is the first to include the Digitalis translator (1.0.2), which is on by default; the window program is the one from 0.56.0. The tests ran on the package built before the release, whose 422 files are identical to the released ones. The game ran on a new-engine instance (Android 17 Google Play) at 720p, 60 Hz, with 4 GB of memory and 4 cores. Other programs were running on the host, with total CPU use around 32%, more than in the 0.56.0 run, so compare the two releases only roughly.
+
+### Frame rate and resource use by phase (0.57.0)
+
+Arknights dailies (MAA 6.23.5, translated by Digitalis) finished every task in 17.0 minutes. Phases with three or fewer samples are illustrative only. Full-run median host GPU 3D use was 1.7%.
+
+| Scenario | Samples | FPS (median / P10 / 1% low) | QEMU cores (median / max) | QEMU private commit GB (median / max) | Guest available memory MB (min / median) |
+|---|---:|---|---|---|---|
+| Arknights dailies · full run | 35 | 58.6 / 31.6 / 30.3 | 1.85 / 2.81 | 5.4 / 5.7 | 544 / 707 |
+| Dailies · startup | 2 | 46.9 / 45.1 / 11.6 | 2.48 / 2.81 | 4.9 / 5.0 | 975 / 1165 |
+| Dailies · sanity farming | 9 | 33.6 / 23.0 / 18.5 | 1.83 / 2.09 | 5.1 / 5.2 | 868 / 890 |
+| Dailies · base | 18 | 61.5 / 56.6 / 30.3 | 1.85 / 2.22 | 5.4 / 5.5 | 603 / 692 |
+
+The game process was also measured for 60 seconds on the idle account login page, as a share of one core: 36.5% with Google's translator and 30.7% with this release's engine and Digitalis 1.0.2, both at a steady 60 fps. The two were not measured at the same time.
+
+### Functional regression (0.57.0)
+
+- **Passed**:
+  - updating with 0.56.1's own updater, after which 421 files match the new package; the first boot still uses Google's translator, and the next cold start switches to Digitalis;
+  - creating an instance, a clean data disk after both ways of shutting down, and a 1 GiB data check;
+  - Arknights downloads and verifies a 228 MB resource update and reaches its start screen;
+  - Arknights in a window, minimised and restored, with a correct picture;
+  - 120 connections open at once all receive their data, and a refused connection returns in about 2 seconds;
+  - during a 15-second pause Android's clock advances by only 0.5 seconds;
+  - after a simulated end of the Windows session and a forced kill, a 24 MB file written just before is complete.
+- **Fault in the test script**: the data-disk growth suite item did not pass because it runs its steps in the wrong order; growing from 16 GB to 32 GB works in the right order.
+- **Not tested**: PCs with Windows 10 and an AMD processor (this release has speed changes for them), Android 14 instances, and other games after login.
 
 ## 0.56.1 (2026-12-22)
 
