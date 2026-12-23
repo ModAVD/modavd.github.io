@@ -46,7 +46,7 @@
 
 ## 使用统计 {#usage-count}
 
-管理器「设置 → 通用」里有「使用统计」开关的版本，会在实例开机后上报下面这几项，默认打开。更早的版本不上报任何东西。
+管理器「设置 → 通用」里有「使用统计」开关的版本，会在一次开机结束后上报下面这几项，默认打开。成功或失败都会上报，启动前检查没通过也算。更早的版本不上报任何东西。
 
 | 上报什么 | 可能的值 | 用来做什么 |
 |---|---|---|
@@ -55,7 +55,7 @@
 | 数据盘是否加密 | 是 / 否 | 决定什么时候去掉数据盘加密 |
 | 系统和架构 | Windows 10 / Windows 11 / macOS / Linux，x64 / arm64 | 决定各平台支持到什么程度 |
 | 显卡厂商 | NVIDIA / AMD / Intel / 高通 / Apple / 其他 / 未知 | 决定先修哪家显卡的问题 |
-| 开机结果 | 成功，或固定的错误码（比如 `insufficient_memory`） | 看哪种开机失败最多 |
+| 开机结果 | 成功，或固定的错误码（比如 `insufficient_memory`、`hypervisor_access_denied`、`launch_spawn_failed`、`emulator_exited_before_boot`、`emulator_exited_during_setup`、`kernelsu_setup_failed`、`precheck_path`、`precheck_acceleration`、`precheck_disk`、`precheck_data_encryption`、`precheck_disk_backing`） | 看哪种开机失败最多 |
 
 - **不上报**：用户名、电脑名、安装 ID、实例名、路径、装了哪些游戏、显卡和处理器型号、报错原文、日志、截图和崩溃转储。
 - **次数**：安卓版本、是否加密、开机结果都相同的情况，每个系统用户每月最多上报一次。报过没有只记在你的电脑上。发不出去就算了，不重试，不影响开机。

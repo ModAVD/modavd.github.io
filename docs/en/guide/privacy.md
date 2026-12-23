@@ -46,7 +46,7 @@ The Android system, games, and the Google Play services that come with the Googl
 
 ## Usage count {#usage-count}
 
-Versions with a **Usage count** switch under **Settings → General** in the manager report the items below after an instance starts. It is on by default. Earlier versions report nothing.
+Versions with a **Usage count** switch under **Settings → General** in the manager report the items below when a start attempt ends, whether it succeeds or fails, failed pre-launch checks included. It is on by default. Earlier versions report nothing.
 
 | What is reported | Possible values | What it is for |
 |---|---|---|
@@ -55,7 +55,7 @@ Versions with a **Usage count** switch under **Settings → General** in the man
 | Whether the data disk is encrypted | yes / no | Deciding when to remove data disk encryption |
 | System and architecture | Windows 10 / Windows 11 / macOS / Linux, x64 / arm64 | Deciding how far to support each platform |
 | GPU maker | NVIDIA / AMD / Intel / Qualcomm / Apple / other / unknown | Deciding whose GPU problems to fix first |
-| Start result | success, or a fixed error code (such as `insufficient_memory`) | Seeing which start failures are most common |
+| Start result | success, or a fixed error code (such as `insufficient_memory`, `hypervisor_access_denied`, `launch_spawn_failed`, `emulator_exited_before_boot`, `emulator_exited_during_setup`, `kernelsu_setup_failed`, `precheck_path`, `precheck_acceleration`, `precheck_disk`, `precheck_data_encryption`, `precheck_disk_backing`) | Seeing which start failures are most common |
 
 - **Not reported**: user name, computer name, installation ID, instance names, paths, which games are installed, GPU and processor models, error messages, logs, screenshots and crash dumps.
 - **How often**: the same combination of Android version, encryption and start result is reported at most once a month for each system user. Whether it was reported is remembered only on your computer. A report that cannot be sent is dropped, is not retried and does not affect the start.
