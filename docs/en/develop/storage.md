@@ -69,7 +69,7 @@ flowchart LR
   - "Success" only means the request was sent; it does not wait for the guest to finish.
   - On the emulator side: virtio-blk supports DISCARD, turned on only for the data disk (granularity 64 KiB, at most 64 MiB at a time; set `ANDROID_EMU_USERDATA_NO_DISCARD=1` to turn it off).
   - The Windows file layer makes the image a sparse file and punches holes when it receives a discard, so the space taken on the host shrinks along with it; on FAT32 and exFAT no holes are punched.
-- **Compacting the disk (while off)**: called compaction in the manager, `disk <i> compact` on the CLI.
+- **Compacting the disk (while off)**: done by **Free up space** in the manager, `disk <i> compact` on the CLI.
   - First `qemu-img check`; if the estimated saving is less than 16 MiB or 1% of the space used, it is skipped;
   - Otherwise convert makes a new file, compare verifies the content matches, then it is replaced atomically. The original disk is untouched until the replacement succeeds.
   - On Windows this requires NTFS or ReFS.

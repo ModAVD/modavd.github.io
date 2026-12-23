@@ -28,7 +28,7 @@ pwsh -NoProfile -File build.ps1 -Test    # 先跑 go vet 和 go test
 
 - `gofmt -l .` 为空，`go vet ./...`、`go test ./...` 通过；
 - 有一部分测试用 Python 3 运行 AUTO-MAS 的原始逻辑，和 Go 的输出逐字节对照，所以要装 Python 3：环境变量 `MODAVD_TEST_PYTHON` 指向它，不设就用 PATH 上的 `python`，找不到就跳过那几个对照测试；
-- 实测要一个 ModAVD 根目录：Release 包解压，再补全组件；
+- 实测要一个 ModAVD 根目录：Release 包解压，再下载组件；
 - 实测用新建的实例、私有 adb 端口；
 - 开发、测试用的根目录换一段端口：同一台电脑上还有日常在用的根目录（比如 AUTO-MAS 用的那个）时，在开发根目录的 `mas-avd.json` 里写 `"portBase": 21000`，这个根目录的实例就从 21000 起算端口，不和那边同编号的实例抢。要带 [ModAVD/ModAVD#75](https://github.com/ModAVD/ModAVD/issues/75) 的管理器。
   - 端口：控制台 = `portBase` + 10 × 编号，adb 加 1，gRPC 加 2；编号还是 0–9，不含 5。`portBase` 只能是 20000（缺省），或者 1100–65400 之间 100 的整数倍；同时开两个开发根目录，第二个换一段，比如 23000。选之前先看一眼这一段有没有别的程序在用（比如 Syncthing 默认占着 22000）。
@@ -84,11 +84,11 @@ CI 在 PR 上跑：
 
 ## 版本
 
-管理器在 ModAVDManager 仓库由 CI 编译发布，但版本号必须与 ModAVD 整包一致。先发同号的管理器，整包使用那一版 Release 的附件，不再自己编一份。管理器不单独自更新：`modavd update` 更新的是整个 ModAVD 根目录。
+管理器在 ModAVDManager 仓库由 CI 编译发布，独立编号（从 1.0.0 起），和 ModAVD 整包号分开。整包使用已经发布的管理器 Release 附件，不再自己编一份；几个整包可以沿用同一个管理器版本。管理器不单独自更新：`modavd update` 更新的是整个 ModAVD 根目录，新版管理器只随整包到用户。
 
 ## 单独下载
 
-[ModAVDManager 的 Releases](https://github.com/ModAVD/ModAVDManager/releases) 提供同版本的独立下载。
+[ModAVDManager 的 Releases](https://github.com/ModAVD/ModAVDManager/releases) 提供独立下载。
 
 - 平时用 ModAVD 整包里带的那份就行，整包升级时一起换。
 - 单独下载的包可以放在任意目录，用 `--root` 或 `MODAVD_ROOT` 指向 ModAVD 根目录；不要把它解压到 ModAVD 根目录、覆盖整包里的文件。

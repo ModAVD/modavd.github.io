@@ -9,7 +9,7 @@ Open an issue in the [Issues](https://github.com/ModAVD/ModAVD/issues) of the Mo
 
 1. **Do not shut down the emulator after something goes wrong.** If the instance is still running, the collection also records the screen and state at that moment.
 2. Generate the report, in one of two ways:
-   - In the manager: open `ModAVD.exe`, click **Problem reports** in the top bar. A line under the **Export logs** button says which instances will be included (running ones and those started in the last 7 days are ticked by default); if the instance with the problem is not among them, unfold that line and tick it. Then click **Export logs**. The report also goes to your desktop. When it finishes, it shows its path, a button **Show in File Explorer** that opens its folder, and a privacy note.
+   - In the manager: open `ModAVD.exe`, click **Problem reports** in the top bar. The **Instances included** line says how many instances will be included (running ones and those started in the last 7 days are ticked by default); if the instance with the problem is not among them, unfold that line and tick it. Then click **Export logs**. The report also goes to your desktop. When it finishes, **Open folder** shows where it is, and **Contents and privacy** unfolds its path and a privacy note.
    - On the command line: run `tools\modavd.exe collect-info`. After about a minute, a `ModAVD-问题信息-<time>.zip` (问题信息 means "problem info") appears on the desktop and is selected in File Explorer automatically (add `--no-explorer` to skip that).
 
 The collection only reads and does not write: it does not shut down or restart anything, and it uploads nothing. It collects:
@@ -18,7 +18,7 @@ The collection only reads and does not write: it does not shut down or restart a
 |---|---|
 | `summary.txt` | The versions of the emulator, adb and the system image; the folder path and the free space on its drive; Windows, CPU, memory, GPU model and driver version; the state of the virtualization-related Windows features; the result of `emulator -accel-check`; the name of the antivirus software; the running emulator processes and their command lines |
 | `avd\` | The config files of each instance (`config.ini` and so on), and a list of the file names and sizes in each instance folder |
-| `logs\` | Emulator logs and Android logs (logcat), the latest 8 for each instance; the log from fetching the components |
+| `logs\` | Emulator logs and Android logs (logcat), the latest 8 for each instance; the log from downloading the components |
 | `crash\` | Emulator crash dumps from the last 7 days, at most 3 |
 | `mas\` | The logs in AUTO-MAS's `debug` folder |
 | `live\` | A running instance: a screenshot, the system properties (getprop), the current window, and the Android crash log |
@@ -51,7 +51,7 @@ What to do:
 - whether it can be reproduced, and how;
 - the emulator version (`Pkg.BuildId` in `sdk\emulator\source.properties`) and the AUTO-MAS version. The problem report's `summary.txt` already has both.
 
-When **Fetch components** fails, attaching `logs\fetch-components.log` is enough. It only records the download process (which mirror, which address, at which step it failed) and the folder path.
+When downloading the components fails, attaching `logs\fetch-components.log` is enough. It only records the download process (which mirror, which address, at which step it failed) and the folder path.
 
 ## Tell us when it works, too
 

@@ -38,15 +38,16 @@ The Android system, games, and the Google Play services that come with the Googl
 
 ## Bundled scripts and programs
 
-- **Fetch components** (the button in the manager, or `tools\modavd.exe components fetch`): connects to the network only when you click it or run it. It contacts the download source you chose (automatic: googledownloads.cn, mirrors.cloud.tencent.com and dl.google.com in turn), to download the license agreement list, adb and the system image. The requests carry only ordinary download information (the user agent is `ModAVDManager/<version>`) and no identifier. The process is logged in `logs\fetch-components.log` in the folder. The download source you chose is stored only on your computer.
+- **Downloading components** (**Download** in the manager, or `tools\modavd.exe components fetch`): connects to the network only when you click it or run it. It contacts the download source you chose (automatic: googledownloads.cn, mirrors.cloud.tencent.com and dl.google.com in turn), to download the license agreement list, adb and the system image. The requests carry only ordinary download information (the user agent is `ModAVDManager/<version>`) and no identifier. The process is logged in `logs\fetch-components.log` in the folder. The download source you chose is stored only on your computer.
 - **Export logs** (**Problem reports** in the manager, or `tools\modavd.exe collect-info`): only reads files and packs them on this machine. It does not connect to the network and does not upload anything. It reads the emulator and AUTO-MAS logs and the crash dumps, and takes a screenshot of a running instance. It does not touch the instances' disk images, or the `config` and `data` folders where AUTO-MAS stores account passwords. Whether to send the zip is up to you. Do not upload crash dumps publicly; if you want to send them, send them by email, see [Report a problem](./feedback).
 - **Copy configuration info** (same place, or `tools\modavd.exe report-config`): only gathers the computer configuration and the games installed in the instances on this machine, copies it to the clipboard and shows it. It does not connect to the network. Read it before you post it.
-- **The manager `ModAVD.exe`**: starts a local server that listens only on 127.0.0.1. The pages are embedded in the program. The only things that connect to the network are **Fetch components** above, the update you start yourself, and the [usage count](#usage-count) below.
+- **The manager `ModAVD.exe`**: starts a local server that listens only on 127.0.0.1. The pages are embedded in the program. What connects to the network: downloading components above and the optional components, checking for and installing updates (opening **Settings** checks once), and the [usage count](#usage-count) below.
+- **Phone access** (off by default): once on, the manager also accepts connections from paired phones, which connect to the computer directly within the same local network only, over unencrypted HTTP; see [Phone access](./manager#phone). The settings and paired phones are stored in `%LOCALAPPDATA%\ModAVD\phone-<hash of the root folder>.json`, with only a hash of each phone's key and of each public network you allowed. The names and addresses of phones are written only to the log on this computer and are left out of exported logs; pairing codes, pictures and typed text are never logged.
 - **The host IME**: requests no permissions, stores no data, and does not log the text typed.
 
 ## Usage count {#usage-count}
 
-Versions with a **Usage count** switch under **Settings → General** in the manager report the items below when a start attempt ends, whether it succeeds or fails, failed pre-launch checks included. It is on by default. Earlier versions report nothing.
+Versions with a **Send usage statistics** switch (formerly **Usage count**) under **Settings → General** in the manager report the items below when a start attempt ends, whether it succeeds or fails, failed pre-launch checks included. It is on by default. Earlier versions report nothing.
 
 | What is reported | Possible values | What it is for |
 |---|---|---|
@@ -60,7 +61,7 @@ Versions with a **Usage count** switch under **Settings → General** in the man
 - **Not reported**: user name, computer name, installation ID, instance names, paths, which games are installed, GPU and processor models, error messages, logs, screenshots and crash dumps.
 - **How often**: the same combination of Android version, encryption and start result is reported at most once a month for each system user. Whether it was reported is remembered only on your computer. A report that cannot be sent is dropped, is not retried and does not affect the start.
 - **Who receives it**: [Sentry](https://sentry.io/privacy/), on servers in the United States, kept for 90 days and visible only to the ModAVD maintainers. Like any website, Sentry sees your IP address while receiving the report, but the record we get stores neither the IP address nor a location derived from it.
-- **How to turn it off**: **Settings → General → Usage count** in the manager. Starts from the command line or AUTO-MAS then report nothing either. If you only use the command line, write `{"enabled":false}` to `%LOCALAPPDATA%\ModAVD\boot-count.json`.
+- **How to turn it off**: **Settings → General → Send usage statistics** in the manager. Starts from the command line or AUTO-MAS then report nothing either. If you only use the command line, write `{"enabled":false}` to `%LOCALAPPDATA%\ModAVD\boot-count.json`.
 - **What was already reported**: the records contain nothing that identifies you, so we cannot find and delete one person's records. They are deleted automatically when they expire.
 
 ## What else we can see

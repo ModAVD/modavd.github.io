@@ -58,7 +58,7 @@ flowchart LR
 - `engine` is one table: for each engine, its launcher, where QEMU is, the system image, the data disk file names, and which features it supports. Shared code looks things up in this table by the instance's engine kind instead of hard-coding them elsewhere.
 - `avd` and `root` handle what is on disk: the root directory layout, `mas-avd.json` (written the same way as AUTO-MAS, so instances made by either can be started by the other), and each instance's `config.ini`. See [Disks and data](./storage).
 - `guest` holds the shell scripts pushed into the guest; `appproxy` contains the proxy daemon that runs in the guest (written in Go, built for linux/amd64 and embedded in the exe).
-- `components` is "fetch components": it downloads platform-tools and the system image from Google's download points (mirrors in China first, then `dl.google.com`), checks size and hash, and puts them under `sdk\`.
+- `components` is "download components": it downloads platform-tools and the system image from Google's download points (mirrors in China first, then `dl.google.com`), checks size and hash, and puts them under `sdk\`.
 - `update` is the package update: it replaces `sdk\emulator` and the program files and leaves instances alone.
 - To start developing, see [The manager and CLI](./manager).
 
@@ -146,6 +146,6 @@ A release is a single zip (`ModAVD-<version>-win-x64.zip`); unpacked, it is the 
 | `ModAVD-NuxtUI(beta).exe`, `ModAVD-FlutterUI(beta).exe`, `ui\flutter\` | The community manager UIs | [ModAVD-NuxtUI](https://github.com/ModAVD/ModAVD-NuxtUI), [ModAVD-FlutterUI](https://github.com/ModAVD/ModAVD-FlutterUI) |
 | `LICENSES\`, `modavd-manifest.json` | Licenses; the size and hash of every file, checked on update | Generated at packaging |
 
-- Not in the package, downloaded on the user's machine when needed: adb and the Android 17 system image ("fetch components", into `sdk\platform-tools` and `sdk\system-images`). The Android 14 image and the Play Store files are no longer offered for download; copies already downloaded keep working.
+- Not in the package, downloaded on the user's machine when needed: adb and the Android 17 system image ("download components", into `sdk\platform-tools` and `sdk\system-images`). The Android 14 image and the Play Store files are no longer offered for download; copies already downloaded keep working.
 - The sources are released separately as `ModAVD-<version>-sources.zip`.
 - **Versions**: the capture library, the IME, the KernelSU module, the launcher and the execution bridge each have their own version numbers and their own releases; the independent manager also has its own version. The home page reads the current root's bundle version offline (or hides it if unknown); `modavd version --json` reports the running manager's version. A standalone manager release does not trigger a bundle update. A package release is assembled from the components' published releases, and `components` in `modavd-manifest.json` records which repository and version each one came from, with the file hashes. The release process is in `RELEASING.md` in the ModAVD repository.

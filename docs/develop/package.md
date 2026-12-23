@@ -6,7 +6,7 @@
 | --- | --- |
 | `modavd-bridge.ps1` | 给一台实例装上、卸掉或核对 arm64 执行桥，见[开发：arm64 执行桥](./bridge#怎么装进实例) |
 
-补全组件、收集问题信息、复制配置信息都不是随包脚本，在管理器和命令行里。要改它们，到 [ModAVDManager](https://github.com/ModAVD/ModAVDManager) 提 PR，见[管理器和命令行](./manager)。
+下载组件、收集问题信息、复制配置信息都不是随包脚本，在管理器和命令行里。要改它们，到 [ModAVDManager](https://github.com/ModAVD/ModAVDManager) 提 PR，见[管理器和命令行](./manager)。
 
 ## 写法上的规矩
 

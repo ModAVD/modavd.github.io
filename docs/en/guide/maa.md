@@ -16,7 +16,7 @@ In MAA, go to "Settings → Connection":
 1. "Connection Preset": "ModAVD". While the instance is running, you can also turn on "Auto detect connection" and let MAA find the running ModAVD instance itself.
 2. "ModAVD root": the ModAVD root folder, the one that holds `ModAVD.exe`, for example `D:\ModAVD`; you can also click the browse button. The folder must contain `extras\modavd_extras.dll`, which comes with the ModAVD package.
    - If you leave it empty, MAA takes screenshots only through adb, which is much slower.
-3. "Connection address": the instance's adb address, `127.0.0.1:<port>`: click "ADB" at the right end of the configuration line on the manager card to copy it (the list view shows it as text). The default is `20001 + 10 × number`: instance 0 is `127.0.0.1:20001`, instance 1 is `127.0.0.1:20011`; if you changed the port range of the root, use what the manager shows. No instance number is needed.
+3. "Connection address": the instance's adb address, `127.0.0.1:<port>`: click the **A** mark after the instance name on its card in the manager to copy it (the list view also shows it as text). The default is `20001 + 10 × number`: instance 0 is `127.0.0.1:20001`, instance 1 is `127.0.0.1:20011`; if you changed the port range of the root, use what the manager shows. No instance number is needed.
 4. "ADB path": `<ModAVD root>\sdk\platform-tools\adb.exe`.
 5. "Touch Mode": "ModAVD Touch (Experimental)" or "MaaTouch (Experimental)". The default Minitouch does not work on ModAVD.
    - With "ModAVD Touch", the capture library sends taps through the emulator console straight to the emulator's virtual touch screen, so nothing has to run inside Android; if the library cannot do it, MAA switches to MaaTouch by itself.
@@ -59,7 +59,7 @@ You can also use "Settings → Startup":
 ## If it does not work
 
 - MAA says `extras\modavd_extras.dll` is not in the selected root: "ModAVD root" must be the folder that holds `ModAVD.exe`, not `tools` or `sdk` inside it.
-- MAA says "ModAVD screenshot enhancement is not working": most likely the port in "Connection address" is wrong, or the instance is not running. The address takes the adb port, the one "ADB" in the manager copies, not the console port.
+- MAA says "ModAVD screenshot enhancement is not working": most likely the port in "Connection address" is wrong, or the instance is not running. The address takes the adb port, the one the **A** mark in the manager copies, not the console port.
 - Screenshots work but taps do nothing: try "Touch Mode" "MaaTouch (Experimental)".
 - Arknights on the bilibili server gets closed and restarted by MAA every time, right before it logs in: after START, the bilibili server first shows bilibili's automatic login, then the game logs in by itself. MAA can only wait through this part, and it uses a lot of CPU, so when the computer is busy it can take longer than MAA waits. On our 16-core computer, with a PC game running at the same time, this part took 34–46 seconds on a 2-core instance and 27–31 seconds on a 4-core one.
   - If it keeps restarting, first reduce what runs at the same time (do not play PC games during the daily tasks, and do not let a second emulator run MAA), then try 4 cores for this instance. Change the cores in the manager.
@@ -80,7 +80,7 @@ In MAA, go to "Settings → Connection" and set, in order:
    - MAA may have filled in a real MuMu path from the registry when you ticked the option. Replace it with the one above.
 5. Tick "MuMu Network Bridge Connection", click "Confirm" in the warning, then fill in "Instance Number" with the instance's console port, which is the connection address port minus 1: for `127.0.0.1:20041`, fill in `20040`.
    - If you leave it off, MAA works out MuMu's instance number from the connection address port. The result is wrong and screenshots fail.
-   - The instance's number (0, 1, 2, ...) works too. Hover over the instance name on the manager card to see it.
+   - The instance's number (0, 1, 2, ...) works too. **Instance info** in the instance's settings shows it.
 6. "Touch Mode": "MaaTouch (Experimental)".
 7. "Connection address" and "ADB path": as in steps 3 and 4 of [Settings](#settings) above.
 

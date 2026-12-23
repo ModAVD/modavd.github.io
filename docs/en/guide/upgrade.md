@@ -4,7 +4,7 @@
 From 0.56.1, the Windows package no longer includes the classic engine, which only Android 14 instances use. If your root folder has Android 14 instances, update in the manager: it keeps the classic engine you already have, and those instances still start. **Do not overwrite by hand, and do not extract to a new folder and move the old instances there**, or they will not start. Without Android 14 instances, either way works; by hand, delete the old `sdk\emulator\` first.
 :::
 
-Versions from 0.54.0 can update straight to 0.56.1 in the manager. 0.53.0 and earlier cannot: first switch to the full [0.56.0](https://github.com/ModAVD/ModAVD/releases/tag/v0.56.0) package by hand with the steps below (it still includes the classic engine), then update in the manager. If the classic engine is damaged or was deleted by mistake, restore it from the 0.56.0 package too.
+To update in the manager, open **Settings** in the top bar and click **Update** under **Update**. Versions from 0.54.0 can update straight to 0.56.1 in the manager. 0.53.0 and earlier cannot: first switch to the full [0.56.0](https://github.com/ModAVD/ModAVD/releases/tag/v0.56.0) package by hand with the steps below (it still includes the classic engine), then update in the manager. If the classic engine is damaged or was deleted by mistake, restore it from the 0.56.0 package too.
 
 To upgrade by hand, shut down all instances, then extract the whole new Release package into the old root folder (for example `D:\ModAVD`), overwriting files with the same names. Instances, games and login state are all in `avd\`. The new package does not contain that folder, so it is not touched, and you do not need to add anything again in AUTO-MAS.
 
@@ -22,14 +22,14 @@ The package root has `ModAVD.exe` (the manager), and `tools\` has `modavd.exe` (
 | `说明.txt` (if the old package root still has it, a leftover from an older package) | The new package does not have it; the manager and this site cover how to use ModAVD. Upgrading with `modavd update` deletes it, while overwriting by hand leaves it in place, and you can delete it yourself |
 | `补全组件.bat`, `收集问题信息.bat`, `复制配置信息.bat` (if the old package root still has them, leftovers from an older package) | The new package does not have them. The three jobs are done in the manager and on the command line (see [Install](./install) and [Report a problem](./feedback)). Upgrading with `modavd update` deletes these three files, while overwriting by hand leaves them in place, which does no harm, and you can delete them yourself |
 | `avd\` | **Left alone**, the new package does not have this folder. Instances, games and login state are all here |
-| `sdk\platform-tools\`, `sdk\system-images\` | Left alone, the new package does not have them either. If the versions the new release requires change, the Release notes say so, and you click **Fetch components** in the manager again then, or run `tools\modavd.exe components fetch` |
+| `sdk\platform-tools\`, `sdk\system-images\` | Left alone, the new package does not have them either. If the versions the new release requires change, the Release notes say so, and you click **Download** under **Components** in the manager then, or run `tools\modavd.exe components fetch` |
 | `mas-avd.json`, `logs\` | Left alone. These are written by AUTO-MAS and the emulator itself |
 
 ## Steps
 
 From 0.54.0, Windows creates Android 17 instances only. If you have classic instances, do not delete them or fetch the old image again just to upgrade. To keep them or to move games, see [Existing Android 14 instances](./next-engine#migrate) and check [update compatibility](#update-guards) below first.
 
-1. Shut down all instances: the ones started in AUTO-MAS and the ones started in the manager `ModAVD.exe`. If `ModAVD.exe` is open, close its window too. Wait half a minute, because the emulator's helper processes take over ten seconds to exit. Check in Task Manager that there is no `qemu-system-x86_64` process.
+1. Shut down all instances: the ones started in AUTO-MAS and the ones started in the manager `ModAVD.exe`. If the manager is running, right-click its tray icon and choose “Exit” (closing the window leaves it in the tray). Wait half a minute, because the emulator's helper processes take over ten seconds to exit. Check in Task Manager that there is no `qemu-system-x86_64` process.
 2. Download the new Release package. The zip has no outer folder, so `sdk\`, `tools\` and the rest sit directly at the root of the zip.
 3. (Optional) To clear old files that the new version dropped, first delete `sdk\emulator\` in the old root folder. Delete only that one folder. Do not touch `avd\` or the other folders under `sdk\`.
 4. Extract the whole new package into the old root folder and replace every file with the same name. Extract All creates a new folder named like the zip by default, so change the destination to the old root folder. In 7-Zip, also choose the old root folder as the destination, and do not use `Extract to <package name>\`. If overwriting reports that a file is in use, the emulator's helper processes have not exited yet. Wait a little and try again.
@@ -50,7 +50,7 @@ From 0.50.0, when you shut down an existing instance and start it again, the man
 
 ## Upgrading from a beta package
 
-A beta package (for example `ModAVD-37.2.10-mas25`) comes with adb and the system image, the same versions that **Fetch components** downloads, so:
+A beta package (for example `ModAVD-37.2.10-mas25`) comes with adb and the system image, the same versions that downloading components gets, so:
 
 - Follow the steps above and extract the whole new package into the beta package's root folder. Files that the beta package does not have (for example `LICENSES\` and `ModAVD.exe`) are put in along with the rest.
 - You do not need to fetch the components again. It does no harm to run `tools\modavd.exe components fetch` on the command line: it reports that both components are already complete and skips them.

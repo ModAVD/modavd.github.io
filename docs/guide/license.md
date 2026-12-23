@@ -60,7 +60,7 @@ KernelSU 的用法见[管理器和命令行](./kernelsu)。
 
 ## Google 的组件
 
-adb 和系统镜像不在 Release 里，由管理器里的「补全组件」（或 `tools\modavd.exe components fetch`）从官方渠道下载，受《Android 软件开发套件许可协议》约束，下载前要你同意。
+adb 和系统镜像不在 Release 里，由管理器里的「下载组件」（或 `tools\modavd.exe components fetch`）从官方渠道下载，受《Android 软件开发套件许可协议》约束，下载前要你同意。
 
 ## 图标与美术
 

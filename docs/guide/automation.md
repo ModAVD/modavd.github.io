@@ -19,4 +19,4 @@ MAA 从 v6.23.0 起可以直接选「ModAVD」连接配置：截图由 ModAVD �
 
 ## 其他工具 {#other}
 
-别的经 ADB 连接的工具，用管理器实例卡片配置行右端「ADB」复制到的地址连。脚本要开关实例、改设置，用[命令行](../reference/cli)；AI 工具用 [MCP](../reference/mcp)。只认 MuMu 截图接口的工具，可以把 MuMu 路径填成 `<ModAVD 根目录>\mumu-shim`，截图也走 ModAVD 的共享内存，配法参照[旧版 MAA：按 MuMu 配](./maa#mumu)。
+别的经 ADB 连接的工具，用管理器实例卡片上「A」标记复制到的地址连。脚本要开关实例、改设置，用[命令行](../reference/cli)；AI 工具用 [MCP](../reference/mcp)。只认 MuMu 截图接口的工具，可以把 MuMu 路径填成 `<ModAVD 根目录>\mumu-shim`，截图也走 ModAVD 的共享内存，配法参照[旧版 MAA：按 MuMu 配](./maa#mumu)。

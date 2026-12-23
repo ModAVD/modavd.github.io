@@ -18,25 +18,25 @@ When the rules are in place but the daemon or the proxy program is gone, the lis
 
 ## Setting it in the manager
 
-1. On the instance card, click "⋯" at the bottom right, then "Per-app proxy…". When the card already shows the cat-head mark, clicking the mark opens it too.
-2. Turn on "Listed apps use the proxy".
+1. Click **⋯** on the instance card → **App proxy**. When the card already shows the cat-head mark, clicking the mark opens it too.
+2. Turn on **Use a proxy**.
 3. Proxy address:
-   - Click "Read from system proxy" to take this computer's proxy setting (the environment variables `ALL_PROXY`, `HTTPS_PROXY`, `HTTP_PROXY`, or the proxy set by hand in Windows "Internet Options");
-   - or type an address such as `socks5://127.0.0.1:7890` (the protocol can be left out) and click "Test" to see which protocol it speaks and whether UDP works.
-   - `127.0.0.1` and `localhost` are stored as `10.0.2.2`, as the instance sees them; a mixed port written as `http://` is changed to `socks5://`. What was changed is shown under the probe result.
-4. App list:
+   - Click **Use system proxy** to take this computer's proxy setting (the environment variables `ALL_PROXY`, `HTTPS_PROXY`, `HTTP_PROXY`, or the proxy set by hand in Windows "Internet Options") and test it;
+   - or type an address such as `socks5://127.0.0.1:7890` (the protocol can be left out) and click **Test connection** to see whether the proxy works and supports UDP. The field changes to the protocol that was found (a mixed port written as `http://` is changed to `socks5://`).
+   - `127.0.0.1` means this computer; the instance sees it as `10.0.2.2`. Proxies that need a username and password are not supported.
+4. Apps using the proxy:
    - While the instance runs, the installed third-party apps and Google Play services are listed; just tick them. Games the manager knows are shown with their Chinese names.
-   - While the instance is off, type package names below (such as `com.example.game`) and press Enter to add them.
-   - Listed apps that are not installed in the instance yet are marked "Not installed"; they take effect once installed. The list holds at most 64 apps.
-5. Click "Save". A running instance takes it at once; a stopped one at its next boot through the manager or `modavd`.
+   - While the instance is off, type a package name below (such as `com.example.game`) and click **Add**.
+   - Selected apps that are not installed in the instance yet are marked **Not installed. Uses the proxy once installed**. At most 64 apps.
+5. Click **Save**. Android 17 instances take it at the next start, Android 14 instances at once while running.
 
-The "Now" line at the bottom of the dialog shows what the saved setting does now; it says the same as the mark on the card.
+The top of the page shows what the saved setting does now, matching the mark on the card.
 
 ::: tip Overseas games that sign in with Google
-Also list "Google Play services" (`com.google.android.gms`). When it is not in the list, the dialog says so; click "Add to list".
+Also select "Google Play services" (`com.google.android.gms`). When it is not selected, the page says so; click **Select**.
 :::
 
-To turn it off, untick "Listed apps use the proxy" and save. The address and the list are kept, so you do not need to enter them again next time.
+To turn it off, turn **Use a proxy** off and save. The address and the list are kept, so you do not need to enter them again next time.
 
 **From 0.54.0: instance startup.** A new-engine Google Play instance with per-app proxy enabled stays in **Starting**, not **Running**, until the manager confirms the proxy is active for this boot. A previous boot's status is not enough. When connecting to a running instance, the manager warns about and skips unreadable old service records.
 
@@ -50,9 +50,9 @@ While all is well, the cat head looks like the other marks next to the name, wit
 
 | Look | Meaning |
 |---|---|
-| No color | The instance is off (it shows how many apps go through which proxy from the next boot); it is starting or stopping; the manager is asking the instance for its state; or it is in effect: N apps (M not installed yet) → proxy address, with "UDP 不通" (no UDP) added when the proxy does not carry UDP |
+| No color | The instance is off (hovering shows how many apps go through which proxy from the next start); it is starting or stopping; its state is being read; or it is in effect (hovering says **App proxy is in use**) |
 | Yellow | Worth a look, but the listed apps most likely still work: some rules are missing and being put back; the last connection through the proxy failed, but this computer can reach the proxy; or the state could not be read this time |
-| Red | The listed apps have **no network or go direct** right now: the proxy cannot be reached; the proxy program in the instance is not running; the rules cannot be put in place; or the setting was saved but did not take effect |
+| Red | The listed apps have **no network or go direct** right now: the proxy cannot be reached; the proxy program in the instance is not running; the rules could not be added; or the setting was saved but did not take effect |
 
 ## The CLI and HTTP API {#cli}
 
@@ -62,14 +62,14 @@ For setting it from the command line, see [The CLI](../reference/cli#proxy); for
 
 ### The mark is red and says the proxy cannot be reached
 
-- Check that the proxy program is running and the port is right: click "Test" in the dialog, or run `tools\modavd.exe proxy <number> test`.
+- Check that the proxy program is running and the port is right: click **Test connection** on the **App proxy** page, or run `tools\modavd.exe proxy <number> test`.
 - The listed apps have no network meanwhile; that is on purpose. Once the proxy program is back you do not need to restart the instance: the mark loses its color after the next connection of a listed app succeeds, and may be yellow until then.
 
 ### The mark is yellow and says the last connection through the proxy failed
 
 This computer can reach the proxy; only the listed app's last connection failed. Most likely the server it tried did not answer, or a rule in the proxy program blocked it. If the app works, nothing needs to be done; if it stays this way, look at the proxy program's log.
 
-### The mark is red and says the proxy program is not running or the rules cannot be put in place
+### The mark is red and says the proxy program stopped or the rules could not be added
 
 Shut the instance down and start it again with the manager or `modavd`. If it stays this way, [report a problem](./feedback): collect the information while the instance runs, and the package includes the state and the log of the proxy program in the instance.
 
@@ -78,7 +78,7 @@ Shut the instance down and start it again with the manager or `modavd`. If it st
 - Games that sign in with Google: also list Google Play services.
 - Games that use UDP (voice, real-time matches): use the proxy program's SOCKS5 or mixed port, not an HTTP proxy.
 - The listed apps get no IPv6; they use IPv4 only.
-- An app shown as "Not installed": the package name may be wrong, or the game's package name differs from what you typed. Open the dialog while the instance runs and tick it in the listed apps.
+- An app shown as not installed: the package name may be wrong, or the game's package name differs from what you typed. Open the **App proxy** page while the instance runs and tick it in the listed apps.
 
 ### Are apps outside the list affected?
 

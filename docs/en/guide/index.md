@@ -5,16 +5,16 @@ ModAVD is an Android emulator based on Google's open-source Android Emulator. Th
 The package includes a manager, `ModAVD.exe`, and a CLI, `tools\modavd.exe`, for creating instances and starting and stopping them. Automation tools such as [AUTO-MAS](https://github.com/AUTO-MAS-Project/AUTO-MAS) can also drive it and take care of instance orchestration and task flows.
 
 - An Android emulator that runs on Windows today and uses the Windows Hypervisor Platform (WHPX) for hardware acceleration. More platforms are planned.
-- It can run with a window as an ordinary emulator, or without one (headless). The manager starts it with a window; use the CLI, MCP or a script for headless starts. Either mode can be shut down in the manager or CLI when done.
+- It can run with a window as an ordinary emulator, or without one (headless). In the manager, **Start** shows the window and **Start hidden** does not; the CLI, MCP and scripts can start it headless too. Either mode can be shut down in the manager or CLI when done.
 - The emulator itself comes from Google's open-source [Android Emulator](https://android.googlesource.com/platform/external/qemu/). We changed QEMU, gfxstream (graphics streaming) and Crashpad (crash handling) in it, and the changes are published as patches.
-- adb and the Android system images belong to Google and are covered by the Android Software Development Kit License Agreement. We cannot distribute them, so they are not in the Release. **Fetch components** in the manager (or `tools\modavd.exe components fetch`) downloads them from the official channels on your computer.
+- adb and the Android system images belong to Google and are covered by the Android Software Development Kit License Agreement. We cannot distribute them, so they are not in the Release. **Download** (under **Components**) in the manager, or `tools\modavd.exe components fetch`, downloads them from the official channels on your computer.
 
 For the differences from the official emulator, item by item, see [How ModAVD differs from the official emulator](./changes).
 
 ## Quick start {#quick-start}
 
 1. Follow [Install](./install) to extract the Windows package and turn on virtualization.
-2. Open `ModAVD.exe` and fetch adb and the Android 17 Google Play image. From 0.54.0, fetching components and creating an instance on Windows already use Android 17 by default. On 0.53.0, choose “New engine (preview)” in **Create instance** and follow the form's download prompt.
+2. Open `ModAVD.exe`, open **Components** in the top bar and click **Download** to get adb and the Android 17 Google Play image. From 0.54.0, downloading components and creating an instance on Windows already use Android 17 by default. On 0.53.0, choose “New engine (preview)” in **Create instance** and follow the form's download prompt.
 3. When creation finishes, click **Start**. Install apps from the Play Store or a trusted source in the instance. Sign in inside the game or app yourself.
 4. To move games from an existing Android 14 instance, keep the old instance and use [Import games](./apps#from-old-instance) in the new one. It moves app packages and readable game resources, not sign-in state.
 
@@ -36,7 +36,7 @@ A Release package contains the following:
 | Licenses and third-party component notices | `LICENSES\` | — |
 | The package manifest: the version, the build number, the upstream version, and the size and SHA-256 of every file in the package | `modavd-manifest.json` | generated at release time |
 
-- The capture library, IME, KernelSU module, launcher, and bridge (including boot prefetch) have their own versions and CI releases. The manager also has a CI release, but its version must match the full ModAVD package. See [component repositories and releases](../develop/overview#component-releases).
+- The capture library, IME, KernelSU module, launcher, and bridge (including boot prefetch) have their own versions and CI releases. The manager also has a CI release with its own version numbers (from 1.0.0), and reaches users inside the full package. See [component repositories and releases](../develop/overview#component-releases).
 - For everyday use, the full package is all you need. MirrorChyan also updates only the full ModAVD package.
 
 ## Requirements
