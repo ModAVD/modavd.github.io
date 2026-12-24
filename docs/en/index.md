@@ -61,7 +61,7 @@ features:
     <figcaption>Home screen (portrait)</figcaption>
   </figure>
   <figure>
-    <a href="/images/home/manager-settings.png"><img src="/images/home/manager-settings.png" alt="Instance settings in the manager" width="400" height="603" loading="lazy"></a>
+    <a href="/images/home/manager-settings.png"><img src="/images/home/manager-settings.png" alt="Instance settings in the manager" width="736" height="1292" loading="lazy"></a>
     <figcaption>Instance settings</figcaption>
   </figure>
 </div>
