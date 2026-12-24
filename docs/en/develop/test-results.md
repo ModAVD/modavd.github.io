@@ -25,6 +25,7 @@ A game that has an automation script and tasks that do not consume resources can
 
 | Release | Date | Frame rate | Resource use | Notes |
 |---|---|---|---|---|
+| 0.58.0 | 2026-12-24 | Yes | Yes | Arknights dailies only; new engine and window program rebuilt, manager with a new interface |
 | 0.57.0 | 2026-12-23 | Yes | Yes | Arknights dailies only, the first with Digitalis as the default translator; new engine rebuilt, window program reused from 0.56.0 |
 | 0.56.1 | 2026-12-22 | No | No | Classic engine removed from the package; new engine, window and manager reused from 0.56.0; only updates and boots tested |
 | 0.56.0 | 2026-12-22 | Yes | Yes | Arknights dailies only; window program rebuilt, new engine reused from 0.55.0 |
@@ -48,6 +49,38 @@ A game that has an automation script and tasks that do not consume resources can
 | 0.38.2 | 2026-11-06 | None | None | Functional regression only |
 | 0.38.1 | 2026-11-05 | None | None | Functional regression only |
 | 0.38.0 | 2026-11-05 | Yes (summary values) | Partly | No P10 |
+
+## 0.58.0 (2026-12-24)
+
+**Conditions**: the released 0.58.0 Windows x64 package (ZIP SHA-256 prefix `9cff649c`). This release rebuilt the new engine and the window program and moved to manager 1.3.0 with its new interface; the translator is still Digitalis 1.0.2. The tests ran on the package built before the release, whose 422 files are identical to the released ones. The game ran on a new-engine instance (Android 17 Google Play) at 720p, 60 Hz, with 4 GB of memory and 4 cores. Total host CPU use was around 18%, less than in the 0.57.0 run (around 32%), so compare frame rates only roughly.
+
+### Frame rate and resource use by phase (0.58.0)
+
+Arknights dailies (MAA 6.23.5, translated by Digitalis). Phases with four or fewer samples are illustrative only.
+
+| Scenario | Samples | FPS (median / P10 / 1% low) | QEMU cores (median / max) | QEMU private commit GB (median / max) | Guest available memory MB (min / median) |
+|---|---:|---|---|---|---|
+| Arknights dailies · full run | 26 | 61.5 / 38.1 / 58.8 | 0.76 / 2.56 | 5.4 / 5.5 | 630 / 726 |
+| Dailies · startup | 2 | 47.7 / 45.2 / 9.2 | 2.17 / 2.56 | 4.9 / 5.0 | 955 / 1115 |
+| Dailies · sanity farming | 4 | 30.9 / 29.1 / 20.0 | 0.74 / 0.92 | 5.1 / 5.2 | 834 / 846 |
+| Dailies · base | 18 | 61.6 / 61.1 / 58.8 | 0.74 / 0.92 | 5.4 / 5.5 | 630 / 690 |
+
+- **The engine uses over one core less**: every new-engine instance used to have a thread spinning for nothing. It now takes 0.76 cores during the dailies (1.85 in 0.57.0) and about 0.1 cores when idle after startup (1.1–1.3 before).
+- **Starting the game is no slower**: 56–59 seconds from the start of the task to the home screen, against 58 seconds in 0.57.0.
+
+### Functional regression (0.58.0)
+
+- **Passed**:
+  - updating from the 0.57.0 manager's own Update button: the manager reopens by itself, 421 files match the new package, settings and logins are kept, and the data disk is clean at the next start;
+  - creating an instance, both ways of shutting down, a 1 GiB data check, and growing the data disk from 16 GB to 32 GB;
+  - Arknights in a window: switching to the home screen and Settings and back, rotating, minimising and restoring, enlarging, and force-stopping and reopening it 5 times, with no corrupted picture, black blocks or crashes (NVIDIA graphics card);
+  - a minimised window uses only 0.2–0.6% CPU;
+  - Android shows a Wi-Fi connection and is online;
+  - phone access is off by default, listens only on the LAN address when turned on, and releases the port at once when turned off.
+- **AMD graphics cards**: the fix for the corrupted picture when switching screens was also tested on a Radeon 8060S. In the same scenario, 29–37 of 56 captures were corrupted without the fix and none with it. Other AMD cards were not tested.
+- **Network loss during the run**: the recruitment task of the dailies failed while the host's wired network dropped and reconnected three times. Startup, recruitment, credit and reward tasks all finished when run again.
+- **Older problems not fixed in this release**: opening a landscape-only app while the screen is in portrait shows the picture lying on its side ([#847](https://github.com/ModAVD/ModAVD/issues/847)); go back to the home screen, rotate to landscape and open it again. After switching apps many times, the emulator's video memory use only grows until the instance is restarted.
+- **Not tested**: connecting a real phone to phone access, Intel graphics cards, importing games from MuMu and LDPlayer, Android 14 instances, and other games after login.
 
 ## 0.57.0 (2026-12-23)
 
