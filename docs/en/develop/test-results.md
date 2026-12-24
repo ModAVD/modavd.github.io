@@ -25,6 +25,7 @@ A game that has an automation script and tasks that do not consume resources can
 
 | Release | Date | Frame rate | Resource use | Notes |
 |---|---|---|---|---|
+| 0.58.1 | 2026-12-25 | None | None | Only the manager and the Digitalis translator changed; the new engine and window program are those of 0.58.0, so only updating, booting and entering a game were tested |
 | 0.58.0 | 2026-12-24 | Yes | Yes | Arknights dailies only; new engine and window program rebuilt, manager with a new interface |
 | 0.57.0 | 2026-12-23 | Yes | Yes | Arknights dailies only, the first with Digitalis as the default translator; new engine rebuilt, window program reused from 0.56.0 |
 | 0.56.1 | 2026-12-22 | No | No | Classic engine removed from the package; new engine, window and manager reused from 0.56.0; only updates and boots tested |
@@ -49,6 +50,17 @@ A game that has an automation script and tasks that do not consume resources can
 | 0.38.2 | 2026-11-06 | None | None | Functional regression only |
 | 0.38.1 | 2026-11-05 | None | None | Functional regression only |
 | 0.38.0 | 2026-11-05 | Yes (summary values) | Partly | No P10 |
+
+## 0.58.1 (2026-12-25)
+
+**Conditions**: the released 0.58.1 Windows x64 package (ZIP SHA-256 prefix `f66fd815`). This release moves to manager 1.4.0 and Digitalis 1.1.0. The new engine and window program are those of 0.58.0, and only 11 of the 422 files differ from the 0.58.0 package. The dailies were not run again and performance was not measured. The game ran on a new-engine instance (Android 17 Google Play) at 720p, 60 Hz, with 4 GB of memory and 4 cores, booted in the background.
+
+- **Update**: after updating from 0.58.0, 421 files match the new package, and the settings and the game login are still there. The update went through the manager's own process, with only the download address pointed at the local machine;
+- **Translator**: the first boot after the update uses Google's translator, and Digitalis 1.1.0 is used from the second boot on. Both boots were normal;
+- **Arknights**: opened with Digitalis 1.1.0 and reached the home screen within 20 seconds of tapping the start button on the title screen;
+- **Boot failure after 7 days** ([#866](https://github.com/ModAVD/ModAVD/issues/866)): checked after booting that adb authorization in Android is now set not to expire;
+- **Phone access**: off by default, and the manager listens only on the loopback address;
+- **Not tested**: dailies, frame rate and resource use, playing in a window, and other games. Exporting and importing instances and high refresh rates were tested before they were merged, not again on the released package.
 
 ## 0.58.0 (2026-12-24)
 
