@@ -24,7 +24,7 @@
 
 .modavd-screens {
   display: grid;
-  grid-template-columns: 1.7778fr 0.5625fr 0.66335fr;
+  grid-template-columns: 1.7778fr 0.5625fr 0.56966fr;
   gap: 24px;
 }
 
@@ -48,7 +48,7 @@
 
 @media (max-width: 760px) {
   .modavd-screens {
-    grid-template-columns: 0.5625fr 0.66335fr;
+    grid-template-columns: 0.5625fr 0.56966fr;
     gap: 20px 16px;
   }
 

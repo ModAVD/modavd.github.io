@@ -61,7 +61,7 @@ features:
     <figcaption>应用列表桌面（竖屏）</figcaption>
   </figure>
   <figure>
-    <a href="/images/home/manager-settings.png"><img src="/images/home/manager-settings.png" alt="管理器中的实例设置" width="400" height="603" loading="lazy"></a>
+    <a href="/images/home/manager-settings.png"><img src="/images/home/manager-settings.png" alt="管理器中的实例设置" width="736" height="1292" loading="lazy"></a>
     <figcaption>管理器 · 实例设置</figcaption>
   </figure>
 </div>
