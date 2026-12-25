@@ -55,7 +55,7 @@
 
 ## 能跑起来也欢迎说一声
 
-游戏在你的电脑上能正常玩（或者跑通了一轮日常）的话，在管理器的「问题反馈」里点「复制配置信息」（或运行 `tools\modavd.exe report-config`），配置信息会复制到剪贴板并显示出来。在 ModAVD 仓库的 [Issues](https://github.com/ModAVD/ModAVD/issues) 新开 issue，贴上它，补完最后两行，再写一句能不能跑。这份输出不带用户名、电脑名、完整路径和游戏账号，可以直接公开贴。见[游戏实测和兼容性报告](../develop/testing)。
+游戏在你的电脑上能正常玩（或者跑通了一轮日常）的话，在管理器的「问题反馈」里点「复制配置信息」（或运行 `tools\modavd.exe report-config`），配置信息会复制到剪贴板并显示出来。用 ModAVD 仓库的「[游戏和应用兼容性](https://github.com/ModAVD/ModAVD/issues/new?template=02-compat.yml)」模板新开 issue，把它贴到「配置信息」一栏，再选结果、写上测了什么。这份输出不带用户名、电脑名、完整路径和游戏账号，可以直接公开贴。见[游戏实测和兼容性报告](../develop/testing)。
 
 ## 交流群
 
