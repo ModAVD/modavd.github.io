@@ -18,7 +18,7 @@ hero:
 
 features:
   - title: New engine with Android 17
-    details: Uses the Google Play release image with the Play Store built in. From 0.54.0, Windows only creates Android 17 instances. In 0.53.0, select the new engine when creating an instance.
+    details: Uses the Google Play release image with the Play Store built in. Start an instance, sign in and download your games.
     link: /en/guide/next-engine
     linkText: Explore the new engine
   - title: Open source and ad-free
@@ -43,7 +43,7 @@ features:
     linkText: Learn more
   - title: Existing Android 14 instances
     details: Keep using existing classic instances as before. To move to Android 17, import games and their readable resources without deleting the old instance first.
-    link: /en/guide/next-engine#migrate
+    link: /en/archive/#migrate
     linkText: Keep or migrate old instances
   - title: Clone Android 17 instances
     details: A clone on the same engine keeps games, sign-in state and settings. Moving from classic to the new engine uses game import, not cloning.

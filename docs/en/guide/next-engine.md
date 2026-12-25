@@ -2,7 +2,7 @@
 
 Android 17 (API 37) instances use Google's next-generation emulator engine and the Google Play release image. Start with the [quick start](./#quick-start) if this is your first installation.
 
-**From 0.54.0, Windows only creates Android 17 instances.** Classic Android 14 instances already created still work and can share the same root folder. See [Existing Android 14 instances](#migrate) to keep them or to move games. On 0.53.0, choose “New engine (preview)” when creating an instance.
+Windows only creates Android 17 instances. Android 14 instances you already have still work and can share the same root folder; to keep them or to move their games, see [Android 14 instances](../archive/).
 
 ## Differences from the existing type {#differences}
 
@@ -31,7 +31,7 @@ The new type draws its screen in a separate window program: open it when you wan
 **Windows from 0.54.0:** [Downloading components](./install#_2-download-the-components) uses Android 17 by default. The manager creates Android 17 only, as do `modavd create`, HTTP `POST /api/instances`, and creation via MCP. Existing scripts can keep using `--engine next`; `--engine classic` is no longer accepted. Cloning a classic instance also creates an Android 14 instance and is no longer available. Cloning Android 17 instances is unchanged. Existing Android 14 instances can still be started, stopped and configured, and you can import their games into Android 17.
 
 - **Manager in 0.53.0:** choose “New engine (preview)” in the create-instance form.
-- **CLI in 0.53.0:** run `modavd create --engine next`. In 0.53.0 only classic instances can use the execution bridge. From 0.54.0, eligible new-engine instances can have the [bridge installed separately](./bridge#next-bridge); creating one does not install it. Version 0.53.0 added disk growth, compaction and space reclamation for the new engine. See the [release notes](https://github.com/ModAVD/ModAVD/releases/tag/v0.53.0).
+- **CLI in 0.53.0:** run `modavd create --engine next`. In 0.53.0 only classic instances can use the execution bridge. From 0.54.0, eligible new-engine instances can have the [bridge installed separately](../archive/bridge#next-bridge); creating one does not install it. Version 0.53.0 added disk growth, compaction and space reclamation for the new engine. See the [release notes](https://github.com/ModAVD/ModAVD/releases/tag/v0.53.0).
 - Before the first use you need to download the Android 17 Google Play release system image, about 2.2 GB. In the manager, while components are missing the **Create** button turns into **Download**; on the CLI it is `modavd components fetch --engine next`.
 - During creation the manager starts the instance to initialize it, then shuts it down. From **0.54.0**, ADB recovery can run on any new-engine boot, not just during setup. It triggers only after 10 continuous seconds of ADB returning `unauthorized`. If another instance on the same private ADB server is online, the manager reports an error instead of restarting the server. Shut those instances down normally before retrying. Otherwise, the manager restarts the private server once. If authorization still fails after the restart, the manager reports why. If the emulator exits on its own during creation, the manager reports a failure rather than a cancellation. To investigate, [export a problem report](./feedback).
 
@@ -88,11 +88,7 @@ Also:
 
 ## Existing Android 14 instances {#migrate}
 
-You can still start, stop and configure existing classic instances and use the images and components already installed. From 0.54.0, Windows no longer creates or clones classic instances, or downloads Android 14 images. When updating to a new-engine-only package, the 0.54.0 updater keeps the classic engine that is already installed, so old instances still start. Do not manually copy a new-engine-only package over a root that has classic instances. The 0.53.0 updater refuses such a package. See [upgrade checks](./upgrade#update-guards).
-
-- **Keep using it:** You do not need to convert or delete the instance. From 0.54.0, on Windows the graphical manager shows the migration prompt once per Windows user when starting a classic instance, not once per instance. Close the prompt to keep using it; startup is not paused.
-- **Move to Android 17:** Create and start an Android 17 instance in the same ModAVD root. Click **⋯** on its card → **Import games**, and select the local classic instance and the games. See [Import games](./apps#from-old-instance).
-- Import moves app packages and readable game resources, not sign-in state or saves in app-private storage. Sign in yourself and check your games and resources in the new instance before deciding whether to remove the old one. The two instances have separate data; this does not convert an old instance in place.
+To keep using them, or to move their games to Android 17, see [Archive: move to Android 17](../archive/#migrate).
 
 ## Before going back to an older version {#downgrade}
 

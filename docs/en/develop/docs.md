@@ -5,6 +5,7 @@
 | Content | Where to change it |
 |---|---|
 | This site (user guide, CLI and APIs, contributing) | `docs/` in the [modavd.github.io](https://github.com/ModAVD/modavd.github.io) repository |
+| Things no longer in use (Android 14, the classic engine, the execution bridge) and finished plans | `docs/archive/` in the same repository, no longer updated for new versions. Other pages describe only the current way and link here when they need the old one |
 | The README, `CONTRIBUTING` and `AGENTS` of each repository (Chinese `X.md`, English `X.en.md`, matching section by section) | Each repository itself |
 | Release notes, patch notes (`release/`, `patches/BASE.md`), the repository list | The ModAVD repository. They are exported by the release tool, so **do not edit them by hand**; if you find a problem, open an issue first |
 

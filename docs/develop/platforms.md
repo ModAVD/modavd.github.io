@@ -20,10 +20,10 @@ Windows 上经典引擎（Android 14 实例）的进程和组件细节见[整体
 ## Windows x64 {#windows}
 
 - **状态**：正式发布，整包是 `ModAVD-<版本>-win-x64.zip`。新建实例只有 Android 17；已有的 Android 14 实例继续用经典引擎。
-- **引擎是自编的**：启动器来自 AOSP 的 goldfish，虚拟机是上游 QEMU 11，再加 gfxstream，三份源码都带 ModAVD 的补丁（ModAVD 仓库的 `patches/next/`）。怎么编见[从源码构建](./build)，迁移经过见[迁到新一代官方模拟器](./nextgen)。
+- **引擎是自编的**：启动器来自 AOSP 的 goldfish，虚拟机是上游 QEMU 11，再加 gfxstream，三份源码都带 ModAVD 的补丁（ModAVD 仓库的 `patches/next/`）。怎么编见[从源码构建](./build)，迁移经过见[新引擎迁移记录](../archive/next-migration)。
 - **窗口是单独的程序**：引擎不带窗口运行，管理器另外拉起 `fishtank.exe` 显示画面、送输入。
 - **客体**：Google Play 版的 Android 17 镜像（API 37.0，x86_64）。内核、系统分区、转译层都是镜像自带的，文件不改。
-- **开机时按实例加的**：每台实例有自己的 ramdisk，开机时装入 KernelSU 内核模块；模块在应用进程启动之前挂上需要的补丁。可选的[执行桥](./bridge)也经模块装。
+- **开机时按实例加的**：每台实例有自己的 ramdisk，开机时装入 KernelSU 内核模块；模块在应用进程启动之前挂上需要的补丁。可选的[执行桥](../archive/bridge)也经模块装。
 
 ## Linux x64（实验性） {#linux}
 

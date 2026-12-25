@@ -32,11 +32,10 @@ A card shows a thumbnail of the live screen, the status, and the current step, p
   | Cat head | [App proxy](./app-proxy#mark); click it to open the setting |
   | “14” | An Android 14 instance |
   | Question mark | The system version of this instance is not recognized |
-  | “K” | [KernelSU](./kernelsu) is enabled |
+  | “K” | [KernelSU](../archive/kernelsu) is enabled |
   | Monitor with a slash | Running in the background without a window |
   | “A” | Click to copy the ADB address of this instance |
 
-- **The “G” mark in 0.53.0:** If the [Google Play Store](./playstore) is installed, a “G” appears to the right of the instance name on its card. Hovering over it shows “Google Play Store installed,” and `list` includes the same note. From **0.54.0** the mark is removed from cards and lists and the note from `list`. The store install and uninstall actions for existing classic instances remain.
 - Three buttons sit at the bottom of a card: on the left **Start**, **Shut down** or **Cancel**, depending on the state; in the middle **View**; on the right **⋯**, which opens the [instance settings](#settings). After a failed start they are **Start again** and **Export logs**; while components are missing or the computer cannot start instances, the left one is **Download** or **Get help**.
 - When a start failed or a creation was interrupted, the card says so with **See why**; click it to open that record in **Problem reports**.
 - Extra large cards, and large ones with room for it, have a row of apps at the bottom: a click opens one in that instance, starting it first when it is off. The apps you installed are shown until you choose others under **Add**.
@@ -51,7 +50,7 @@ Click **Create instance** and an empty card appears among the others: enter a na
 - When several instances are being created, the status line shows them as one item, and its **Cancel** cancels the whole batch: completed instances are kept, the setup under way is stopped safely, and queued ones are not started. Unfold it to cancel just one.
 - While components are missing or virtualization is off, the button says **Download** or **Get help** instead of **Create**.
 - Closing the manager window does not stop the creation. If it is interrupted during the first start, you can **Resume** it or delete the instance.
-- From 0.54.0, Windows creates [Android 17](./next-engine) instances. In 0.53.0, the form defaults to Classic unless Android 17 is the only image installed. You can also choose “New engine (preview)” yourself. See [Existing Android 14 instances](./next-engine#migrate) to keep using a classic instance.
+- On Windows, new instances are always [Android 17](./next-engine). For Android 14 instances you already have, see [the archive](../archive/).
 - **From 0.54.0:** If you do not specify a number, ModAVD tries the slots after the highest existing number first, so the new instance usually goes at the end. It fills an earlier gap only when no later slot is available. In 0.53.0 it takes the lowest free slot first.
 - From 0.54.0 you can also customize the new engine's [cores, memory and target refresh rate](./next-engine#resources).
 
@@ -62,7 +61,7 @@ Click **⋯** on a card. The settings open on the right side of the window and t
 - **At the top**: **Apps**, **Import games**, **Logs** and **Open folder**. Click the name in the title to rename the instance.
 - **Apps**: install an APK, open installed and system apps, or open one by package name (or `package/Activity`); the pin chooses whether an app is shown on the card. If the instance is off, opening an app starts it first.
 - **In the middle**: card size, **Performance**, **Display**, **Sound** and **Running apps** (keep apps running, smart memory optimization, show frame rate, diagnostics mode). Changes to performance, display, sound and running apps take effect after **Save**; one that waits for the next start or for the window to reopen is marked next to its name. Unsaved changes are kept when you switch to another instance or close the settings, and are lost when the manager window closes. Diagnostics mode and the card size change at once.
-- **More** and **System**: key mapping, [app proxy](./app-proxy), storage, boss key, device profile, copying, root access for apps or KernelSU, [Play Store](./playstore), OpenGL ES version, ARM64 translator, [execution bridge](./bridge) and instance info. The instance's number and ADB address are under **Instance info**.
+- **More** and **System**: key mapping, [app proxy](./app-proxy), storage, boss key, device profile, copying, root access for apps or KernelSU, [Play Store](../archive/playstore), OpenGL ES version, ARM64 translator, [execution bridge](../archive/bridge) and instance info. The instance's number and ADB address are under **Instance info**.
 - **At the bottom**: **Start hidden** while the instance is off, **Force stop** while it runs (you are asked first); next to it **Delete**, which needs the instance to be shut down and deletes it once confirmed.
 
 Some of the pages:
@@ -129,7 +128,7 @@ Windows only.
 | **Download** (when required components are missing) | `components fetch` | Downloads adb and the system image from the official source: pick a download source, read Google's license, and nothing is downloaded until you click **Agree and download**; the progress is on the same page, and an interrupted download can be continued |
 | Check results | `check` | The checks that passed are folded into one line that you can unfold; each one that did not pass is listed with its reason and advice |
 | **Required components** | `components status` | Unfold it to see whether the emulator, the ADB tools and the system image are installed |
-| **Optional components** | `components fetch --play-store`, `components fetch --kernelsu` and others | The light home screen and computer keyboard input, plus the [Play Store](./playstore) and [KernelSU](./kernelsu) for Android 14 instances; see below |
+| **Optional components** | `components fetch --play-store`, `components fetch --kernelsu` and others | The light home screen and computer keyboard input, plus the [Play Store](../archive/playstore) and [KernelSU](../archive/kernelsu) for Android 14 instances; see below |
 | **Files that can be removed** | none | Files left by the early preview that no instance uses any more; **Clean up** deletes them |
 | **Check again** | `check` | Runs the checks again |
 

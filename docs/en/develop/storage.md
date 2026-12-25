@@ -23,7 +23,7 @@ flowchart TD
 ```
 
 - **The data disk**: `userdata-qemu.img.qcow2` is a qcow2 overlay pressed on the read-only `userdata-qemu.img` in the same directory. Games, login state and settings are all here.
-- **The system disk**: `system.img.qcow2` and `vendor.img.qcow2` are overlays; their backings are the system images shared by all instances in the root folder, and the original images are not touched. [The arm64 execution bridge](./bridge), InstallerX and the Google Play Store are all installed in these two layers; `modavd-bridge-backings.json` records the backing images' paths, sizes and SHA-256, so a changed backing can be recognized.
+- **The system disk**: `system.img.qcow2` and `vendor.img.qcow2` are overlays; their backings are the system images shared by all instances in the root folder, and the original images are not touched. [The arm64 execution bridge](../archive/bridge), InstallerX and the Google Play Store are all installed in these two layers; `modavd-bridge-backings.json` records the backing images' paths, sizes and SHA-256, so a changed backing can be recognized.
 - There is no SD card image (`hw.sdCard=no`); the cache partition is 66 MB.
 - `mas-avd.json` uses the same format as AUTO-MAS, so instances created by either side can be opened by both; each instance's settings are under `instances.<i>` (memory, DPI, the execution bridge, the per-app proxy, app keep-alive, the boss key, and so on).
 

@@ -8,8 +8,8 @@ For how to take part (credit, licensing, how to submit), [Contributing to ModAVD
 
 | Area | Repository / directory | Main language | Difficulty | What GitHub CI can verify |
 |---|---|---|---|---|
-| [Emulator](./emulator) (qemu / gfxstream / crashpad patches) | `patches/` and `manifests/` of [ModAVD](https://github.com/ModAVD/ModAVD); the patched source is in [ModAVDQemu](https://github.com/ModAVD/ModAVDQemu), [ModAVDGfxstream](https://github.com/ModAVD/ModAVDGfxstream) and [ModAVDCrashpad](https://github.com/ModAVD/ModAVDCrashpad) (one `release/0.<N>` branch per version, for example `release/0.47`) | C / C++ | High | Only replays the patches and compares the source tree; does not build |
-| [arm64 execution bridge](./bridge) and boot prefetch | [ModAVDBridge](https://github.com/ModAVD/ModAVDBridge) (archived, no more changes) | C++ (NDK) | — | — |
+| [Emulator](./emulator) (launcher, QEMU, graphics, network and window patches) | `patches/` of [ModAVD](https://github.com/ModAVD/ModAVD); the patched source repositories and their branches are listed in [The emulator itself](./emulator) | C / C++ | High | Only replays the patches and compares the source tree; does not build |
+| [arm64 execution bridge](../archive/bridge) and boot prefetch | [ModAVDBridge](https://github.com/ModAVD/ModAVDBridge) (archived, no more changes) | C++ (NDK) | — | — |
 | [The manager and CLI](./manager) | [ModAVDManager](https://github.com/ModAVD/ModAVDManager) | Go; the pages are plain JS / CSS | Medium | Unit tests, build, reproducible-build check |
 | [The host IME](./ime) | [ModAVDHostIME](https://github.com/ModAVD/ModAVDHostIME) | Java (Android) | Medium to low | Protocol self-test, APK build, release check |
 | [Bundled scripts](./package) | `package/` of ModAVD | PowerShell | Medium to low | Privacy scan |
@@ -70,7 +70,7 @@ The area pages no longer each carry their own hardware section; it is all collec
 
 | Area | CPU | RAM | Free disk space |
 |---|---|---|---|
-| [The emulator itself](./emulator) | 16 cores, 32 threads / 8 cores, 16 threads | 32 GB / 16 GB | 150 GB (SSD) / 120 GB; rebuilding the classic engine needs 200 GB / 140 GB |
+| [The emulator itself](./emulator) | 16 cores, 32 threads / 8 cores, 16 threads | 32 GB / 16 GB | 150 GB (SSD) / 120 GB |
 | [The manager and CLI](./manager) | 8 cores, 16 threads / 4 cores, 8 threads | 16 GB / 16 GB | 30 GB / 20 GB |
 | [The host IME](./ime) | 8 cores, 16 threads / 4 cores, 8 threads | 16 GB / 16 GB | 30 GB / 20 GB |
 | [Bundled scripts](./package) | 8 cores, 16 threads / 4 cores, 8 threads | 16 GB / 16 GB | 30 GB / 20 GB |
@@ -81,7 +81,7 @@ The area pages no longer each carry their own hardware section; it is all collec
 
 A few notes:
 
-- **The emulator itself**: from 0.54 only the new engine and the window program are built; for disk, use the rough figures in [Building from source](./build): once built, the new engine actually uses about 27 GiB and the window program about 25 GB; the new engine's build script keeps 60 GiB of headroom on the disk while it builds, so plan for at least 120 GB free (less if you lower `-MinFreeGB`), and the recommended 150 GB also covers test instances and one game (estimate). Rebuilding the classic engine (normally no longer needed): a full build takes about 1.5 hours on 16 cores; on 8 cores it is estimated at over 3 hours (estimated from the core count, not measured). With 16 GB of RAM, lower the build parallelism and do not run instances while building (estimate). The 140 GB minimum is source plus output at about 110 GB, plus one instance with no games installed; the 200 GB recommended includes build output, test instances and one game. Incremental builds are much faster than full builds.
+- **The emulator itself**: from 0.54 only the new engine and the window program are built; for disk, use the rough figures in [Building from source](./build): once built, the new engine actually uses about 27 GiB and the window program about 25 GB; the new engine's build script keeps 60 GiB of headroom on the disk while it builds, so plan for at least 120 GB free (less if you lower `-MinFreeGB`), and the recommended 150 GB also covers test instances and one game (estimate). With 16 GB of RAM, lower the build parallelism and do not run instances while building. Incremental builds are much faster than full builds.
 - **The manager and CLI**: only building, running unit tests, and changing the interface with `--dev` needs 4 cores, 8 GB of RAM and 2 GB of disk; the 16 GB in the table is for testing on a real instance.
 - **The host IME**: building only needs the JDK and the two Android SDK components, about 1 GB together; 4 cores and 8 GB of RAM are enough.
 - **Bundled scripts**: to run them for real on an installed ModAVD, you need to start an instance.

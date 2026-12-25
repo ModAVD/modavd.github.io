@@ -1,6 +1,6 @@
-# arm64 执行桥
+# arm64 执行桥（已停止开发）
 
-在 x86_64 的 ModAVD 里，执行桥用于一部分只有 arm64 版本的游戏。**Windows 0.54.0 起，Android 17 实例可选装**，先看[新引擎执行桥](#next-bridge)。0.53.0 只有经典执行桥，见[老实例](#classic-bridge)。
+执行桥让一部分只有 arm64 版本的游戏能在安卓 14 实例上跑。它已经停止开发，[ModAVDBridge](https://github.com/ModAVD/ModAVDBridge) 仓库已归档；装过桥的安卓 14 实例照常能用。安卓 17 默认用 Digitalis 转译，一般不用装桥，装过的见[新引擎的可选执行桥](#next-bridge)。
 
 ## 老实例的经典执行桥 {#classic-bridge}
 
@@ -14,7 +14,7 @@
 
 x86_64 镜像靠 Google 的转译层跑 arm64 应用：系统库保持原生 x86_64，只转译应用自带的 arm64 库。
 
-游戏的加固库会把系统库里一些函数入口改成指向它自己的 arm64 代码。真机上两边都是 arm64，没问题；在 x86_64 镜像上，原生代码一跳进 arm64 代码就崩，因为转译层只支持「转译代码调原生」，不支持反过来。执行桥用转译层自己导出的接口补上了这条路。原理详见[开发：arm64 执行桥](../develop/bridge)。
+游戏的加固库会把系统库里一些函数入口改成指向它自己的 arm64 代码。真机上两边都是 arm64，没问题；在 x86_64 镜像上，原生代码一跳进 arm64 代码就崩，因为转译层只支持「转译代码调原生」，不支持反过来。执行桥用转译层自己导出的接口补上了这条路。原理、信号顺序和构建方法见归档仓库的 [bridge/README.md](https://github.com/ModAVD/ModAVDBridge/blob/main/bridge/README.md)。
 
 ## 只对名单里的游戏生效
 
@@ -30,16 +30,17 @@ x86_64 镜像靠 Google 的转译层跑 arm64 应用：系统库保持原生 x86
 - 升级整包后，桥的文件和新包里的不一样时，下次由管理器或命令行开机时自动更新，多冷启动一次。
 - 0.44.0 修了只有 arm64 版本的游戏起子进程时，子进程偶尔卡死或崩溃的问题。
 
-实例里的系统安装器会换成 InstallerX-Revived，见[应用和游戏](./apps#installerx)。
+实例里的系统安装器会换成 InstallerX-Revived，见[安卓 14 老实例](./#installerx)。
 
 ## 不想要桥
 
-- 新建经典实例时用 `tools\modavd.exe create --no-bridge`；
 - 对已有实例运行 `tools\modavd.exe bridge <编号> uninstall`，之后开机都不再自动装（再 `install` 就恢复）；
 - `start --no-bridge` 只管这一次；
 - 只读检查用 `bridge <编号> verify`（实例要开着）。
 
-退回 0.36.0 以前的版本之前，要先在每一台实例上卸掉执行桥，见[退回旧版本](./upgrade#退回旧版本)。
+## 退回 0.36.0 以前的版本之前 {#downgrade}
+
+先在每一台安卓 14 实例上运行一次 `tools\modavd.exe bridge <编号> uninstall`，看到结果是「没装」再换包。不先卸就退版，那台实例的系统属性会指着一个已经不存在的库，所有只有 arm64 版本的应用都跑不起来，界面上也看不出来。
 
 ## 新引擎的可选执行桥 {#next-bridge}
 

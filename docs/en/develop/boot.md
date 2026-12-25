@@ -99,7 +99,7 @@ After all of this is done and `/sdcard` can create new files, the instance count
 ### What keeps running after boot {#after}
 
 - **The boot guard**: a small process detached from the process tree, living and dying with qemu. Every 5 seconds it compares the guest's boot_id; when the guest has restarted itself, the post-boot setup runs again; along the way it also records the memory situation in `logs\modavd-bootwatch.log`.
-- **The bridge**: when it needs to be installed or updated, after installing it cold-starts once (no reboot inside the guest; reboot has problems under WHPX), up to three rounds; when starting with a window, the earlier rounds are done headless and only the last one has a window. See [The arm64 execution bridge](./bridge).
+- **The bridge**: when it needs to be installed or updated, after installing it cold-starts once (no reboot inside the guest; reboot has problems under WHPX), up to three rounds; when starting with a window, the earlier rounds are done headless and only the last one has a window. See [The arm64 execution bridge](../archive/bridge).
 - **The boot screen** (Windows only): from when the emulator window appears until "running", blocking the mouse and keyboard. The window is always restored: the boot screen itself, the start flow, the boot guard and any later `modavd` command all check and restore it.
 
 ### The start when creating {#create}

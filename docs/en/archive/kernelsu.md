@@ -1,6 +1,6 @@
-# KernelSU (experimental)
+# KernelSU (Android 14, experimental)
 
-The Android 17 new engine uses bundled KernelSU. You do not need to download the classic components described below. Root access for individual apps is off by default; see [KernelSU on the new engine](./next-engine#kernelsu) for its controls.
+The Android 17 new engine uses bundled KernelSU. You do not need to download the classic components described below. Root access for individual apps is off by default; see [KernelSU on the new engine](../guide/next-engine#kernelsu) for its controls.
 
 ## Optional KernelSU for existing Android 14 instances {#classic}
 
@@ -32,4 +32,4 @@ KernelSU gives apps in Android root access and can install KernelSU modules. Mod
 - To also delete the KernelSU app and its grants, tick **Also delete the KernelSU app and its grants (cannot be undone); installed modules are kept** when you confirm, or run `ksu <i> uninstall --purge --yes`. Where KernelSU is already off and this data is left, the page offers **Delete leftover data**.
 - If the instance no longer starts after enabling it, shut it down, then turn it off as above.
 
-The kernel module comes from the official releases of [ModAVD/ModAVDKernelSU](https://github.com/ModAVD/ModAVDKernelSU/releases), built for the kernel of ModAVD's system image; the other four files come from KernelSU and meta-overlayfs. ModAVD also mirrors original upstream KernelSU files under `upstream-v` tags in the same repository; older managers may download those files directly from upstream. None of the five files is in the package; they are downloaded only when you use the feature. For licenses, see [Licenses and source code](./license#third-party-apps).
+The kernel module comes from the official releases of [ModAVD/ModAVDKernelSU](https://github.com/ModAVD/ModAVDKernelSU/releases), built for the kernel of ModAVD's system image; the other four files come from KernelSU and meta-overlayfs. ModAVD also mirrors original upstream KernelSU files under `upstream-v` tags in the same repository; older managers may download those files directly from upstream. None of the five files is in the package; they are downloaded only when you use the feature. For licenses, see [Licenses and source code](../guide/license#third-party-apps).

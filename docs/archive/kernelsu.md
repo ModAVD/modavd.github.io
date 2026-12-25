@@ -1,6 +1,6 @@
-# KernelSU（实验）
+# KernelSU（安卓 14，实验）
 
-Android 17 新引擎用随包的 KernelSU，不用下载下文的经典组件。给单个应用 root 默认关闭，入口和开关见[新引擎的 KernelSU](./next-engine#kernelsu)。
+Android 17 新引擎用随包的 KernelSU，不用下载下文的经典组件。给单个应用 root 默认关闭，入口和开关见[新引擎的 KernelSU](../guide/next-engine#kernelsu)。
 
 ## 老实例（安卓 14）的可选 KernelSU {#classic}
 
@@ -32,4 +32,4 @@ KernelSU 让安卓里的应用拿到 root，还能装 KernelSU 模块。ModAVD �
 - 要连 KernelSU 应用和授权记录一起删掉，在确认时勾上「同时删除 KernelSU 应用和授权记录（无法恢复），已安装的模块会保留」，或运行 `ksu <i> uninstall --purge --yes`。已经停用、还留着这些数据的实例，页面上是「删除保留的数据」。
 - 启用后开不了机时，先关机，再照上面停用。
 
-内核模块来自 [ModAVD/ModAVDKernelSU](https://github.com/ModAVD/ModAVDKernelSU/releases) 的正式发布，按 ModAVD 系统镜像的内核编译；另外四个文件来自 KernelSU 和 meta-overlayfs。ModAVD 也在同一个仓库用 `upstream-v` 标签镜像上游 KernelSU 的原样文件；旧版管理器可能仍直接从上游下载。这五个文件都不在整包里，用到时才下载。许可证见[许可证与源码](./license#third-party-apps)。
+内核模块来自 [ModAVD/ModAVDKernelSU](https://github.com/ModAVD/ModAVDKernelSU/releases) 的正式发布，按 ModAVD 系统镜像的内核编译；另外四个文件来自 KernelSU 和 meta-overlayfs。ModAVD 也在同一个仓库用 `upstream-v` 标签镜像上游 KernelSU 的原样文件；旧版管理器可能仍直接从上游下载。这五个文件都不在整包里，用到时才下载。许可证见[许可证与源码](../guide/license#third-party-apps)。

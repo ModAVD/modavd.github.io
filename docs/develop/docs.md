@@ -5,6 +5,7 @@
 | 内容 | 在哪改 |
 |---|---|
 | 本站（使用说明、命令行与接口、参与开发） | [modavd.github.io](https://github.com/ModAVD/modavd.github.io) 仓库的 `docs/` |
+| 停用的东西（安卓 14、经典引擎、执行桥）和已经做完的计划 | 同一个仓库的 `docs/archive/`，不再跟着新版更新。别的页面只写现在的做法，要提到旧的就链过来 |
 | 各仓库自己的 README、`CONTRIBUTING`、`AGENTS`（中文 `X.md`、英文 `X.en.md`，逐节对应） | 各自的仓库 |
 | 发版说明、补丁说明（`release/`、`patches/BASE.md`）、仓库清单 | ModAVD 仓库，由发版工具导出，**不要手改**，有问题先开 issue |
 

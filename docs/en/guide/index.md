@@ -1,6 +1,6 @@
 # What is ModAVD
 
-ModAVD is an Android emulator based on Google's open-source Android Emulator. This guide focuses on the [Android 17 new engine](./next-engine) on Windows. The image includes the Google Play Store, and instances can run in a window or headless. See [Existing Android 14 instances](./next-engine#migrate) and [#27](https://github.com/ModAVD/ModAVD/issues/27) for classic instances and platform work.
+ModAVD is an Android emulator based on Google's open-source Android Emulator. This guide focuses on the [Android 17 new engine](./next-engine) on Windows. The image includes the Google Play Store, and instances can run in a window or headless. For Android 14 instances you already have, see [the archive](../archive/). For other platforms, see [#27](https://github.com/ModAVD/ModAVD/issues/27).
 
 The package includes a manager, `ModAVD.exe`, and a CLI, `tools\modavd.exe`, for creating instances and starting and stopping them. Automation tools such as [AUTO-MAS](https://github.com/AUTO-MAS-Project/AUTO-MAS) can also drive it and take care of instance orchestration and task flows.
 
@@ -25,7 +25,6 @@ A Release package contains the following:
 | Part | Location in the package | Repository |
 |---|---|---|
 | The emulator itself (the patched AOSP Emulator) | `sdk\emulator\` | `patches/` in [ModAVD](https://github.com/ModAVD/ModAVD) |
-| Classic arm64 execution bridge | `sdk\emulator\resources\modavd\` | [ModAVDBridge](https://github.com/ModAVD/ModAVDBridge); see [the optional new-engine bridge](./bridge#next-bridge) separately |
 | The script that installs the bridge | `tools\modavd-bridge.ps1` | `package/` in ModAVD |
 | The manager and the CLI (including fetching the components, exporting logs and copying the configuration info) | `ModAVD.exe`, `tools\modavd.exe` | [ModAVDManager](https://github.com/ModAVD/ModAVDManager) |
 | The host IME | `components\modavd-ime.apk` | [ModAVDHostIME](https://github.com/ModAVD/ModAVDHostIME) |

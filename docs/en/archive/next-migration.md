@@ -1,8 +1,6 @@
-# Moving to the next-generation official emulator (preview)
+# New engine migration record (December 2026)
 
-::: info Where it stands
-Work started on 2026-12-13. 0.51.0 (12-15) shipped the first preview; 0.52.0 (12-16) moved new-engine instances to the Google Play release system image, with the root ModAVD needs at boot now coming from the bundled KernelSU. The task list up to 1.0 is in the pinned [ModAVD#576](https://github.com/ModAVD/ModAVD/issues/576); the early investigation is in [ModAVD#299](https://github.com/ModAVD/ModAVD/issues/299). "What we found" below is from before work started; where it has gone stale, #576 wins.
-:::
+This is the research and design written in December 2026 while moving from the classic engine to the new one. It stops at 0.52.0. For the current architecture, see [Overall architecture](../develop/architecture).
 
 Google has put "Next Generation Android Emulator (Preview)" in the emulator's [changelog](https://developer.android.com/studio/releases/emulator). This page writes how it differs from the classic engine we use now, what we have found, how we plan to move, and what is still open.
 
@@ -14,7 +12,7 @@ Google has put "Next Generation Android Emulator (Preview)" in the emulator's [c
 
 ```mermaid
 flowchart LR
-  subgraph classic["The classic engine (what ModAVD uses now)"]
+  subgraph classic["The classic engine (what ModAVD used then)"]
     direction TB
     CL["emulator.exe<br/>the launcher"] --> CQ["qemu-system-x86_64<br/>QEMU 2 branch<br/>window and gfxstream are both in this process"]
   end
@@ -30,9 +28,9 @@ It is still only a preview: it is used by default only for phone devices with AP
 
 ## What we have found {#findings}
 
-- **The source is public and can be built yourself**: QEMU is on the `emu-main-next-v11.0` branch of `platform/external/qemu`, the launcher and the Android-related plugins are on the `emu-main-next` branch of `platform/hardware/generic/goldfish`, and gfxstream is the same branch as the classic engine. The build has moved to Bazel, with Windows in the build targets. We have built it; see [Building from source](./build#next).
+- **The source is public and can be built yourself**: QEMU is on the `emu-main-next-v11.0` branch of `platform/external/qemu`, the launcher and the Android-related plugins are on the `emu-main-next` branch of `platform/hardware/generic/goldfish`, and gfxstream is the same branch as the classic engine. The build has moved to Bazel, with Windows in the build targets. We have built it; see [Building from source](../develop/build#next).
 - **Switching existing instances over means wiping data**: when the launcher sees that an instance last used the classic engine, it sends it back to the classic engine, unless the data is wiped.
-- **No shared memory for screenshots**: MAA, MaaFramework and AUTO-MAS all rely on it for screenshots (see [Graphics and screenshots](./graphics)). In the new engine, the related command line options only have help text left; the shared memory cannot be found in any of the four main programs.
+- **No shared memory for screenshots**: MAA, MaaFramework and AUTO-MAS all rely on it for screenshots (see [Graphics and screenshots](../develop/graphics)). In the new engine, the related command line options only have help text left; the shared memory cannot be found in any of the four main programs.
 - **The manager cannot start new-engine instances now**: recognizing whether an instance is a custom build, finding the process, finding the window and shutting down are all written for the classic engine.
 - **No benefit on memory**: guest memory on Windows is still committed in one block at boot, coroutine stacks as before, and gfxstream is the same. What our patches save on the classic engine is more than changing engines could save.
 - **The patches QEMU 11 can save are concentrated on the block device side**: our 45 qemu-side patches checked against upstream 11.0.2: 11 can be dropped, 8 need remeasuring, 26 need to be moved. The droppable ones are in block devices, qcow2 and slirp buffers; almost all of the WHPX side needs to be moved, because the WHPX the new engine uses on x86 is a port of the classic one.
@@ -78,7 +76,7 @@ flowchart LR
   B -->|"Then swap the engine,<br/>measure the engine"| C["C: the new engine + API 37"]
 ```
 
-The standard for "usable" (the acceptance plan from then): a new instance runs a subset of the release regression; boot, shutdown, writing data and reading it back after shutdown with no errors, and one run each of the *Arknights*, *Reverse: 1999*, *Honkai: Star Rail* and *Arknights: Endfield* tasks, with no crashes and the tasks running to the end. *Onmyoji* (which needs [the arm64 execution bridge](../guide/bridge)) and the host IME can be written up as known gaps for now. Old instances run the full regression as usual, with no regressions allowed.
+The standard for "usable" (the acceptance plan from then): a new instance runs a subset of the release regression; boot, shutdown, writing data and reading it back after shutdown with no errors, and one run each of the *Arknights*, *Reverse: 1999*, *Honkai: Star Rail* and *Arknights: Endfield* tasks, with no crashes and the tasks running to the end. *Onmyoji* (which needs [the arm64 execution bridge](./bridge)) and the host IME can be written up as known gaps for now. Old instances run the full regression as usual, with no regressions allowed.
 
 So far (0.52.0) only *Arknights* and *Reverse: 1999* have been verified; *Honkai: Star Rail* and *Arknights: Endfield* have not, and the first release does not support Endfield.
 
@@ -121,7 +119,7 @@ Still open:
 
 - How the new engine's frame rate and CPU use compare with today's patched classic engine (E30 in #576).
 - Game compatibility and hang rates under Berberis.
-- Data safety on a hard kill or host power loss, which needs dedicated tests (for the classic engine see [Disks and data](./storage)).
+- Data safety on a hard kill or host power loss, which needs dedicated tests (for the classic engine see [Disks and data](../develop/storage)).
 
 ## Progress {#when}
 

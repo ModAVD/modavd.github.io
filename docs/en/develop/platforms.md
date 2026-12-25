@@ -20,10 +20,10 @@ The diagram below switches between platforms. Solid boxes are built or patched b
 ## Windows x64 {#windows}
 
 - **Status**: released; the package is `ModAVD-<version>-win-x64.zip`. New instances are Android 17 only; existing Android 14 instances keep using the classic engine.
-- **The engine is built by ModAVD**: the launcher comes from AOSP's goldfish, the virtual machine is upstream QEMU 11, plus gfxstream, and all three carry ModAVD patches (`patches/next/` in the ModAVD repository). See [Building from source](./build) for the build and [Moving to the next-generation official emulator](./nextgen) for how the migration went.
+- **The engine is built by ModAVD**: the launcher comes from AOSP's goldfish, the virtual machine is upstream QEMU 11, plus gfxstream, and all three carry ModAVD patches (`patches/next/` in the ModAVD repository). See [Building from source](./build) for the build and [Moving to the next-generation official emulator](../archive/next-migration) for how the migration went.
 - **The window is a separate program**: the engine runs without a window, and the manager starts `fishtank.exe` to show the picture and send input.
 - **Guest**: the Google Play Android 17 image (API 37.0, x86_64). The kernel, the system partitions and the translator all come with the image, and the files are not modified.
-- **Added per instance at boot**: every instance has its own ramdisk, which loads the KernelSU kernel module at boot; the module mounts the patches that are needed before any app process starts. The optional [execution bridge](./bridge) is installed through the module too.
+- **Added per instance at boot**: every instance has its own ramdisk, which loads the KernelSU kernel module at boot; the module mounts the patches that are needed before any app process starts. The optional [execution bridge](../archive/bridge) is installed through the module too.
 
 ## Linux x64 (experimental) {#linux}
 

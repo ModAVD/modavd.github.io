@@ -18,7 +18,7 @@ hero:
 
 features:
   - title: Android 17 新引擎
-    details: 使用 Google Play 正式版镜像，自带 Play 商店。0.54.0 起，Windows 只新建 Android 17；0.53.0 新建时要选新引擎。
+    details: 使用 Google Play 正式版镜像，自带 Play 商店，开机后直接登录下载游戏。
     link: /guide/next-engine
     linkText: 了解新引擎
   - title: 开源免费，没有广告
@@ -43,7 +43,7 @@ features:
     linkText: 了解更多
   - title: 老实例（安卓 14）
     details: 已有经典实例可以照常用。想转到 Android 17，可以搬游戏安装包和可读取的资源，不用先删旧实例。
-    link: /guide/next-engine#migrate
+    link: /archive/#migrate
     linkText: 保留或迁移旧实例
   - title: 复制 Android 17 实例
     details: 克隆同类实例时保留游戏、登录状态和设置。经典到新引擎是导入游戏，不是克隆。
