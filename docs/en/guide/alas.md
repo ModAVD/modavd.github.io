@@ -37,7 +37,7 @@ Start the instance in the manager first, then the script. Open "Alas" in ALAS or
 
 The other screenshot methods do not work on ModAVD:
 
-- `nemu_ipc` and `ldopengl` are for MuMu and LDPlayer only. The scripts recognise an emulator by its port, and when the port is not one of theirs they switch back to "Auto-select the fastest". Pointing the MuMu path at `mumu-shim` therefore has no effect.
+- `nemu_ipc` and `ldopengl` are for MuMu and LDPlayer only. The scripts recognise an emulator by its port, and when the port is not one of theirs they switch back to "Auto-select the fastest". Pointing the MuMu path at `mumu-shim` is therefore not enough by itself; if you are willing to change a few lines of source, see [Edit the source to use shared memory](#mumu-shim).
 - `DroidCast` and `aScreenCap` do not support Android 17.
 
 To run on a schedule, start and stop the instance from the command line in Windows Task Scheduler or your own script. For instance 1:
@@ -48,6 +48,39 @@ D:\ModAVD\tools\modavd.exe stop 1
 ```
 
 `start` returns once Android has booted and can be connected to; add `--window` to start it with a window. `stop` asks Android for a clean shutdown first, the same as "Shut down" in the manager.
+
+### Edit the source to use shared memory {#mumu-shim}
+
+ModAVD ships a [MuMu-compatible shell](./maa#mumu). With a few lines changed in the ALAS or SRC source, the script can read shared memory through it, and a screenshot takes only a few milliseconds. If you would rather not edit the source, use ADB as described above.
+
+Close the script, then edit two files in its folder with a text editor:
+
+1. `module\device\method\nemu_ipc.py`: in `serial_to_id`, find the line `index, offset = divmod(…)` and add two lines above it, with the same indentation, so that the script recognises ModAVD's ports:
+
+   ```python
+           if port >= 20001 and port % 10 == 1:
+               return port - 1
+           index, offset = divmod(port - 16384 + 16, 32)
+   ```
+
+2. In the same file, find the two lines with `nemu_capture_display failed during get_resolution()` and `nemu_capture_display failed during screenshot()`, and change `if ret > 0:` on the line above each of them to `if ret != 0:`. The shell returns a negative number when a capture fails; without this change the script takes the failure for a picture.
+3. `module\device\device.py`: in `method_check`, where it checks `nemu_ipc`, change `if not (self.is_emulator and self.is_mumu_family):` as follows, so that the script does not switch the screenshot method back to auto:
+
+   ```python
+           if self.config.Emulator_ScreenshotMethod == 'nemu_ipc':
+               if not self.is_emulator:
+   ```
+
+Then start the script and open "Emulator Settings":
+
+1. "Serial": the connection address. "Control Method": "MaaTouch". Both are the same as above; the shell only takes screenshots and does not handle taps.
+2. "Emulator Installation Path": `<ModAVD root>\mumu-shim\shell\MuMuPlayer.exe`, for example `D:\ModAVD\mumu-shim\shell\MuMuPlayer.exe`. There is no such file; enter it anyway, because the script only uses it to work out the folder.
+3. Leave "Emulator Type" on auto-detect and "Emulator Instance Name" empty.
+4. "Screenshot Method": "nemu_ipc".
+
+Once connected, `<ModAVD root>\mumu-shim\avdshim.log` has `connect index=<console port> port=<console port>`; for instance 0 that is 20000.
+
+Updating the script restores its source. If the screenshot method goes back to auto after an update, make the changes again. You still have to start the instance yourself first.
 
 ## If it does not work
 
