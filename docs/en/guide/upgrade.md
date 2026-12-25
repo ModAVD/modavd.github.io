@@ -6,7 +6,7 @@ Versions from 0.54.0 all update this way: open **Settings** in the top bar and c
 
 - Instances, games and sign-in state are in `avd\`, which an update does not touch. You do not need to download the components again or add anything again in AUTO-MAS.
 - Choose the update source in the same place: GitHub, or MirrorChyan (needs a CDK). It decides where the download comes from.
-- Whichever source you choose, MirrorChyan decides whether there is a new version; GitHub is used only when MirrorChyan gives no answer. When GitHub already has a higher version, the manager also says “… is out on GitHub but not on MirrorChyan yet”.
+- In versions after 0.59.0, whichever source you choose, MirrorChyan decides whether there is a new version; GitHub is used only when MirrorChyan gives no answer. When GitHub already has a higher version, the manager also says “… is out on GitHub but not on MirrorChyan yet”. 0.59.0 and earlier check the source you chose.
 - Both sources use the standard package, so community interfaces you have installed are not upgraded with it. See [Community interfaces](#community-ui).
 - <a id="home-screen"></a>If you have Android 14 instances, the update keeps the classic engine on your computer. See [Android 14 instances](../archive/#keep).
 
@@ -45,7 +45,7 @@ The community interfaces are manager interfaces maintained by the community: `Mo
 Instances and data are not affected either way. To update the community interfaces or get them back:
 
 1. Right-click the tray icon and choose **Exit** to close the manager. Close any community interface that is open too.
-2. Download the `-full` package from [ModAVD Releases](https://github.com/ModAVD/ModAVD/releases), in the same version as the package on your computer, and extract it to another folder.
+2. Download the `-full` package from [ModAVD Releases](https://github.com/ModAVD/ModAVD/releases), in the same version as the package on your computer, and extract it to another folder. 0.59.0 and earlier have a single package, `ModAVD-<version>-win-x64.zip`, with the community interfaces in it; download that one.
 3. Copy `ModAVD-NuxtUI(beta).exe`, `ModAVD-FlutterUI(beta).exe` and the `ui` folder from it into the installation folder, replacing every file with the same name. Copy only these three; do not overwrite the installation folder with the whole package.
 
 ## What is replaced and what is left alone {#files}

@@ -46,7 +46,7 @@ captive_portal_https_url = "https://probe.example.com/generate_204"
 - **下载组件**（管理器里的按钮，或 `tools\modavd.exe components fetch`）：只在你点它或运行它时联网，访问你选的下载源（自动时依次是 googledownloads.cn、mirrors.cloud.tencent.com、dl.google.com），下载许可协议清单、adb 和系统镜像。请求里只有普通的下载信息（用户代理是 `ModAVDManager/<版本>`），不带任何标识。过程记在文件夹里的 `logs\fetch-components.log`。选的下载源只存在你这台电脑上。
 - **导出日志**（管理器的「问题反馈」，或 `tools\modavd.exe collect-info`）：只在本机读文件、打包，不联网，也不上传。它会读模拟器和 AUTO-MAS 的日志、崩溃转储，开着的实例还会截一张图；不碰实例的磁盘镜像，也不碰 AUTO-MAS 存账号密码的 `config`、`data` 文件夹。生成的 zip 要不要发由你决定；崩溃转储不要公开上传，要发就发邮件，见[反馈问题](./feedback)。
 - **复制配置信息**（同一处，或 `tools\modavd.exe report-config`）：只在本机整理电脑配置和实例里装的游戏，复制到剪贴板并显示出来，不联网。贴出去之前先看一遍。
-- **管理器 `ModAVD.exe`**：起一个只听 127.0.0.1 的本地服务，页面内嵌在程序里。联网的有上面的「下载组件」和可选组件的下载、检查和安装更新（打开「设置」时会检查一次，同时访问 Mirror 酱和 GitHub），和下面的[使用统计](#usage-count)。
+- **管理器 `ModAVD.exe`**：起一个只听 127.0.0.1 的本地服务，页面内嵌在程序里。联网的有上面的「下载组件」和可选组件的下载、检查和安装更新（打开「设置」时会检查一次，0.59.0 之后的版本同时访问 Mirror 酱和 GitHub，0.59.0 及以前访问所选的更新源，Mirror 酱查不到时再访问 GitHub），和下面的[使用统计](#usage-count)。
 - **手机访问**（默认关闭）：开启后，管理器另外接受配对手机的连接，手机只在同一局域网内直接连接电脑，走未加密的 HTTP，见[手机访问](./manager#phone)。设置和已配对的手机存在 `%LOCALAPPDATA%\ModAVD\phone-<根目录哈希>.json`，登录凭据和允许过的公用网络只存哈希。手机的名称和地址只写进本机日志，导出日志时会去掉；配对码、画面和输入的文字不写日志。
 - **宿主输入法**：不申请任何权限，不存任何数据，日志里不记打出的文字。
 

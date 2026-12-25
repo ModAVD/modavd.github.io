@@ -20,7 +20,7 @@ Download one package from the [latest release](https://github.com/ModAVD/ModAVD/
 | `ModAVD-<version>-win-x64.zip` (the standard package) | For most people. Its manager is the official `ModAVD.exe` |
 | `ModAVD-<version>-win-x64-full.zip` (the `-full` package) | If you want the manager interfaces maintained by the community. It is the standard package plus two community interfaces; everything else is the same |
 
-You can also install the standard package now and [add the community interfaces later](./upgrade#community-ui).
+You can also install the standard package now and [add the community interfaces later](./upgrade#community-ui). 0.59.0 and earlier have a single package, `ModAVD-<version>-win-x64.zip`, with the community interfaces in it.
 
 The zip has no outer folder. Right-click it and choose Extract All, or use 7-Zip to extract it to a folder named after the zip. Do not choose `Extract Here`, or the files end up loose in the folder that holds the zip.
 

@@ -6,7 +6,7 @@
 
 - 实例、游戏和登录状态都在 `avd\` 里，更新不动它。组件不用重新下载，AUTO-MAS 里也不用重新添加。
 - 更新源在同一处选：GitHub，或 Mirror 酱（要填 CDK）。它决定从哪里下载。
-- 不管选哪个更新源，有没有新版本都以 Mirror 酱为准，查不到时才看 GitHub。GitHub 上先出了更高的版本时，会另外提示「GitHub 已发布 …，Mirror 酱尚未同步」。
+- 0.59.0 之后的版本，不管选哪个更新源，有没有新版本都以 Mirror 酱为准，查不到时才看 GitHub。GitHub 上先出了更高的版本时，会另外提示「GitHub 已发布 …，Mirror 酱尚未同步」。0.59.0 及以前的版本按所选的更新源查。
 - 两个更新源用的都是标准包，已装的社区界面不会跟着升级，见[社区界面](#community-ui)。
 - <a id="home-screen"></a>有安卓 14 实例的，更新会留下本机的经典引擎，见[安卓 14 老实例](../archive/#keep)。
 
@@ -45,7 +45,7 @@
 实例和数据都不受影响。更新或取回社区界面：
 
 1. 右键托盘图标点「退出」关掉管理器，社区界面开着的也关掉。
-2. 从 [ModAVD Releases](https://github.com/ModAVD/ModAVD/releases) 下载 full 包，版本要和本机的整包相同，解压到另一个文件夹。
+2. 从 [ModAVD Releases](https://github.com/ModAVD/ModAVD/releases) 下载 full 包，版本要和本机的整包相同，解压到另一个文件夹。0.59.0 及以前只有一个包 `ModAVD-<版本>-win-x64.zip`，社区界面就在里面，下它就行。
 3. 把里面的 `ModAVD-NuxtUI(beta).exe`、`ModAVD-FlutterUI(beta).exe` 和 `ui` 文件夹复制到安装目录，同名文件一律替换。只复制这三样，不要用整个包覆盖安装目录。
 
 ## 哪些会换，哪些不动 {#files}
