@@ -25,11 +25,45 @@ A game that has an automation script and tasks that do not consume resources can
 
 | Release | Date | Frame rate | Resource use | Notes |
 |---|---|---|---|---|
+| 0.59.0 | 2026-12-25 | Yes | Yes | Arknights dailies only; new engine and window program rebuilt, new manager and Digitalis translator |
 | 0.58.1 | 2026-12-25 | None | None | Only the manager and the Digitalis translator changed; the new engine and window program are those of 0.58.0, so only updating, booting and entering a game were tested |
 | 0.58.0 | 2026-12-24 | Yes | Yes | Arknights dailies only; new engine and window program rebuilt, manager with a new interface |
 | 0.57.0 | 2026-12-23 | Yes | Yes | Arknights dailies only, the first with Digitalis as the default translator; new engine rebuilt, window program reused from 0.56.0 |
 | 0.56.1 | 2026-12-22 | No | No | Classic engine removed from the package; new engine, window and manager reused from 0.56.0; only updates and boots tested |
 | 0.56.0 | 2026-12-22 | Yes | Yes | Arknights dailies only; window program rebuilt, new engine reused from 0.55.0 |
+
+## 0.59.0 (2026-12-25)
+
+**Conditions**: the released 0.59.0 Windows x64 package (ZIP SHA-256 prefix `0447a3ee`). This release rebuilt the new engine and the window program and moved to manager 1.5.0 and Digitalis 1.2.2. The tests ran on the package built before the release, whose files are all identical to the released ones. The game ran on a new-engine instance (Android 17 Google Play) at 720p, 60 Hz, with 4 GB of memory and 4 cores. Total host CPU use was around 4%, less than in the 0.58.0 run (around 18%), so compare frame rates only roughly.
+
+### Frame rate and resource use by phase (0.59.0)
+
+Arknights dailies (MAA 6.23.5, translated by Digitalis). Phases with four or fewer samples are illustrative only.
+
+| Scenario | Samples | FPS (median / P10 / 1% low) | QEMU cores (median / max) | QEMU private commit GB (median / max) | Guest available memory MB (min / median) |
+|---|---:|---|---|---|---|
+| Arknights dailies · full run | 28 | 61.4 / 30.4 / 52.6 | 0.69 / 1.37 | 5.5 / 5.7 | 788 / 999 |
+| Dailies · startup | 2 | 53.1 / 45.6 / 30.6 | 0.91 / 1.07 | 5.1 / 5.2 | 1156 / 1277 |
+| Dailies · sanity farming | 4 | 30.2 / 12.0 / 27.8 | 0.66 / 0.81 | 5.2 / 5.3 | 1146 / 1152 |
+| Dailies · base | 17 | 61.9 / 61.2 / 52.6 | 0.67 / 0.81 | 5.6 / 5.7 | 915 / 975 |
+
+- **Starting the game is no slower**: 48 and 46 seconds from the start of the task to the home screen, and 43 seconds with the window open, against 46–51 seconds for 0.58.1 on the same machine.
+- **Frame rate is unchanged**: the median matches 0.58.0. The 1% low of the base phase is 52.6 against 58.8 in 0.58.0, a frame interval of 19 ms against 17 ms. Sanity farming has only four samples, and one of them at 12 FPS pulls its P10 down.
+- **Idle use**: about 0.1 cores after startup, the same as 0.58.0.
+- **The GPU memory reading grows more slowly**: after the same switching steps, the emulator's Dedicated GPU memory reading rose by about 810 MB, against 1250–1450 MB in 0.58.0. It still grows ([#850](https://github.com/ModAVD/ModAVD/issues/850)) and does not equal actual use ([details](./troubleshooting.md#gpu-memory-counter)).
+
+### Functional regression (0.59.0)
+
+- **Passed**:
+  - updating from 0.58.1: 421 files match the new package, and settings and game logins are kept. The update used the 0.58.1 updater with only the download address pointed at the local machine. The first start after it kept Digitalis 1.1.0, and the second moved to 1.2.2;
+  - creating an instance, both ways of shutting down, a 1 GiB data check, and growing the data disk from 16 GB to 32 GB;
+  - opening a landscape-only app in portrait shows it upright, and repeated taps while rotating did not land at old positions ([#847](https://github.com/ModAVD/ModAVD/issues/847));
+  - entering and leaving full screen with F11, with accurate taps in full screen and in the window, in landscape and in portrait; Quick settings opens; each wheel notch moves the finger by a fixed distance, and a notch during a drag does not end it;
+  - after minimising or hiding and restoring, the picture updates and taps work at once; a hidden window program uses only 0–1% CPU;
+  - the background behind Android dialogs is as bright as in Android's own screenshot; typing Chinese and English in the window;
+  - force-stopping and reopening Arknights 5 times and switching to the home screen and Settings and back, with no corrupted picture, black blocks or crashes (NVIDIA graphics card);
+  - phone access is off by default, listens only on the LAN address when turned on, and releases the port at once when turned off.
+- **Not tested**: installing an APK by dragging it into the window, stopping frames while the PC is locked or the display is off, actually filling the disk while a data disk is created, the Update button on the manager page, connecting a real phone to phone access, AMD and Intel graphics cards, Android 14 instances, and other games.
 
 ## 0.58.1 (2026-12-25)
 
