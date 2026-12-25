@@ -45,7 +45,7 @@ The [ModAVD package release workflow](https://github.com/ModAVD/ModAVD/blob/main
   - PowerShell 7;
   - Python 3.12;
   - Git for Windows.
-- **Shutting down the emulator**: Run `adb -s <device> shell sync` first, then `adb -s <device> emu kill`, or use the shutdown of AUTO-MAS, the manager or the CLI. Without sync, files the guest just wrote can become 0 bytes.
+- **Shutting down the emulator**: Run `adb -P <port> -s <device> shell sync` first, then `adb -P <port> -s <device> emu kill`, or use the shutdown of AUTO-MAS, the manager or the CLI. Without sync, files the guest just wrote can become 0 bytes.
 - **adb port**: Do not use the adb server on the default port 5037. It fights with the adb that other emulators bring along. Use the private port in `mas-avd.json` in the ModAVD root folder; the one for scripts is `scriptAdbServerPort` (20049 by default), the same one AUTO-MAS gives to scripts.
 - **Test data**: Use newly created instances and test accounts. Do not run tests such as force-kill on an instance logged in to your main account.
 - **Playing games**: Do not pull gacha, buy anything or use stamina items; operate in the game with scripts only; stop when the game shows an update prompt; do not change game files or bypass the game's protection.

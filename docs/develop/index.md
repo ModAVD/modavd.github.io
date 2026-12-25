@@ -12,7 +12,7 @@ issue、PR、评论和提交说明用中文或英文都可以。
 |---|---|---|---|
 | 不写代码，会玩游戏 | 在自己的电脑上跑游戏，报能不能跑、帧率怎么样 | 能装 ModAVD 的 Windows 10 / 11 电脑 | [游戏实测和兼容性报告](./testing)，已经测过的在[这张表](./testing#tested-games) |
 | 写文档、翻译 | 改错漏、校对英文 | 浏览器就够；本地预览要 Node.js 24 | [文档和本站](./docs) |
-| Go | 管理器和命令行：建实例、开关机、下载组件、界面（页面是原生 JS / CSS） | Go 1.26、Windows；只编译和跑单测 4 核、8 GB 内存就够 | [管理器和命令行](./manager)；[管理器的 issue](https://github.com/ModAVD/ModAVD/issues?q=is%3Aissue%20is%3Aopen%20label%3Aarea%3Amanager) |
+| Go | 管理器和命令行：建实例、开关机、下载组件、界面（页面是原生 JS / CSS） | Go（版本和 `go.mod` 的 `toolchain` 行完全一致）、Windows；只编译和跑单测 4 核、8 GB 内存就够 | [管理器和命令行](./manager)；[管理器的 issue](https://github.com/ModAVD/ModAVD/issues?q=is%3Aissue%20is%3Aopen%20label%3Aarea%3Amanager) |
 | Java（Android） | 宿主输入法：电脑上打字直接送进安卓 | JDK、两件 Android SDK 组件（共约 1 GB） | [宿主输入法](./ime) |
 | PowerShell、Python | 发版和编译工具、CI 检查 | PowerShell 7、Python 3.12 | ModAVD 仓库的 [`tools/`](https://github.com/ModAVD/ModAVD/tree/main/tools) 和 [`scripts/`](https://github.com/ModAVD/ModAVD/tree/main/scripts)，先开 issue 商量 |
 | C / C++（QEMU、图形、Vulkan、ARM 转译） | 引擎、窗口程序和转译层的补丁 | 只交补丁不要求会编；自己编要多少硬盘见[从源码构建](./build) | [模拟器本体](./emulator)、[ModAVDDigitalis](https://github.com/ModAVD/ModAVDDigitalis)；[模拟器本体的 issue](https://github.com/ModAVD/ModAVD/issues?q=is%3Aissue%20is%3Aopen%20label%3Aarea%3Aemulator) |
@@ -22,7 +22,7 @@ issue、PR、评论和提交说明用中文或英文都可以。
 
 ## 最需要的：在你的电脑上试
 
-维护者的测试机是 Windows 11、AMD CPU、NVIDIA 独显。最缺这些配置的实测：Intel CPU，AMD 或 Intel 显卡，笔记本双显卡，Windows 10，16 GB 内存。只想试一下显卡能不能用，按 [#721](https://github.com/ModAVD/ModAVD/issues/721) 的几步做完直接回帖。
+维护者的测试机是 Windows 11、AMD CPU、NVIDIA 独显。最缺这些配置的实测：Intel CPU，AMD 或 Intel 显卡，笔记本双显卡，Windows 10，16 GB 内存。只想试一下显卡能不能用：新建一台实例，带窗口开机，看能不能进桌面、画面正不正常，再关机重开一次。有问题就[新开 issue](https://github.com/ModAVD/ModAVD/issues/new/choose)，写上显卡型号和驱动版本，附上问题包。
 
 1. 照[安装](../guide/install)装好，在管理器里建一台实例、开机，装上你玩的游戏玩一会儿；用 AUTO-MAS 的，在 AUTO-MAS 里添加，跑一轮日常任务。
 2. 在管理器的「问题反馈」里点「复制配置信息」（或运行 `tools\modavd.exe report-config`），用 ModAVD 仓库的「[游戏和应用兼容性](https://github.com/ModAVD/ModAVD/issues/new?template=02-compat.yml)」模板新开 issue，把它贴到「配置信息」一栏，再选结果、写上测了什么。

@@ -69,7 +69,7 @@ flowchart TD
 ### 宿主这边 {#host}
 
 - 设置存在 `mas-avd.json` 的 `instances.<i>.appProxy`。用户填 `127.0.0.1` 或 `localhost` 时记成客体看到的 `10.0.2.2`，所以代理程序只听本机也行。
-- 「自动」会读 `ALL_PROXY`、`HTTPS_PROXY`、`HTTP_PROXY` 和 Windows 的手动代理，协议不明时去探测端口。探测先试 SOCKS5，再试 HTTP CONNECT，还可以经 SOCKS5 UDP 发一次 DNS 查询，看 UDP 通不通。
+- 管理器里的「使用系统代理」和命令行的 `--server auto` 会读 `ALL_PROXY`、`HTTPS_PROXY`、`HTTP_PROXY` 和 Windows 的手动代理，协议不明时去探测端口。探测先试 SOCKS5，再试 HTTP CONNECT，还可以经 SOCKS5 UDP 发一次 DNS 查询，看 UDP 通不通。
 - 改了设置，下次冷启动生效。管理器用内核参数写明这次用哪一份设置，模块里的对不上就不启动，所以不会用到旧设置。更新模块要多冷启动一次，管理器自动做。
 
 ### 状态和卡片上的标记 {#status}

@@ -83,7 +83,7 @@ Android 17 instances use the Google Play system image. The image files are not m
 - **The KernelSU module**:
   - Its files ship in the package (ksuinit, ksud and the kernel module `kernelsu.ko`). The manager adds them to the image's ramdisk, stores the result separately and points `-ramdisk` at it on boot; the instances of a root folder share this one file.
   - ModAVD's own KernelSU module is installed on each instance's data disk. It mounts the patches that are needed before any app process starts, and also does the boot-time setup that needs root. See [Startup and shutdown](./boot#modules).
-  - Apps get no root by default; it has to be turned on per app in the manager.
+  - Apps get no root by default. To give it, turn on **Let apps ask for root access** under **Root access for apps** for that instance, then choose the apps in the KernelSU app inside the instance.
 - **The ARM64 translator**: the bundled [Digitalis](https://github.com/ModAVD/ModAVDDigitalis) by default, falling back to Google's translator in the image if it cannot be used.
 - **Google Play Store**: comes with the image; nothing to install.
 - **The host IME**: `org.modavd.ime` is an input method with no UI. The window program connects to it through the instance's adb and hands what the Windows IME types to the focused text field. It does not intercept keys, so `adb shell input` still goes straight to the app. See [The host IME](./ime).

@@ -45,7 +45,7 @@ sequenceDiagram
   opt A module was just installed or its content changed
     E->>Q: Shut down and cold boot once, again from step 5
   end
-  E->>G: Post-boot setup (the state is "booting")
+  E->>G: Post-boot setup (the state is "Starting")
   E->>C: The state becomes "running", the boot screen goes away
   opt When an app to open is given
     E->>G: Open the app, wait for it to come to the foreground (up to 30 seconds)
@@ -115,7 +115,7 @@ The Google Play image has no `su`, and its files are not modified. Everything th
   - turns the second network card into `wlan0`, see [Network and per-app proxy](./network#path);
   - lets `adb shell` write to the main display's touch device (minitouch needs this);
   - changes the matching system properties when a device model or CPU and GPU names are chosen in the settings.
-- Once Android has booted, the module also starts the background app cleanup (on by default, off with **Keep apps running**) and [the per-app proxy](./network#app-proxy) (only when it is turned on in the settings).
+- Once Android has booted, the module also starts the background app cleanup (off by default; it runs only when **Keep apps running** is turned off) and [the per-app proxy](./network#app-proxy) (only when it is turned on in the settings).
 - **The Digitalis translator** is a second module, `modavd_digitalis`. The manager names the component it wants in a kernel argument; the module checks the files and switches to it for this boot only. Without the argument it does nothing. When files are missing, the mount fails, or the last boot with it never finished, the instance falls back to Google's translator in the image, and the reason is recorded in `modavd-translator.json` in the instance's folder.
 - **One extra boot**: when a module is installed for the first time, or the settings for the per-app proxy, the background cleanup or the device model change, it takes one cold boot for them to take effect; the manager does this by itself. A new version of Digitalis is only put in place first and is used from the next cold boot.
 
@@ -130,7 +130,7 @@ Each item can be turned off in the `[guest]` section of the instance's `modavd.t
 
 ### Post-boot setup {#after-boot}
 
-After Android has finished booting, the instance is first marked "booting", and the manager does these things in order:
+After Android has finished booting, the instance is first marked "Starting", and the manager does these things in order:
 
 1. Check the KernelSU modules, the app root setting and the translator (see [above](#modules)), with one cold boot if needed;
 2. Network: save the open network of `wlan0`, which Android then joins by itself; turn off the data warning and data limit of mobile data;

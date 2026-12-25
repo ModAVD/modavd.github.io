@@ -15,7 +15,7 @@ claude mcp add --transport stdio --scope user modavd '--' D:\ModAVD\tools\modavd
 ```
 
 - 服务只能操作 `--root` 给的那个根目录。
-- 删除实例的工具要客户端先问过你才会执行。
+- 删除实例的工具带「要用户确认」的标记，Claude Code 每次执行前都会先问你。别的客户端不一定认这个标记，用之前先在客户端里把这个工具设成手动批准。
 - 设置的可选值和默认值与命令行相同，见[新建和改设置](./cli#create)。
 
 每个工具的参数、返回和行为见 ModAVDManager 的 [MCP 服务](https://github.com/ModAVD/ModAVDManager/blob/main/docs/zh/mcp.md)。

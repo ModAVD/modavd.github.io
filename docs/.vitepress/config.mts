@@ -34,6 +34,8 @@ const guide: { group: [zh: string, en: string]; pages: Page[] }[] = [
     pages: [
       ['/guide/automation', '接入自动化工具', 'Connecting automation tools'],
       ['/guide/maa', '用 MAA 连 ModAVD', 'Connect MAA to ModAVD'],
+      ['/guide/maafw', '用 MFW 系工具连 ModAVD', 'Connect MaaFramework tools to ModAVD'],
+      ['/guide/alas', '用 ALAS 系脚本连 ModAVD', 'Connect ALAS-family scripts to ModAVD'],
     ],
   },
   {
