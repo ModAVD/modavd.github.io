@@ -7,7 +7,7 @@
 - 实例、游戏和登录状态都在 `avd\` 里，更新不动它。组件不用重新下载，AUTO-MAS 里也不用重新添加。
 - 更新源在同一处选：GitHub，或 Mirror 酱（要填 CDK）。它决定从哪里下载。
 - 0.59.0 之后的版本，不管选哪个更新源，有没有新版本都以 Mirror 酱为准，查不到时才看 GitHub。GitHub 上先出了更高的版本时，会另外提示「GitHub 已发布 …，Mirror 酱尚未同步」。0.59.0 及以前的版本按所选的更新源查。
-- 两个更新源用的都是标准包，已装的社区界面不会跟着升级，见[社区界面](#community-ui)。
+- 0.59.0 之后的版本，两个更新源用的都是标准包，已装的社区界面不会跟着升级，见[社区界面](#community-ui)。
 - <a id="home-screen"></a>有安卓 14 实例的，更新会留下本机的经典引擎，见[安卓 14 老实例](../archive/#keep)。
 
 用命令行时，先关掉所有实例，右键托盘图标点「退出」关掉管理器，再在根目录运行：
@@ -35,7 +35,7 @@
 
 ## 社区界面 {#community-ui}
 
-社区界面是社区维护的管理器界面：`ModAVD-NuxtUI(beta).exe` 和 `ModAVD-FlutterUI(beta).exe`。它们只在 GitHub 的 full 包（`ModAVD-<版本>-win-x64-full.zip`）里，不随更新升级：
+社区界面是社区维护的管理器界面：`ModAVD-NuxtUI(beta).exe` 和 `ModAVD-FlutterUI(beta).exe`。0.59.0 之后，它们只在 GitHub 的 full 包（`ModAVD-<版本>-win-x64-full.zip`）里，不随更新升级。更新到 0.59.0 之后的版本时：
 
 | 从哪个版本更新 | 已装的社区界面 |
 |---|---|
@@ -54,7 +54,7 @@
 |---|---|
 | `ModAVD.exe`、`tools\`、`sdk\emulator\`、`components\`、`extras\`、`mumu-shim\`、`LICENSES\`、`modavd-manifest.json` | 换成新包里的 |
 | `avd\` | **不动**。实例、游戏和登录状态都在这里 |
-| `ModAVD-NuxtUI(beta).exe`、`ModAVD-FlutterUI(beta).exe`、`ui\` | 从 0.56.0 及以后的版本更新时不动，见[社区界面](#community-ui) |
+| `ModAVD-NuxtUI(beta).exe`、`ModAVD-FlutterUI(beta).exe`、`ui\` | 从 0.56.0 及以后更新到 0.59.0 之后的版本时不动，见[社区界面](#community-ui) |
 | `sdk\platform-tools\`、`sdk\system-images\` | 不动。新版要求的版本变了时，管理器的「组件」会提示下载 |
 | `mas-avd.json`、`logs\` | 不动 |
 

@@ -7,7 +7,7 @@ Versions from 0.54.0 all update this way: open **Settings** in the top bar and c
 - Instances, games and sign-in state are in `avd\`, which an update does not touch. You do not need to download the components again or add anything again in AUTO-MAS.
 - Choose the update source in the same place: GitHub, or MirrorChyan (needs a CDK). It decides where the download comes from.
 - In versions after 0.59.0, whichever source you choose, MirrorChyan decides whether there is a new version; GitHub is used only when MirrorChyan gives no answer. When GitHub already has a higher version, the manager also says “… is out on GitHub but not on MirrorChyan yet”. 0.59.0 and earlier check the source you chose.
-- Both sources use the standard package, so community interfaces you have installed are not upgraded with it. See [Community interfaces](#community-ui).
+- After 0.59.0, both sources use the standard package, so community interfaces you have installed are not upgraded with it. See [Community interfaces](#community-ui).
 - <a id="home-screen"></a>If you have Android 14 instances, the update keeps the classic engine on your computer. See [Android 14 instances](../archive/#keep).
 
 On the command line, shut down all instances first, right-click the tray icon and choose **Exit** to close the manager, then run this in the root folder:
@@ -35,7 +35,7 @@ Packages from 0.56.1 do not contain the classic engine. If you put one in by han
 
 ## Community interfaces {#community-ui}
 
-The community interfaces are manager interfaces maintained by the community: `ModAVD-NuxtUI(beta).exe` and `ModAVD-FlutterUI(beta).exe`. They come only in the `-full` package on GitHub (`ModAVD-<version>-win-x64-full.zip`), and updates do not upgrade them:
+The community interfaces are manager interfaces maintained by the community: `ModAVD-NuxtUI(beta).exe` and `ModAVD-FlutterUI(beta).exe`. After 0.59.0 they come only in the `-full` package on GitHub (`ModAVD-<version>-win-x64-full.zip`), and updates do not upgrade them. When you update to a version after 0.59.0:
 
 | Updating from | Community interfaces you have installed |
 |---|---|
@@ -54,7 +54,7 @@ Instances and data are not affected either way. To update the community interfac
 |---|---|
 | `ModAVD.exe`, `tools\`, `sdk\emulator\`, `components\`, `extras\`, `mumu-shim\`, `LICENSES\`, `modavd-manifest.json` | Replaced with the ones in the new package |
 | `avd\` | **Left alone.** Instances, games and sign-in state are here |
-| `ModAVD-NuxtUI(beta).exe`, `ModAVD-FlutterUI(beta).exe`, `ui\` | Left alone when you update from 0.56.0 or later; see [Community interfaces](#community-ui) |
+| `ModAVD-NuxtUI(beta).exe`, `ModAVD-FlutterUI(beta).exe`, `ui\` | Left alone when you update from 0.56.0 or later to a version after 0.59.0; see [Community interfaces](#community-ui) |
 | `sdk\platform-tools\`, `sdk\system-images\` | Left alone. If a release needs other versions, **Components** in the manager asks you to download them |
 | `mas-avd.json`, `logs\` | Left alone |
 
