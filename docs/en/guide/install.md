@@ -1,17 +1,15 @@
 # Install
 
-This page takes you through creating an Android 17 instance on Windows. Android 14 instances you already have do not need to be deleted or recreated; see [Android 14 instances](../archive/).
-
-You can install and use ModAVD with the bundled manager. Administrator rights are only needed to turn on the Windows feature.
+This page takes you through installing ModAVD on Windows and creating an Android 17 instance. Administrator rights are only needed to turn on the Windows feature.
 
 ## Check before you start
 
 - Windows 10 / 11, 64-bit. The CPU is an Intel or AMD x86_64.
 - The GPU supports Vulkan (a discrete GPU or a recent integrated GPU).
 - Find an NTFS drive with plenty of space:
-  - Downloading the components needs about 6.5 GB free. Once installed, the components and the emulator itself take about 5 GB together.
-  - On each instance's first boot, the drive it sits on needs more than 10 GB free.
-  - After that the instance grows with game data, usually tens of GB per game. Deleting a game or files does not make the instance files smaller, but new writes reuse the freed space.
+  - Downloading the components needs about 5.5 GB free. Once installed, the emulator and the components take about 3.5 GB together. The first start also makes a copy of the system image, about 2.5 GB, which all unencrypted instances share.
+  - Every start needs at least 8 GB free on the drive that holds the instance. With less, the manager does not start it.
+  - After that the instance grows with game data, usually tens of GB per game. After you delete a game, [free up space](./faq#reclaim) to give the space back to the computer.
 
 ## 1. Download and extract
 
@@ -25,18 +23,16 @@ Put it at a path that contains **only English letters and digits**. You can rena
 - Do not put it in a directory that needs administrator rights, such as `C:\Program Files`.
 - All instance data from now on is stored in the `avd\` folder here, so pick a drive with plenty of space.
 
-The extracted folder contains:
+These are the ones you will use:
 
 | Path | Contents |
 |---|---|
-| `sdk\emulator\` | The emulator itself; `resources\modavd\` holds the arm64 execution bridge |
-| `ModAVD.exe` | The manager. Downloading the components, exporting logs and copying the configuration info are done here too |
-| `tools\` | The CLI `modavd.exe`, and `modavd-bridge.ps1` for installing the bridge |
-| `components\` | The home screen app `com.modavd.applist_<version code>.apk`; the host IME `modavd-ime.apk`; the system installer `installerx-revived.apk` |
-| `LICENSES\` | Licenses and third-party component notices |
-| `modavd-manifest.json` | The size and SHA-256 of every file in the package |
+| `ModAVD.exe` | The manager: creating instances, downloading the components, exporting logs |
+| `tools\modavd.exe` | The CLI |
+| `extras\`, `mumu-shim\` | The capture library and the MuMu compatibility shell, for tools such as [MAA](./maa) |
+| `avd\` | Instances and game data; it appears once you create the first instance |
 
-`<version code>` in the home screen app's file name is its version code and changes with each new version; for example, the 0.51.1 package has `com.modavd.applist_3.apk`.
+The two programs with `(beta)` in their names are manager interfaces maintained by the community, not official ones. For the other files, see [What is in the package and where it comes from](../develop/architecture#package).
 
 ## 2. Download the components
 
@@ -81,7 +77,7 @@ While virtualization is off, the manager's **Components** page lists these steps
 
 ## 4. Create and start an instance
 
-Double-click `ModAVD.exe` in the extracted folder and click **Create instance**. From 0.54.0 on Windows, creating an instance already gives you Android 17. If you are still on **0.53.0**, select “New engine (preview)”. On the new card, enter a name, choose memory and processor, and click **Create**. When it is ready, click **Start** on its card. See [New engine](./next-engine#create) for commands and other creation entry points.
+Double-click `ModAVD.exe` in the extracted folder and click **Create instance**. On the new card, enter a name, choose memory and processor, and click **Create**. When it is ready, click **Start** on its card. For the command line, see [Creating one](./next-engine#create).
 
 <a id="connect-auto-mas-optional"></a>To connect automation tools such as AUTO-MAS, see [Connecting automation tools](./automation).
 
@@ -89,24 +85,31 @@ Double-click `ModAVD.exe` in the extracted folder and click **Create instance**.
 
 ### Home screen and app grid {#home-screen}
 
-From 0.50.0, the package comes with the app grid home screen (ModAVDLauncher). When the instance starts, it shows your apps in alphabetical order. Click an icon to open the app. The grid updates as you install or remove apps.
+The home screen shows your apps in a grid, in alphabetical order at first. Click an icon to open the app. The grid updates as you install or remove apps.
 
 - Click **○** in the emulator title bar to return home. Click it again to scroll to the top of the grid.
+- Press and hold an app icon to open the app menu, with app shortcuts, app info and uninstall. Hold an icon and drag it to change the order.
 - Press and hold an empty area of the home screen to open **Home screen background**. Choose **Change wallpaper…** and set a **home screen** wallpaper in Android. Changing just the lock screen leaves the home screen unchanged.
 - Choose **Show current wallpaper** to use an existing Android wallpaper. To bring back the sunset, press and hold an empty area again and choose **Restore mountain backdrop**. Android keeps your wallpaper.
-- Pressing and holding an app icon opens the app menu (app shortcuts, app info and uninstall), not the wallpaper menu. In 0.50.0 (home screen 1.1.0), pressing and holding an empty area or any icon opened **Home screen background**; from 0.50.1 (1.2.0), pressing and holding an icon opens the app menu instead.
 
 ![The Home screen background menu in Chinese, with options to change or show the current wallpaper](/images/home/launcher-background.png)
 
 ### Install a game {#install-game}
 
-**From 0.54.0:** After a new-engine instance boots, eligible apps such as browsers and file managers can install APKs even without KernelSU. Existing settings you allowed or denied are kept. In 0.53.0, you may need to allow the app you downloaded with to install unknown apps in Android settings.
+Any of these works:
 
-1. Open Chrome from the home screen. Download the Android installer from the game's official site and install it. If Android asks for permission, check the source of the installer before allowing Chrome to install apps.
-2. Click **○** in the title bar, open the game from the home screen, sign in and download the initial game data. When you are done, shut down the instance in the manager or AUTO-MAS.
+- Open the Play Store, sign in, then search for the game and install it.
+- Open Chrome from the home screen, download the installer from the game's official site and open it. Chrome and file managers may install apps by default, so there is nothing to allow first.
+- Drag an APK from the computer onto [the emulator window](./window#drop) or onto the instance's card in the manager.
+- [Import it from MuMu or LDPlayer](./apps#from-other-emulators).
 
-When an AUTO-MAS task starts an instance, its **静默模式** (Silent mode) setting controls whether the emulator window opens. For how to work with scripts such as MAA and M9A, follow the AUTO-MAS documentation.
+Then open the game from the home screen, sign in and download the initial game data. When you are done, shut down the instance in the manager or AUTO-MAS.
+
+When an AUTO-MAS task starts an instance, its **静默模式** (Silent mode) setting controls whether the emulator window opens.
 
 ## Uninstall
 
-Shut down all instances. If you added ModAVD to AUTO-MAS, remove it under **管理模拟器** (Manage emulators). Then delete the ModAVD folder. Crash dumps (if any) are in `%TEMP%\AndroidEmulator\emu-crash-37.2.10-mas.db\` and can be deleted along with it. Entries in the same directory without `-mas` in their names belong to the official emulator, not to this project.
+1. Shut down all instances, then right-click the tray icon and click **Exit** to close the manager.
+2. If you added ModAVD to AUTO-MAS, remove it under **管理模拟器** (Manage emulators).
+3. Delete the ModAVD folder. Instances, game data and crash dumps are in it and go with it.
+4. Delete `%LOCALAPPDATA%\ModAVD\`, which holds the manager's settings, update credentials and phone pairings. If there is another ModAVD folder on the computer, keep it: they share this one.
