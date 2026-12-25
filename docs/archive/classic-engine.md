@@ -186,7 +186,7 @@ flowchart LR
 
 ## 从源码复现 {#build}
 
-下面的做法也适用于 0.53.0 以前的版本：换成对应的 tag、清单和补丁目录（见 [patches/BASE.md](https://github.com/ModAVD/ModAVD/blob/main/patches/BASE.md)）。
+下面的做法也适用于 0.53.0 以前的版本：换成对应的 tag、清单和补丁目录（见 [patches/BASE.md](https://github.com/ModAVD/ModAVD/blob/v0.59.0/patches/BASE.md)）。
 
 下面以 `0.53.0` 为例。对应源码总包在 [0.53.0 Release](https://github.com/ModAVD/ModAVD/releases/tag/v0.53.0)，其中 `SOURCES.txt` 说明每个源码文件的来源和用途。从 0.42.0 起构建号就写成版本号 `0.N.0`（`source.properties` 里是 `Pkg.BuildId=0.53.0`）。
 

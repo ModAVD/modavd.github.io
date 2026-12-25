@@ -186,7 +186,7 @@ What each game's instance looks like in practice on the maintainer's machine:
 
 ## Reproducing it from source {#build}
 
-The steps below also work for versions before 0.53.0: use that version's tag, manifest and patch folders (see [patches/BASE.md](https://github.com/ModAVD/ModAVD/blob/main/patches/BASE.md)).
+The steps below also work for versions before 0.53.0: use that version's tag, manifest and patch folders (see [patches/BASE.md](https://github.com/ModAVD/ModAVD/blob/v0.59.0/patches/BASE.md)).
 
 The examples below use `0.53.0`. The matching source bundle is in the [0.53.0 Release](https://github.com/ModAVD/ModAVD/releases/tag/v0.53.0). Its `SOURCES.txt` explains where each source file comes from and what it is for. From 0.42.0 the build number is written as the version itself, `0.N.0` (`Pkg.BuildId=0.53.0` in `source.properties`).
 
