@@ -124,7 +124,7 @@ Existing Android 14 instances work differently:
 - The execution bridge, InstallerX-Revived and the optional Google Play Store are installed in the instance's own system overlay, leaving Google's original image untouched; an emulator patch sees the boot marker in the instance directory and boots with a writable system.
 - The host IME talks through the `modavd_ime` channel that an emulator patch adds.
 - KernelSU is experimental: it also gets a per-instance ramdisk, and the kernel module is downloaded when it is turned on.
-- The Vulkan and translator library patches mount a patched copy over the original file; the image is not modified.
+- The manager mounts patched copies of the Vulkan and ARM translator libraries over the original files, leaving the image intact. Only the classic engine patches Google's translator library.
 
 ## What is in the package and where it comes from {#package}
 

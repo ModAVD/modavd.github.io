@@ -67,7 +67,7 @@ A Vulkan problem only warns and does not block the start. Host memory is not che
 ### Waiting for Android to finish booting {#wait}
 
 - `sys.boot_completed` is checked once per second, waiting up to 300 seconds.
-- For an instance that has been initialized before, the guest library patches are mounted early, during the boot animation.
+- For a classic-engine instance that has been initialized before, the guest library patches are mounted early, during the boot animation.
 - If `WHPX: Failed to create partition, hr=80070005` appears in the emulator log, a game with anti-cheat is occupying virtualization; this is reported as `hypervisor_access_denied`.
 - If the user closes the emulator window during a start, the emulator sets an event (`Local\ModAVD.BootClosing.<pid>.<creation time>`); when the manager sees it, it returns "cancelled".
 
@@ -76,7 +76,7 @@ A Vulkan problem only warns and does not block the start. Host memory is not che
 After Android has finished booting, the instance is first marked "booting", and the manager does these things in the guest in order. The scripts are embedded in the program, pushed to `/data/local/tmp` in the guest and run there; a failed step usually only logs a warning:
 
 1. Turn off the notification sound (once per instance);
-2. Guest library patches: the Vulkan driver, the ARM translation layer (`libfix.sh` mounts a patched copy over the original file; the image is untouched);
+2. On the classic engine (Android 14), `libfix.sh` mounts patched copies of the Vulkan driver and ARM translator library. On the new Windows engine, a KernelSU module mounts the Vulkan patch before zygote starts. When Google's translator is used, its library stays unmodified.
 3. The time zone (set once) and the language;
 4. The per-app proxy (first in the list, so the apps on the list meet the rules at their first network connection; see [Network and per-app proxy](./network#app-proxy));
 5. Turn off the system's data warning and data limit;

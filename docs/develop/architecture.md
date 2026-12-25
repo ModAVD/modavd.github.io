@@ -124,7 +124,7 @@ Android 17 实例用的是 Google Play 版的系统镜像，镜像文件不改�
 - 执行桥、InstallerX-Revived 和可选的 Google Play 商店装在实例自己的系统盘覆盖层里，不动 Google 的原始镜像；模拟器补丁看到实例目录里的开机标记，就以可写系统开机。
 - 宿主输入法经模拟器补丁加的 `modavd_ime` 通道通信。
 - KernelSU 是实验功能：同样给实例单独生成 ramdisk，内核模块在启用时下载。
-- Vulkan 和转译层的库补丁是挂一份补丁副本到原文件上，镜像不动。
+- 管理器把 Vulkan 和 ARM 转译库的补丁副本挂到原路径上，镜像不动。只有经典引擎会给 Google 转译库打补丁。
 
 ## 包里有什么、各来自哪 {#package}
 
