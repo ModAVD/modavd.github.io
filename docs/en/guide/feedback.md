@@ -55,7 +55,7 @@ When downloading the components fails, attaching `logs\fetch-components.log` is 
 
 ## Tell us when it works, too
 
-If a game works on your computer (or a round of daily tasks runs through), click **Copy configuration info** under **Problem reports** in the manager, or run `tools\modavd.exe report-config`. The configuration info is copied to the clipboard and shown on screen. Open an issue in the [ModAVD repository](https://github.com/ModAVD/ModAVD/issues) and paste it. Fill in the last two lines and add a sentence saying whether it works. This output has no user name, computer name, full paths or game accounts, so you can post it publicly as it is. See [Testing on real games and compatibility reports](../develop/testing).
+If a game works on your computer (or a round of daily tasks runs through), click **Copy configuration info** under **Problem reports** in the manager, or run `tools\modavd.exe report-config`. The configuration info is copied to the clipboard and shown on screen. Open an issue in the ModAVD repository with the [Issue in English](https://github.com/ModAVD/ModAVD/issues/new?template=04-english.yml) form, choose **Game or app compatibility** and paste it under **Configuration info**. In the description, say what you tried and how well it ran. This output has no user name, computer name, full paths or game accounts, so you can post it publicly as it is. See [Testing on real games and compatibility reports](../develop/testing).
 
 ## Community
 

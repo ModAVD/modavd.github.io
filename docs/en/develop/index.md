@@ -25,7 +25,7 @@ If this is your first time, pick something by label from [all open issues](https
 The maintainer's test computer has Windows 11, an AMD CPU and an NVIDIA discrete GPU. What is missing most is testing on these configurations: Intel CPU, AMD or Intel GPU, laptops with dual GPUs, Windows 10, and 16 GB of RAM. If you only want to see whether your GPU works, follow the few steps in [#721](https://github.com/ModAVD/ModAVD/issues/721) and reply there.
 
 1. Install by following [Installation](../guide/install), create an instance in the manager, start it, install a game you play and play for a while. If you use AUTO-MAS, add the instance there and run one round of daily tasks.
-2. Click **Copy configuration info** under **Problem reports** in the manager, or run `tools\modavd.exe report-config`. Open an issue in the [ModAVD repository](https://github.com/ModAVD/ModAVD/issues) and paste it. Fill in the last two lines and add one sentence on whether it runs.
+2. Click **Copy configuration info** under **Problem reports** in the manager, or run `tools\modavd.exe report-config`. Open an issue in the ModAVD repository with the [Issue in English](https://github.com/ModAVD/ModAVD/issues/new?template=04-english.yml) form, choose **Game or app compatibility** and paste it under **Configuration info**. In the description, say what you tried and how well it ran.
 
 This output does not contain your user name, computer name, full paths or game accounts, so you can post it publicly as it is. For details, see [Testing on real games and compatibility reports](./testing).
 
