@@ -86,6 +86,10 @@ Also:
 - GLES 3.2 reporting and the rotation button have not been checked item by item.
 - The first release makes no promise about performance compared with the existing type.
 
+## Existing Android 14 instances {#migrate}
+
+To keep using them, or to move their games to Android 17, see [Archive: move to Android 17](../archive/#migrate).
+
 ## Before going back to an older version {#downgrade}
 
 ::: warning Before going back to an older version

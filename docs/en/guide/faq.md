@@ -25,4 +25,4 @@ In the manager, a failure shows **Download not finished** and the reason on the 
 - [Common problems of the per-app proxy](./app-proxy#faq)
 - [If it does not work (Connect MAA to ModAVD)](./maa#if-it-does-not-work)
 - [What to do when antivirus software flags ModAVD](./false-positive)
-- [Android 14 instances: Azur Lane keeps asking to retry an update](../archive/#azur-lane-update)
+- <a id="azur-lane-update"></a>[Android 14 instances: Azur Lane keeps asking to retry an update](../archive/#azur-lane-update)

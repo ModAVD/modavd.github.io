@@ -6,7 +6,7 @@ Versions from 0.54.0 all update this way: open **Settings** in the top bar and c
 
 - Instances, games and sign-in state are in `avd\`, which an update does not touch. You do not need to download the components again or add anything again in AUTO-MAS.
 - Choose the update source in the same place: GitHub, or MirrorChyan (needs a CDK).
-- If you have Android 14 instances, the update keeps the classic engine on your computer. See [Android 14 instances](../archive/#keep).
+- <a id="home-screen"></a>If you have Android 14 instances, the update keeps the classic engine on your computer. See [Android 14 instances](../archive/#keep).
 
 On the command line, shut down all instances first, right-click the tray icon and choose **Exit** to close the manager, then run this in the root folder:
 
@@ -18,7 +18,7 @@ If an update was interrupted, run `.\tools\modavd.exe update recover`. It finish
 
 ## 0.53.0 and earlier {#from-old}
 
-These versions cannot update straight to the current one in the manager. First switch to the full [0.56.0](https://github.com/ModAVD/ModAVD/releases/tag/v0.56.0) package with [Replacing the package by hand](#manual) below, then update in the manager. Beta packages (for example `ModAVD-37.2.10-mas25`) upgrade the same way.
+<a id="update-guards"></a><a id="upgrading-from-a-beta-package"></a>These versions cannot update straight to the current one in the manager. First switch to the full [0.56.0](https://github.com/ModAVD/ModAVD/releases/tag/v0.56.0) package with [Replacing the package by hand](#manual) below, then update in the manager. Beta packages (for example `ModAVD-37.2.10-mas25`) upgrade the same way.
 
 ## Replacing the package by hand {#manual}
 
@@ -42,13 +42,13 @@ Packages from 0.56.1 do not contain the classic engine. If you put one in by han
 
 ## Going back to an older version {#downgrade}
 
-Older managers do not know Android 17 instances. Shut all instances down normally, extract the older version to a different folder and use it there, and keep the current root folder. To go back in the same root folder, first read [Before going back to an older version](./next-engine#downgrade).
+<a id="going-back-to-an-older-version"></a>Older managers do not know Android 17 instances. Shut all instances down normally, extract the older version to a different folder and use it there, and keep the current root folder. To go back in the same root folder, first read [Before going back to an older version](./next-engine#downgrade).
 
 If the root folder has Android 14 instances and you are going back to a version before 0.36.0, [uninstall the bridge](../archive/bridge#downgrade) first as well.
 
 ## How to read the version number {#version}
 
-Package versions are written as `0.<Y>.<Z>`:
+<a id="how-to-read-the-version-number"></a>Package versions are written as `0.<Y>.<Z>`:
 
 - 0 means it is still in beta;
 - the middle number Y goes up when the new engine is rebuilt, or for a large change that needs to stand out;

@@ -1,6 +1,6 @@
 # Building from source
 
-There are two things to build. The classic engine (Android 14) stays at the 0.53.0 build; to reproduce it, see [the archive](../archive/classic-engine#build).
+<a id="classic"></a>There are two things to build. The classic engine (Android 14) stays at the 0.53.0 build; to reproduce it, see [the archive](../archive/classic-engine#build).
 
 | What | With | Disk |
 |---|---|---|

@@ -25,4 +25,4 @@ Windows 拒绝创建虚拟机时（模拟器日志里是 `WHPX: Failed to setup 
 - [按应用走代理的常见问题](./app-proxy#faq)
 - [用 MAA 连 ModAVD 的「出问题时」](./maa#出问题时)
 - [杀毒软件误报怎么办](./false-positive)
-- [安卓 14 实例：碧蓝航线一更新就反复提示重试](../archive/#azur-lane-update)
+- <a id="azur-lane-update"></a>[安卓 14 实例：碧蓝航线一更新就反复提示重试](../archive/#azur-lane-update)

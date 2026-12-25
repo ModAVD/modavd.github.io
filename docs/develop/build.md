@@ -1,6 +1,6 @@
 # 从源码构建
 
-要编的东西有两块。经典引擎（Android 14）固定用 0.53.0 编好的那份，要复现见[归档](../archive/classic-engine#build)。
+<a id="classic"></a>要编的东西有两块。经典引擎（Android 14）固定用 0.53.0 编好的那份，要复现见[归档](../archive/classic-engine#build)。
 
 | 要编的 | 用什么 | 要多少硬盘 |
 |---|---|---|

@@ -44,3 +44,5 @@
 - 游戏可能还要补下一部分资源；登录要在 ModAVD 里的游戏中重新登。
 - 0.54.0 起，雷电 14 和 9 同时安装时会同时列出两套，按版本和所属安装区分同名、同号实例。浏览资源、预计用时和实际导入都跟随你选的那一套；雷电 9 也能列资源、统计大小。命令行按 `game-sources` 列出的 `编号@安装标识` 选源，只传编号仍优先用 14。0.53.0 同时装了两套时只读 14。
 - 命令行：`game-sources` 列出 MuMu、雷电实例，`game-apps <类型> <源>`、`game-files <类型> <源> <包名> [路径]` 看应用和资源，`import-game <类型> <源> <目标> <包名> [--data 路径]` 导入。类型是 `mumu` 或 `ldplayer`，`--data` 可以写多次。比如把雷电 1 号实例里《明日方舟》下好的资源导入已开机的 ModAVD 2 号实例：`modavd import-game ldplayer 1 2 com.hypergryph.arknights --data files/Bundles`。
+
+<a id="installerx"></a>系统安装器 InstallerX-Revived 只装在带执行桥的安卓 14 实例上，见[归档](../archive/#installerx)。
