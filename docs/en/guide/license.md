@@ -34,7 +34,7 @@ In the package:
 | The KernelSU kernel module `kernelsu.ko` (`engine-next\kernelsu\`) | GPL-2.0-only | Built by [ModAVDKernelSU](https://github.com/ModAVD/ModAVDKernelSU) for the Android kernel ModAVD uses; for its source and patches, see THIRD_PARTY.md in that repository |
 | `ksuinit`, `ksud` and the manager app of KernelSU (`engine-next\kernelsu\`) | GPL-3.0-or-later | Unmodified from upstream [KernelSU](https://github.com/tiann/KernelSU) |
 | The system installer InstallerX-Revived (`components\installerx-revived.apk`) | GPL-3.0-only | Unmodified from upstream [InstallerX-Revived](https://github.com/wxxsfxyzm/InstallerX-Revived); its source is on [ModAVDInstallerX](https://github.com/ModAVD/ModAVDInstallerX/releases). Only used on [Android 14 instances with the execution bridge](../archive/#installerx) |
-| The community manager interfaces `ModAVD-NuxtUI(beta).exe` and `ModAVD-FlutterUI(beta).exe` (only in the `-full` package) | AGPL-3.0-or-later | [ModAVD-NuxtUI](https://github.com/ModAVD/ModAVD-NuxtUI), [ModAVD-FlutterUI](https://github.com/ModAVD/ModAVD-FlutterUI) |
+| The community manager interfaces `ModAVD-NuxtUI(beta).exe` and `ModAVD-FlutterUI(beta).exe` (in the package up to 0.59.0, only in the `-full` package after that) | AGPL-3.0-or-later | [ModAVD-NuxtUI](https://github.com/ModAVD/ModAVD-NuxtUI), [ModAVD-FlutterUI](https://github.com/ModAVD/ModAVD-FlutterUI) |
 
 Not in the package, downloaded on demand for Android 14 instances only:
 
@@ -53,7 +53,7 @@ Each patch is published under the license of the file it changes, consistent wit
 
 ## Programs in the Release
 
-The emulator and the window program contain third-party components such as QEMU (GPL-2.0), FFmpeg and x264 (GPL-2.0 or later, statically linked), Qt (LGPL-3.0), and GLib and 7-Zip (LGPL-2.1 or later). Programs that contain QEMU are published as a whole under GPL-2.0. The license of each component is in `LICENSES\NOTICE.txt` in the package, those of the community interfaces are in `LICENSES\ModAVD-community-NOTICE.txt` in the `-full` package, and a summary is in [THIRD_PARTY.md](https://github.com/ModAVD/ModAVD/blob/main/THIRD_PARTY.md).
+The emulator and the window program contain third-party components such as QEMU (GPL-2.0), FFmpeg and x264 (GPL-2.0 or later, statically linked), Qt (LGPL-3.0), and GLib and 7-Zip (LGPL-2.1 or later). Programs that contain QEMU are published as a whole under GPL-2.0. The license of each component is in `LICENSES\NOTICE.txt` in the package, those of the community interfaces are in `LICENSES\ModAVD-community-NOTICE.txt` in the `-full` package (up to 0.59.0: `LICENSES\ModAVD-NuxtUI-NOTICE.txt` and `LICENSES\ModAVD-FlutterUI-NOTICE.txt` in the package), and a summary is in [THIRD_PARTY.md](https://github.com/ModAVD/ModAVD/blob/main/THIRD_PARTY.md).
 
 ## Source code
 

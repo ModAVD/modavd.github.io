@@ -52,7 +52,7 @@ Android 17 uses the Google Play image, with the Play Store built in. adb and the
 
 The steps below are the same for both ways. Only the interface differs.
 
-1. Choose the download source: automatic (tries googledownloads_cn → tencent → google in order), only one of them, or a custom address.
+1. Choose the download source: automatic, only one of them, or a custom address. Automatic tries googledownloads_cn → tencent → google in order; the manager calls them Google China, Tencent and Google.
    - In the manager, choose it on the **License agreement** page. The choice is saved when you click **Agree and download**.
    - On the command line: if no source has been saved yet and you run it in a console, it asks once with a numbered list; press Enter for automatic. It does not ask when its input comes from a pipe or a file, or with `--json` or `--accept-license`.
    - Once saved, the choice is reused and not asked again. To change it, click **Download** and choose the download source again on the page that opens (it is saved when you click **Agree and download**), or run `tools\modavd.exe components source [auto|googledownloads_cn|tencent|google]`. Without an argument it shows the current one.
@@ -64,7 +64,7 @@ The steps below are the same for both ways. Only the interface differs.
    - The Android 17 Google Play image, about 2.2 GB.
 4. With the automatic choice it tries the mirrors in order: googledownloads.cn → Tencent Cloud mirror → dl.google.com. If one is unreachable or fails the check, it moves on to the next.
 5. After each file is downloaded, it checks the size and SHA-1 and extracts the file only if they match. If the download is interrupted, click **Resume download** in the manager or run the command again and it resumes.
-6. Done. In the manager, the **Components** page shows the current step, percentage, size downloaded and time left, with a button to cancel, and the check runs again by itself when it finishes. The command line prints 完成，可以新建实例了；用 AUTO-MAS 的，也可以在 AUTO-MAS 里添加这个文件夹了。 (Done. You can now create instances; if you use AUTO-MAS, you can also add this folder there.)
+6. Done. In the manager, the **Components** page shows the current step, percentage, size downloaded and time left, with a button to cancel, and the check runs again by itself when it finishes. The command line prints "Done. You can create new-type instances now." New-type instances are Android 17 instances.
 
 Components that are already installed are skipped, so running it again has no side effects. The process is logged in `logs\fetch-components.log`.
 
@@ -84,7 +84,7 @@ While virtualization is off, the manager's **Components** page lists these steps
 
 ## 4. Create and start an instance
 
-Double-click `ModAVD.exe` in the extracted folder and click **Create instance**. On the new card, enter a name, choose memory and processor, and click **Create**. When it is ready, click **Start** on its card. For the command line, see [Creating one](./next-engine#create).
+Double-click `ModAVD.exe` in the extracted folder and click the plus button in the middle of the window (**Create the first instance**), or **Create instance** at the top right if you already have one. On the new card, enter a name, choose memory and processor, and click **Create**. When it is ready, click **Start** on its card. For the command line, see [Creating one](./next-engine#create).
 
 <a id="connect-auto-mas-optional"></a>To connect automation tools such as AUTO-MAS, see [Connecting automation tools](./automation).
 

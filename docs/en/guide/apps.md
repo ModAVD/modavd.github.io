@@ -45,8 +45,8 @@ This moves games from an Android 14 instance to Android 17 in the same root fold
 
 An instance's settings have a **Keep apps running** switch under **Running apps**. It takes effect at the next boot.
 
-- Off (the default): when a third-party app has been out of the foreground for 60 seconds, ModAVD stops it; bringing the app back to the foreground before then cancels the timer. The launcher, the active keyboard, system apps and Google services are left alone.
-- On: background apps stay. Turn it on if a game should keep downloading or running in the background.
+- Off: when a third-party app has been out of the foreground for 60 seconds, ModAVD stops it; bringing the app back to the foreground before then cancels the timer. The launcher, the active keyboard, system apps and Google services are left alone.
+- On (the default): background apps stay, so a game can keep downloading or running in the background.
 
 ## Opening an app at start
 

@@ -69,7 +69,7 @@ flowchart TD
 ### On the host {#host}
 
 - The setting is stored in `instances.<i>.appProxy` of `mas-avd.json`. When the user enters `127.0.0.1` or `localhost`, it is stored as `10.0.2.2` as the guest sees it, so the proxy program can listen on the local machine only.
-- "Automatic" reads `ALL_PROXY`, `HTTPS_PROXY`, `HTTP_PROXY` and the manual proxy set in Windows, and probes the port when the protocol is unclear. The probe tries SOCKS5 first, then HTTP CONNECT, and can also send one DNS query over SOCKS5 UDP to see whether UDP works.
+- **Use system proxy** in the manager and `--server auto` on the command line read `ALL_PROXY`, `HTTPS_PROXY`, `HTTP_PROXY` and the manual proxy set in Windows, and probe the port when the protocol is unclear. The probe tries SOCKS5 first, then HTTP CONNECT, and can also send one DNS query over SOCKS5 UDP to see whether UDP works.
 - A changed setting takes effect at the next cold boot. The manager names the settings for this boot in a kernel argument, and the module does not start anything if its own copy does not match, so old settings are never used. Updating the module takes one more cold boot, which the manager does by itself.
 
 ### State and the mark on the card {#status}

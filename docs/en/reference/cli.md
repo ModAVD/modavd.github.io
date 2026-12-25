@@ -4,11 +4,11 @@
 
 ## How to use it {#usage}
 
-Open a terminal in the ModAVD root folder and run, for example, `.\tools\modavd.exe list`. From another folder, name the root with `--root <folder>` or the environment variable `MODAVD_ROOT`.
+Open a terminal in the ModAVD root folder and run, for example, `.\tools\modavd.exe list`. From another folder, use the full path, for example `D:\ModAVD\tools\modavd.exe list`; it finds the root folder it is in by itself. If you downloaded `modavd.exe` separately and it is not inside a root folder, name the root with `--root <folder>` or the environment variable `MODAVD_ROOT`.
 
 - `<number>` is the instance number, written as `3` or `mas_3`. The numbers are 0–9, without 5.
 - With `--json`, standard output is a single line of JSON and the log goes to standard error.
-- adb uses only the root folder's own server and never touches the default 5037. `list` shows each instance's adb address.
+- adb uses the root folder's own server and never starts the default one on 5037. If an adb server is already running on 5037, running instances are registered there too (with names like `emulator-20010`) so that other tools can find them; to turn that off, set `shareDefaultAdbServer` to `false` in `mas-avd.json`. `list` shows each instance's adb address.
 
 ## Common commands {#common}
 
@@ -80,7 +80,7 @@ For what each setting means, see [Per-app proxy](../guide/app-proxy).
 .\tools\modavd.exe import-game ldplayer 1 2 com.hypergryph.arknights --data files/Bundles
 ```
 
-The last command imports *Arknights* and its downloaded resources from LDPlayer instance 1 into the running ModAVD instance 2. The source type is `mumu`, `ldplayer` or `modavd` (Android 14 instances on this computer; add `--target <new instance number>` to `game-sources` and `game-apps`). `--data` can be given several times. With several emulator installations, write the source as the `index@installation` that `game-sources` shows.
+The last command imports *Arknights* and its downloaded resources from LDPlayer instance 1 into the running ModAVD instance 2. The source type is `mumu`, `ldplayer` or `modavd` (Android 14 instances on this computer; add `--target <new instance number>` to `game-sources`, `game-apps` and `game-files`; the import moves the whole resource folder, so `--data` cannot be used). With MuMu or LDPlayer as the source, `--data` can be given several times. With several emulator installations, write the source as the `index@installation` that `game-sources` shows.
 
 ## Disk space {#disk}
 

@@ -4,11 +4,11 @@
 
 ## 怎么用 {#usage}
 
-在 ModAVD 根目录里打开终端运行，例如 `.\tools\modavd.exe list`。在别的目录运行时，用 `--root <根目录>` 或环境变量 `MODAVD_ROOT` 指定根目录。
+在 ModAVD 根目录里打开终端运行，例如 `.\tools\modavd.exe list`。在别的目录里写完整路径也行，例如 `D:\ModAVD\tools\modavd.exe list`，它会自己找到所在的根目录。单独下载、没放在根目录里的 `modavd.exe`，用 `--root <根目录>` 或环境变量 `MODAVD_ROOT` 指定根目录。
 
 - `<编号>` 是实例编号，写成 `3` 或 `mas_3`。可用的编号是 0–9，没有 5。
 - 脚本里加 `--json`，标准输出只有一行 JSON，日志走标准错误。
-- adb 只用根目录自己的服务，不碰默认的 5037。实例的 adb 地址在 `list` 里看。
+- adb 用根目录自己的服务，不会启动默认的 5037。电脑上已经有 5037 的 adb 服务在运行时，开着的实例也会登记进去（名字像 `emulator-20010`），方便别的工具找到；不想要就在 `mas-avd.json` 里把 `shareDefaultAdbServer` 设成 `false`。实例的 adb 地址在 `list` 里看。
 
 ## 常用命令 {#common}
 
@@ -80,7 +80,7 @@
 .\tools\modavd.exe import-game ldplayer 1 2 com.hypergryph.arknights --data files/Bundles
 ```
 
-最后一条把雷电 1 号实例里的《明日方舟》和下好的资源，导入已开机的 ModAVD 2 号实例。来源类型是 `mumu`、`ldplayer` 或 `modavd`（本机的安卓 14 老实例，要给 `game-sources` 和 `game-apps` 加 `--target <新实例编号>`）。`--data` 可以写多次。装了多套模拟器时，来源写成 `game-sources` 列出的 `编号@安装标识`。
+最后一条把雷电 1 号实例里的《明日方舟》和下好的资源，导入已开机的 ModAVD 2 号实例。来源类型是 `mumu`、`ldplayer` 或 `modavd`（本机的安卓 14 老实例，要给 `game-sources`、`game-apps` 和 `game-files` 加 `--target <新实例编号>`；导入时整个资源目录一起搬，不能加 `--data`）。来源是 MuMu、雷电时，`--data` 可以写多次。装了多套模拟器时，来源写成 `game-sources` 列出的 `编号@安装标识`。
 
 ## 磁盘空间 {#disk}
 

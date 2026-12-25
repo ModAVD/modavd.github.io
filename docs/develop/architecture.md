@@ -83,7 +83,7 @@ Android 17 实例用的是 Google Play 版的系统镜像，镜像文件不改�
 - **KernelSU 模块**：
   - 文件随包带（ksuinit、ksud、内核模块 `kernelsu.ko`）。管理器把它们加进镜像的 ramdisk，另存一份，开机时用 `-ramdisk` 指过去；同一个根目录的实例共用这一份。
   - ModAVD 自己的 KernelSU 模块装在每台实例的数据盘里，在应用进程启动之前挂上需要的补丁；要 root 才能做的开机设置也由它做。见[开机和关机](./boot#modules)。
-  - 默认不给应用 root，要给得在管理器里按应用开。
+  - 默认不给应用 root。要给，先在这台实例的「应用 root 权限」里打开「允许应用申请 root 权限」，再到实例里的 KernelSU 应用中选给哪些应用。
 - **ARM64 转译层**：默认用随包的 [Digitalis](https://github.com/ModAVD/ModAVDDigitalis)，用不了时退回镜像自带的 Google 转译。
 - **Google Play 商店**：镜像自带，不用另装。
 - **宿主输入法**：`org.modavd.ime` 是一个没有界面的输入法。窗口程序经这台实例的 adb 连到它，把 Windows 输入法打的字交给当前编辑框。它不拦按键，`adb shell input` 照旧直达应用。详见[宿主输入法](./ime)。

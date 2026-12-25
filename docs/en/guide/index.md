@@ -6,7 +6,7 @@ ModAVD is an Android emulator based on Google's open-source Android Emulator. It
 - **Settings per instance**: memory, cores, frame rate, resolution, orientation and device profile are chosen for each instance.
 - **The emulator window**: full screen, key mapping and macros, APK install by drag and drop, and typing with your Windows input method; see [The emulator window](./window).
 - **Copies and backups**: a copy of an instance keeps its games, sign-in state and settings. You can also [export an instance to a backup file](./manager#settings).
-- **Automation tools**: connects to AUTO-MAS, MAA and other tools that work over ADB; see [Connecting automation tools](./automation).
+- **Automation tools**: connects to AUTO-MAS, MAA, MaaFramework tools (M9A and others), the ALAS family (AzurPilot, SRC and others) and other tools that work over ADB; see [Connecting automation tools](./automation).
 - **Updates**: click **Update** in the manager. Instances, games and sign-in state are kept; see [Upgrade](./upgrade).
 
 The emulator uses the Windows Hypervisor Platform (WHPX) for hardware acceleration. It comes from Google's open-source Android Emulator. We changed the launcher (goldfish), QEMU, gfxstream (graphics streaming) and libslirp (networking), and publish the changes as patches; see [How ModAVD differs from the official emulator](./changes).
@@ -19,7 +19,7 @@ For Android 14 instances you already have, see [the archive](../archive/). For o
 
 1. Follow [Install](./install) to extract the Windows package and turn on virtualization.
 2. Open `ModAVD.exe`, open **Components** in the top bar and click **Download** to get adb and the Android 17 system image.
-3. Click **Create instance**, enter a name, choose memory and processor, and click **Create**. When it is ready, click **Start** on its card.
+3. Click the plus button in the middle of the window (**Create the first instance**), enter a name, choose memory and processor, and click **Create**. When it is ready, click **Start** on its card.
 4. Install apps in the instance from the Play Store or a trusted source, and sign in inside the game or app yourself. Games you already have in MuMu or LDPlayer can be [imported](./apps#from-other-emulators).
 
 ## What is in the package

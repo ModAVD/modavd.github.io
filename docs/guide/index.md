@@ -6,7 +6,7 @@ ModAVD 是基于 Google 开源 Android Emulator 的安卓模拟器，在 Windows
 - **每台实例单独设置**：内存、核数、帧率、分辨率、横竖屏和机型都可以各选各的。
 - **模拟器窗口**：有全屏、按键映射和宏，可以拖入 APK 安装，打字直接用 Windows 的输入法，见[模拟器窗口](./window)。
 - **复制和备份**：复制实例时保留游戏、登录状态和设置，也可以[导出成备份文件](./manager#settings)。
-- **接自动化工具**：可以接 AUTO-MAS、MAA 和其他经 ADB 连接的工具，见[接入自动化工具](./automation)。
+- **接自动化工具**：AUTO-MAS、MAA、MFW 系（M9A 等）、ALAS 系（AzurPilot、SRC 等）和其他经 ADB 连接的工具都能接，见[接入自动化工具](./automation)。
 - **更新**：在管理器里点「更新」，实例、游戏和登录状态都保留，见[升级](./upgrade)。
 
 模拟器用「Windows 虚拟机监控程序平台」（WHPX）做硬件加速。程序来自 Google 开源的 Android Emulator，我们改了启动器（goldfish）、QEMU、gfxstream（图形转发）和 libslirp（网络），改动以补丁形式公开，见[和官方模拟器有什么不同](./changes)。
@@ -19,7 +19,7 @@ adb 和安卓系统镜像属于 Google，受《Android 软件开发套件许可�
 
 1. 按[安装](./install)解压 Windows 整包并开启虚拟化。
 2. 打开 `ModAVD.exe`，点顶栏的「组件」，再点「下载组件」，下载 adb 和 Android 17 系统镜像。
-3. 点「新建实例」，填名称、选内存和处理器，点「新建」。完成后点卡片上的「开机」。
+3. 点画面中间的加号（「新建第一台实例」），填名称、选内存和处理器，点「新建」。完成后点卡片上的「开机」。
 4. 在实例里用 Play 商店或可信来源安装应用，登录在游戏或应用里自己完成。MuMu、雷电里已经装好的游戏可以[导入过来](./apps#from-other-emulators)。
 
 ## 包里有什么

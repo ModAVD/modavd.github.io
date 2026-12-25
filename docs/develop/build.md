@@ -30,7 +30,7 @@ repo sync -c -j4
 
 成品是 `<OutputRoot>\dist\sdk-repo-windows-emulator-developer.zip`，旁边的 `build-next-manifest.json` 记着基准提交、补丁树和每个文件的哈希。
 
-要装的东西（Visual Studio 2022 Build Tools 的 MSVC 14.44、ATL 和 DIA SDK，Windows SDK 10.0.26100，`.bazelversion` 指定的 Bazel，PowerShell 7.2 以上，能创建符号链接的 Git）、每个参数、`-OutputRoot` 为什么要短、磁盘不够时脚本怎么停，都在 [tools/build/next/README.md](https://github.com/ModAVD/ModAVD/blob/main/tools/build/next/README.md)。
+要装的东西（Visual Studio 2022 Build Tools 的 MSVC 14.44、ATL 和 DIA SDK，Windows SDK 10.0.26100，Windows ADK 的部署工具，`.bazelversion` 指定的 Bazel，PowerShell 7.2 以上，能创建符号链接的 Git）、每个参数、`-OutputRoot` 为什么要短、磁盘不够时脚本怎么停，都在 [tools/build/next/README.md](https://github.com/ModAVD/ModAVD/blob/main/tools/build/next/README.md)。ADK 没装在默认位置时，上面的命令要加 `-Dism`。
 
 ## 窗口程序 {#window}
 

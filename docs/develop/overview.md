@@ -45,7 +45,7 @@ ModAVD 主仓的[整包发版流程](https://github.com/ModAVD/ModAVD/blob/main/
   - PowerShell 7；
   - Python 3.12；
   - Git for Windows。
-- **关模拟器**：先 `adb -s <设备> shell sync`，再 `adb -s <设备> emu kill`，或者用 AUTO-MAS、管理器、命令行的关机。不先 sync，客体刚写的文件可能变成 0 字节。
+- **关模拟器**：先 `adb -P <端口> -s <设备> shell sync`，再 `adb -P <端口> -s <设备> emu kill`，或者用 AUTO-MAS、管理器、命令行的关机。不先 sync，客体刚写的文件可能变成 0 字节。
 - **adb 端口**：不要用默认 5037 上的 adb server，它会和别的模拟器自带的 adb 抢。用 ModAVD 根目录 `mas-avd.json` 里的私有端口；给脚本用的是 `scriptAdbServerPort`（默认 20049），和 AUTO-MAS 给脚本用的一样。
 - **测试数据**：用新建的实例和测试账号，不在登着主力账号的实例上做强杀之类的测试。
 - **玩游戏**：不抽卡、不买东西、不吃体力道具；游戏里只用脚本操作；遇到更新提示先停下；不改游戏文件、不绕过游戏的保护。

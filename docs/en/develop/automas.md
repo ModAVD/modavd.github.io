@@ -1,6 +1,6 @@
 # AUTO-MAS integration
 
-**What to change**: the part of [AUTO-MAS](https://github.com/AUTO-MAS-Project/AUTO-MAS) that manages ModAVD instances (creating instances, start and stop, updating the package). It is planned to change from AUTO-MAS's own Python implementation to calling the `modavd` CLI. The change goes to the AUTO-MAS repository, and AUTO-MAS's maintainers decide whether to accept it.
+**What to change**: the part of [AUTO-MAS](https://github.com/AUTO-MAS-Project/AUTO-MAS) that manages ModAVD instances: creating instances, start and stop, settings, checking components and updating the package. For the stable version (5.9) the code is in the main AUTO-MAS repository; from the test version (5.10) on it is in the plugin repository [auto-mas-plugin-game-modavd](https://github.com/AUTO-MAS-Project/auto-mas-plugin-game-modavd). Both call the `modavd` CLI. The change goes to the repository concerned, and AUTO-MAS's maintainers decide whether to accept it. How users add ModAVD is in [Connecting automation tools](../guide/automation#auto-mas).
 
 ## Environment
 
@@ -12,9 +12,9 @@ In addition to AUTO-MAS's own development environment. If you need to start inst
 
 ## Integration points
 
-- stdout is a single line of JSON and the log goes to stderr; collect the two separately;
+- with `--json`, stdout is a single line of JSON and the log goes to stderr; collect the two separately;
 - read `error.code` to see whether a command worked and what went wrong;
-- the first boot of an instance installs the KernelSU module and the translator and takes one more cold boot, so allow a longer time limit;
+- after creating an instance, `create` boots it for the first-time setup (installing the KernelSU module and the translator, with one more cold boot) and then shuts it down; this usually takes a few minutes, so allow a longer time limit;
 - shut down with `modavd stop`, which syncs first and then stops;
 - adb uses only the root folder's private server and never touches 5037.
 

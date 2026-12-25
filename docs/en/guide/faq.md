@@ -62,11 +62,11 @@ In the manager, a failure shows **Download not finished** and the reason on the 
 
 | Message | What to do |
 |---|---|
-| 这个文件夹的路径里有中文或其他非英文字符 (the path of this folder contains Chinese or other non-English characters) | Move the whole folder to a path with English characters only, then run it again |
-| 这里没有 sdk\emulator\emulator.exe，不像是 ModAVD 的文件夹 (there is no sdk\emulator\emulator.exe here; this does not look like a ModAVD folder) | The package was not fully extracted, or the command was run in the wrong place. Extract it again and run it in the extracted folder |
-| 磁盘空间不够 (not enough disk space) | Use a drive with more space |
-| 取不到许可协议全文 / 所有镜像都没下成 (cannot get the license text / no mirror worked) | Check your network and try again. The parts already downloaded are kept. You can also choose another download source |
-| 下载源这次给的许可协议和你在管理器里同意的那份不一样 (the source gave a license text different from the one you agreed to in the manager) | Nothing was downloaded. Click **Download** again, read the current text and agree again |
+| This folder's path contains Chinese or other non-English characters | Move the whole folder to a path with English characters only, then run it again |
+| There is no sdk\emulator\emulator.exe here; this does not look like a ModAVD folder | The package was not fully extracted, or the command was run in the wrong place. Extract it again and run it in the extracted folder |
+| Not enough disk space | Use a drive with more space |
+| Cannot get the full text of the Android SDK License Agreement / Every mirror failed | Check your network and try again. The parts already downloaded are kept. You can also choose another download source |
+| The license from the download source this time differs from the one you agreed to in the manager | Nothing was downloaded. Click **Download** again, read the current text and agree again |
 
 ## Common problems on other pages {#elsewhere}
 

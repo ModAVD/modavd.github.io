@@ -15,7 +15,7 @@
 
 对应的改动在 ModAVD 仓库的 [`patches/next/goldfish/`](https://github.com/ModAVD/ModAVD/tree/main/patches/next/goldfish)，标题以 `MAS local` 开头的那几个补丁。窗口程序的同类补丁在 [`patches/window/`](https://github.com/ModAVD/ModAVD/tree/main/patches/window)。
 
-**例外**：在模拟器窗口里按 F1 可以打开扩展控制。打开其中的「位置」页时，它会从 `dl.google.com` 取地图密钥并加载 Google 地图；不打开这一页就不会访问。帮助、反馈等页面上的链接，要你点了才会用浏览器打开。
+**例外**：在模拟器窗口里按 F1 可以打开扩展控制（Extended Controls，界面是英文）。打开其中的 Location（位置）页时，它会从 `dl.google.com` 取地图密钥并加载 Google 地图；不打开这一页就不会访问。帮助、反馈等页面上的链接，要你点了才会用浏览器打开。
 
 `-metrics-to-file`、`-metrics-to-console` 这两个参数仍然有效，只在你显式给出时把统计写到本地文件或控制台。
 

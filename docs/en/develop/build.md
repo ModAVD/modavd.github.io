@@ -30,7 +30,7 @@ repo sync -c -j4
 
 The result is `<OutputRoot>\dist\sdk-repo-windows-emulator-developer.zip`; the `build-next-manifest.json` next to it records the base commits, the patch trees and the hash of every file.
 
-What to install (Visual Studio 2022 Build Tools with MSVC 14.44, ATL and the DIA SDK, Windows SDK 10.0.26100, the Bazel that `.bazelversion` names, PowerShell 7.2 or later, and Git that can create symbolic links), every parameter, why `-OutputRoot` must be short and how the script stops when the disk runs low are all in [tools/build/next/README.en.md](https://github.com/ModAVD/ModAVD/blob/main/tools/build/next/README.en.md).
+What to install (Visual Studio 2022 Build Tools with MSVC 14.44, ATL and the DIA SDK, Windows SDK 10.0.26100, the deployment tools from the Windows ADK, the Bazel that `.bazelversion` names, PowerShell 7.2 or later, and Git that can create symbolic links), every parameter, why `-OutputRoot` must be short and how the script stops when the disk runs low are all in [tools/build/next/README.en.md](https://github.com/ModAVD/ModAVD/blob/main/tools/build/next/README.en.md). If the ADK is not in its default location, add `-Dism` to the command above.
 
 ## The window program {#window}
 
