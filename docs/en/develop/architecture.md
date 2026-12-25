@@ -2,12 +2,12 @@
 
 ModAVD consists of four parts:
 
-- **The emulator engine**: on Windows this is now the new engine ModAVD builds itself (the goldfish launcher, QEMU 11, gfxstream), with the window as a separate program; existing Android 14 instances keep using [the classic engine](../archive/classic-engine);
+- **The emulator engine**: on Windows this is an engine ModAVD builds itself (the goldfish launcher, QEMU 11, gfxstream), with the window as a separate program;
 - **The manager and the CLI**: start and stop instances, change settings, download components;
-- **The components installed into the guest Android**: the KernelSU module, the host IME, the app list launcher, the per-app proxy daemon, the optional execution bridge, and more;
+- **The components installed into the guest Android**: the KernelSU module, the ARM64 translator, the host IME, the app list launcher, the per-app proxy daemon, and more;
 - **The capture library and the MuMu-compatible shell**: tools like MAA take screenshots and tap through the capture library; tools that only know MuMu's screenshot interface take screenshots through the shell.
 
-This page explains how they connect on Windows; the details of each part are on the other pages of this group. For how the engine and the guest split into layers, and what Linux and macOS use, see [Engine and guest on each platform](./platforms).
+This page explains how they connect on Windows; the details of each part are on the other pages of this group. For how the engine and the guest split into layers, and what Linux and macOS use, see [Engine and guest on each platform](./platforms). Android 14 instances run on [the classic engine](../archive/classic-engine), which differs from what is described here.
 
 <OverallArch lang="en" />
 
@@ -17,17 +17,16 @@ The diagram shows an Android 17 instance. Automation tools tap through the captu
 
 - **The manager** `ModAVD.exe`:
   - It starts a service that listens only on a random port of `127.0.0.1`, then opens a window for the page: first a native Wails window; if that fails, or `MODAVD_UI_WINDOW=edge` is set, Edge in app mode; if Edge is not found, the default browser.
-  - The pages are embedded in the program. The service only accepts the local Host, a login cookie generated at every start, and its own Origin, so only its own pages can use it.
+  - The pages are embedded in the program. The service only accepts the local Host, a login cookie generated at every start, and its own Origin, so other web pages cannot use it. Third-party interfaces use the same API; see [Local HTTP API](../reference/http).
   - One root directory runs one manager; starting it again just reopens the window. On Windows it stays in the tray after the window is closed.
 - **The CLI** `tools\modavd.exe`: for scripts and AUTO-MAS; `modavd mcp` is the MCP server for AI assistants, over stdio.
 - **The shared core**: the manager, the CLI and MCP are thin layers over `emu.Manager` in `internal/emu`, so the same operation behaves the same in all three.
-- **The new engine** (Android 17 instances):
+- **The engine**:
   - `sdk\emulator\engine-next\emulator.exe` is the launcher: it builds the arguments and starts `bin\qemu-system-x86_64.exe`. The engine always runs without a window.
   - When a window is wanted, the manager starts `fishtank.exe` separately. It connects to the instance's console port, shows the picture and sends input; key mapping lives in it too.
   - The engine's own temporary and discovery directories are kept per root directory, under `<root>\runtime\next\`, so instances of two root directories do not disturb each other.
-- **The classic engine** (existing Android 14 instances): `sdk\emulator\emulator.exe` starts `qemu-system-x86_64.exe` (the `-headless` build when there is no window); the window and the virtual machine are one process.
 - The manager starts the engine through an intermediate process, so Ctrl+C in the CLI, an MCP client disconnecting, or the manager exiting does not affect instances.
-- **Helper processes**: every running instance also has a boot guard (which redoes the after-boot setup when the guest restarts on its own); a boot overlay when started with a window; and a logcat collector. See [Startup and shutdown](./boot).
+- **Helper processes**: every running instance also has a boot guard (which gives back windows the boot screen left covered and records resource use) and a logcat collector, plus the boot screen when started with a window. See [Startup and shutdown](./boot#after).
 - **adb server**: ModAVD uses its own adb server (20050) and a separate one for scripts (20049); neither touches the default 5037.
 - **Ports**: instance `i` has console port `20000 + 10 × i`, adb at plus 1 and gRPC at plus 2 (`portBase` in `mas-avd.json` changes the base). Index 5 is not used: its ports collide with ModAVD's own adb server.
 
@@ -55,9 +54,9 @@ flowchart LR
   emu --> kernelsu
 ```
 
-- `engine` is one table: for each engine, its launcher, where QEMU is, the system image, the data disk file names, and which features it supports. Shared code looks things up in this table by the instance's engine kind instead of hard-coding them elsewhere.
+- `engine` is one table: for each platform and engine, its launcher, where QEMU is, the system image, the data disk file names, and which features it supports. Shared code looks things up in this table by the instance's engine kind instead of hard-coding them elsewhere.
 - `avd` and `root` handle what is on disk: the root directory layout, `mas-avd.json` (written the same way as AUTO-MAS, so instances made by either can be started by the other), and each instance's `config.ini`. See [Disks and data](./storage).
-- `guest` holds the shell scripts pushed into the guest; `appproxy` contains the proxy daemon that runs in the guest (written in Go, built for linux/amd64 and embedded in the exe).
+- `guest` holds the shell scripts pushed into the guest; `appproxy` contains the proxy daemon that runs in the guest (written in Go, built for linux/amd64 and embedded in the exe); the scripts of the KernelSU modules are in `emu/ksu`.
 - `components` is "download components": it downloads platform-tools and the system image from Google's download points (mirrors in China first, then `dl.google.com`), checks size and hash, and puts them under `sdk\`.
 - `update` is the package update: it replaces `sdk\emulator` and the program files and leaves instances alone.
 - To start developing, see [The manager and CLI](./manager).
@@ -79,20 +78,18 @@ The window program `fishtank.exe` is built separately; its patches are in `patch
 
 ## Components in the guest {#guest}
 
-Android 17 instances use the Google Play system image. The image files are not modified; everything below is added per instance:
+Android 17 instances use the Google Play system image. The image files are not modified; everything below is added on top:
 
 - **The KernelSU module**:
-  - Its files ship in the package (ksuinit, ksud and the kernel module `kernelsu.ko`). The manager generates a ramdisk for each instance and points `-ramdisk` at it on boot, which loads the kernel module into that instance.
-  - ModAVD's own KernelSU module mounts the patches that are needed before any app process starts, and also does the boot-time setup that needs root.
+  - Its files ship in the package (ksuinit, ksud and the kernel module `kernelsu.ko`). The manager adds them to the image's ramdisk, stores the result separately and points `-ramdisk` at it on boot; the instances of a root folder share this one file.
+  - ModAVD's own KernelSU module is installed on each instance's data disk. It mounts the patches that are needed before any app process starts, and also does the boot-time setup that needs root. See [Startup and shutdown](./boot#modules).
   - Apps get no root by default; it has to be turned on per app in the manager.
-- **The ARM64 translator**: the bundled [Digitalis](https://github.com/ModAVD/ModAVDDigitalis) by default, falling back to Google's translator in the image if it cannot be used. The earlier [arm64 execution bridge](../archive/bridge) is no longer developed.
+- **The ARM64 translator**: the bundled [Digitalis](https://github.com/ModAVD/ModAVDDigitalis) by default, falling back to Google's translator in the image if it cannot be used.
 - **Google Play Store**: comes with the image; nothing to install.
 - **The host IME**: `org.modavd.ime` is an input method with no UI. The window program connects to it through the instance's adb and hands what the Windows IME types to the focused text field. It does not intercept keys, so `adb shell input` still goes straight to the app. See [The host IME](./ime).
 - **The app list launcher**: installed when an instance is created.
 - **The per-app proxy**: `modavd-proxyd` runs as root in the guest and uses iptables and policy routing to capture the traffic of the listed apps; see [Network and per-app proxy](./network).
-- **After-boot setup**: scheduling, screenshot redraw, the network fast path and so on are scripts the manager pushes into the guest; see [Startup and shutdown](./boot#after-boot).
-
-Existing Android 14 instances work differently; see [The classic engine](../archive/classic-engine#guest).
+- **After-boot setup**: the network, the refresh rate, host scheduling, the download disk and so on are done by the manager over adb; see [Startup and shutdown](./boot#after-boot).
 
 ## What is in the package and where it comes from {#package}
 
@@ -101,9 +98,9 @@ A release is a single zip (`ModAVD-<version>-win-x64.zip`); unpacked, it is the 
 | Path | What it is | Comes from |
 |---|---|---|
 | `ModAVD.exe`, `tools\modavd.exe` | The manager, the CLI | ModAVDManager |
-| `sdk\emulator\engine-next\` | The new engine | `patches/next/` in ModAVD |
+| `sdk\emulator\engine-next\` | The engine | `patches/next/` in ModAVD |
 | `sdk\emulator\engine-next\kernelsu\` | KernelSU's ksuinit, ksud and kernel module | [ModAVDKernelSU](https://github.com/ModAVD/ModAVDKernelSU) |
-| `sdk\emulator\engine-next\bridge-next\` | The execution bridge libraries for the new engine | [ModAVDBridge](https://github.com/ModAVD/ModAVDBridge) (archived) |
+| `sdk\emulator\engine-next\bridge-next\` | The libraries of the [execution bridge](../archive/bridge) | [ModAVDBridge](https://github.com/ModAVD/ModAVDBridge) (archived) |
 | `sdk\emulator\engine-next\digitalis\` | The ARM64 translator Digitalis | [ModAVDDigitalis](https://github.com/ModAVD/ModAVDDigitalis) |
 | `sdk\emulator\window\` | The window program `fishtank.exe` | `patches/window/` in ModAVD (source repository ModAVDQemu) |
 | `sdk\emulator\resources\modavd\modavd-prefetch` | Boot prefetch | [ModAVDBridge](https://github.com/ModAVD/ModAVDBridge) (archived) |
@@ -115,6 +112,6 @@ A release is a single zip (`ModAVD-<version>-win-x64.zip`); unpacked, it is the 
 | `ModAVD-NuxtUI(beta).exe`, `ModAVD-FlutterUI(beta).exe`, `ui\flutter\` | The community manager UIs | [ModAVD-NuxtUI](https://github.com/ModAVD/ModAVD-NuxtUI), [ModAVD-FlutterUI](https://github.com/ModAVD/ModAVD-FlutterUI) |
 | `LICENSES\`, `modavd-manifest.json` | Licenses; the size and hash of every file, checked on update | Generated at packaging |
 
-- Not in the package, downloaded on the user's machine when needed: adb and the Android 17 system image ("download components", into `sdk\platform-tools` and `sdk\system-images`). The Android 14 image and the Play Store files are no longer offered for download; copies already downloaded keep working.
+- Not in the package, downloaded on the user's machine when needed: adb and the Android 17 system image ("download components", into `sdk\platform-tools` and `sdk\system-images`).
 - The sources are released separately as `ModAVD-<version>-sources.zip`.
-- **Versions**: the capture library, the IME, the KernelSU module, the launcher and the execution bridge each have their own version numbers and their own releases; the independent manager also has its own version. The home page reads the current root's bundle version offline (or hides it if unknown); `modavd version --json` reports the running manager's version. A standalone manager release does not trigger a bundle update. A package release is assembled from the components' published releases, and `components` in `modavd-manifest.json` records which repository and version each one came from, with the file hashes. The release process is in `RELEASING.md` in the ModAVD repository.
+- **Versions**: the capture library, the IME, the KernelSU module, the launcher and Digitalis each have their own version numbers and their own releases; the independent manager also has its own version. The home page reads the current root's bundle version offline (or hides it if unknown); `modavd version --json` reports the running manager's version. A standalone manager release does not trigger a bundle update. A package release is assembled from the components' published releases, and `components` in `modavd-manifest.json` records which repository and version each one came from, with the file hashes. The release process is in [RELEASING.en.md](https://github.com/ModAVD/ModAVD/blob/main/RELEASING.en.md) of the ModAVD repository.

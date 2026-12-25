@@ -1,46 +1,20 @@
 # The host IME
 
-**What you change**: the [ModAVDHostIME](https://github.com/ModAVD/ModAVDHostIME) repository. It holds the headless input method in the guest, `org.modavd.ime`, which receives text typed with the Windows IME through the emulator's `modavd_ime` channel. It also holds the test APK and the channel protocol description `docs/protocol-v1.md`.
+**What you change**: the [ModAVDHostIME](https://github.com/ModAVD/ModAVDHostIME) repository, written in Java. It is the input method without an interface in the guest, `org.modavd.ime`, which hands text typed with the Windows IME to Android's text fields.
 
-For the directory layout, the key points of the protocol and how to use the test APK, see the repository's [README](https://github.com/ModAVD/ModAVDHostIME/blob/main/README.en.md).
-
-## Environment
-
-- JDK: Temurin 25.0.4.1+1 (`javac --release 17`);
-- Android SDK: build-tools 36.1.0 and platforms android-36 (revision 2), using aapt, aapt2, d8, zipalign and apksigner; point `ANDROID_HOME` at it;
-- No Gradle. `build.ps1` runs only on Windows; the protocol self-test needs only javac and works on any system;
-- To build an unsigned APK that is byte-identical to the released one, set the time zone to Central European Time (`TZ=CET-1`) when building.
-
-For the hardware requirements (building only and verifying with an instance), see the table in [Areas and common requirements](./overview#hardware-by-area).
-
-## Signing
-
-- The official APK is signed by the release workflow from main, using the restricted `release-signing` environment. The launcher uses the same CI signing model in its own repository;
-- A build you make yourself uses an automatically generated development key (`out\keys\dev.p12`), and keys never go into git;
-- When installed on a ModAVD instance, it is replaced by the official build unless your `versionCode` is higher; when the signatures differ, the manager uninstalls first and then installs.
+- **The channel**: the input method listens on the abstract local socket `modavd_ime`, and the window program connects to it through the instance's private adb; see [Graphics and screenshots](./graphics#ime). Android 14 instances use a pipe in the emulator; see [the archive](../archive/classic-engine#graphics).
+- **The protocol**: [docs/protocol-v1.en.md](https://github.com/ModAVD/ModAVDHostIME/blob/main/docs/protocol-v1.en.md). A protocol change has to be made on the host and in the guest together; the host side is in `patches/window/` of ModAVD. Only add new frame types, do not change the format of existing ones, and open an issue first.
+- <a id="downloading-separately"></a><a id="signing-certificate-of-the-official-apk"></a>**Downloads**: every version is on [Releases](https://github.com/ModAVD/ModAVDHostIME/releases).
+- **Building, the signing certificate, versions, the test APK**: see the repository's [README](https://github.com/ModAVD/ModAVDHostIME/blob/main/README.en.md).
 
 ## Verification
 
-You need an emulator that has the `modavd_ime` channel. Install the test APK, drive input with the `ime` command of the emulator console, and check the result.
+Install the test APK on an instance and tap into the text field. Then:
 
-## Protocol
+1. Forward a port with the instance's private adb: `adb -P <port> -s <device> forward tcp:0 localabstract:modavd_ime`, and note the port it prints;
+2. In the repository, run `python scripts/ime_socket_probe.py <printed port> --preedit ni --commit 你` and check the text that appears in the field;
+3. Type once with the Windows IME in an instance that has a window.
 
-Changing the protocol means changing both the host and the guest side: the host side is in ModAVD's emulator patches. You may only add new types and not change the format of existing ones; please discuss it in an issue first.
-
-## Versioning
-
-The IME has its own version. The `vX.Y.Z` tag matches the APK version name; `versionCode = major × 10000 + minor × 100 + patch` (for example, 1.1.0 is 10100).
-
-## Signing certificate of the official APK
-
-- Certificate SHA-256: `d18cca3c1982149349f164d28e02490b2eb694e44d56834fa02a1062eb42e823`
-- Certificate subject `CN=ModAVD`, RSA 4096.
-- To verify: `apksigner verify --print-certs <apk>`. The `certificate SHA-256 digest` in the output must match the value above.
-
-## Downloading separately
-
-The IME has its own version number and is released separately on [ModAVDHostIME Releases](https://github.com/ModAVD/ModAVDHostIME/releases).
-
-An APK you build yourself is signed with your own key. To keep using it, its `versionCode` must be higher than the one in the release package; otherwise the manager switches back to the official version at boot.
+An APK you build yourself is signed with your own key. The manager replaces it with the official version at boot unless its `versionCode` is higher.
 
 For which model to pick when you use AI tools, see [Using AI tools](./ai#choosing-a-model-by-task).

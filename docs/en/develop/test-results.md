@@ -44,11 +44,11 @@ A game that has an automation script and tasks that do not consume resources can
 
 ## 0.58.0 (2026-12-24)
 
-**Conditions**: the released 0.58.0 Windows x64 package (ZIP SHA-256 prefix `9cff649c`). This release rebuilt the new engine and the window program and moved to manager 1.3.0 with its new interface; the translator is still Digitalis 1.0.2. The tests ran on the package built before the release, whose 422 files are identical to the released ones. The game ran on a new-engine instance (Android 17 Google Play) at 720p, 60 Hz, with 4 GB of memory and 4 cores. Total host CPU use was around 18%, less than in the 0.57.0 run (around 32%), so compare frame rates only roughly.
+**Conditions**: the released 0.58.0 Windows x64 package (ZIP SHA-256 prefix `9cff649c`). This release rebuilt the new engine and the window program and moved to manager 1.3.0 with its new interface; the translator is still Digitalis 1.0.2. The tests ran on the package built before the release, whose 422 files are identical to the released ones. The game ran on a new-engine instance (Android 17 Google Play) at 720p, 60 Hz, with 4 GB of memory and 4 cores. Total host CPU use was around 18%, less than in the 0.57.0 run (around 32%), so the frame rates of the two releases are not directly comparable.
 
 ### Frame rate and resource use by phase (0.58.0)
 
-Arknights dailies (MAA 6.23.5, translated by Digitalis). Phases with four or fewer samples are illustrative only.
+Arknights dailies (MAA 6.23.5, translated by Digitalis). Phases with four or fewer samples vary widely.
 
 | Scenario | Samples | FPS (median / P10 / 1% low) | QEMU cores (median / max) | QEMU private commit GB (median / max) | Guest available memory MB (min / median) |
 |---|---:|---|---|---|---|
@@ -76,11 +76,11 @@ Arknights dailies (MAA 6.23.5, translated by Digitalis). Phases with four or few
 
 ## 0.57.0 (2026-12-23)
 
-**Conditions**: the released 0.57.0 Windows x64 package (ZIP SHA-256 prefix `ac473acf`). This release rebuilt the new engine, moved to manager 1.2.2, and is the first to include the Digitalis translator (1.0.2), which is on by default; the window program is the one from 0.56.0. The tests ran on the package built before the release, whose 422 files are identical to the released ones. The game ran on a new-engine instance (Android 17 Google Play) at 720p, 60 Hz, with 4 GB of memory and 4 cores. Other programs were running on the host, with total CPU use around 32%, more than in the 0.56.0 run, so compare the two releases only roughly.
+**Conditions**: the released 0.57.0 Windows x64 package (ZIP SHA-256 prefix `ac473acf`). This release rebuilt the new engine, moved to manager 1.2.2, and is the first to include the Digitalis translator (1.0.2), which is on by default; the window program is the one from 0.56.0. The tests ran on the package built before the release, whose 422 files are identical to the released ones. The game ran on a new-engine instance (Android 17 Google Play) at 720p, 60 Hz, with 4 GB of memory and 4 cores. Other programs were running on the host, with total CPU use around 32%, more than in the 0.56.0 run, so the two releases are not directly comparable.
 
 ### Frame rate and resource use by phase (0.57.0)
 
-Arknights dailies (MAA 6.23.5, translated by Digitalis) finished every task in 17.0 minutes. Phases with three or fewer samples are illustrative only. Full-run median host GPU 3D use was 1.7%.
+Arknights dailies (MAA 6.23.5, translated by Digitalis) finished every task in 17.0 minutes. Phases with three or fewer samples vary widely. Full-run median host GPU 3D use was 1.7%.
 
 | Scenario | Samples | FPS (median / P10 / 1% low) | QEMU cores (median / max) | QEMU private commit GB (median / max) | Guest available memory MB (min / median) |
 |---|---:|---|---|---|---|
@@ -115,11 +115,11 @@ The game process was also measured for 60 seconds on the idle account login page
 
 ## 0.56.0 (2026-12-22)
 
-**Conditions**: the released 0.56.0 Windows x64 package (ZIP SHA-256 prefix `0048ff0d`). This release rebuilt the window program and moved to manager 1.1.0; the new engine is the one built for 0.55.0. The game ran on a new-engine instance (Android 17 Google Play) at 720p, 60 Hz, with 4 GB of memory and 4 cores. Arknights was set to low graphics and 30 fps in the game, so the frame rates below are for reference only and are not compared with other releases.
+**Conditions**: the released 0.56.0 Windows x64 package (ZIP SHA-256 prefix `0048ff0d`). This release rebuilt the window program and moved to manager 1.1.0; the new engine is the one built for 0.55.0. The game ran on a new-engine instance (Android 17 Google Play) at 720p, 60 Hz, with 4 GB of memory and 4 cores. Arknights was set to low graphics and 30 fps in the game, so the frame rates below are not compared with other releases.
 
 ### Frame rate and resource use by phase (0.56.0)
 
-Arknights dailies (MAA 6.23.5) finished every task in 14.9 minutes. Phases with three or fewer samples are illustrative only. Full-run median host GPU 3D use was 9.4%.
+Arknights dailies (MAA 6.23.5) finished every task in 14.9 minutes. Phases with three or fewer samples vary widely. Full-run median host GPU 3D use was 9.4%.
 
 | Scenario | Samples | FPS (median / P10 / 1% low) | QEMU cores (median / max) | QEMU private commit GB (median / max) | Guest available memory MB (min / median) |
 |---|---:|---|---|---|---|

@@ -13,11 +13,11 @@ In addition to AUTO-MAS's own development environment. If you need to start inst
 ## Integration points
 
 - stdout is a single line of JSON and the log goes to stderr; collect the two separately;
-- go by `error.code`;
-- the first boot installs the execution bridge and restarts one or two more times, so allow a longer time limit;
+- read `error.code` to see whether a command worked and what went wrong;
+- the first boot of an instance installs the KernelSU module and the translator and takes one more cold boot, so allow a longer time limit;
 - shut down with `modavd stop`, which syncs first and then stops;
 - adb uses only the root folder's private server and never touches 5037.
 
-The contract for the commands and the machine-readable output is in [the ModAVDManager README](https://github.com/ModAVD/ModAVDManager/blob/main/README.en.md#command-line).
+The commands and the format of the machine-readable output are in the manager's [command line guide](https://github.com/ModAVD/ModAVDManager/blob/main/docs/en/cli.md).
 
 For which model to pick when you use AI tools, see [Using AI tools](./ai#choosing-a-model-by-task).

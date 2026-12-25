@@ -13,11 +13,11 @@
 ## 对接要点
 
 - stdout 是一行 JSON，日志在 stderr，两个要分开收；
-- 以 `error.code` 为准；
-- 第一次开机装执行桥会多重启一两次，时限要放宽；
+- 成没成、错在哪，看 `error.code`；
+- 实例第一次开机要装 KernelSU 模块和转译层，会多冷启动一次，时限要放宽；
 - 关机走 `modavd stop`，它先 sync 再关；
 - adb 只走根目录的私有 server，不碰 5037。
 
-命令和机读输出的契约见 [ModAVDManager 的 README](https://github.com/ModAVD/ModAVDManager#命令行)。
+命令和机读输出的格式见管理器的[命令行说明](https://github.com/ModAVD/ModAVDManager/blob/main/docs/zh/cli.md)。
 
 用 AI 工具协助时选什么模型，见[用 AI 工具协助](./ai#按活选模型)。

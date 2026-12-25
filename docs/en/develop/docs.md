@@ -23,6 +23,7 @@ python scripts/i18n.py   # checks the pages and headings of the Chinese and Engl
 ```
 
 - The pages are Markdown under `docs/`. The English pages are under `docs/en/`, with paths matching the Chinese pages one to one. The sidebar and navigation are in `docs/.vitepress/config.mts`, with the titles of both languages in one table (`[link, Chinese title, English title]`), so a new page adds one row.
+- The diagrams at the top of "Overall architecture" and "Engine and guest on each platform" are Vue components in `docs/.vitepress/theme/`. Their Chinese and English text is inside the component, where `i18n.py` does not look. When you change those pages, change the diagram too.
 - Callouts use `::: tip`, `::: warning`, `::: danger` and `::: info`.
 - Links inside the site are relative paths without `.md`, for example `[Installation](../guide/install)`. For files in other repositories, write the full GitHub address.
 - Do not add analytics scripts, and do not load fonts or images from other websites.
@@ -43,7 +44,7 @@ After a merge into `main`, the site is published to GitHub Pages automatically.
 - Chinese is the main language, and the English pages match it page by page. If you change a Chinese page, change the matching English page in the same PR. If you cannot write English, say so in the PR and the maintainer will add it.
 - In Chinese, use short sentences and wording that users understand. In English, write natural English that follows the meaning, not word for word.
 - Take terms from the [table of terms](https://github.com/ModAVD/ModAVDManager/blob/main/internal/i18n/README.md#terms). For the manager's buttons and menus, English pages use the names shown in the manager's English interface, not the Chinese text with a translation in brackets. For a word that is not in the table, use the name in the code or the Chinese original rather than inventing a translation; once it comes up often, add a row to the table.
-- Say from which version something exists and from which version it changed.
+- Describe only how things work now. From which version something exists or changed goes into the release notes, not on the page.
 - Use tables and lists where you can instead of long paragraphs.
 - Write commands in full so they can be copied as they are, and mark the parts of a path to replace with `<placeholder>`.
 

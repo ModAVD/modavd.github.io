@@ -18,7 +18,7 @@ The classic engine is based on AOSP Android Emulator 37.2.10 and runs Android 14
 | Network: slirp, Windows main loop | 7 | 128 KiB TCP buffers |
 | Logging, IME and keys, build, other | 16 | The `modavd_ime` channel, bridge instances boot with a writable system |
 
-The table is an earlier breakdown by topic; at 0.53.0 qemu has 194. gfxstream has 117, mostly Vulkan / GLES compatibility and hardening, ASTC to BC3, memory use and frame readback; see [Graphics and screenshots](../develop/graphics). crashpad has just 1: it fixes the function that reads module versions on Windows, so that crashpad does not die first and leave no dump when the emulator crashes.
+The table is an earlier breakdown by topic; at 0.53.0 qemu has 194. gfxstream has 117, mostly Vulkan / GLES compatibility and hardening, ASTC to BC3, memory use and frame readback; see [below](#graphics). crashpad has just 1: it fixes the function that reads module versions on Windows, so that crashpad does not die first and leave no dump when the emulator crashes.
 
 Packaging also removes a batch of unused files (drivers, the ARM builds of qemu, and so on); the list is `tools/pubrel/config/sdk-inventory.csv` in the ModAVD repository.
 
@@ -41,6 +41,148 @@ Packaging also removes a batch of unused files (drivers, the ARM builds of qemu,
 - The host IME talks through the `modavd_ime` channel that an emulator patch adds.
 - KernelSU is experimental: it also gets a per-instance ramdisk, and the kernel module is downloaded when it is turned on.
 - Only x86_64 instances on the classic engine patch Google's translator library. The manager can store the Vulkan driver and translator patches in the instance's overlay. It mounts copies as needed when the overlay lacks the patches. The original image stays intact.
+
+## Startup and shutdown {#boot}
+
+The locks, the waiting, the boot screen and the shutdown flow are the same as for Android 17 instances; see [Startup and shutdown](../develop/boot). Below is what only the classic engine does.
+
+### Pre-start checks and arguments
+
+- The backing images the execution bridge uses are checked as well; hardware virtualization is checked with `emulator -accel-check`.
+- The frame rate (`hw.lcd.vsync`) has only the three steps 15, 30 and 60; other values fall to the nearest lower step at start.
+- Main arguments:
+  - `-avd mas_<i> -no-snapshot -gpu host -ports <console>,<adb> -grpc <gRPC port>`;
+  - Headless adds `-no-window -no-boot-anim`;
+  - `-feature` turns off the netsim Wi-Fi, Bluetooth and UWB;
+  - After `-qemu`, the virtual disk is write-through, free page reporting for the memory balloon is turned on, the guest kernel gets `tsc=nowatchdog`, and two more arguments make small disk writes faster (`virtio-blk-pci.ioeventfd=off` and an idle state table; `sync_io` in `modavd.toml` turns them off).
+- If the user closes the emulator window during a start, the emulator sets an event (`Local\ModAVD.BootClosing.<pid>.<creation time>`); when the manager sees it, it returns "cancelled".
+- An initialized x86_64 instance can mount library patches during the boot animation if they are missing from its overlay.
+
+### Post-boot setup
+
+After Android has finished booting, the instance is first marked "booting", and the manager does these things in the guest in order. The scripts are embedded in the program, pushed to `/data/local/tmp` in the guest and run there; a failed step usually only logs a warning:
+
+1. Turn off the notification sound (once per instance);
+2. `libfix.sh` checks the Vulkan driver and the ARM translator library and mounts patched copies as needed, skipping patches already present in the instance's overlay;
+3. The time zone (set once) and the language;
+4. The per-app proxy (first in the list, so the apps on the list meet the rules at their first network connection); the daemon is pushed to `/data/local/tmp/modavd-proxy/`, and a setting changed while the instance is running takes effect at once;
+5. Turn off the system's data warning and data limit;
+6. Host scheduling: qemu is set to "above normal" priority, and cores are pinned on X3D-class processors;
+7. The screenshot shared memory: opened through the console, then SurfaceFlinger is made to repaint once;
+8. The data disk is grown online (resize2fs), and the free space is recorded;
+9. The guest's dirty page writeback is changed to 2 seconds / 1 second;
+10. Free page reporting for the memory balloon;
+11. The CPU information the ARM translation sees (`cpuinfo-bind.sh`), otherwise Unity games would report the core count as 1;
+12. Hide error dialogs, open system settings such as "install unknown apps";
+13. The host IME and InstallerX;
+14. Network: Wi-Fi always on, the fast path turned on;
+15. The log buffer and the logcat collection on the host;
+16. The first initialization of a new instance (installing the app-list launcher, etc.; an existing instance is migrated when the manager newly starts the emulator), and after that, checking every time that the stock desktop has been removed;
+17. App keep-alive, orientation, automatic trim, the download disk, and special handling for individual games (Arknights resource file watching, Star Rail Vulkan mode).
+
+The instance counts as "running" once all of this is done and `/sdcard` can create new files (waiting up to 60 seconds).
+
+### After boot
+
+- Every 5 seconds the boot guard compares the guest's boot_id; when the guest has restarted itself, the post-boot setup runs again.
+- When the execution bridge needs to be installed or updated, the instance cold-starts once after installing it (no reboot inside the guest; reboot has problems under WHPX), up to three rounds; when starting with a window, the earlier rounds are done headless and only the last one has a window. While the bridge is restarting an instance, a shutdown request from elsewhere returns "busy". See [The arm64 execution bridge](./bridge).
+
+## Graphics and screenshots {#graphics}
+
+### The rendering path
+
+Graphics go through gfxstream: the encoder in the guest writes GLES and Vulkan calls into a shared ring buffer (ASG); on the host, one thread per render context reads them out and hands them to the host GPU.
+
+```mermaid
+flowchart TD
+  subgraph guest["Guest Android"]
+    G1["The game's GLES calls"] --> ENC["the guest encoder"]
+    G2["The game's Vulkan calls"] --> ENC
+    SF["SurfaceFlinger<br/>(composition handed to the host)"]
+  end
+  ENC --> ASG["ASG ring buffer"]
+  SF --> ASG
+  subgraph host["Host: gfxstream inside the qemu process"]
+    ASG --> RT["RenderThread<br/>one per render context"]
+    RT --> GLES["GLES decode → converted to desktop OpenGL (WGL)"]
+    RT --> VK["Vulkan decode → host Vulkan"]
+    GLES --> CB["ColorBuffer<br/>(shared by GL and Vulkan)"]
+    VK --> CB
+    CB --> POST["FrameBuffer::post"]
+  end
+  GLES --> GPU["the host GPU driver"]
+  VK --> GPU
+  POST --> WIN["the emulator window (with a window)"]
+  POST --> SHM["the screenshot shared memory"]
+```
+
+- The manager always passes `-gpu host` at start: GLES is converted to desktop OpenGL (WGL) on the host, and Vulkan calls the host's Vulkan driver directly. GuestAngle is not turned on.
+- **ASTC textures**: on the Vulkan path, ASTC is converted into BC3, which the GPU can use directly. By default only color textures are converted; at boot the GPU's capability is checked first, and if it is not enough, it falls back to decoding into RGBA8. `ANDROID_EMU_VK_ASTC_BC3=0` decodes everything into RGBA8, `=1` converts everything.
+- **ASG**: when the render thread has no work, it spins for 200 µs before sleeping, saving one wake-up delay (`ANDROID_EMU_ASG_AWAKE_SPIN_US`, `0` restores upstream); destroying a context no longer gets stuck on a full channel.
+- **Memory types**: non-cached host-visible memory is allocated with caching (`ANDROID_EMU_VK_WC_AS_CACHED=0` turns this off); the manager hides ReBAR at start (`ANDROID_EMU_VK_HIDE_REBAR=1`).
+- **Stability**: a failed WGL context switch no longer reports success; holding the lock while draining the render thread; an unrecognized Vulkan extension structure no longer makes the host exit (*Arknights: Endfield*); cleaning up the resources of a guest process that has died, and so on.
+- **Memory use**: staging buffers start at 16 MB and grow on demand; thread stacks are kept but not committed.
+
+### Screenshot shared memory
+
+The format and the way the capture library reads it are the same as [today](../develop/graphics#shm); the writing side differs:
+
+- After boot, the manager opens it by sending `screenrecord webrtc start` through the console, then makes SurfaceFlinger repaint once (otherwise a still picture is black in the shared memory). When the capture library cannot open the shared memory, it also sends this command itself.
+- The picture is read back asynchronously from `FrameBuffer::post` into three PBOs in rotation, and goes through GpuFrameBridge (which repeats the last frame every 41 ms when there is no new one) and VideoFrameSharer into shared memory, one frame behind. The fps in the header is always written as 60.
+- By default it is copied synchronously on the render thread. In the 0.47.0 regression, headless instances had 0 torn frames in 3601 captures; instances with a window still had a few (capture library 6/3601, shell 8/3601), about half of what the 0.46.0 copy thread had (library 11/5401, shell 37/3601). `ANDROID_EMU_SHM_SYNC_COPY=0` falls back to the copy thread.
+- Older emulators do not have the seqlock marker; the capture library falls back to the "frame number the same before and after the copy" check.
+
+### The host IME's channel
+
+An emulator patch registers a goldfish pipe service, `modavd_ime`. On Windows, when a window enters "text mode", the Windows IME's composing and committed text go through this channel. The console command `ime commit <text>` also goes through it, so scripts can type text in any language this way. The frame format is the same as on the new engine.
+
+## Network {#network}
+
+```mermaid
+flowchart LR
+  subgraph guest["Guest Android"]
+    APP["App"] --> RT{"Routing"}
+    RT -->|"Default: the fast path"| ETH["eth0<br/>virtio-net"]
+    RT -->|"When eth0 is absent"| WLAN["wlan0<br/>virtual Wi-Fi"]
+  end
+  ETH --> SLIRP["slirp<br/>(the user-space network inside the emulator)"]
+  WLAN --> SLIRP
+  SLIRP --> HOST["the host's network<br/>connected as an ordinary program"]
+```
+
+- With netsim turned off, Wi-Fi is provided by the emulator's own hostapd plus slirp, and there is no Bluetooth.
+- **The fast path**: virtual Wi-Fi alone only reaches about 6 MB/s. The manager runs `mas-wifi-fastpath.sh` in the post-boot setup of every start:
+  - Wi-Fi stays connected, so the network type the apps see is still Wi-Fi;
+  - A policy route (priority 15000) is added so that traffic sent by this machine goes through eth0 ("mobile data", ordinary virtio-net);
+  - The TCP buffers are tuned to eth0's size, and "mobile data always on" is turned on;
+  - In the background the rules are refreshed every 10 seconds; when eth0 is absent the rules lapse, and traffic falls back to Wi-Fi automatically;
+  - `gsm meter` is not run: it installs a 2 GB data plan and cuts the network when the plan is used up.
+- **The slirp patches** (among the qemu patches):
+  - Each TCP connection's buffer raised from 8 KiB to 128 KiB; before, a single connection was capped at about 30 MB/s;
+  - On Windows, POLLHUP / POLLERR are no longer treated as out-of-band data; this fixes the bytes lost at the end of downloads;
+  - `SO_ERROR` is used to detect non-blocking connection failures, and on failure an RST is sent back to the guest;
+  - On Windows all slirp sockets are polled, not only the first 128;
+  - When ICMP falls back to UDP, those sockets expire after 10 seconds and at most 64 are kept;
+  - Host-side TCP keepalive (3 seconds / 1 second / 5 times), changeable with `ANDROID_EMU_SLIRP_TCP_KEEPALIVE`.
+
+## Disks and data {#storage}
+
+- **The data disk**: `userdata-qemu.img.qcow2` is a qcow2 overlay on the read-only `userdata-qemu.img` in the same directory.
+- **The system disk**: `system.img.qcow2` and `vendor.img.qcow2` are overlays; their backings are the system images shared by all instances in the root folder, and the original images are not touched. [The execution bridge](./bridge), InstallerX and the Google Play Store are all installed in these two layers; `modavd-bridge-backings.json` records the backing images' paths, sizes and SHA-256, so a changed backing can be recognized.
+- The cache partition is 66 MB. The store and KernelSU files are in `sdk\playstore\` and `sdk\kernelsu\` of the root folder.
+- **Growing**: the emulator enlarges the image directly at start, and after Android has booted the manager grows the file system online with `resize2fs`. Disks created before 0.36 at 16 GB or less can only grow to about 30.4 GB.
+- **Trim**: supported when `/sys/block/vdc/queue/discard_max_bytes` is greater than 0 in the guest. DISCARD in virtio-blk is turned on only for the data disk (granularity 64 KiB, at most 64 MiB at a time; set `ANDROID_EMU_USERDATA_NO_DISCARD=1` to turn it off). The Windows file layer makes the image a sparse file and punches holes when it receives a discard, so the space taken on the host shrinks along with it; on FAT32 and exFAT no holes are punched.
+- **Hard kill**: the virtual disk is write-through, and with the guest's dirty page writeback at 2 seconds / 1 second, the window of data lost shrinks from at most about 34 seconds to about 5 seconds.
+
+What each game's instance looks like in practice on the maintainer's machine:
+
+| Game | RAM of the test instance | Disk used by the instance |
+|---|---|---|
+| *Onmyoji* | 6 GB | 26 GB |
+| *Arknights* | 4 GB | 38 GB |
+| *Arknights: Endfield* | 8 GB | 56 GB |
+| *Reverse: 1999* | 6 GB | 67 GB |
+| *Honkai: Star Rail* | 6 GB | 77 GB |
 
 ## Reproducing it from source {#build}
 
