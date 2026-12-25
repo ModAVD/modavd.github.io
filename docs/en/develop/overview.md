@@ -30,7 +30,7 @@ The end-to-end regression before a release is run by the maintainer; its results
 | The ARM64 translator Digitalis | [ModAVDDigitalis](https://github.com/ModAVD/ModAVDDigitalis) | [Releases](https://github.com/ModAVD/ModAVDDigitalis/releases) |
 | Boot prefetch (archived repository; the package keeps using the last version) | [ModAVDBridge](https://github.com/ModAVD/ModAVDBridge) | [Releases](https://github.com/ModAVD/ModAVDBridge/releases) |
 
-Follow the README in the component repository for local build and test steps. The maintainer tags a component commit that is already on `main`. CI builds the artifacts and publishes an immutable GitHub Release. Release CI signs the official IME and launcher APKs. The full-package workflow assembles published artifacts rather than rebuilding the components. Every manager release has a Windows x64 package; for Linux x64 and macOS ARM64, look at the assets of each release.
+Follow the README in the component repository for local build and test steps. The maintainer tags a component commit that is already on `main`. CI builds the artifacts and publishes an immutable GitHub Release. Release CI signs the official IME and launcher APKs. The package workflow assembles published artifacts rather than rebuilding the components. Every manager release has a Windows x64 package; for Linux x64 and macOS ARM64, look at the assets of each release.
 
 Two places hold unmodified mirrors of third-party files: [ModAVDInstallerX](https://github.com/ModAVD/ModAVDInstallerX/releases) keeps the upstream tags, and the tags starting with `upstream-v` in [ModAVDKernelSU](https://github.com/ModAVD/ModAVDKernelSU/releases) are upstream KernelSU files.
 

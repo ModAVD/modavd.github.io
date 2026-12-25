@@ -24,7 +24,7 @@ For Android 14 instances you already have, see [the archive](../archive/). For o
 
 ## What is in the package
 
-One package holds the emulator, the manager, the CLI, the capture library, the input method and the home screen. For each part and its repository, see [What is in the package and where it comes from](../develop/architecture#package). Each component has its own version number and is updated with the package, so the package is all you need for everyday use; MirrorChyan also updates only the package.
+One package holds the emulator, the manager, the CLI, the capture library, the input method and the home screen. For each part and its repository, see [What is in the package and where it comes from](../develop/architecture#package). Each component has its own version number and is updated with the package, so the package is all you need for everyday use; MirrorChyan also updates only the package. It comes as a standard package and a `-full` package that adds the community interfaces; for which to choose, see [Install](./install).
 
 ## Requirements
 

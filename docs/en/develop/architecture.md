@@ -93,7 +93,12 @@ Android 17 instances use the Google Play system image. The image files are not m
 
 ## What is in the package and where it comes from {#package}
 
-A release is a single zip (`ModAVD-<version>-win-x64.zip`); unpacked, it is the ModAVD root directory:
+Each Windows release has two packages; unpacked, either one is the ModAVD root directory:
+
+- **The standard package** `ModAVD-<version>-win-x64.zip`: everything in the table below except the community UIs. It is on GitHub and MirrorChyan, and updates use it.
+- **The `-full` package** `ModAVD-<version>-win-x64-full.zip`: the standard package unchanged, plus the community UIs. It is only on GitHub.
+
+0.59.0 and earlier have a single package, with the community UIs in it.
 
 | Path | What it is | Comes from |
 |---|---|---|
@@ -109,8 +114,8 @@ A release is a single zip (`ModAVD-<version>-win-x64.zip`); unpacked, it is the 
 | `components\installerx-revived.apk` | The third-party installer, for Android 14 instances with the execution bridge | The upstream mirror at [ModAVDInstallerX](https://github.com/ModAVD/ModAVDInstallerX/releases) |
 | `components\com.modavd.applist_<version code>.apk` (the app list launcher) | An independently versioned, release-signed APK (MIT) | [ModAVDLauncher](https://github.com/ModAVD/ModAVDLauncher) |
 | `extras\modavd_extras.dll`, `mumu-shim\…` | The capture library, the MuMu-compatible shell | ModAVDExtras |
-| `ModAVD-NuxtUI(beta).exe`, `ModAVD-FlutterUI(beta).exe`, `ui\flutter\` | The community manager UIs | [ModAVD-NuxtUI](https://github.com/ModAVD/ModAVD-NuxtUI), [ModAVD-FlutterUI](https://github.com/ModAVD/ModAVD-FlutterUI) |
-| `LICENSES\`, `modavd-manifest.json` | Licenses; the size and hash of every file, checked on update | Generated at packaging |
+| `ModAVD-NuxtUI(beta).exe`, `ModAVD-FlutterUI(beta).exe`, `ui\flutter\` | The community manager UIs, only in the `-full` package | [ModAVD-NuxtUI](https://github.com/ModAVD/ModAVD-NuxtUI), [ModAVD-FlutterUI](https://github.com/ModAVD/ModAVD-FlutterUI) |
+| `LICENSES\`, `modavd-manifest.json` | Licenses; the size and hash of every file in the standard package, checked on update. The manifest is the same in both packages and does not list the community UIs | Generated at packaging |
 
 - Not in the package, downloaded on the user's machine when needed: adb and the Android 17 system image ("download components", into `sdk\platform-tools` and `sdk\system-images`).
 - The sources are released separately as `ModAVD-<version>-sources.zip`.

@@ -13,7 +13,14 @@
 
 ## 1. 下载并解压
 
-从[最新发布页](https://github.com/ModAVD/ModAVD/releases/latest)下载 `ModAVD-<版本>-win-x64.zip`。
+从[最新发布页](https://github.com/ModAVD/ModAVD/releases/latest)下载一个包：
+
+| 文件 | 什么时候下 |
+|---|---|
+| `ModAVD-<版本>-win-x64.zip`（标准包） | 一般下这个，管理器是官方的 `ModAVD.exe` |
+| `ModAVD-<版本>-win-x64-full.zip`（full 包） | 想用社区维护的管理器界面时下这个。它是标准包加上两款社区界面，其他都一样 |
+
+先装标准包，以后想要社区界面时[再加上](./upgrade#community-ui)也行。
 
 压缩包里没有外层文件夹。右键「全部解压缩」，或用 7-Zip 解压到一个以压缩包命名的文件夹。不要用「解压到当前文件夹」，否则文件会直接散在压缩包所在的目录里。
 
@@ -32,7 +39,7 @@
 | `extras\`、`mumu-shim\` | 截图库和 MuMu 兼容外壳，给 [MAA](./maa) 这类工具用 |
 | `avd\` | 实例和游戏数据，新建第一台实例后出现 |
 
-两个名字带 `(beta)` 的程序是社区维护的管理器界面，不是官方的。其他文件见[包里有什么、各来自哪](../develop/architecture#package)。
+full 包里还有两个名字带 `(beta)` 的程序，是社区维护的管理器界面，不是官方的。其他文件见[包里有什么、各来自哪](../develop/architecture#package)。
 
 ## 2. 下载组件
 

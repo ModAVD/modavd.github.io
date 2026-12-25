@@ -20,7 +20,7 @@ The diagram below switches between platforms. Solid boxes are built or patched b
 
 ## Windows x64 {#windows}
 
-- **Status**: released; the package is `ModAVD-<version>-win-x64.zip`.
+- **Status**: released; the package is `ModAVD-<version>-win-x64.zip`. There is also `ModAVD-<version>-win-x64-full.zip` with the community UIs; see [What is in the package](./architecture#package).
 - **The engine is built by ModAVD**: the launcher comes from AOSP's goldfish, the virtual machine is upstream QEMU 11, plus gfxstream and libslirp, and all four carry ModAVD patches (`patches/next/` in the ModAVD repository). See [Building from source](./build) for the build.
 - **The window**: `fishtank.exe`, built by ModAVD, with its patches in `patches/window/`.
 - **Guest**: the Google Play Android 17 image, x86_64.
