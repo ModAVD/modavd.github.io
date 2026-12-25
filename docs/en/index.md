@@ -18,7 +18,7 @@ hero:
 
 features:
   - title: New engine with Android 17
-    details: Uses the Google Play release image with the Play Store built in: start an instance, sign in and download your games.
+    details: Uses the Google Play release image with the Play Store built in. Start an instance, sign in and download your games.
     link: /en/guide/next-engine
     linkText: Explore the new engine
   - title: Open source and ad-free
