@@ -30,13 +30,11 @@ A card shows a thumbnail of the live screen, the status, and the current step, p
   | Mark | Meaning |
   |---|---|
   | Cat head | [App proxy](./app-proxy#mark); click it to open the setting |
-  | “14” | An Android 14 instance |
+  | “14”, “K” | An [Android 14 instance](../archive/); an Android 14 instance with KernelSU enabled |
   | Question mark | The system version of this instance is not recognized |
-  | “K” | [KernelSU](./kernelsu) is enabled |
   | Monitor with a slash | Running in the background without a window |
   | “A” | Click to copy the ADB address of this instance |
 
-- **The “G” mark in 0.53.0:** If the [Google Play Store](./playstore) is installed, a “G” appears to the right of the instance name on its card. Hovering over it shows “Google Play Store installed,” and `list` includes the same note. From **0.54.0** the mark is removed from cards and lists and the note from `list`. The store install and uninstall actions for existing classic instances remain.
 - Three buttons sit at the bottom of a card: on the left **Start**, **Shut down** or **Cancel**, depending on the state; in the middle **View**; on the right **⋯**, which opens the [instance settings](#settings). After a failed start they are **Start again** and **Export logs**; while components are missing or the computer cannot start instances, the left one is **Download** or **Get help**.
 - When a start failed or a creation was interrupted, the card says so with **See why**; click it to open that record in **Problem reports**.
 - Extra large cards, and large ones with room for it, have a row of apps at the bottom: a click opens one in that instance, starting it first when it is off. The apps you installed are shown until you choose others under **Add**.
@@ -51,9 +49,7 @@ Click **Create instance** and an empty card appears among the others: enter a na
 - When several instances are being created, the status line shows them as one item, and its **Cancel** cancels the whole batch: completed instances are kept, the setup under way is stopped safely, and queued ones are not started. Unfold it to cancel just one.
 - While components are missing or virtualization is off, the button says **Download** or **Get help** instead of **Create**.
 - Closing the manager window does not stop the creation. If it is interrupted during the first start, you can **Resume** it or delete the instance.
-- From 0.54.0, Windows creates [Android 17](./next-engine) instances. In 0.53.0, the form defaults to Classic unless Android 17 is the only image installed. You can also choose “New engine (preview)” yourself. See [Existing Android 14 instances](./next-engine#migrate) to keep using a classic instance.
-- **From 0.54.0:** If you do not specify a number, ModAVD tries the slots after the highest existing number first, so the new instance usually goes at the end. It fills an earlier gap only when no later slot is available. In 0.53.0 it takes the lowest free slot first.
-- From 0.54.0 you can also customize the new engine's [cores, memory and target refresh rate](./next-engine#resources).
+- On Windows, new instances are always [Android 17 instances](./next-engine). For how to choose memory, cores and frame rate, see [that page](./next-engine#resources).
 
 ### Instance settings {#settings}
 
@@ -62,36 +58,41 @@ Click **⋯** on a card. The settings open on the right side of the window and t
 - **At the top**: **Apps**, **Import games**, **Logs** and **Open folder**. Click the name in the title to rename the instance.
 - **Apps**: install an APK, open installed and system apps, or open one by package name (or `package/Activity`); the pin chooses whether an app is shown on the card. If the instance is off, opening an app starts it first.
 - **In the middle**: card size, **Performance**, **Display**, **Sound** and **Running apps** (keep apps running, smart memory optimization, show frame rate, diagnostics mode). Changes to performance, display, sound and running apps take effect after **Save**; one that waits for the next start or for the window to reopen is marked next to its name. Unsaved changes are kept when you switch to another instance or close the settings, and are lost when the manager window closes. Diagnostics mode and the card size change at once.
-- **More** and **System**: key mapping, [app proxy](./app-proxy), storage, boss key, device profile, copying, root access for apps or KernelSU, [Play Store](./playstore), OpenGL ES version, ARM64 translator, [execution bridge](./bridge) and instance info. The instance's number and ADB address are under **Instance info**.
+- **More** and **System**: key mapping, [app proxy](./app-proxy), storage, boss key, device profile, exporting, copying, [ARM64 translator](./next-engine#translator), [root access for apps](./next-engine#kernelsu) and instance info. The instance's number and ADB address are under **Instance info**.
 - **At the bottom**: **Start hidden** while the instance is off, **Force stop** while it runs (you are asked first); next to it **Delete**, which needs the instance to be shut down and deletes it once confirmed.
 
 Some of the pages:
 
-- **Storage**: see how much disk space the instance takes on this computer and set a storage limit. The limit of an Android 17 instance can only be changed while it is off. **Free up space** starts at once while the instance is off; while it runs you are asked first, it is shut down, and it is started again the same way afterwards.
-- **Copy instance**: the instance has to be off; the page has a button to shut it down. It cannot be copied when the drive has too little space or there are 9 instances already.
-- **Key mapping** (Windows only): switch, turn off, create, rename, copy, replace, export and delete profiles, or import one from a file, LDPlayer or another instance (MuMu profiles can only be viewed). Changes are saved at once and can be undone. Key positions are set in the emulator window: **Set keys in the window** switches to it. Android 17 instances also have macros; changing macros needs the emulator window to be open.
+- **Storage**: see how much disk space the instance takes on this computer and set a storage limit, which can only be changed while the instance is off and can only be raised. **Free up space** gives the space of files deleted in the instance back to the computer. It starts at once while the instance is off; while it runs you are asked first, it is shut down, and it is started again the same way afterwards.
+- **Device profile**: the phone model that apps and games see. You can also set the CPU and GPU names that apps read: **Use model names** fills them in and you can edit them, or leave them empty for the image's own. Only the names change, not the performance. It takes effect at the next start.
+- **Copy instance**: the instance has to be off; the page has a button to shut it down. Games, sign-in state and settings are kept. The copy and the original are seen as the same device, so do not sign in to one account on both at the same time. It cannot be copied when the drive has too little space or there are 9 instances already.
+- **Export instance** and **Import instance**: with the instance off, click **Export instance** under **More** to save it as a `.modavd` backup file. To restore it, click **Import instance** at the top of the window and choose the file. This creates a new instance and never overwrites an existing one; the system image has to be downloaded first. A backup holds game data and sign-in state: do not share it publicly, and only import backups you trust.
+- **Key mapping** (Windows only): switch, turn off, create, rename, copy, replace, export and delete profiles, or import one from a file, LDPlayer or another instance (MuMu profiles can only be viewed). Changes are saved at once and can be undone. Key positions are set in the emulator window: **Set keys in the window** switches to it. Macros are managed here too. For how to use it, see [Key mapping and macros](./window#keymap).
 - **Logs**: the end of the newest emulator log or logcat. With **Auto-scroll** on, new lines are read every 3 seconds; scrolling up pauses that. Lines of logcat show the time, level, tag and message only; the full lines are in the log folder.
-- **System pages**: what needs a restart asks first; its progress, or the reason it failed, is on the same page, and leaving the page does not stop it.
+- **Diagnostics mode**: turn it on to look into a problem. It records many more logs, kept for 30 days and up to 4 GiB per instance, and they may contain account information. When you turn it off, you are told how many logs will be cleaned up and asked first.
+- **What needs a restart** asks first; its progress, or the reason it failed, is on the same page, and leaving the page does not stop it.
 
 ### Viewing the screen {#view}
 
 Click a card's picture or **View**: the instance becomes large in place and the others become small pictures beside it; a click on one switches to it. **Close** or `Esc` brings the layout back.
 
-- A click on the large picture is a tap in Android. Below it are Back, Home, Recents, Screenshot and Open window.
+- A click on the large picture is a tap in Android, and a drag is a swipe. Below it are Back, Home, Recents, Screenshot and Open window.
+- While the instance is rotating, clicks do nothing until the picture is steady; click again when the hint says so.
 - Screenshots are saved at full size to the current user's Pictures folder.
-- **Open window** brings the emulator window to the front (Windows only). An Android 17 instance running in the background gets its window first, without a restart; an Android 14 instance running in the background does not have this icon.
+- **Open window** brings [the emulator window](./window) to the front (Windows only). An instance running in the background gets its window first, without a restart.
 
 ### Layout and selecting several {#layout}
 
 - **Layout** in the title row switches between automatic, custom and list, or gives all cards one size. Cards are small, medium, large or extra large: drag the lower right corner to resize one, drag its name to move it; with the focus on a card, `+` and `-` resize it too. This is saved per Windows user and root folder in `%LOCALAPPDATA%\ModAVD\page-state.json`.
+- With two or more emulator windows open on the same monitor, **Arrange windows** tiles them.
 - Click **Select**, then the cards, and start, start hidden, shut down or delete them together from the bar at the bottom. Instances that are not shut down or are busy with another task are skipped and never deleted.
-- **Batch settings** changes performance, display, sound and running apps for all selected instances at once and saves only what you changed; with both Android versions selected, only the values both support are offered. Running instances use the changes after their next start, or click **Restart now** after saving; smart memory optimization applies as soon as it is saved. Keep the manager window open until they have restarted: the window shuts them down and starts them again, so if it is closed in between an instance may stay off.
+- **Batch settings** changes performance, display, sound and running apps for all selected instances at once and saves only what you changed. Running instances use the changes after their next start, or click **Restart now** after saving; smart memory optimization applies as soon as it is saved. Keep the manager window open until they have restarted: the window shuts them down and starts them again, so if it is closed in between an instance may stay off.
 
 ### Status line {#status}
 
 What is going on is shown right after the title **Instances**. In this order: a task that failed or an instance that cannot start, something to look after (such as a drive that is nearly full), a shutdown that can still be canceled, what has just finished, and what is in progress; with nothing going on, how many instances run and the memory in use. Hover or click to open it: the reason, the steps, everything else, and the buttons for each. A failure stays until a retry succeeds, its details were viewed or **Got it** is clicked.
 
-For keeping background apps, opening an app at start and importing games from MuMu or LDPlayer, see [Apps and games](./apps); if an instance does not start while a game with anti-cheat is open, see [Common problems](./faq#anti-cheat).
+For keeping background apps, opening an app at start and importing games, see [Apps and games](./apps); if an instance does not start or the picture looks wrong, see [Common problems](./faq).
 
 ### Boss keys and the tray
 
@@ -129,13 +130,9 @@ Windows only.
 | **Download** (when required components are missing) | `components fetch` | Downloads adb and the system image from the official source: pick a download source, read Google's license, and nothing is downloaded until you click **Agree and download**; the progress is on the same page, and an interrupted download can be continued |
 | Check results | `check` | The checks that passed are folded into one line that you can unfold; each one that did not pass is listed with its reason and advice |
 | **Required components** | `components status` | Unfold it to see whether the emulator, the ADB tools and the system image are installed |
-| **Optional components** | `components fetch --play-store`, `components fetch --kernelsu` and others | The light home screen and computer keyboard input, plus the [Play Store](./playstore) and [KernelSU](./kernelsu) for Android 14 instances; see below |
+| **Optional components** | none | The light home screen and computer keyboard input, which come with the package. With [Android 14 instances](../archive/) in the root folder, their components are listed too |
 | **Files that can be removed** | none | Files left by the early preview that no instance uses any more; **Clean up** deletes them |
 | **Check again** | `check` | Runs the checks again |
-
-**Windows from 0.54.0:** With no classic instances, the Play Store and KernelSU rows are not shown. If the root contains a classic instance, they are shown, marked “For Android 14 instances only”. Already downloaded Play Store components can still be used; the download is no longer offered, but you can import your own files with **Choose files…**. Classic KernelSU components remain downloadable. The Android 14 image is only required when the root contains a classic instance; if the image is missing or damaged, the manager reports that it is no longer available to download. The Android 17 image includes the Play Store, and the package includes KernelSU for the new engine.
-
-**System check from 0.54.0:** If the root contains both types of instance, the check reports components and virtualization for each engine separately. If it contains only classic instances, a missing Android 17 image is a note about creating new instances, not a blocker for starting existing ones.
 
 While instances cannot start (a required check did not pass, including missing required components), **Components** in the top bar flashes red and hovering shows why; **Start** on a card turns into **Download** or **Get help**.
 
@@ -176,8 +173,9 @@ Windows only, off by default. Once it is on, a phone in the same local network a
 - **On the phone**: one card per instance; running ones show their picture. Hold a card, or tap **Layout**, to move and resize the cards; this is kept on that phone only. Tap, hold or swipe on the picture; a gesture is sent once, when the finger is lifted. Gestures with several fingers and dragging while holding are not supported. The picture quality can be Auto, Smooth, Standard or Sharp. There is no sound.
 - **Full screen**: an Android browser goes full screen by itself while the phone is held sideways, and leaves it when the phone is upright again; or tap **Full screen**. After you leave it sideways, it does not come back by itself until the phone has been upright. Browsers on the iPhone have no full screen for web pages: add the page to the Home Screen and open it from there; the page says so the first time you turn the phone sideways.
 - **Starting and shutting down**: a start from a phone shows no emulator window. A shutdown waits 3 seconds and can be canceled meanwhile; phones cannot force one.
-- **Typing**: text goes into Android through the host input method, in any language. Tap where the text goes on the picture, then **Keyboard** (also there in full screen). Android 14 instances and instances whose window is open on the computer take no typing from a phone: **Keyboard** is grey then, and tapping it says why.
+- **Typing**: text goes into Android through the host input method, in any language. Tap where the text goes on the picture, then **Keyboard** (also there in full screen). Instances whose window is open on the computer take no typing from a phone: **Keyboard** is grey then, and tapping it says why.
 - Two phones can watch a screen at once, and each instance is given to one phone at a time. While phone access is on, closing the manager window does not end the program.
+- **The phone and the computer are on different networks**: you can build the [remote access module](https://github.com/ModAVD/ModAVDRemote) yourself and import it under **Components**. It does not come with the package, and phones connected through it can only watch the screen.
 
 ::: warning Do not turn this on in a public Wi-Fi
 The phone and the computer talk over unencrypted HTTP: others in the network may see the screen, what you type and the pairing credentials. A phone that can control an instance can use every account signed in there.

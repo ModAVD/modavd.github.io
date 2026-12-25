@@ -8,7 +8,7 @@ ModAVD 的程序没有商业代码签名。个别杀毒软件的机器学习规�
 
 ## 先确认下载的是正版
 
-1. ModAVD 只通过两个渠道分发：GitHub 上的 [ModAVD Releases](https://github.com/ModAVD/ModAVD/releases) 发布页和 Mirror 酱。压缩包从这两处下载。核对用的哈希清单统一以 GitHub 发布页上的 `SHA256SUMS.txt` 为准，从 Mirror 酱下载的也拿它核对。
+1. ModAVD 只通过两个渠道分发：GitHub 上的 [ModAVD Releases](https://github.com/ModAVD/ModAVD/releases) 发布页和 Mirror 酱。压缩包从这两处下载，都用 GitHub 发布页上的 `SHA256SUMS.txt` 核对。
 2. 在保存压缩包的文件夹里打开 PowerShell，运行下面的命令，把文件名换成实际下载的文件名：
 
    ```powershell
@@ -35,7 +35,7 @@ ModAVD 的程序没有商业代码签名。个别杀毒软件的机器学习规�
 
 ## Kaspersky 怎么加信任
 
-1. 打开 Kaspersky，进入「设置」→「安全设置」→「威胁和排除项」→「管理排除项」（不同产品版本的菜单名称可能略有不同）。
+1. 打开 Kaspersky，进入「设置」→「安全设置」→「威胁和排除项」→「管理排除项」。
 2. 点击「添加」，选择解压后的 ModAVD 根目录。
 3. 确认对这个文件夹启用信任或不扫描其中的文件，保存设置后再运行 ModAVD。
 

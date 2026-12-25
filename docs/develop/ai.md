@@ -16,10 +16,10 @@
 | [管理器和命令行](./manager)、[宿主输入法](./ime) | 写功能、改界面、修输入问题 | [3 档](#tier-3) |
 | [管理器和命令行](./manager) | 改开机流程、并发锁、进程管理或整包更新 | [4 档](#tier-4) |
 | [模拟器本体](./emulator) | 改 WHPX、gfxstream 同步、ABI、动态链接器或 GOT | [4 档](#tier-4) |
-| [随包脚本](./package)、[AUTO-MAS 对接](./automas) | 写脚本、改 CI、实现接口 | [3 档](#tier-3) |
+| 发版和编译工具、CI、[AUTO-MAS 对接](./automas) | 写脚本、改 CI、实现接口 | [3 档](#tier-3) |
 | [AUTO-MAS 对接](./automas) | 处理子进程超时、更新互斥 | [4 档](#tier-4) |
-| [发版前回归](https://github.com/ModAVD/ModAVDE2E)、[游戏实测](./testing) | 按现有用例跑测试、收集日志、汇总数字 | [1 档](#tier-1) |
-| [发版前回归](https://github.com/ModAVD/ModAVDE2E) | 编写或修改自动化用例 | [3 档](#tier-3) |
+| [游戏实测](./testing) | 按写好的步骤跑测试、收集日志、汇总数字 | [1 档](#tier-1) |
+| 各仓库的自动化测试 | 编写或修改用例 | [3 档](#tier-3) |
 | [适配新游戏](./adapt-game) | 读 logcat 和模拟器日志，初步分类 | [2 档](#tier-2) |
 | [适配新游戏](./adapt-game) | 查崩溃、转译层或图形问题的根因 | [4 档](#tier-4) |
 | [文档和本站](./docs) | 批量调格式、核对清单 | [1 档](#tier-1) |
@@ -91,7 +91,7 @@
 - [Claude](https://platform.claude.com/docs/en/build-with-claude/effort) 和 [Codex](https://learn.chatgpt.com/docs/models) 都要核对当前选中的模型和强度。模型换了，重新核对档位。
 - [Google Antigravity](https://antigravity.google/docs/models/) 免费账号可以用 Helium 和 Hydrogen。用 Orchestrator 时，规划和执行分别定档。例如 Neon · Extra 分析死锁，Helium · Low 只负责按步骤复现。改锁逻辑的执行模型本身也得满足 4 档。
 - [DeepSeek](https://api-docs.deepseek.com/guides/thinking_mode/) 会把 `xhigh` 映射到 `high`，4 档要显式选 `max`。[智谱 GLM](https://docs.z.ai/api-reference/llm/chat-completion) 和 [Kimi](https://platform.kimi.com/docs/guide/kimi-k3-1-pro-quickstart) 表中型号没有 Medium，2 档从 High 起。Highspeed 表示速度，PR 里还要写推理强度。
-- [通义千问](https://help.aliyun.com/zh/model-studio/qwen-api-via-openai-chat-completions/)和 [MiniMax](https://platform.minimax.io/docs/api-reference/text-openai-api) 以具体型号支持的强度为准。[小米 MiMo](https://mimo.mi.com/docs/zh-CN/api/chat/responses-post) V2.6 的 Responses API 只区分思考开关，非 `none` 的档位效果相同，限用于 1、2 档。
+- [通义千问](https://help.aliyun.com/zh/model-studio/qwen-api-via-openai-chat-completions/)和 [MiniMax](https://platform.minimax.io/docs/api-reference/text-openai-api) 看具体型号支持哪些强度。[小米 MiMo](https://mimo.mi.com/docs/zh-CN/api/chat/responses-post) V2.6 的 Responses API 只区分思考开关，非 `none` 的档位效果相同，限用于 1、2 档。
 
 ## PR 里怎么写 {#ai-pr}
 

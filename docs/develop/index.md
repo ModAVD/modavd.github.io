@@ -2,7 +2,7 @@
 
 ModAVD 只有一个维护者，回复可能要几天。大一点的改动请先开 issue 商量，没商量过的大 PR 可能不合。
 
-想知道各部分要什么环境和硬件，见[分区一览和通用要求](./overview)；用 AI 工具时选什么模型，见[用 AI 工具协助](./ai)。
+这一页是各仓库共用的完整规则。各部分要什么环境和硬件，见[分区一览和通用要求](./overview)；用 AI 工具时选什么模型，见[用 AI 工具协助](./ai)。
 
 issue、PR、评论和提交说明用中文或英文都可以。
 
@@ -10,19 +10,19 @@ issue、PR、评论和提交说明用中文或英文都可以。
 
 | 你会的 | 能做什么 | 要什么环境 | 从这里开始 |
 |---|---|---|---|
-| 不写代码，会玩游戏 | 在自己的电脑上跑游戏，报能不能跑、帧率怎么样 | 一台满足[适用环境](../guide/#适用环境)的 Windows 10 / 11 电脑 | [游戏实测和兼容性报告](./testing)；已经测过哪些游戏见 [README](https://github.com/ModAVD/ModAVD#已实测的游戏) |
-| 写文档、翻译 | 改错漏、把只有中文的页面和 README 翻成英文、校对英文 | 浏览器就够；本地预览要 Node.js 24 | [文档和本站](./docs)；[文档类 issue](https://github.com/ModAVD/ModAVD/issues?q=is%3Aissue%20is%3Aopen%20label%3Aarea%3Adocs) |
-| Go | 管理器和命令行：建实例、开关机、下载组件、界面（页面是原生 JS / CSS），包括给界面做英文版 | Go 1.26、Windows；只编译和跑单测 4 核、8 GB 内存就够 | [管理器和命令行](./manager)；[管理器的 issue](https://github.com/ModAVD/ModAVD/issues?q=is%3Aissue%20is%3Aopen%20label%3Aarea%3Amanager) |
-| Java（Android） | 宿主输入法：电脑上打字直接送进安卓 | JDK、两件 Android SDK 组件（共约 1 GB） | [宿主输入法](./ime)；[输入法的 issue](https://github.com/ModAVD/ModAVD/issues?q=is%3Aissue%20is%3Aopen%20label%3Aarea%3Ahostime) |
-| PowerShell、Python | 发版前回归（端到端测试）、随包脚本、CI 检查 | PowerShell 7、Python 3.12 | [随包脚本](./package)、[ModAVDE2E](https://github.com/ModAVD/ModAVDE2E)；[回归的 issue](https://github.com/ModAVD/ModAVD/issues?q=is%3Aissue%20is%3Aopen%20label%3Aarea%3Ae2e) |
-| C / C++（QEMU、图形、Vulkan、ARM 转译） | 模拟器本体的补丁 | 自己编新引擎要约 27 GiB、编窗口程序约 25 GB 硬盘（重编经典引擎要约 140 GB，16 核编一次约 1.5 小时，0.54 起不再需要）；只交补丁的话不要求会编 | [模拟器本体](./emulator) |
-| macOS、Linux | 把 ModAVD 移到别的平台：管理器的平台层、打包、签名 | 对应平台的电脑 | [#27 多平台总体安排](https://github.com/ModAVD/ModAVD/issues/27)；[macOS](https://github.com/ModAVD/ModAVD/issues?q=is%3Aissue%20is%3Aopen%20label%3Aplatform%3Amacos)、[Linux](https://github.com/ModAVD/ModAVD/issues?q=is%3Aissue%20is%3Aopen%20label%3Aplatform%3Alinux) 的 issue |
+| 不写代码，会玩游戏 | 在自己的电脑上跑游戏，报能不能跑、帧率怎么样 | 能装 ModAVD 的 Windows 10 / 11 电脑 | [游戏实测和兼容性报告](./testing)，已经测过的在[这张表](./testing#tested-games) |
+| 写文档、翻译 | 改错漏、校对英文 | 浏览器就够；本地预览要 Node.js 24 | [文档和本站](./docs) |
+| Go | 管理器和命令行：建实例、开关机、下载组件、界面（页面是原生 JS / CSS） | Go 1.26、Windows；只编译和跑单测 4 核、8 GB 内存就够 | [管理器和命令行](./manager)；[管理器的 issue](https://github.com/ModAVD/ModAVD/issues?q=is%3Aissue%20is%3Aopen%20label%3Aarea%3Amanager) |
+| Java（Android） | 宿主输入法：电脑上打字直接送进安卓 | JDK、两件 Android SDK 组件（共约 1 GB） | [宿主输入法](./ime) |
+| PowerShell、Python | 发版和编译工具、CI 检查 | PowerShell 7、Python 3.12 | ModAVD 仓库的 [`tools/`](https://github.com/ModAVD/ModAVD/tree/main/tools) 和 [`scripts/`](https://github.com/ModAVD/ModAVD/tree/main/scripts)，先开 issue 商量 |
+| C / C++（QEMU、图形、Vulkan、ARM 转译） | 引擎、窗口程序和转译层的补丁 | 只交补丁不要求会编；自己编要多少硬盘见[从源码构建](./build) | [模拟器本体](./emulator)、[ModAVDDigitalis](https://github.com/ModAVD/ModAVDDigitalis)；[模拟器本体的 issue](https://github.com/ModAVD/ModAVD/issues?q=is%3Aissue%20is%3Aopen%20label%3Aarea%3Aemulator) |
+| macOS、Linux | 把 ModAVD 移到别的平台：管理器的平台层、窗口、打包 | 对应平台的电脑 | [各平台的引擎和客体](./platforms)、[#27 多平台总体安排](https://github.com/ModAVD/ModAVD/issues/27)；[macOS 的 issue](https://github.com/ModAVD/ModAVD/issues?q=is%3Aissue%20is%3Aopen%20label%3Aplatform%3Amacos) |
 
-第一次来，先看标了 [good first issue](https://github.com/ModAVD/ModAVD/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22good%20first%20issue%22) 的：范围小，不用编模拟器，正文里有英文说明。
+第一次来，在[全部开放的 issue](https://github.com/ModAVD/ModAVD/issues) 里按标签挑一件；范围看不明白的，先在那条 issue 里问。
 
 ## 最需要的：在你的电脑上试
 
-维护者只在一台 Windows 11、AMD CPU、NVIDIA 独显的电脑上测过。最缺这些配置的实测：Intel CPU，AMD 或 Intel 显卡，笔记本双显卡，Windows 10，16 GB 内存。
+维护者的测试机是 Windows 11、AMD CPU、NVIDIA 独显。最缺这些配置的实测：Intel CPU，AMD 或 Intel 显卡，笔记本双显卡，Windows 10，16 GB 内存。只想试一下显卡能不能用，按 [#721](https://github.com/ModAVD/ModAVD/issues/721) 的几步做完直接回帖。
 
 1. 照[安装](../guide/install)装好，在管理器里建一台实例、开机，装上你玩的游戏玩一会儿；用 AUTO-MAS 的，在 AUTO-MAS 里添加，跑一轮日常任务。
 2. 在管理器的「问题反馈」里点「复制配置信息」（或运行 `tools\modavd.exe report-config`），在 ModAVD 仓库的 [Issues](https://github.com/ModAVD/ModAVD/issues) 新开 issue，贴上它，补完最后两行，再写一句能不能跑。
@@ -31,7 +31,7 @@ issue、PR、评论和提交说明用中文或英文都可以。
 
 ## 报问题
 
-- 各组件的问题都在 ModAVD 仓库的 [Issues](https://github.com/ModAVD/ModAVD/issues) 提：模拟器本体，也包括管理器和命令行、宿主输入法、本站、发版前回归。开 issue 时选上是哪个组件。
+- 各组件的问题都在 ModAVD 仓库的 [Issues](https://github.com/ModAVD/ModAVD/issues) 提：模拟器本体、管理器和命令行、宿主输入法、本站等。开 issue 时选上是哪个组件。
 - 附「导出日志」生成的问题包（管理器的「问题反馈」，或 `tools\modavd.exe collect-info`）。哪些能公开贴、崩溃转储怎么私下发，见[反馈问题](../guide/feedback)。
 - 贴日志前，把路径里的 `C:\Users\<你的用户名>` 换成 `%USERPROFILE%`。
 - AUTO-MAS 的界面、任务、调度问题，请到 [AUTO-MAS](https://github.com/AUTO-MAS-Project/AUTO-MAS/issues) 提。
@@ -39,18 +39,20 @@ issue、PR、评论和提交说明用中文或英文都可以。
 
 ## 改文档和代码
 
-- 动手前在 issue 里说一声；issue 已经指派给谁，就是有人在做。
-- 从自己的 fork 开 PR。新注册的 GitHub 账号第一次提 PR 时，CI 要维护者批准后才会跑。
-- 本站和各仓库 README 里写错、写得不清楚的地方：直接提 PR，见[文档和本站](./docs)。
-- 随包脚本 `package/`：可以提 PR，合进来后随下一版发出。要守的写法见[随包脚本](./package)。
-- arm64 执行桥已停止开发，[ModAVDBridge](https://github.com/ModAVD/ModAVDBridge) 仓库已归档，不再收 PR。
-- 改组件就在[对应的组件仓库](./overview#component-releases)提 PR。用户看得见的改动照旧写 `changelog.d/`。合入后由维护者发组件版本；组件发布并被选用后，由下一版整包带上。回归套件的 PR 提到 [ModAVDE2E](https://github.com/ModAVD/ModAVDE2E)。issue 仍在 ModAVD 仓库提，署名和许可规矩与本页相同。
-- ModAVD 仓库的 `patches/`、`manifests/`、`release/` 是发版工具（`tools/pubrel/`）导出的：PR 不直接改这些，有问题先开 issue。
-- ModAVD 仓库的发版和编译工具 `tools/`、CI 检查 `scripts/`（发版工具也用这一份）：改动先开 issue 商量。
-- 新加或修改 workflow：第三方 action 钉到 40 位提交 SHA，不用 `pull_request_target`，不用自托管 runner。`mirrorchyan_*.yml` 由 Mirror 酱官方维护，照原样保留。
-- 模拟器本体不在 GitHub CI 编译，源码和产物会超出可用空间。这个限制不适用于独立构建的组件。想帮忙验证本体构建，照[从源码构建](./build)在自己的电脑上编，把结果贴到 issue。
-
-模拟器补丁怎么交，见[模拟器本体](./emulator)。
+- **先说一声**：动手前在 issue 里说要改什么、为什么；issue 已经指派给谁，就是有人在做。
+- **从自己的 fork 开 PR。** 新注册的 GitHub 账号第一次提 PR 时，CI 要维护者批准后才会跑。
+- **文档**：本站和各仓库 README 里写错、写得不清楚的地方，直接提 PR。中英成对的文档（`X.md` 和 `X.en.md`、本站的 `docs/` 和 `docs/en/`）在同一个 PR 里都改；只会写一种语言的，在 PR 里说一声，由维护者补上。见[文档和本站](./docs)。
+- **组件**：在[对应的组件仓库](./overview#component-releases)提 PR，issue 仍开在 ModAVD 仓库。合入后由维护者发组件版本，下一版整包带上。
+- **模拟器补丁**：先开 issue，再照[模拟器本体](./emulator#patches)导出补丁，附在 issue 里，或者开一个只加 `incoming/<主题>/*.patch` 的 PR。只对某个平台有效的补丁，标题用平台前缀（Windows 的 `whpx:`、`file-win32:`，mac 的 `hvf:`、`macos:`），主题名也带上平台。
+- **ModAVD 仓库里的目录**：
+  - `patches/`、`manifests/`、`release/` 是发版工具（`tools/pubrel/`）导出的，不直接改，有问题先开 issue。例外是窗口程序的源码清单 `manifests/window.xml`，它是手写的；
+  - `tools/`、`scripts/`（发版工具也用这一份）：改动先开 issue 商量。改了 `tools/pubrel/` 或 `scripts/`，在本地跑 `python -I tools/pubrel/test_release.py --work <全新临时目录>`；
+  - `package/`：随包发出的脚本，写法见[随包脚本](./package)；
+  - 本机路径不写进仓库，用参数或本机配置，见 [`tools/README.md`](https://github.com/ModAVD/ModAVD/blob/main/tools/README.md)。
+- **`scripts/privacy.py`** 在各仓库是逐字节相同的一份，CI 会比对。要改先改 ModAVD 的，再原样复制到其余仓库；各仓库自己的例外写在 `scripts/privacy-allowlist.json`。
+- **workflow**：第三方 action 钉到 40 位提交 SHA，不用自托管 runner，不用 `pull_request_target`。`mirrorchyan_*.yml` 由 Mirror 酱官方维护，照原样保留。唯一用了 `pull_request_target` 的是 ModAVD 的 `auto_labels.yml`：它给 fork 来的 PR 加标签，不检出也不运行 PR 里的代码。
+- **引擎不在 GitHub CI 编译**：源码和产物放不进免费机器，自托管 runner 又会让外部 PR 在那台机器上执行任意命令。想帮忙验证构建，照[从源码构建](./build)在自己的电脑上编，把结果贴到 issue。
+- **跨仓库的改动**（协议、版本、整包集成）：在相关仓库的 PR 里分别写明基线、依赖和测了什么。
 
 ## PR 怎么审、怎么合 {#review-and-merge}
 
@@ -58,9 +60,9 @@ issue、PR、评论和提交说明用中文或英文都可以。
 
 - **PR 正文**：写改了什么、为什么，实际跑过哪些检查、结果怎样。对应的 issue 单独写一行 `Refs ModAVD/ModAVD#<编号>`，在别的仓库里也写全称；ModAVD 仓库的 PR，类型和 `area:*` 标签会从 issue 自动抄过来。
 - 用过 AI 的 PR，正文必须按任务写明模型名称、版本和实际推理强度。见[最低推理强度和填写示例](./ai#ai-pr)。
-- **不写 `Fixes`、`Closes`**：issue 不在合并时关。合并的人给 issue 打上 `pending-release`，带着这个修复的版本发布时才关。文档、测试、CI 这类不随安装包发的改动，合并时直接关。
+- **不写 `Fixes`、`Closes`**：issue 不在合并时关。合并的人给 issue 打上 `0-pending-release`，带着这个修复的版本发布时才关。文档、测试、CI 这类不随安装包发的改动，合并时直接关。
 - **更新说明**：用户看得见的改动，在同一个 PR 里加一个 `changelog.d/<名字>.<feat|fix|change|remove>.md`，写两行给用户看的话：第一行中文，第二行英文，说的是同一件事，写法见各仓库的 `changelog.d/README.md`。中文那行进发版公告的中文部分（也同步到 Mirror 酱和 AUTO-MAS），英文那行进 GitHub 发布页的英文部分。不会写中文就只写英文那行，在 PR 里说一声（检查会报少了中文那行），由维护者补上中文。
-- **检查**：PR 上的 CI 全绿才能合。CI 跑什么见各分区的页面，本地能跑的先在本地跑过。
+- **检查**：PR 上的 CI 全绿才能合。CI 跑什么见各仓库的 `.github/workflows/`，本地能跑的先在本地跑过。
 - **审查**：动了高风险路径的 PR，GitHub 会自动请负责人审查，审过再合。高风险路径列在各仓库的 `.github/CODEOWNERS`：workflow、CI 检查和隐私扫描本身、发版和签名、组件下载和整包更新、推进客体的程序、数据盘、模拟器补丁。其余的 PR 不要求审批，CI 绿了就能合。
 - **问题分级**：审查里提出的问题按 P0–P3 分。P0、P1、P2 合并前修完；P3 不挡合并，合并后挂 issue。
 - **合并**：点「Merge when ready」把 PR 放进合并队列。队列在最新的 `main` 上再跑一遍检查，过了自动 squash 合并，所以分支不用自己追 `main`。有写权限的人自己点；没有的，CI 绿了以后由维护者点。PR 标题会成为 `main` 上那个提交的标题，要能单独看懂。

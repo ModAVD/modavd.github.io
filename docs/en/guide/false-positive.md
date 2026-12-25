@@ -8,7 +8,7 @@ ModAVD programs do not have commercial code signing. Machine-learning rules in s
 
 ## Verify that the download is genuine
 
-1. ModAVD is distributed through two channels only: the [ModAVD Releases](https://github.com/ModAVD/ModAVD/releases) page on GitHub and MirrorChyan. Download the archive from one of them. The checksum list to check against is always `SHA256SUMS.txt` on the GitHub release page; use it for a download from MirrorChyan too.
+1. ModAVD is distributed through two channels only: the [ModAVD Releases](https://github.com/ModAVD/ModAVD/releases) page on GitHub and MirrorChyan. Download the archive from one of them, and check it against `SHA256SUMS.txt` on the GitHub release page in both cases.
 2. Open PowerShell in the folder where you saved the archive and run the following command, replacing the file name with the one you downloaded:
 
    ```powershell
@@ -35,7 +35,7 @@ Add an exclusion only for the ModAVD root folder. Do not exclude an entire drive
 
 ## Add a trusted item in Kaspersky
 
-1. Open Kaspersky and go to **Settings** → **Security settings** → **Threats and Exclusions** → **Manage exclusions**. The menu names can vary slightly between product versions.
+1. Open Kaspersky and go to **Settings** → **Security settings** → **Threats and Exclusions** → **Manage exclusions**.
 2. Click **Add** and select the extracted ModAVD root folder.
 3. Confirm that files in this folder are trusted or excluded from scanning, then save the setting and run ModAVD again.
 

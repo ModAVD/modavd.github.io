@@ -1,6 +1,6 @@
 # Investigation records
 
-Below are problems that were actually investigated before. Each entry gives the symptom, how it was investigated, what was found, and the result. For a new problem, you can usually find a similar way to investigate here. For stutter and frame drops, see also [Investigating stutter and frame drops](./performance).
+Below are problems that were actually investigated before. Each entry gives the symptom, how it was investigated, what was found, and the result. For a new problem, you can usually find a similar way to investigate here. The entries that mention the [execution bridge](../archive/bridge) were investigated on Android 14 instances. For stutter and frame drops, see also [Investigating stutter and frame drops](./performance).
 
 ## Commonly used ways to collect evidence
 
@@ -15,7 +15,7 @@ Below are problems that were actually investigated before. Each entry gives the 
   - kernel tracefs (`/sys/kernel/tracing`) to follow signals;
   - uprobe / uretprobe to see the return value of a library function.
 - **Network**:
-  - the emulator console's `emu network capture start <file>` / `stop` captures all of the guest's traffic;
+  - capture packets on the host, with Wireshark for example: every connection of the guest is an ordinary connection of the qemu process there. `network capture` on the emulator console does nothing on the new engine;
   - `ss -tni` shows the receive backlog (Recv-Q) of each connection.
 - **Disk**: `/proc/diskstats`; `wchar` and `syscw` in `/proc/<pid>/io`; the read and write counts of the qemu process on the host.
 - **Host**: Process Explorer shows the CPU of each qemu thread. When the emulator crashes, take the crash dump and read the stack with the symbols of the matching version.
@@ -92,7 +92,7 @@ Below are problems that were actually investigated before. Each entry gives the 
   - `/proc/<pid>/io` and `/proc/diskstats`: the amount written to disk was about 8 times the download size, all in small blocks. The download thread was stopped in `jbd2_log_wait_commit`, that is, it was doing fsync while downloading.
   - No single qemu thread was maxed out.
 - **What was found**: The bottleneck is the round-trip cost of each write request on the data disk. Each guest write turns into about 4 writes on the host. This way of writing is fine on a real device's flash, but on the emulator it drops to only 6 MB/s.
-- **Result**: Not fully fixed yet. The direction is to lower the round-trip cost of each write. This kind of change touches the disk I/O path, so the hard-kill regression has to be run first.
+- **Result**: The download folders of *Arknights* and *Arknights: Endfield* were moved to a separate download disk that commits every 3 seconds, so the game's fsyncs no longer reach the data disk one by one. See [Disks and data](./storage#hard-kill).
 
 ### Files become 0 bytes or revert to an old version after a hard kill
 

@@ -1,43 +1,30 @@
 # What is ModAVD
 
-ModAVD is an Android emulator based on Google's open-source Android Emulator. This guide focuses on the [Android 17 new engine](./next-engine) on Windows. The image includes the Google Play Store, and instances can run in a window or headless. See [Existing Android 14 instances](./next-engine#migrate) and [#27](https://github.com/ModAVD/ModAVD/issues/27) for classic instances and platform work.
+ModAVD is an Android emulator based on Google's open-source Android Emulator. It runs [Android 17 instances](./next-engine) on Windows. The system image includes the Google Play Store, and an instance can run in a window or without one (headless).
 
-The package includes a manager, `ModAVD.exe`, and a CLI, `tools\modavd.exe`, for creating instances and starting and stopping them. Automation tools such as [AUTO-MAS](https://github.com/AUTO-MAS-Project/AUTO-MAS) can also drive it and take care of instance orchestration and task flows.
+- **Managing instances**: [the manager](./manager), `ModAVD.exe`, creates instances, starts and shuts them down, changes their settings and shows their screens. Scripts use the [CLI](../reference/cli), `tools\modavd.exe`; AI tools use [MCP](../reference/mcp).
+- **Settings per instance**: memory, cores, frame rate, resolution, orientation and device profile are chosen for each instance.
+- **The emulator window**: full screen, key mapping and macros, APK install by drag and drop, and typing with your Windows input method; see [The emulator window](./window).
+- **Copies and backups**: a copy of an instance keeps its games, sign-in state and settings. You can also [export an instance to a backup file](./manager#settings).
+- **Automation tools**: connects to AUTO-MAS, MAA and other tools that work over ADB; see [Connecting automation tools](./automation).
+- **Updates**: click **Update** in the manager. Instances, games and sign-in state are kept; see [Upgrade](./upgrade).
 
-- An Android emulator that runs on Windows today and uses the Windows Hypervisor Platform (WHPX) for hardware acceleration. More platforms are planned.
-- It can run with a window as an ordinary emulator, or without one (headless). In the manager, **Start** shows the window and **Start hidden** does not; the CLI, MCP and scripts can start it headless too. Either mode can be shut down in the manager or CLI when done.
-- The emulator itself comes from Google's open-source [Android Emulator](https://android.googlesource.com/platform/external/qemu/). We changed QEMU, gfxstream (graphics streaming) and Crashpad (crash handling) in it, and the changes are published as patches.
-- adb and the Android system images belong to Google and are covered by the Android Software Development Kit License Agreement. We cannot distribute them, so they are not in the Release. **Download** (under **Components**) in the manager, or `tools\modavd.exe components fetch`, downloads them from the official channels on your computer.
+The emulator uses the Windows Hypervisor Platform (WHPX) for hardware acceleration. It comes from Google's open-source Android Emulator. We changed the launcher (goldfish), QEMU, gfxstream (graphics streaming) and libslirp (networking), and publish the changes as patches; see [How ModAVD differs from the official emulator](./changes).
 
-For the differences from the official emulator, item by item, see [How ModAVD differs from the official emulator](./changes).
+adb and the Android system images belong to Google and are covered by the Android Software Development Kit License Agreement. We cannot distribute them, so they are not in the Release. **Download** (under **Components**) in the manager, or `tools\modavd.exe components fetch`, downloads them from the official channels on your computer.
+
+For Android 14 instances you already have, see [the archive](../archive/). For other platforms, see [#27](https://github.com/ModAVD/ModAVD/issues/27).
 
 ## Quick start {#quick-start}
 
 1. Follow [Install](./install) to extract the Windows package and turn on virtualization.
-2. Open `ModAVD.exe`, open **Components** in the top bar and click **Download** to get adb and the Android 17 Google Play image. From 0.54.0, downloading components and creating an instance on Windows already use Android 17 by default. On 0.53.0, choose “New engine (preview)” in **Create instance** and follow the form's download prompt.
-3. When creation finishes, click **Start**. Install apps from the Play Store or a trusted source in the instance. Sign in inside the game or app yourself.
-4. To move games from an existing Android 14 instance, keep the old instance and use [Import games](./apps#from-old-instance) in the new one. It moves app packages and readable game resources, not sign-in state.
+2. Open `ModAVD.exe`, open **Components** in the top bar and click **Download** to get adb and the Android 17 system image.
+3. Click **Create instance**, enter a name, choose memory and processor, and click **Create**. When it is ready, click **Start** on its card.
+4. Install apps in the instance from the Play Store or a trusted source, and sign in inside the game or app yourself. Games you already have in MuMu or LDPlayer can be [imported](./apps#from-other-emulators).
 
 ## What is in the package
 
-A Release package contains the following:
-
-| Part | Location in the package | Repository |
-|---|---|---|
-| The emulator itself (the patched AOSP Emulator) | `sdk\emulator\` | `patches/` in [ModAVD](https://github.com/ModAVD/ModAVD) |
-| Classic arm64 execution bridge | `sdk\emulator\resources\modavd\` | [ModAVDBridge](https://github.com/ModAVD/ModAVDBridge); see [the optional new-engine bridge](./bridge#next-bridge) separately |
-| The script that installs the bridge | `tools\modavd-bridge.ps1` | `package/` in ModAVD |
-| The manager and the CLI (including fetching the components, exporting logs and copying the configuration info) | `ModAVD.exe`, `tools\modavd.exe` | [ModAVDManager](https://github.com/ModAVD/ModAVDManager) |
-| The host IME | `components\modavd-ime.apk` | [ModAVDHostIME](https://github.com/ModAVD/ModAVDHostIME) |
-| The capture library; tools such as MAA load it from `extras\` in the ModAVD root directory to take screenshots and tap | `extras\modavd_extras.dll` | [ModAVDExtras](https://github.com/ModAVD/ModAVDExtras) |
-| The MuMu compatibility shell, for tools that only know MuMu's screenshot interface (such as MAA before v6.23.0): set the MuMu path to `<ModAVD root>\mumu-shim` | `mumu-shim\shell\sdk\external_renderer_ipc.dll` | ModAVDExtras |
-| The system installer for APKs in an instance (third-party InstallerX-Revived) | `components\installerx-revived.apk` | [ModAVDInstallerX mirror](https://github.com/ModAVD/ModAVDInstallerX/releases), from [InstallerX-Revived](https://github.com/wxxsfxyzm/InstallerX-Revived) |
-| [App grid on the home screen](./install#home-screen) | `components\com.modavd.applist_<version code>.apk` | [ModAVDLauncher](https://github.com/ModAVD/ModAVDLauncher) |
-| Licenses and third-party component notices | `LICENSES\` | — |
-| The package manifest: the version, the build number, the upstream version, and the size and SHA-256 of every file in the package | `modavd-manifest.json` | generated at release time |
-
-- The capture library, IME, KernelSU module, launcher, and bridge (including boot prefetch) have their own versions and CI releases. The manager also has a CI release with its own version numbers (from 1.0.0), and reaches users inside the full package. See [component repositories and releases](../develop/overview#component-releases).
-- For everyday use, the full package is all you need. MirrorChyan also updates only the full ModAVD package.
+One package holds the emulator, the manager, the CLI, the capture library, the input method and the home screen. For each part and its repository, see [What is in the package and where it comes from](../develop/architecture#package). Each component has its own version number and is updated with the package, so the package is all you need for everyday use; MirrorChyan also updates only the package.
 
 ## Requirements
 
@@ -47,10 +34,10 @@ A Release package contains the following:
 | CPU | x86_64 (Intel / AMD), with virtualization turned on in the BIOS (Intel VT-x / AMD SVM) |
 | Windows feature | Windows Hypervisor Platform (WHPX) |
 | GPU | A discrete GPU or a recent integrated GPU with Vulkan support |
-| Memory | Each instance gets 6 GB by default (3–6 GB can be chosen), and the PC needs about 1.5 GB more free when an instance boots |
-| Disk | Put it on an NTFS drive. Fetching the components needs about 6.5 GB free. Each instance needs more than 10 GB free on its first boot, then grows with game data, usually tens of GB per game |
+| Memory | 6 GB per instance by default, 1–6 GB can be chosen; the emulator itself needs about 1.5 GB more |
+| Disk | Put it on an NTFS drive. Downloading the components needs about 5.5 GB free. Every start needs at least 8 GB free on the drive that holds the instance. After that it grows with game data, usually tens of GB per game |
 | Path | A path with only English letters and digits, for example `D:\ModAVD` |
-| AUTO-MAS (optional) | If you manage instances with AUTO-MAS, check the release notes for your ModAVD version to find a compatible AUTO-MAS version |
+| AUTO-MAS (optional) | 5.9.0-beta.1 or newer |
 
 ## Disclaimer
 

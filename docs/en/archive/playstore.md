@@ -1,6 +1,6 @@
-# Google Play Store
+# Google Play Store (Android 14)
 
-Android 17 new-engine instances include the Google Play Store and Play services. After boot, open the Play Store from the app list. You do not need the classic components below; see [Android 17](./next-engine).
+Android 17 new-engine instances include the Google Play Store and Play services. After boot, open the Play Store from the app list. You do not need the classic components below; see [Android 17](../guide/next-engine).
 
 ## Play Store on existing Android 14 instances {#classic}
 

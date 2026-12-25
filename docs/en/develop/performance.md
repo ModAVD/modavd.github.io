@@ -11,9 +11,15 @@ This is how the problems in *Onmyoji*, *Honkai: Star Rail* and *Arknights: Endfi
 
 ## 2. Measure the frame rate
 
-- In the guest logcat, `EGL_emulation` prints a line `app_time_stats: avg=… min=… max=… count=…` every second.
-- Take only the lines of the game's main process: the one whose parent is `zygote64` and whose name is the package name.
-- Add up `count` and divide by the number of seconds to get the frame rate. `max` is the slowest frame in that second.
+- **Read the record**: a running instance writes one line of JSON per minute to `logs\mas_<i>-fps.log`. For each app it lists the frames in that minute, the average frame rate (`fps`), the median and 95th percentile of the time between two frames (`p50_ms`, `p95_ms`) and the longest one (`max_ms`). Note when you enter and leave the scene, then take the lines in between.
+- **Measure a short stretch yourself**: reset the counters in the guest, wait some tens of seconds, then read them:
+
+  ```
+  dumpsys SurfaceFlinger --timestats -clear -enable
+  dumpsys SurfaceFlinger --timestats -dump -maxlayers 5
+  ```
+
+  Look at `averageFPS` and the distribution of frame intervals for the game's layer. The record above resets the counters once a minute; keep your stretch clear of that moment, or only what came after the reset is left.
 
 ## 3. See whether the bottleneck is in the guest or the host
 
@@ -36,6 +42,8 @@ This is how the problems in *Onmyoji*, *Honkai: Star Rail* and *Arknights: Endfi
 Write down which scene, how many frames, which thread was full, which switch you changed, and the before and after numbers. Run the comparison in alternating rounds, several times, and check whether the difference between groups is larger than the fluctuation within a group. One run each does not count.
 
 ## Examples found earlier
+
+These examples were investigated on Android 14 instances; the methods work the same on Android 17.
 
 | Game | Symptom | Cause found | Result |
 |---|---|---|---|

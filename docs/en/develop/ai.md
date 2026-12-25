@@ -16,10 +16,10 @@ You are responsible for the changes you submit. If AI helped with code, document
 | [Manager and CLI](./manager), [host IME](./ime) | Implement features, edit the UI or fix input bugs | [Tier 3](#tier-3) |
 | [Manager and CLI](./manager) | Change startup, locking, process management or package updates | [Tier 4](#tier-4) |
 | [Emulator](./emulator) | Change WHPX, gfxstream synchronization, the ABI, dynamic linker or GOT | [Tier 4](#tier-4) |
-| [Bundled scripts](./package), [AUTO-MAS integration](./automas) | Write scripts, change CI or implement interfaces | [Tier 3](#tier-3) |
+| Release and build tools, CI, [AUTO-MAS integration](./automas) | Write scripts, change CI or implement interfaces | [Tier 3](#tier-3) |
 | [AUTO-MAS integration](./automas) | Handle subprocess timeouts or mutual exclusion during updates | [Tier 4](#tier-4) |
-| [Pre-release regression](https://github.com/ModAVD/ModAVDE2E), [game testing](./testing) | Run existing tests, collect logs or total figures | [Tier 1](#tier-1) |
-| [Pre-release regression](https://github.com/ModAVD/ModAVDE2E) | Write or change automated tests | [Tier 3](#tier-3) |
+| [Game testing](./testing) | Run written test steps, collect logs or total figures | [Tier 1](#tier-1) |
+| Automated tests in any repository | Write or change tests | [Tier 3](#tier-3) |
 | [Adapting a new game](./adapt-game) | Triage logcat and emulator logs | [Tier 2](#tier-2) |
 | [Adapting a new game](./adapt-game) | Trace crashes or faults in translation or graphics | [Tier 4](#tier-4) |
 | [Documentation and this site](./docs) | Reformat files in bulk or verify a checklist | [Tier 1](#tier-1) |

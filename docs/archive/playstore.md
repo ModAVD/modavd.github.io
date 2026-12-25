@@ -1,6 +1,6 @@
-# Google Play 商店
+# Google Play 商店（安卓 14）
 
-Android 17 新引擎实例自带 Google Play 商店和 Play 服务，开机后从应用列表打开 Play 商店即可。不用安装下文的经典组件，见[Android 17](./next-engine)。
+Android 17 新引擎实例自带 Google Play 商店和 Play 服务，开机后从应用列表打开 Play 商店即可。不用安装下文的经典组件，见[Android 17](../guide/next-engine)。
 
 ## 老实例（安卓 14）的商店 {#classic}
 

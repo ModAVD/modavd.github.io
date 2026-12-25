@@ -1,8 +1,6 @@
-# 迁到新一代官方模拟器（预览版）
+# 新引擎迁移记录（2026-12）
 
-::: info 现在的进度
-2026-12-13 开工。0.51.0（12-15）发了第一版预览；0.52.0（12-16）把新引擎实例换成 Google Play 正式版系统镜像，ModAVD 开机要的 root 改由随包的 KernelSU 提供。到 1.0 的任务分工在置顶的 [ModAVD#576](https://github.com/ModAVD/ModAVD/issues/576)，早期调查在 [ModAVD#299](https://github.com/ModAVD/ModAVD/issues/299)。下面「我们查到的」是开工前的调查，个别结论已经过时，以 #576 为准。
-:::
+这是 2026-12 从经典引擎迁到新引擎时写的调查和设计，内容停在 0.52.0。现在的架构见[整体架构](../develop/architecture)。
 
 Google 在模拟器的[更新日志](https://developer.android.com/studio/releases/emulator)里放出了「Next Generation Android Emulator (Preview)」。这一页写它和我们现在用的经典引擎有什么不同、我们查到了什么、打算怎么迁、还有哪些没定。
 
@@ -14,7 +12,7 @@ Google 在模拟器的[更新日志](https://developer.android.com/studio/releas
 
 ```mermaid
 flowchart LR
-  subgraph classic["经典引擎（ModAVD 现在用的）"]
+  subgraph classic["经典引擎（ModAVD 当时用的）"]
     direction TB
     CL["emulator.exe<br/>启动器"] --> CQ["qemu-system-x86_64<br/>QEMU 2 分支<br/>窗口、gfxstream 都在这个进程里"]
   end
@@ -30,9 +28,9 @@ flowchart LR
 
 ## 我们查到的 {#findings}
 
-- **源码公开，能自己编**：QEMU 在 `platform/external/qemu` 的 `emu-main-next-v11.0` 分支，启动器和 Android 相关的插件在 `platform/hardware/generic/goldfish` 的 `emu-main-next` 分支，gfxstream 和经典引擎是同一个分支。构建换成了 Bazel，Windows 在构建目标里。我们已经编出来了，做法见[从源码构建](./build#next)。
+- **源码公开，能自己编**：QEMU 在 `platform/external/qemu` 的 `emu-main-next-v11.0` 分支，启动器和 Android 相关的插件在 `platform/hardware/generic/goldfish` 的 `emu-main-next` 分支，gfxstream 和经典引擎是同一个分支。构建换成了 Bazel，Windows 在构建目标里。我们已经编出来了，做法见[从源码构建](../develop/build#next)。
 - **现有实例切过去要清空数据**：启动器看到实例上次用的是经典引擎，就送回经典引擎，除非清空数据。
-- **没有截图用的共享内存**：MAA、MaaFramework、AUTO-MAS 截图都靠它（见[画面和截图](./graphics)）。新引擎里相关的命令行选项只剩帮助文字，四个主要程序里都搜不到这块共享内存。
+- **没有截图用的共享内存**：MAA、MaaFramework、AUTO-MAS 截图都靠它（见[画面和截图](../develop/graphics)）。新引擎里相关的命令行选项只剩帮助文字，四个主要程序里都搜不到这块共享内存。
 - **管理器现在开不了新引擎的实例**：判断是不是自编版、找进程、找窗口、关机，都是照经典引擎写的。
 - **内存上没有好处**：客体内存在 Windows 上照旧开机就整块提交，协程栈照旧，gfxstream 是同一份。我们在经典引擎上用补丁省下的，比换引擎能省的多。
 - **QEMU 11 能省下的补丁集中在块设备一侧**：我们 qemu 侧的 45 条补丁对照上游 11.0.2，11 条可以丢，8 条要重新量，26 条要移。能丢的在块设备、qcow2、slirp 缓冲这些地方；WHPX 那一侧几乎全要移，因为新引擎在 x86 上用的 WHPX 是经典那份的移植。
@@ -78,7 +76,7 @@ flowchart LR
   B -->|"再换引擎<br/>量引擎的影响"| C["C：新引擎 + API 37"]
 ```
 
-「能用」的标准（当时的验收方案）：新实例跑发版回归的一个子集，开机、关机、写入数据关机后回读不出错、明日方舟、1999、星铁、终末地的任务各跑一次，不崩、任务走完。阴阳师（要[执行桥](../guide/bridge)）和宿主输入法可以先写成已知缺口。老实例照常跑全套回归，不许退步。
+「能用」的标准（当时的验收方案）：新实例跑发版回归的一个子集，开机、关机、写入数据关机后回读不出错、明日方舟、1999、星铁、终末地的任务各跑一次，不崩、任务走完。阴阳师（要[执行桥](./bridge)）和宿主输入法可以先写成已知缺口。老实例照常跑全套回归，不许退步。
 
 到现在（0.52.0）只验过明日方舟和 1999；星铁、终末地还没验，终末地第一版不支持。
 
@@ -121,7 +119,7 @@ flowchart TD
 
 - 新引擎的帧率、CPU 占用和现在带补丁的经典引擎比是好是差（#576 的 E30）。
 - 各个游戏在 Berberis 下的兼容性和卡死率。
-- 硬杀和宿主掉电时的数据安全，要专门测（经典引擎上的情况见[磁盘和数据](./storage)）。
+- 硬杀和宿主掉电时的数据安全，要专门测（经典引擎上的情况见[磁盘和数据](../develop/storage)）。
 
 ## 进度 {#when}
 

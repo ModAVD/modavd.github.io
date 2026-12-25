@@ -8,57 +8,69 @@ Windows 拒绝创建虚拟机时（模拟器日志里是 `WHPX: Failed to setup 
 - 没开这类游戏的，看看安全软件有没有拦着虚拟化。
 - 命令行 `--json` 的错误里，`details.reason` 是 `hypervisor_access_denied`。
 
+## 更新后开不了机（Windows 10 加 AMD 处理器） {#windows-10-amd}
+
+1. 按[设环境变量](#env)的步骤，把 `ANDROID_EMU_WHPX_KEEP_XSAVE` 设为 `0`，再开机试。
+2. 还是不行，再加一个 `ANDROID_EMU_WHPX_INVTSC`，也设为 `0`。
+3. 请[反馈](./feedback)，写明设了哪一个才好。
+
+## 某个 ARM64 游戏打不开或频繁闪退 {#arm64-game}
+
+在实例设置的「系统 → ARM64 转译层」里换一个：现在是「自动」或 Digitalis 就换成 Google，是 Google 就换成 Digitalis。保存后关机再开机。换了以后好了，请[反馈](./feedback)是哪个游戏、哪一种转译层能用。
+
+## 画面花屏、贴图错乱或变慢 {#graphics}
+
+先更新显卡驱动。还有问题时，一次只改下面的一项，关机再开机后对比：
+
+| 现象 | 改什么 |
+|---|---|
+| 切换画面时花屏、出现彩色噪点 | 在实例目录的 `modavd.toml` 里，把 `[emulator]` 下的 `next_host_composer` 设为 `"off"` |
+| OpenGL ES 游戏卡顿或画面异常 | 把环境变量 `ANDROID_EMU_ASG_AWAKE_SPIN_US` 设为 `0`，见[设环境变量](#env) |
+
+改了以后问题没了，请[反馈](./feedback)是哪一项。
+
+## 设环境变量 {#env}
+
+1. 关掉所有实例，右键托盘图标点「退出」关掉管理器。用 AUTO-MAS 开机的，把 AUTO-MAS 也关掉。
+2. 在 Windows 里打开「编辑账户的环境变量」，新建用户变量，填上名称和值。
+3. 重新打开管理器（或 AUTO-MAS），再开实例。已经开着的程序读不到新设的值。
+
+不需要了就把变量删掉，再重开管理器和实例。
+
+## 电脑用的是按流量计费的网络 {#metered}
+
+安卓里显示的是不计费的 Wi-Fi，所以 Play 商店会在后台自动更新应用。想省流量，在实例目录的 `modavd.toml` 里写：
+
+```toml
+[guest]
+next_wifi = "off"
+```
+
+下次开机后，安卓里就只有移动数据。
+
+## 删了游戏，电脑的磁盘空间没变 {#reclaim}
+
+实例文件不会自己变小。在实例设置的「存储空间」里点「释放空间」，几分钟后空间还给电脑；实例开着时会先关机，做完再按原来的方式开机。命令行是 `tools\modavd.exe disk <编号> reclaim`，实例开着时要加 `--yes`。
+
+## 提示「此实例来自早期预览版」 {#rebuild-051}
+
+这是用 0.51.x 预览版建的 Android 17 实例，之后的版本都开不了它，要新建一台。删除之前，可以在实例设置里点「打开文件夹」备份原文件。来由见 [ModAVD/ModAVD#614](https://github.com/ModAVD/ModAVD/issues/614)。
+
 ## 下载组件出错时 {#components-failed}
 
 管理器里失败时，「组件」页显示「下载未完成」和原因，可以点「继续下载」或「更换下载源」。命令行会把同样的原因打印出来。
 
 | 提示 | 怎么办 |
 |---|---|
-| 路径里有中文或其他非英文字符 | 把整个文件夹挪到纯英文路径下，再运行 |
-| 这里没有 sdk\emulator\emulator.exe | Release 压缩包没解压完整，重新解压，在解压出来的文件夹里运行 |
+| 这个文件夹的路径里有中文或其他非英文字符 | 把整个文件夹挪到纯英文路径下，再运行 |
+| 这里没有 sdk\emulator\emulator.exe，不像是 ModAVD 的文件夹 | 压缩包没有解压完整，或者运行的位置不对。重新解压，在解压出来的文件夹里运行 |
 | 磁盘空间不够 | 换一块空间更大的盘 |
 | 取不到许可协议全文 / 所有镜像都没下成 | 检查网络后重试；已下的部分会保留。也可以换一个下载源 |
 | 下载源这次给的许可协议和你在管理器里同意的那份不一样 | 什么也没有下载。重新点「下载组件」，读一遍现在的全文再同意 |
-
-**0.54.0 起**不再提供 Android 14 镜像下载。已有经典实例需要的镜像如果缺失或损坏，「下载组件」不会重新下载它，也不会换成 Android 17。下方的 Android 14 文件说明只适用于 0.53.0 的经典引擎。
-
-在 0.53.0 用经典引擎、下载太慢或总是失败时，可以用浏览器或下载工具手动下载下面两个文件，**文件名不变**放进文件夹里的 `downloads\`，再点「补全组件」或运行 `tools\modavd.exe components fetch`。它仍要联网取一次许可协议，然后会校验这两个文件，通过就直接用。装好后会删掉 `downloads\` 里的这两个压缩包。
-
-| 文件 | 地址 | SHA-1 |
-|---|---|---|
-| `platform-tools_r37.0.1-win.zip` | `https://dl.google.com/android/repository/platform-tools_r37.0.1-win.zip` | `e03e78b1d80b396f1c3358e31251cb31740e1110` |
-| `x86_64-34_r14.zip` | `https://dl.google.com/android/repository/sys-img/google_apis/x86_64-34_r14.zip` | `e0f6c9a0691aa27bd597d0deb1bcfdc943ac8ca7` |
-
-把 `dl.google.com/android/repository/` 换成 `googledownloads.cn/android/repository/` 也能下到同样的文件。
-
-## 碧蓝航线一更新就反复提示重试 {#azur-lane-update}
-
-如果游戏能检查版本，但按「确定」后马上出现「部分文件下载失败」，先看安卓的**默认网络**。Wi-Fi 开关打开不等于已经连接；连上 `AndroidWifi` 也不等于系统已验证联网。
-
-在 ModAVD 根目录打开 PowerShell。下例的实例编号是 `1`，按实际情况替换：
-
-```powershell
-.\tools\modavd.exe shell 1 dumpsys connectivity
-.\tools\modavd.exe shell 1 logcat -d -v threadtime | Select-String '\bNetworkMonitor/[0-9]+\s*:.*\bPROBE_(HTTP|HTTPS)\b'
-.\tools\modavd.exe shell 1 settings get global captive_portal_https_url
-```
-
-在 `dumpsys connectivity` 里记下 `Active default network` 后面的编号。比如输出是 `Active default network: 103`，就只看日志里 `NetworkMonitor/103` 的最新探测记录；如果显示 `none`，先让安卓连上网络再查。经典 Android 14 实例上，如果这个网络显示 `PARTIAL_CONNECTIVITY`，且它的 HTTP 探测成功、默认 HTTPS 探测失败，单纯重新连接 Wi-Fi 或反复点「重试」可能没用。若最后一条命令返回 `null`（没自定义地址），可以试用 [Android 14 在 MCC 460 的默认 HTTPS 探测地址](https://android.googlesource.com/platform/packages/modules/NetworkStack/+/refs/heads/android14-release/res/values-mcc460/config.xml)：
-
-```powershell
-.\tools\modavd.exe shell 1 settings put global captive_portal_https_url https://connectivitycheck.gstatic.cn/generate_204
-```
-
-在安卓设置里断开并重新连上 `AndroidWifi`。再运行前两条诊断命令，按当前的默认网络编号核对（重连后编号可能变了）。确认这个网络的新 HTTPS 探测返回 204，且网络显示 `VALIDATED` 后，再回游戏试一次。有一台 0.47.1、Android 14 经典实例用 vivo 版碧蓝航线复测，下载从立即报错变成了正常推进。这个办法只改这台实例的探测地址，不关闭 HTTPS 验证；不适用于所有下载失败，没在新引擎验证。
-
-如果没有改善，恢复默认值，然后重连网络：
-
-```powershell
-.\tools\modavd.exe shell 1 settings delete global captive_portal_https_url
-```
 
 ## 别的页面里的常见问题 {#elsewhere}
 
 - [按应用走代理的常见问题](./app-proxy#faq)
 - [用 MAA 连 ModAVD 的「出问题时」](./maa#出问题时)
 - [杀毒软件误报怎么办](./false-positive)
+- <a id="azur-lane-update"></a>[安卓 14 实例：碧蓝航线一更新就反复提示重试](../archive/#azur-lane-update)
