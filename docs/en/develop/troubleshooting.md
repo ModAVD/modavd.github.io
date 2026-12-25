@@ -113,6 +113,12 @@ Below are problems that were actually investigated before. Each entry gives the 
   - Turned on free page reporting for the memory balloon, so memory freed in the guest goes back to Windows;
   - Made the graphics staging buffer grow on demand, so each instance takes about 140 MB less when idle.
 
+### Dedicated GPU memory keeps rising after app switches on Windows {#gpu-memory-counter}
+
+On the Details tab of Task Manager, note the PID of the instance's `qemu-system-x86_64.exe`. On the Performance tab, select the same GPU and record its total dedicated memory in use. Repeatedly open Settings and return to the home screen, then wait a minute. Compare both readings before and after. Keep other workloads steady because the GPU total includes other programs.
+
+In [the Windows 11 test with an RTX 4060 Ti in #850](https://github.com/ModAVD/ModAVD/issues/850#issuecomment-8052538287), the process reading even exceeded the GPU total. Local video memory committed to the process showed no corresponding growth. For a closer look, compare `Dedicated Usage` and `Local Usage` under `GPU Process Memory` in Performance Monitor for the same PID and GPU. If total GPU usage also keeps rising or the game reports an out-of-memory error, save the logs, driver version and steps to reproduce for further investigation.
+
 ### Slow cold boot; adding cores or raising the clock speed does not help (*Arknights: Endfield*)
 
 - **How it was investigated**:
