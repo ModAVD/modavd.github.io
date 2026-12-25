@@ -10,6 +10,7 @@ For general contribution, branch, commit, privacy and release rules, see [AGENTS
 
 - `docs/` is the VitePress documentation (VitePress 1.6.4, Node.js 24). Chinese pages are in `docs/`, English pages in `docs/en/`, at the same paths.
 - `docs/.vitepress/config.mts` is the site configuration. Page titles for the navigation and sidebar are in one table for both languages (`[link, Chinese title, English title]`); add a row for a new page.
+- `docs/.vitepress/theme/*.vue` holds the architecture diagrams: `OverallArch.vue` (Overall architecture) and `PlatformArch.vue` (Engine and guest on each platform). The Chinese and English text is inside the component, where `i18n.py` does not look; change it together with the page.
 - `docs/archive/` holds things no longer in use (Android 14, the classic engine, the execution bridge) and finished plans. It is not updated for new versions. Other pages describe only the current way.
 - `docs/public/` holds images and other static files, shared by both languages. The `.html` files in it redirect old addresses; add one when you move a page.
 - `scripts/` holds the check scripts: `i18n.py` (Chinese/English comparison), `privacy.py` (privacy scan) and their tests. `privacy.py` is byte for byte the same as in the main ModAVD repository: change it there first and copy it here, CI compares it. Only `privacy-allowlist.json` belongs to this repository.

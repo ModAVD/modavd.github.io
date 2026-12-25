@@ -1,6 +1,6 @@
 # The emulator itself
 
-**What you change**: the new engine that Android 17 uses on Windows, and its window program. The classic engine (Android 14) is frozen at 0.53.0 and takes no patches; see [the archive](../archive/classic-engine).
+**What you change**: the engine and the window program on Windows. The classic engine that Android 14 uses takes no patches; see [the archive](../archive/classic-engine).
 
 | What to change | Source repository | Branch | Patches (ModAVD repository) |
 |---|---|---|---|
@@ -26,7 +26,7 @@ For the hardware requirements (recommended and minimum), see the table in [Areas
 2. Clone the repository you want to change from the table above. For the virtual machine, for example:
 
    ```powershell
-   git clone --depth 100 -b next/release/0.59 https://github.com/ModAVD/ModAVDQemu.git
+   git clone --depth 100 -b next/release/0.<N> https://github.com/ModAVD/ModAVDQemu.git
    ```
 
    To replay the patches from the AOSP base yourself, run `python scripts/checks.py patches --work <a dir that does not exist yet>` in the ModAVD repository directory. It replays every patch series and creates one repository per series. Those repositories carry the maintainer's commit identity, so change it before you commit.

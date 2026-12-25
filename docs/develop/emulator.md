@@ -1,6 +1,6 @@
 # 模拟器本体
 
-**改什么**：Windows 上安卓 17 用的新引擎，和它的窗口程序。经典引擎（安卓 14）固定在 0.53.0，不收补丁，见[归档](../archive/classic-engine)。
+**改什么**：Windows 上的引擎和窗口程序。安卓 14 用的经典引擎不收补丁，见[归档](../archive/classic-engine)。
 
 | 改哪里 | 源码仓库 | 分支 | 补丁（ModAVD 仓库） |
 |---|---|---|---|
@@ -26,7 +26,7 @@
 2. 按上表克隆要改的仓库，例如改虚拟机：
 
    ```powershell
-   git clone --depth 100 -b next/release/0.59 https://github.com/ModAVD/ModAVDQemu.git
+   git clone --depth 100 -b next/release/0.<N> https://github.com/ModAVD/ModAVDQemu.git
    ```
 
    想从 AOSP 基准自己回放补丁，在 ModAVD 仓库目录里运行 `python scripts/checks.py patches --work <一个还不存在的目录>`。它会把所有补丁系列都回放一遍，每个系列生成一个仓库，提交身份是维护者的，改之前先换掉。

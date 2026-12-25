@@ -10,6 +10,7 @@
 
 - `docs/` 是 VitePress 文档（VitePress 1.6.4，Node.js 24），中文页在 `docs/`，英文页在 `docs/en/`，路径一一对应。
 - `docs/.vitepress/config.mts` 是站点配置；导航和侧边栏的页面标题两种语言写在同一张表里（`[链接, 中文标题, 英文标题]`），新加页面加一行。
+- `docs/.vitepress/theme/*.vue` 里有架构图：`OverallArch.vue`（整体架构）、`PlatformArch.vue`（各平台的引擎和客体）。中英两份文字都写在组件里，`i18n.py` 查不到，改对应页面时一起改。
 - `docs/archive/` 放停用的东西（安卓 14、经典引擎、执行桥）和已经做完的计划，不再跟着新版更新。其他页面只写现在的做法。
 - `docs/public/` 放图片等静态文件，两种语言共用；里面的 `.html` 是旧地址的跳转页，挪页面时照样加一个。
 - `scripts/` 保存检查脚本：`i18n.py`（中英对照）、`privacy.py`（隐私扫描），以及它们的测试。`privacy.py` 和 ModAVD 主仓库的逐字节相同，先在主仓库改再抄过来，CI 会比对；只有 `privacy-allowlist.json` 是本仓库自己的。

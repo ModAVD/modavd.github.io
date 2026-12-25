@@ -14,7 +14,6 @@ interface Platform {
   host: string
   lch: Box
   win: Box
-  winSeparate: boolean
   hv: Box
   vm: string
   vio: Box
@@ -32,7 +31,7 @@ const zh: Platform[] = [
   {
     id: 'win', name: 'Windows x64', host: '宿主：Windows x64',
     lch: ['emulator.exe', '启动器，goldfish 自编', 'ours'],
-    win: ['fishtank.exe', '单独的窗口程序，自编', 'ours'], winSeparate: true,
+    win: ['fishtank.exe', '单独的窗口程序，自编', 'ours'],
     hv: ['WHPX', '系统自带的虚拟化', 'stock'],
     vm: 'qemu-system-x86_64.exe：QEMU 11，自编',
     vio: ['virtio 虚拟硬件', '磁盘、网卡、输入、气球', 'ours'],
@@ -40,42 +39,42 @@ const zh: Platform[] = [
     guest: '客体：Android 17，Google Play 镜像，x86_64',
     krn: ['内核和 virtio 驱动', '镜像自带，不改', 'stock'],
     gdrv: ['显卡驱动客体端', '打包绘制指令', 'stock'],
-    ksu: ['KernelSU 模块', '开机时按实例装入', 'ours'],
+    ksu: ['KernelSU 模块', '应用启动前挂上补丁', 'ours'],
     sys: ['安卓系统', '镜像原样，文件不改', 'stock'],
-    app: ['应用和游戏', 'ARM64 经镜像自带的转译层', 'stock'],
+    app: ['应用和游戏', 'ARM64 默认经 Digitalis', 'stock'],
     status: '正式发布。新建实例只有 Android 17。',
   },
   {
     id: 'linux', name: 'Linux x64', host: '宿主：Linux x64',
-    lch: ['emulator', '官方 SDK 的启动器', 'stock'],
-    win: ['模拟器自带的窗口', '在 QEMU 进程里', 'stock'], winSeparate: false,
+    lch: ['emulator', '官方预览版的启动器', 'stock'],
+    win: ['fishtank', '单独的窗口程序，自己装', 'ours'],
     hv: ['KVM', '内核自带的虚拟化', 'stock'],
-    vm: 'qemu-system-x86_64：官方经典引擎，QEMU 2.12',
-    vio: ['virtio 虚拟硬件', '磁盘、网卡、输入、气球', 'stock'],
+    vm: 'qemu-system-x86_64：官方预览版，QEMU 11',
+    vio: ['virtio 虚拟硬件', '磁盘、网卡、输入', 'stock'],
     gfx: ['gfxstream 宿主端', '绘制指令交给宿主显卡', 'stock'],
     guest: '客体：Android 17，Google Play 镜像，x86_64',
     krn: ['内核和 virtio 驱动', '镜像自带，不改', 'stock'],
     gdrv: ['显卡驱动客体端', '打包绘制指令', 'stock'],
-    ksu: null,
+    ksu: ['KernelSU 模块', '可选，默认不装', 'ours'],
     sys: ['安卓系统', '镜像原样，文件不改', 'stock'],
-    app: ['应用和游戏', 'ARM64 经镜像自带的转译层', 'stock'],
-    status: '实验性：管理器的 main 已支持，还没有整包。',
+    app: ['应用和游戏', 'ARM64 经 Google 转译', 'stock'],
+    status: '实验性：没有整包。管理器单独下载，引擎、镜像和窗口自己准备。',
   },
   {
     id: 'mac', name: 'macOS（Apple Silicon）', host: '宿主：macOS，Apple Silicon',
-    lch: ['emulator', '官方 SDK 的启动器', 'stock'],
-    win: ['模拟器自带的窗口', '在 QEMU 进程里', 'stock'], winSeparate: false,
+    lch: ['emulator', '官方预览版的启动器', 'stock'],
+    win: ['NextDisplay', '原生窗口，在做', 'ours'],
     hv: ['HVF', 'Hypervisor.framework', 'stock'],
-    vm: 'qemu-system-aarch64：官方经典引擎，自编的在做',
+    vm: 'qemu-system-aarch64：官方预览版，QEMU 11',
     vio: ['virtio 虚拟硬件', '磁盘、网卡、输入', 'stock'],
     gfx: ['gfxstream 宿主端', '绘制指令交给宿主显卡', 'stock'],
-    guest: '客体：Android 15，Google APIs 镜像，arm64',
+    guest: '客体：Android 17，Google Play 镜像，arm64',
     krn: ['内核和 virtio 驱动', '镜像自带，不改', 'stock'],
     gdrv: ['显卡驱动客体端', '打包绘制指令', 'stock'],
     ksu: null,
     sys: ['安卓系统', '镜像原样，文件不改', 'stock'],
     app: ['应用和游戏', 'ARM64 代码直接运行', 'stock'],
-    status: '还没发过包；自编的核心在做，也还没有 Android 17。',
+    status: '没有整包。默认无头开机，原生窗口要自己编好再绑定。',
   },
 ]
 
@@ -83,7 +82,7 @@ const enData: Platform[] = [
   {
     id: 'win', name: 'Windows x64', host: 'Host: Windows x64',
     lch: ['emulator.exe', 'goldfish launcher, own build', 'ours'],
-    win: ['fishtank.exe', 'separate window, own build', 'ours'], winSeparate: true,
+    win: ['fishtank.exe', 'separate window, own build', 'ours'],
     hv: ['WHPX', 'built into Windows', 'stock'],
     vm: 'qemu-system-x86_64.exe: QEMU 11, own build',
     vio: ['virtio hardware', 'disk, network, input, balloon', 'ours'],
@@ -91,42 +90,42 @@ const enData: Platform[] = [
     guest: 'Guest: Android 17, Google Play image, x86_64',
     krn: ['Kernel, virtio drivers', 'from the image, unmodified', 'stock'],
     gdrv: ['Guest GPU driver', 'packs drawing commands', 'stock'],
-    ksu: ['KernelSU module', 'loaded per instance', 'ours'],
+    ksu: ['KernelSU module', 'patches before apps start', 'ours'],
     sys: ['Android system', 'the image as it comes, files unmodified', 'stock'],
-    app: ['Apps and games', 'ARM64 via image translator', 'stock'],
+    app: ['Apps and games', 'ARM64 via Digitalis', 'stock'],
     status: 'Released. New instances are Android 17 only.',
   },
   {
     id: 'linux', name: 'Linux x64', host: 'Host: Linux x64',
-    lch: ['emulator', 'official SDK launcher', 'stock'],
-    win: ["Emulator's own window", 'inside the QEMU process', 'stock'], winSeparate: false,
+    lch: ['emulator', 'official preview launcher', 'stock'],
+    win: ['fishtank', 'separate window, you install', 'ours'],
     hv: ['KVM', 'built into the kernel', 'stock'],
-    vm: 'qemu-system-x86_64: official classic engine, QEMU 2.12',
-    vio: ['virtio hardware', 'disk, network, input, balloon', 'stock'],
+    vm: 'qemu-system-x86_64: official preview, QEMU 11',
+    vio: ['virtio hardware', 'disk, network, input', 'stock'],
     gfx: ['gfxstream host side', 'draws on the host GPU', 'stock'],
     guest: 'Guest: Android 17, Google Play image, x86_64',
     krn: ['Kernel, virtio drivers', 'from the image, unmodified', 'stock'],
     gdrv: ['Guest GPU driver', 'packs drawing commands', 'stock'],
-    ksu: null,
+    ksu: ['KernelSU module', 'optional, off by default', 'ours'],
     sys: ['Android system', 'the image as it comes, files unmodified', 'stock'],
-    app: ['Apps and games', 'ARM64 via image translator', 'stock'],
-    status: "Experimental: supported on the manager's main, no package yet.",
+    app: ['Apps and games', "ARM64 via Google's translator", 'stock'],
+    status: 'Experimental: no package. Download the manager separately and prepare the engine, the image and the window yourself.',
   },
   {
     id: 'mac', name: 'macOS (Apple Silicon)', host: 'Host: macOS, Apple Silicon',
-    lch: ['emulator', 'official SDK launcher', 'stock'],
-    win: ["Emulator's own window", 'inside the QEMU process', 'stock'], winSeparate: false,
+    lch: ['emulator', 'official preview launcher', 'stock'],
+    win: ['NextDisplay', 'native window, in progress', 'ours'],
     hv: ['HVF', 'Hypervisor.framework', 'stock'],
-    vm: 'qemu-system-aarch64: official classic engine, own build in progress',
+    vm: 'qemu-system-aarch64: official preview, QEMU 11',
     vio: ['virtio hardware', 'disk, network, input', 'stock'],
     gfx: ['gfxstream host side', 'draws on the host GPU', 'stock'],
-    guest: 'Guest: Android 15, Google APIs image, arm64',
+    guest: 'Guest: Android 17, Google Play image, arm64',
     krn: ['Kernel, virtio drivers', 'from the image, unmodified', 'stock'],
     gdrv: ['Guest GPU driver', 'packs drawing commands', 'stock'],
     ksu: null,
     sys: ['Android system', 'the image as it comes, files unmodified', 'stock'],
     app: ['Apps and games', 'ARM64 code runs directly', 'stock'],
-    status: 'No package released yet; a self-built core is in progress, and there is no Android 17 yet.',
+    status: 'No package. Instances start headless; build and bind the native window yourself to use it.',
   },
 ]
 
@@ -188,11 +187,7 @@ const t = computed(() =>
       </g>
       <line class="pa-line" x1="207" y1="80" x2="227" y2="80" marker-end="url(#pa-arrow)" />
       <line class="pa-line" x1="332" y1="110" x2="332" y2="129" marker-end="url(#pa-arrow)" />
-      <line
-        class="pa-line" :class="{ dashed: !p.winSeparate }" x1="558" y1="111" x2="558" y2="129"
-        :marker-start="p.winSeparate ? 'url(#pa-arrow)' : undefined"
-        :marker-end="p.winSeparate ? 'url(#pa-arrow)' : undefined"
-      />
+      <line class="pa-line" x1="558" y1="111" x2="558" y2="129" marker-start="url(#pa-arrow)" marker-end="url(#pa-arrow)" />
 
       <g :class="p.hv[2]">
         <rect x="40" y="168" width="164" height="56" rx="8" />
@@ -279,7 +274,6 @@ const t = computed(() =>
 .ours rect { fill: var(--vp-c-brand-soft); stroke: var(--vp-c-brand-1); stroke-width: 1; }
 .stock rect { fill: var(--vp-c-bg-soft); stroke: var(--vp-c-text-3); stroke-width: 1; stroke-dasharray: 4 3; }
 .pa-line { stroke: var(--vp-c-text-3); stroke-width: 1.2; fill: none; }
-.pa-line.dashed { stroke-dasharray: 3 3; }
 .pa-head { fill: none; stroke: var(--vp-c-text-3); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
 .pa-foot { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 8px; font-size: 13px; color: var(--vp-c-text-2); }
 .pa-foot span { display: inline-flex; align-items: center; gap: 6px; }

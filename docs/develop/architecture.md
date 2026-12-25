@@ -2,12 +2,12 @@
 
 ModAVD 由四部分组成：
 
-- **模拟器引擎**：Windows 上现在用的是自己编的新引擎（goldfish 启动器、QEMU 11、gfxstream），窗口是单独的程序；已有的 Android 14 实例继续用[经典引擎](../archive/classic-engine)；
+- **模拟器引擎**：Windows 上用的是自己编的引擎（goldfish 启动器、QEMU 11、gfxstream），窗口是单独的程序；
 - **管理器和命令行**：开关实例、改设置、下载组件；
-- **装进客体安卓的组件**：KernelSU 模块、宿主输入法、应用列表桌面、按应用代理的守护程序、可选的执行桥等；
+- **装进客体安卓的组件**：KernelSU 模块、ARM64 转译层、宿主输入法、应用列表桌面、按应用代理的守护程序等；
 - **截图库和 MuMu 兼容外壳**：MAA 这类工具经截图库截图、点击；只认 MuMu 截图接口的工具经外壳截图。
 
-这一页讲 Windows 上它们怎么连在一起；每一块的细节见本组其他几页。引擎和客体怎么分层、Linux 和 macOS 各用什么，见[各平台的引擎和客体](./platforms)。
+这一页讲 Windows 上它们怎么连在一起；每一块的细节见本组其他几页。引擎和客体怎么分层、Linux 和 macOS 各用什么，见[各平台的引擎和客体](./platforms)。安卓 14 实例用的是[经典引擎](../archive/classic-engine)，和这里讲的不同。
 
 <OverallArch lang="zh" />
 
@@ -17,17 +17,16 @@ ModAVD 由四部分组成：
 
 - **管理器** `ModAVD.exe`：
   - 起一个只听 `127.0.0.1` 随机端口的服务，再开一个窗口显示页面：先开 Wails 的原生窗口；开不了，或者设了 `MODAVD_UI_WINDOW=edge`，就用 Edge 的应用模式；找不到 Edge 时用默认浏览器。
-  - 页面嵌在程序里。服务只认本机的 Host、每次启动随机生成的登录 cookie 和本站 Origin，所以它只给自己的页面用。
+  - 页面嵌在程序里。服务只认本机的 Host、每次启动随机生成的登录 cookie 和本站 Origin，别的网页用不了它。第三方界面用的是同一套接口，见[本机 HTTP 接口](../reference/http)。
   - 一个根目录只开一个管理器，再双击只是把窗口重新打开。Windows 上关窗口后留在托盘。
 - **命令行** `tools\modavd.exe`：给脚本、AUTO-MAS 用；`modavd mcp` 是给 AI 助手用的 MCP 服务，走 stdio。
 - **共用的核心**：管理器、命令行、MCP 都是 `internal/emu` 里 `emu.Manager` 上的薄薄一层，同一个操作三边行为一样。
-- **新引擎**（Android 17 实例）：
+- **引擎**：
   - `sdk\emulator\engine-next\emulator.exe` 是启动器：它拼好参数拉起 `bin\qemu-system-x86_64.exe`。引擎一律不带窗口运行。
   - 要窗口时，管理器另外拉起 `fishtank.exe`，它连到这台实例的控制台端口，显示画面、送输入，按键映射也在它里面。
   - 引擎自己的临时目录和发现目录按根目录隔开，放在 `<根>\runtime\next\` 下，两个根目录的实例互不干扰。
-- **经典引擎**（已有的 Android 14 实例）：`sdk\emulator\emulator.exe` 拉起 `qemu-system-x86_64.exe`（无头时是 `-headless` 版），窗口和虚拟机在同一个进程里。
 - 管理器经一个中间进程拉起引擎，所以命令行被 Ctrl+C、MCP 客户端断开、管理器退出，都不影响实例。
-- **辅助进程**：每台开着的实例还挂着开机守护（客体自己重启时补做开机后的设置）；带窗口开机时有开机遮罩；有一个 logcat 采集进程。见[开机和关机](./boot)。
+- **辅助进程**：每台开着的实例还挂着开机守护（恢复被遮罩盖住的窗口、记录占用）和一个 logcat 采集进程；带窗口开机时有开机遮罩。见[开机和关机](./boot#after)。
 - **adb server**：ModAVD 用自己的 adb server（20050），给脚本另开一个（20049），都不碰默认的 5037。
 - **端口**：实例 `i` 的控制台端口是 `20000 + 10 × i`，adb 加 1，gRPC 加 2（`mas-avd.json` 的 `portBase` 可以改）。编号 5 不用，它的端口和自己的 adb server 撞了。
 
@@ -55,9 +54,9 @@ flowchart LR
   emu --> kernelsu
 ```
 
-- `engine` 是一张表：每种引擎的启动器、QEMU 的位置、系统镜像、数据盘文件名、支持哪些功能。共用的代码按实例的引擎类型查这张表，不在别处写死。
+- `engine` 是一张表：每个平台、每种引擎的启动器、QEMU 的位置、系统镜像、数据盘文件名、支持哪些功能。共用的代码按实例的引擎类型查这张表，不在别处写死。
 - `avd`、`root` 管磁盘上的东西：根目录布局、`mas-avd.json`（写法和 AUTO-MAS 一致，两边建的实例可以互相开）、每台实例的 `config.ini`。见[磁盘和数据](./storage)。
-- `guest` 里是推进客体跑的 shell 脚本；`appproxy` 里有客体里跑的代理守护程序（Go 写的，编成 linux/amd64 嵌进 exe）。
+- `guest` 里是推进客体跑的 shell 脚本；`appproxy` 里有客体里跑的代理守护程序（Go 写的，编成 linux/amd64 嵌进 exe）；KernelSU 模块的脚本在 `emu/ksu`。
 - `components` 是「下载组件」：从 Google 的下载点（依次试国内镜像和 `dl.google.com`）下 platform-tools 和系统镜像，核对大小和哈希后放进 `sdk\`。
 - `update` 是整包更新：换 `sdk\emulator` 和程序文件，不动实例。
 - 开发怎么上手见[管理器和命令行](./manager)。
@@ -79,20 +78,18 @@ flowchart LR
 
 ## 客体里的组件 {#guest}
 
-Android 17 实例用的是 Google Play 版的系统镜像，镜像文件不改，下面这些都是按实例加的：
+Android 17 实例用的是 Google Play 版的系统镜像，镜像文件不改，下面这些都是另外加的：
 
 - **KernelSU 模块**：
-  - 文件随包带（ksuinit、ksud、内核模块 `kernelsu.ko`）。管理器给每台实例生成自己的 ramdisk，开机时用 `-ramdisk` 指过去，内核模块就装进了这台实例。
-  - ModAVD 自己的 KernelSU 模块在应用进程启动之前挂上需要的补丁；要 root 才能做的开机设置也由它做。
+  - 文件随包带（ksuinit、ksud、内核模块 `kernelsu.ko`）。管理器把它们加进镜像的 ramdisk，另存一份，开机时用 `-ramdisk` 指过去；同一个根目录的实例共用这一份。
+  - ModAVD 自己的 KernelSU 模块装在每台实例的数据盘里，在应用进程启动之前挂上需要的补丁；要 root 才能做的开机设置也由它做。见[开机和关机](./boot#modules)。
   - 默认不给应用 root，要给得在管理器里按应用开。
-- **ARM64 转译层**：默认用随包的 [Digitalis](https://github.com/ModAVD/ModAVDDigitalis)，用不了时退回镜像自带的 Google 转译。以前的 [arm64 执行桥](../archive/bridge)已停止开发。
+- **ARM64 转译层**：默认用随包的 [Digitalis](https://github.com/ModAVD/ModAVDDigitalis)，用不了时退回镜像自带的 Google 转译。
 - **Google Play 商店**：镜像自带，不用另装。
 - **宿主输入法**：`org.modavd.ime` 是一个没有界面的输入法。窗口程序经这台实例的 adb 连到它，把 Windows 输入法打的字交给当前编辑框。它不拦按键，`adb shell input` 照旧直达应用。详见[宿主输入法](./ime)。
 - **应用列表桌面**：新建实例时装上。
 - **按应用代理**：`modavd-proxyd` 在客体里以 root 运行，用 iptables 和策略路由截下名单里应用的流量，见[网络和按应用代理](./network)。
-- **开机后的设置**：调度、截图重绘、网络快路径等，都是管理器推进客体的脚本，见[开机和关机](./boot#after-boot)。
-
-已有的 Android 14 实例是另一套做法，见[经典引擎](../archive/classic-engine#guest)。
+- **开机后的设置**：网络、刷新率、宿主调度、下载盘等，由管理器经 adb 做，见[开机和关机](./boot#after-boot)。
 
 ## 包里有什么、各来自哪 {#package}
 
@@ -101,9 +98,9 @@ Android 17 实例用的是 Google Play 版的系统镜像，镜像文件不改�
 | 路径 | 是什么 | 来自 |
 |---|---|---|
 | `ModAVD.exe`、`tools\modavd.exe` | 管理器、命令行 | ModAVDManager |
-| `sdk\emulator\engine-next\` | 新引擎 | ModAVD 的 `patches/next/` |
+| `sdk\emulator\engine-next\` | 引擎 | ModAVD 的 `patches/next/` |
 | `sdk\emulator\engine-next\kernelsu\` | KernelSU 的 ksuinit、ksud 和内核模块 | [ModAVDKernelSU](https://github.com/ModAVD/ModAVDKernelSU) |
-| `sdk\emulator\engine-next\bridge-next\` | 新引擎用的执行桥库 | [ModAVDBridge](https://github.com/ModAVD/ModAVDBridge)（已归档） |
+| `sdk\emulator\engine-next\bridge-next\` | [执行桥](../archive/bridge)的库 | [ModAVDBridge](https://github.com/ModAVD/ModAVDBridge)（已归档） |
 | `sdk\emulator\engine-next\digitalis\` | ARM64 转译层 Digitalis | [ModAVDDigitalis](https://github.com/ModAVD/ModAVDDigitalis) |
 | `sdk\emulator\window\` | 窗口程序 `fishtank.exe` | ModAVD 的 `patches/window/`（源码仓库 ModAVDQemu） |
 | `sdk\emulator\resources\modavd\modavd-prefetch` | 启动预读 | [ModAVDBridge](https://github.com/ModAVD/ModAVDBridge)（已归档） |
@@ -115,6 +112,6 @@ Android 17 实例用的是 Google Play 版的系统镜像，镜像文件不改�
 | `ModAVD-NuxtUI(beta).exe`、`ModAVD-FlutterUI(beta).exe`、`ui\flutter\` | 社区版的管理器界面 | [ModAVD-NuxtUI](https://github.com/ModAVD/ModAVD-NuxtUI)、[ModAVD-FlutterUI](https://github.com/ModAVD/ModAVD-FlutterUI) |
 | `LICENSES\`、`modavd-manifest.json` | 许可证；每个文件的大小和哈希，更新时核对 | 打包时生成 |
 
-- 不在包里、在用户机器上按需下载的：adb 和 Android 17 的系统镜像（「下载组件」，放进 `sdk\platform-tools`、`sdk\system-images`）。Android 14 的镜像和商店文件不再提供下载，已经下好的照常能用。
+- 不在包里、在用户机器上按需下载的：adb 和 Android 17 的系统镜像（「下载组件」，放进 `sdk\platform-tools`、`sdk\system-images`）。
 - 源码另发一个 `ModAVD-<版本>-sources.zip`。
-- **版本**：截图库、输入法、KernelSU 模块、桌面、执行桥各自编号、各自发 Release；独立管理器也有自己的版本。主页离线读取当前根目录的整包号（确认不了就不显示），CLI 的 `modavd version --json` 报运行中的管理器版本。管理器单独出新版不会触发整包更新。整包发版时取各组件已经发布的包来组装，`modavd-manifest.json` 的 `components` 记下每个组件来自哪个仓库、哪个版本，以及文件的哈希。发版流程见 ModAVD 仓库的 `RELEASING.md`。
+- **版本**：截图库、输入法、KernelSU 模块、桌面、Digitalis 各自编号、各自发 Release；独立管理器也有自己的版本。主页离线读取当前根目录的整包号（确认不了就不显示），CLI 的 `modavd version --json` 报运行中的管理器版本。管理器单独出新版不会触发整包更新。整包发版时取各组件已经发布的包来组装，`modavd-manifest.json` 的 `components` 记下每个组件来自哪个仓库、哪个版本，以及文件的哈希。发版流程见 ModAVD 仓库的 [RELEASING.md](https://github.com/ModAVD/ModAVD/blob/main/RELEASING.md)。
