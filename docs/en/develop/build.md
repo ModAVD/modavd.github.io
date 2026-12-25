@@ -13,7 +13,7 @@
 
 ## The engine {#next}
 
-Use a separate `emu-main-next` source tree. One command checks the tree, replays the patches in `patches/next/`, builds with Bazel, runs the upstream unit tests and packages the result:
+Use a separate `emu-main-next` source tree. One command checks the tree, replays the patches in `patches/engine/`, builds with Bazel, runs the upstream unit tests and packages the result:
 
 ```powershell
 $modavd = '<location of the ModAVD repository>'

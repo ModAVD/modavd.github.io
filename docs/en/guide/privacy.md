@@ -13,7 +13,7 @@ The official Android Emulator contacts Google's servers in the background. ModAV
 | At boot (at most once per 4 hours), contacts `dl.google.com` with the installation ID, the system and the version to check for updates | No check |
 | At boot, downloads feature flags from `dl.google.com` | Not downloaded. It uses the local cache or the copy shipped in the package |
 
-The changes are in [`patches/next/goldfish/`](https://github.com/ModAVD/ModAVD/tree/main/patches/next/goldfish) in the ModAVD repository, in the patches whose titles start with `MAS local`. The matching patches for the window program are in [`patches/window/`](https://github.com/ModAVD/ModAVD/tree/main/patches/window).
+The changes are in [`patches/engine/goldfish/`](https://github.com/ModAVD/ModAVD/tree/main/patches/engine/goldfish) in the ModAVD repository, in the patches whose titles start with `MAS local`. The matching patches for the window program are in [`patches/window/`](https://github.com/ModAVD/ModAVD/tree/main/patches/window).
 
 **Exception**: F1 in the emulator window opens the extended controls. Their Location page fetches a map key from `dl.google.com` and loads Google Maps; if you do not open that page, nothing is contacted. The links on the Help, Feedback and similar pages open in a browser only when you click them.
 

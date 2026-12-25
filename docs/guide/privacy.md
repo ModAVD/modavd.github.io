@@ -13,7 +13,7 @@
 | 开机时（最多 4 小时一次）带安装 ID、系统和版本访问 `dl.google.com` 检查更新 | 不检查 |
 | 开机时从 `dl.google.com` 下载特性开关 | 不下载，用本机缓存或包里自带的那一份 |
 
-对应的改动在 ModAVD 仓库的 [`patches/next/goldfish/`](https://github.com/ModAVD/ModAVD/tree/main/patches/next/goldfish)，标题以 `MAS local` 开头的那几个补丁。窗口程序的同类补丁在 [`patches/window/`](https://github.com/ModAVD/ModAVD/tree/main/patches/window)。
+对应的改动在 ModAVD 仓库的 [`patches/engine/goldfish/`](https://github.com/ModAVD/ModAVD/tree/main/patches/engine/goldfish)，标题以 `MAS local` 开头的那几个补丁。窗口程序的同类补丁在 [`patches/window/`](https://github.com/ModAVD/ModAVD/tree/main/patches/window)。
 
 **例外**：在模拟器窗口里按 F1 可以打开扩展控制（Extended Controls，界面是英文）。打开其中的 Location（位置）页时，它会从 `dl.google.com` 取地图密钥并加载 Google 地图；不打开这一页就不会访问。帮助、反馈等页面上的链接，要你点了才会用浏览器打开。
 

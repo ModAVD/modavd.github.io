@@ -47,7 +47,7 @@ Not in the package, downloaded on demand for Android 14 instances only:
 
 Each patch is published under the license of the file it changes, consistent with the upstream file header. The licenses of each group are listed in [patches/BASE.md](https://github.com/ModAVD/ModAVD/blob/main/patches/BASE.md).
 
-- The emulator engine: goldfish (the launcher), QEMU, gfxstream (graphics) and libslirp (networking), under [`patches/next/`](https://github.com/ModAVD/ModAVD/tree/main/patches/next).
+- The emulator engine: goldfish (the launcher), QEMU, gfxstream (graphics) and libslirp (networking), under [`patches/engine/`](https://github.com/ModAVD/ModAVD/tree/main/patches/engine).
 - The window program: [`patches/window/`](https://github.com/ModAVD/ModAVD/tree/main/patches/window), which changes AOSP's `platform/external/qemu`. Patches to QEMU's own files and to files with a GPL-2.0 header are under GPL-2.0; patches to files with an Apache-2.0 header are under the Apache License 2.0.
 - The gfxstream patches are under the Apache License 2.0.
 

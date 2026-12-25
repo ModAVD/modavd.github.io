@@ -1,6 +1,6 @@
 # How ModAVD differs from the official emulator
 
-ModAVD is Google's next-generation Android Emulator (the goldfish launcher, QEMU 11, gfxstream and libslirp) with its own patches. This page lists only what you notice when using it. For the individual patches, see [`patches/next/`](https://github.com/ModAVD/ModAVD/tree/main/patches/next) in the ModAVD repository, and [`patches/window/`](https://github.com/ModAVD/ModAVD/tree/main/patches/window) for the window program. For the changes in each version, see the [Release notes](https://github.com/ModAVD/ModAVD/releases).
+ModAVD is Google's next-generation Android Emulator (the goldfish launcher, QEMU 11, gfxstream and libslirp) with its own patches. This page lists only what you notice when using it. For the individual patches, see [`patches/engine/`](https://github.com/ModAVD/ModAVD/tree/main/patches/engine) in the ModAVD repository, and [`patches/window/`](https://github.com/ModAVD/ModAVD/tree/main/patches/window) for the window program. For the changes in each version, see the [Release notes](https://github.com/ModAVD/ModAVD/releases).
 
 ## Nothing is sent out
 

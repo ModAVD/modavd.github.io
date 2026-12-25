@@ -22,7 +22,7 @@ flowchart LR
 - On the first boot the manager saves the open network `VirtWifi`, which Android then joins by itself. If any step fails, Android uses mobile data and the boot goes on. `next_wifi = "off"` in `modavd.toml` leaves only mobile data.
 - **No netsim**: the start arguments include `-no-netsim` and turn off the three features `WiFiPacketStream`, `BluetoothEmulation` and `Uwb`. All the emulators of the same Windows user share one netsimd process; when it hangs, no instance can start. There is no Bluetooth.
 - **slirp**: all of the guest's network traffic is converted by slirp inside qemu into ordinary sockets on the host; on the host it just looks like the qemu process connecting by itself. `10.0.2.2` in the guest is `127.0.0.1` on the host, and `10.0.2.3` is the DNS slirp provides, which forwards to the DNS servers set on the host. The Wi-Fi card gets no IPv6.
-- **Our patches**, in `patches/next/libslirp/` and `patches/next/qemu/`:
+- **Our patches**, in `patches/engine/libslirp/` and `patches/engine/qemu/`:
   - When the host cannot connect, the guest gets an RST at once, so apps do not wait for their own timeout;
   - All sockets are polled with `WSAPoll`, not only the first 64;
   - Host-side TCP keepalive (3 seconds idle, 1 second apart, 5 times) ends a connection about 8 seconds after the other side goes silent; `ANDROID_EMU_SLIRP_TCP_KEEPALIVE` changes it;

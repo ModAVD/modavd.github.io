@@ -43,7 +43,7 @@ issue、PR、评论和提交说明用中文或英文都可以。
 - **从自己的 fork 开 PR。** 新注册的 GitHub 账号第一次提 PR 时，CI 要维护者批准后才会跑。
 - **文档**：本站和各仓库 README 里写错、写得不清楚的地方，直接提 PR。中英成对的文档（`X.md` 和 `X.en.md`、本站的 `docs/` 和 `docs/en/`）在同一个 PR 里都改；只会写一种语言的，在 PR 里说一声，由维护者补上。见[文档和本站](./docs)。
 - **组件**：在[对应的组件仓库](./overview#component-releases)提 PR，issue 仍开在 ModAVD 仓库。合入后由维护者发组件版本，下一版整包带上。
-- **模拟器补丁**：先开 issue，再照[模拟器本体](./emulator#patches)导出补丁，附在 issue 里，或者开一个只加 `incoming/<主题>/*.patch` 的 PR。只对某个平台有效的补丁，标题用平台前缀（Windows 的 `whpx:`、`file-win32:`，mac 的 `hvf:`、`macos:`），主题名也带上平台。
+- **模拟器补丁**：先开 issue，再照[模拟器本体](./emulator#patches)导出补丁，附在 issue 里，或者开一个只在 `incoming/engine/<主题>/`（引擎）或 `incoming/window/<主题>/`（窗口程序）里加补丁的 PR。只对某个平台有效的补丁，标题用平台前缀（Windows 的 `whpx:`、`file-win32:`，mac 的 `hvf:`、`macos:`），主题名也带上平台。
 - **ModAVD 仓库里的目录**：
   - `patches/`、`manifests/`、`release/` 是发版工具（`tools/pubrel/`）导出的，不直接改，有问题先开 issue。例外是窗口程序的源码清单 `manifests/window.xml`，它是手写的；
   - `tools/`、`scripts/`（发版工具也用这一份）：改动先开 issue 商量。改了 `tools/pubrel/` 或 `scripts/`，在本地跑 `python -I tools/pubrel/test_release.py --work <全新临时目录>`；

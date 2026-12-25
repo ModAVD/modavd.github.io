@@ -4,10 +4,10 @@
 
 | 改哪里 | 源码仓库 | 分支 | 补丁（ModAVD 仓库） |
 |---|---|---|---|
-| 启动器和安卓专用的那一层 | [ModAVDGoldfish](https://github.com/ModAVD/ModAVDGoldfish) | `release/0.<N>` | `patches/next/goldfish/` |
-| 虚拟机（QEMU 11） | [ModAVDQemu](https://github.com/ModAVD/ModAVDQemu) | `next/release/0.<N>` | `patches/next/qemu/` |
-| 图形 | [ModAVDGfxstream](https://github.com/ModAVD/ModAVDGfxstream) | `next/release/0.<N>` | `patches/next/gfxstream/` |
-| 用户态网络 | [ModAVDLibslirp](https://github.com/ModAVD/ModAVDLibslirp) | `next/release/0.<N>` | `patches/next/libslirp/` |
+| 启动器和安卓专用的那一层 | [ModAVDGoldfish](https://github.com/ModAVD/ModAVDGoldfish) | `release/0.<N>` | `patches/engine/goldfish/` |
+| 虚拟机（QEMU 11） | [ModAVDQemu](https://github.com/ModAVD/ModAVDQemu) | `next/release/0.<N>` | `patches/engine/qemu/` |
+| 图形 | [ModAVDGfxstream](https://github.com/ModAVD/ModAVDGfxstream) | `next/release/0.<N>` | `patches/engine/gfxstream/` |
+| 用户态网络 | [ModAVDLibslirp](https://github.com/ModAVD/ModAVDLibslirp) | `next/release/0.<N>` | `patches/engine/libslirp/` |
 | 窗口程序 `fishtank.exe` | [ModAVDQemu](https://github.com/ModAVD/ModAVDQemu) | `release/0.<N>`，准确提交见 [`manifests/window.xml`](https://github.com/ModAVD/ModAVD/blob/main/manifests/window.xml) | `patches/window/qemu/` |
 
 `<N>` 取编号最大的那个分支。仓库首页打开的不一定是它，克隆时用 `-b` 写明。
@@ -37,9 +37,9 @@
    git config user.email "<你的 GitHub noreply 邮箱>"
    ```
 
-4. 改完提交，用 `git format-patch -<提交数>` 导出。把 `.patch` 附在 issue 里，或者开一个只加 `incoming/<主题>/*.patch` 的 PR。
-   - 补丁直接就是要收的样子：基于当前系列，作者是你的 noreply 邮箱，没有 `Co-authored-by`；测试脚本别放进补丁本身，写在 PR 说明里或放 `incoming/<主题>/tests/`。CI 会检查这几条。
-   - 要改的地方维护者会在 PR 里说，请你自己更新。审过就合并，维护者原样收进 `patches/next/` 或 `patches/window/`，署名保留，`incoming/` 里的这一份随之删掉。
+4. 改完提交，用 `git format-patch -<提交数>` 导出。把 `.patch` 附在 issue 里，或者开一个只在 ModAVD 仓库的 `incoming/` 里加补丁的 PR：引擎的放 `incoming/engine/<主题>/`，窗口程序的放 `incoming/window/<主题>/`，两样都改的各放各的，主题名不能相同。
+   - 补丁直接就是要收的样子：基于当前系列，作者是你的 noreply 邮箱，没有 `Co-authored-by`；测试脚本别放进补丁本身，写在 PR 说明里或放主题目录的 `tests/` 里。CI 会检查这几条。
+   - 要改的地方维护者会在 PR 里说，请你自己更新。审过就合并，维护者收录时原样移进 `patches/engine/` 或 `patches/window/`，署名保留，`incoming/` 里的这一份随之删掉。
 5. 不要求你会编译或跑回归。维护者审完会在自己的电脑上编、测。
 
 ## 验证

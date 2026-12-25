@@ -1,6 +1,6 @@
 # 和官方模拟器有什么不同
 
-ModAVD 用 Google 新一代的 Android Emulator（goldfish 启动器、QEMU 11、gfxstream、libslirp）加上自己的补丁。下面只列用起来感觉得到的。逐个补丁见 ModAVD 仓库的 [`patches/next/`](https://github.com/ModAVD/ModAVD/tree/main/patches/next)，窗口程序的见 [`patches/window/`](https://github.com/ModAVD/ModAVD/tree/main/patches/window)，每一版的改动见 [Release 说明](https://github.com/ModAVD/ModAVD/releases)。
+ModAVD 用 Google 新一代的 Android Emulator（goldfish 启动器、QEMU 11、gfxstream、libslirp）加上自己的补丁。下面只列用起来感觉得到的。逐个补丁见 ModAVD 仓库的 [`patches/engine/`](https://github.com/ModAVD/ModAVD/tree/main/patches/engine)，窗口程序的见 [`patches/window/`](https://github.com/ModAVD/ModAVD/tree/main/patches/window)，每一版的改动见 [Release 说明](https://github.com/ModAVD/ModAVD/releases)。
 
 ## 不往外发东西
 

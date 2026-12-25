@@ -63,7 +63,7 @@ flowchart LR
 
 ## 模拟器 {#emulator}
 
-引擎基于 AOSP 的新一代模拟器：启动器和安卓专用的那一层在 goldfish，虚拟机是上游 QEMU 11。补丁在 ModAVD 仓库的 `patches/next/`，每组的条数和基准见 [`patches/series.json`](https://github.com/ModAVD/ModAVD/blob/main/patches/series.json)：
+引擎基于 AOSP 的新一代模拟器：启动器和安卓专用的那一层在 goldfish，虚拟机是上游 QEMU 11。补丁在 ModAVD 仓库的 `patches/engine/`，每组的条数和基准见 [`patches/series.json`](https://github.com/ModAVD/ModAVD/blob/main/patches/series.json)：
 
 | 项目 | 做什么 |
 |---|---|
@@ -103,7 +103,7 @@ Windows 每版发两个包，解压出来都是 ModAVD 根目录：
 | 路径 | 是什么 | 来自 |
 |---|---|---|
 | `ModAVD.exe`、`tools\modavd.exe` | 管理器、命令行 | ModAVDManager |
-| `sdk\emulator\engine-next\` | 引擎 | ModAVD 的 `patches/next/` |
+| `sdk\emulator\engine-next\` | 引擎 | ModAVD 的 `patches/engine/` |
 | `sdk\emulator\engine-next\kernelsu\` | KernelSU 的 ksuinit、ksud 和内核模块 | [ModAVDKernelSU](https://github.com/ModAVD/ModAVDKernelSU) |
 | `sdk\emulator\engine-next\bridge-next\` | [执行桥](../archive/bridge)的库 | [ModAVDBridge](https://github.com/ModAVD/ModAVDBridge)（已归档） |
 | `sdk\emulator\engine-next\digitalis\` | ARM64 转译层 Digitalis | [ModAVDDigitalis](https://github.com/ModAVD/ModAVDDigitalis) |

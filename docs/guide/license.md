@@ -47,7 +47,7 @@
 
 每个补丁按它所改文件的许可证发布，与上游文件头一致。逐组的许可证见 [patches/BASE.md](https://github.com/ModAVD/ModAVD/blob/main/patches/BASE.md)。
 
-- 模拟器引擎：[`patches/next/`](https://github.com/ModAVD/ModAVD/tree/main/patches/next) 下的 goldfish（启动器）、QEMU、gfxstream（图形）和 libslirp（网络）。
+- 模拟器引擎：[`patches/engine/`](https://github.com/ModAVD/ModAVD/tree/main/patches/engine) 下的 goldfish（启动器）、QEMU、gfxstream（图形）和 libslirp（网络）。
 - 窗口程序：[`patches/window/`](https://github.com/ModAVD/ModAVD/tree/main/patches/window)，改的是 AOSP 的 `platform/external/qemu`。改 QEMU 本体文件和带 GPL-2.0 文件头的文件的按 GPL-2.0，改带 Apache-2.0 文件头的文件的按 Apache License 2.0。
 - gfxstream 的补丁按 Apache License 2.0。
 
