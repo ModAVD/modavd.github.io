@@ -35,7 +35,7 @@ AUTO-MAS 的两档配套见 [AUTO-MAS#1837](https://github.com/AUTO-MAS-Project/
 
 **0.54.0 起的 Windows**：`modavd create` 不带 `--engine` 时新建 Android 17，`--engine next` 仍有效。`--engine classic` 会报用法错误（退出码 2）：「不再支持新建安卓 14 实例，已有的安卓 14 实例照常能用」。HTTP 和 MCP 的新建接口也只支持 Android 17。`clone` 不再复制经典实例，复制新引擎实例不变。
 
-新建实例。经典引擎支持默认装 arm64 执行桥；0.54.0 起新引擎的桥须[单独装](../guide/bridge#next-bridge)。`--count N` 一次建 N 台；`--resume N` 重做新建失败（或被打断）那台的初始化。不带 `--index` 时，0.54.0 起优先用最大现有编号之后的空位，没有才回头补空位。
+新建实例。经典引擎支持默认装 arm64 执行桥；0.54.0 起新引擎的桥须[单独装](../archive/bridge#next-bridge)。`--count N` 一次建 N 台；`--resume N` 重做新建失败（或被打断）那台的初始化。不带 `--index` 时，0.54.0 起优先用最大现有编号之后的空位，没有才回头补空位。
 
 ```
 # --fps F: 经典引擎：15、30 或 60 Hz；其余正整数向下取档，最低 15 Hz
@@ -130,12 +130,12 @@ modavd stop --all [--force]
 | 命令 | 说明 |
 | --- | --- |
 | `bridge <i> install\|uninstall\|verify\|recover-installer\|keep-stock-installer` | 装、卸、检查 arm64 执行桥，恢复应用安装器 |
-| `playstore <i> install\|uninstall\|status\|gsfid` | 装、卸、查看 [Google Play 商店](../guide/playstore)，取 GSF ID |
-| `ksu <i> install\|uninstall [--purge --yes]\|status\|modules`、`ksu <i> module install <zip>… [--no-reboot]`、`ksu <i> module remove <id> [--no-reboot]` | 给这台实例启用、移除、查看 [KernelSU](../guide/kernelsu)，导入、移除模块 |
+| `playstore <i> install\|uninstall\|status\|gsfid` | 装、卸、查看 [Google Play 商店](../archive/playstore)，取 GSF ID |
+| `ksu <i> install\|uninstall [--purge --yes]\|status\|modules`、`ksu <i> module install <zip>… [--no-reboot]`、`ksu <i> module remove <id> [--no-reboot]` | 给这台实例启用、移除、查看 [KernelSU](../archive/kernelsu)，导入、移除模块 |
 | `gles32 <i> on\|off\|status` | 实验功能：让实例报告 GLES 3.2（只改报的版本） |
 | `disk <i> trim\|info\|compact` | 磁盘回收：`trim` 在客体里触发一次回收，把已删文件占的空间还给宿主（实例要开着）；`info` 看数据盘大小；`compact` 在关机状态下整理数据盘 |
 
-**0.54.0 起**：符合条件的新引擎实例可用 `bridge <i> install`、`uninstall` 和 `restore` 安装、停用或恢复原厂转译，见[新引擎执行桥](../guide/bridge#next-bridge)。`app-root <i> status` 按需查询管理应用状态，核不到时返回未知。
+**0.54.0 起**：符合条件的新引擎实例可用 `bridge <i> install`、`uninstall` 和 `restore` 安装、停用或恢复原厂转译，见[新引擎执行桥](../archive/bridge#next-bridge)。`app-root <i> status` 按需查询管理应用状态，核不到时返回未知。
 
 ### 按应用走代理 {#proxy}
 
@@ -179,7 +179,7 @@ modavd components import-playstore <文件或文件夹>…
 - `source` 选下载源：`auto`、`googledownloads_cn`、`tencent` 或 `google`。
 - `fetch` 先显示许可协议，输入 `y` 才下载；`--json` 时必须带 `--accept-license`。
 - `fetch --engine next` 补新引擎要的 Android 17 系统镜像，见[Android 17（新引擎）](../guide/next-engine)。
-- `fetch --kernelsu` 下载经典实例的 [KernelSU](../guide/kernelsu) 的五个组件文件，`import-ksu` 从文件或文件夹导入。0.53.0 的 `fetch --play-store` 和 `import-playstore` 同理，对象是经典实例的 [Google Play 商店](../guide/playstore)。
+- `fetch --kernelsu` 下载经典实例的 [KernelSU](../archive/kernelsu) 的五个组件文件，`import-ksu` 从文件或文件夹导入。0.53.0 的 `fetch --play-store` 和 `import-playstore` 同理，对象是经典实例的 [Google Play 商店](../archive/playstore)。
 
 ## 游戏导入
 

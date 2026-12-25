@@ -35,7 +35,7 @@ Choose the display preset in the manager’s create or instance settings form, w
 
 **Windows from 0.54.0:** `modavd create` without `--engine` creates Android 17; `--engine next` remains accepted. `--engine classic` returns a usage error (exit code 2): “Creating Android 14 instances is no longer supported. Existing Android 14 instances still work.” HTTP and MCP creation are also Android 17 only. `clone` no longer clones classic instances; cloning new-engine instances is unchanged.
 
-Create an instance. The classic engine supports installing the arm64 execution bridge by default. From 0.54.0, [install the new-engine bridge separately](../guide/bridge#next-bridge). `--count N` creates N instances at once; `--resume N` redoes the initialization of one whose creation failed or was interrupted. When `--index` is omitted, from 0.54.0 it takes a free slot after the highest existing number if possible, otherwise it fills an earlier gap.
+Create an instance. The classic engine supports installing the arm64 execution bridge by default. From 0.54.0, [install the new-engine bridge separately](../archive/bridge#next-bridge). `--count N` creates N instances at once; `--resume N` redoes the initialization of one whose creation failed or was interrupted. When `--index` is omitted, from 0.54.0 it takes a free slot after the highest existing number if possible, otherwise it fills an earlier gap.
 
 ```
 # --fps F: Classic: 15, 30 or 60 Hz; other positive integers round down, with a 15 Hz minimum
@@ -130,12 +130,12 @@ modavd stop --all [--force]
 | Command | Description |
 | --- | --- |
 | `bridge <i> install\|uninstall\|verify\|recover-installer\|keep-stock-installer` | Install, uninstall or check the arm64 execution bridge, and restore the app installer |
-| `playstore <i> install\|uninstall\|status\|gsfid` | Install, uninstall or check the [Google Play Store](../guide/playstore), and get the GSF ID |
-| `ksu <i> install\|uninstall [--purge --yes]\|status\|modules`, `ksu <i> module install <zip>… [--no-reboot]`, `ksu <i> module remove <id> [--no-reboot]` | Enable, remove or check [KernelSU](../guide/kernelsu) on this instance, and import or remove modules |
+| `playstore <i> install\|uninstall\|status\|gsfid` | Install, uninstall or check the [Google Play Store](../archive/playstore), and get the GSF ID |
+| `ksu <i> install\|uninstall [--purge --yes]\|status\|modules`, `ksu <i> module install <zip>… [--no-reboot]`, `ksu <i> module remove <id> [--no-reboot]` | Enable, remove or check [KernelSU](../archive/kernelsu) on this instance, and import or remove modules |
 | `gles32 <i> on\|off\|status` | Experimental: make the instance report GLES 3.2 (only the reported version changes) |
 | `disk <i> trim\|info\|compact` | Disk reclamation: `trim` triggers one reclaim in the guest so the space held by deleted files goes back to the host (the instance must be running); `info` shows the data disk size; `compact` compacts the data disk while the instance is stopped |
 
-**From 0.54.0:** On eligible new-engine instances, `bridge <i> install`, `uninstall` and `restore` install or disable the bridge, or restore the stock translator. See the [new-engine bridge](../guide/bridge#next-bridge). Use `app-root <i> status` to check the manager app on demand; if it cannot be checked, the status is unknown.
+**From 0.54.0:** On eligible new-engine instances, `bridge <i> install`, `uninstall` and `restore` install or disable the bridge, or restore the stock translator. See the [new-engine bridge](../archive/bridge#next-bridge). Use `app-root <i> status` to check the manager app on demand; if it cannot be checked, the status is unknown.
 
 ### Per-app proxy {#proxy}
 
@@ -179,7 +179,7 @@ modavd components import-playstore <file or folder>…
 - `source` chooses the download source: `auto`, `googledownloads_cn`, `tencent` or `google`.
 - `fetch` shows the license first and downloads only after you type `y`; with `--json` it requires `--accept-license`.
 - `fetch --engine next` fetches the Android 17 system image the new engine needs; see [Android 17 (new engine)](../guide/next-engine).
-- `fetch --kernelsu` downloads the five [KernelSU](../guide/kernelsu) files for classic instances, and `import-ksu` imports them from a file or folder. In 0.53.0, `fetch --play-store` and `import-playstore` do the same for the classic [Google Play Store](../guide/playstore).
+- `fetch --kernelsu` downloads the five [KernelSU](../archive/kernelsu) files for classic instances, and `import-ksu` imports them from a file or folder. In 0.53.0, `fetch --play-store` and `import-playstore` do the same for the classic [Google Play Store](../archive/playstore).
 
 ## Importing games
 

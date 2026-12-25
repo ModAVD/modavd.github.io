@@ -23,7 +23,7 @@ flowchart TD
 ```
 
 - **数据盘**：`userdata-qemu.img.qcow2` 是 qcow2 覆盖层，压在同目录只读的 `userdata-qemu.img` 上。游戏、登录状态、设置都在这里。
-- **系统盘**：`system.img.qcow2`、`vendor.img.qcow2` 是覆盖层，底层是根目录里各实例共用的系统镜像，原始镜像不动。[执行桥](./bridge)、InstallerX、Google Play 商店都装在这两层里；`modavd-bridge-backings.json` 记下底层镜像的路径、大小和 SHA-256，底层换了就能认出来。
+- **系统盘**：`system.img.qcow2`、`vendor.img.qcow2` 是覆盖层，底层是根目录里各实例共用的系统镜像，原始镜像不动。[执行桥](../archive/bridge)、InstallerX、Google Play 商店都装在这两层里；`modavd-bridge-backings.json` 记下底层镜像的路径、大小和 SHA-256，底层换了就能认出来。
 - 没有 SD 卡镜像（`hw.sdCard=no`）；cache 分区 66 MB。
 - `mas-avd.json` 写法和 AUTO-MAS 一致，两边建的实例可以互相开；每台实例的设置在 `instances.<i>` 下（内存、DPI、执行桥、按应用代理、应用保活、老板键等）。
 

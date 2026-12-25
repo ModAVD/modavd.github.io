@@ -1,16 +1,13 @@
 # 从源码构建
 
-0.54 起要编的东西分三块：
+要编的东西有两块。经典引擎（Android 14）固定用 0.53.0 编好的那份，要复现见[归档](../archive/classic-engine#build)。
 
 | 要编的 | 用什么 | 要多少硬盘 |
 |---|---|---|
 | [新引擎](#next)（QEMU 11、Android 17） | ModAVD 仓库的 `tools/build/next/`（`build-next.ps1`，Bazel） | 源码约 11.6 GiB，编译缓存约 15 GiB；每多开一个构建目录再加约 6.5 GiB |
 | [窗口程序](#window) `fishtank.exe` | 开发用精简源码单目标构建；发版另走 `-WindowOnly` | 实测 Git pack 8.38 GiB，稀疏后源码 7.17 GiB，冷编 `objs` 3.93 GiB；发版另复制约 1.1 GiB 的底子 SDK |
-| [经典引擎](#classic)（Android 14） | 固定用 0.53.0 编好的那份，不再重编；要复现的话照下面回放补丁 | 全量源码展开约 64 GB，编一次带调试信息约 45 GB |
 
 以上是不同构建的空间参考，不是总峰值；窗口一栏的 Git pack 字节和稀疏前空间见下。新引擎的构建脚本要求输出盘留着一份余量（`-MinFreeGB`，默认 60 GiB）：开编前和编译、测试过程中都查，低于就停（出包那一步不再查）。所以开编时还要给这次新增的缓存、临时文件和成品留出空间：源码和输出在同一个盘、从零开始时，参考值是约 90 GiB 空闲；两样都编，按 120 GB 空闲准备。这些是参考值，不是占用上限。空间确实紧的可以把 `-MinFreeGB` 调低。硬件表见[分区一览和通用要求](./overview#各分区要的硬件)。
-
-新引擎比经典引擎小得多：它没有界面要编（经典引擎要编三个平台的 Qt 界面），依赖合成一个预编译包，Bazel 也不在本地堆调试符号。
 
 整包版本号：重编新引擎加中间那位；只换窗口程序、管理器、组件加最后一位（[ModAVD#667](https://github.com/ModAVD/ModAVD/pull/667)）。不同版本的源码和二进制不要混用。
 
@@ -137,141 +134,3 @@ if ($LASTEXITCODE -ne 0) { throw 'Window checkout failed; stop before configurin
 同步完成后核对 53 个工作区的 HEAD（逐项比清单 SHA，三个组织项目比本次同步取到的 `release/0.53` 引用），包含 Windows 专用的五项。全部匹配才会稀疏检出；别的项目同步失败不要跳过。
 
 按 `window.xml` 新拉的精简检出只给开发者配置、编译并安装 Fishtank 组件，不运行发版脚本。工具安装、配置和 `fishtank.py build` 的步骤见 [tools/build/README.md](https://github.com/ModAVD/ModAVD/blob/main/tools/build/README.md)。发版另在保留 `mas/*` 历史的维护者源码树上走 `-WindowOnly`。
-
-## 复现 0.53.0 及以前的经典引擎 {#classic}
-
-经典引擎（Android 14）0.54 起固定用 0.53.0 编好的那份，以后每版沿用，不再重编。下面是从源码复现它的做法，也适用于 0.53.0 以前的版本：换成对应的 tag、清单和补丁目录（见 [patches/BASE.md](https://github.com/ModAVD/ModAVD/blob/main/patches/BASE.md)）。
-
-下面以 `0.53.0` 为例。对应源码总包在 [0.53.0 Release](https://github.com/ModAVD/ModAVD/releases/tag/v0.53.0)，其中 `SOURCES.txt` 说明每个源码文件的来源和用途。从 0.42.0 起构建号就写成版本号 `0.N.0`（`source.properties` 里是 `Pkg.BuildId=0.53.0`）。
-
-全量源码展开约 64 GB，编一次带调试信息约 45 GB。
-
-### 环境
-
-- Windows x86_64；Visual Studio 2022 生成工具 **17.14**，安装 C++ 桌面生成工具、ATL、MFC、Windows 10 SDK 19041 / Windows 11 SDK 22621。
-- 开启 Windows 开发人员模式，以便 Git 和 repo 创建符号链接。
-- Python 3.12、Git for Windows、[repo 工具](https://gerrit.googlesource.com/git-repo/)。把 Python、Git、repo 放到终端 PATH 中。
-- 使用较短的源码根目录，保留足够空间给全部 AOSP 项目、预编译库、构建中间文件和产物。下面用 `$src` 表示自行选择的源码目录，用 `$modavd` 表示 ModAVD 仓库的位置。
-
-下面的命令在 PowerShell 7 中运行。repo 在 Windows 上可通过调用其 Python 启动脚本的 `repo.cmd` 使用；上游说明见源码的 `external/qemu/android/docs/WINDOWS-DEV.md`。
-
-准备好自己的 Git 提交身份。关闭换行转换、开启符号链接和长路径；以下设置只影响当前终端及其子进程：
-
-```powershell
-$env:GIT_CONFIG_COUNT = '3'
-$env:GIT_CONFIG_KEY_0 = 'core.autocrlf'
-$env:GIT_CONFIG_VALUE_0 = 'false'
-$env:GIT_CONFIG_KEY_1 = 'core.symlinks'
-$env:GIT_CONFIG_VALUE_1 = 'true'
-$env:GIT_CONFIG_KEY_2 = 'core.longpaths'
-$env:GIT_CONFIG_VALUE_2 = 'true'
-```
-
-### 获取确切版本
-
-先克隆 ModAVD 仓库并检出该版本的 Release 标签。记下仓库目录的绝对位置：
-
-```powershell
-git clone https://github.com/ModAVD/ModAVD.git
-Set-Location ModAVD
-git checkout v0.53.0
-$modavd = (Get-Location).Path
-```
-
-清单在 `manifests/`，源码总包中也有相同文件：
-
-- `manifest-0.53.0.xml` 记录编译时的完整目标提交（每个版本一份 `manifest-<版本>.xml`）。
-- `manifest-aosp-base.xml` 把三个补丁仓库换成 AOSP 公开基准，其余项目保持相同。
-
-::: warning 不能直接对目标清单做 repo sync
-其中 qemu、gfxstream、Crashpad 的三个本地提交不在 AOSP 服务器上。应以目标清单为版本依据，用配套的公开基准清单完成 `repo init` / `repo sync`，再回放补丁得到目标源码树。
-:::
-
-在自己选择的短路径源码目录中运行（先将 `$src` 设为这个目录的绝对路径）：
-
-```powershell
-New-Item -ItemType Directory -Path $src
-Set-Location $src
-repo init -u https://android.googlesource.com/platform/manifest -b emu-main-dev --depth=1
-if ($LASTEXITCODE) { throw 'repo init failed' }
-Copy-Item "$modavd/manifests/manifest-aosp-base.xml" .repo/manifests/manifest-aosp-base.xml
-repo init -u https://android.googlesource.com/platform/manifest -b emu-main-dev -m manifest-aosp-base.xml --depth=1
-if ($LASTEXITCODE) { throw 'pinned repo init failed' }
-repo sync -c --no-clone-bundle -j4
-if ($LASTEXITCODE) { throw 'repo sync failed' }
-```
-
-清单中的预编译工具和库也是构建输入，应一并同步。不要用移动中的分支头替代固定 revision。
-
-### 回放补丁
-
-基准、目录、补丁数和各补丁许可证见 [patches/BASE.md](https://github.com/ModAVD/ModAVD/blob/main/patches/BASE.md)。按文件名排序，使用 `git am --keep-cr`，保留补丁中本来就有的 CR 字节：
-
-```powershell
-$series = @(
-    @{ Repo = 'external/qemu'; Patches = 'qemu/0.53.0' },
-    @{ Repo = 'hardware/google/gfxstream'; Patches = 'gfxstream/0.53.0' },
-    @{ Repo = 'external/crashpad'; Patches = 'crashpad/module-version22' }
-)
-foreach ($s in $series) {
-    $repo = Join-Path $src $s.Repo
-    git -C $repo switch -c modavd-0.53.0
-    if ($LASTEXITCODE) { throw "branch failed: $($s.Repo)" }
-    $patches = @(Get-ChildItem (Join-Path "$modavd/patches" $s.Patches) -Filter '*.patch' |
-        Sort-Object Name | ForEach-Object FullName)
-    git -C $repo am --keep-cr @patches
-    if ($LASTEXITCODE) { throw "patch replay failed: $($s.Repo)" }
-}
-```
-
-补丁的作者已统一。回放会产生不同的提交编号，应比较源码树，而不是要求本地提交编号等于维护者的私有提交。`git -C <仓库> rev-parse 'HEAD^{tree}'` 应与下表相同（ModAVD 仓库 `patches/series.json` 里每个系列的 `tree` 也记着这些树）：
-
-| 仓库 | 补丁目录 | 目标树 |
-| --- | --- | --- |
-| external/qemu | `qemu/0.53.0` | `84626d9af25f9937b5d7cb6c623648e15f28e5e7` |
-| hardware/google/gfxstream | `gfxstream/0.53.0` | `074ec6c70a22e779f5af8e76e6b7d497e2c13fc3` |
-| external/crashpad | `crashpad/module-version22` | `0a3c056231f5257034514ae8d83192de388351f0` |
-
-也可以不回放，直接取打好补丁的仓库 [ModAVDQemu](https://github.com/ModAVD/ModAVDQemu)、[ModAVDGfxstream](https://github.com/ModAVD/ModAVDGfxstream)、[ModAVDCrashpad](https://github.com/ModAVD/ModAVDCrashpad) 的 tag `v0.53.0`，源码树就是上表这几个：
-
-```powershell
-$tags = @(
-    @{ Repo = 'external/qemu'; Url = 'https://github.com/ModAVD/ModAVDQemu.git' },
-    @{ Repo = 'hardware/google/gfxstream'; Url = 'https://github.com/ModAVD/ModAVDGfxstream.git' },
-    @{ Repo = 'external/crashpad'; Url = 'https://github.com/ModAVD/ModAVDCrashpad.git' }
-)
-foreach ($t in $tags) {
-    $repo = Join-Path $src $t.Repo
-    git -C $repo fetch $t.Url v0.53.0
-    if ($LASTEXITCODE) { throw "fetch failed: $($t.Repo)" }
-    git -C $repo switch -c modavd-0.53.0 FETCH_HEAD
-    if ($LASTEXITCODE) { throw "branch failed: $($t.Repo)" }
-}
-```
-
-其余项目仍应处于目标清单记录的 revision。
-
-### 构建
-
-从同步好的源码根目录开始，使用本版本的预编译库和工具。下面跳过清理、重编预编译库及测试任务，进行 release 构建，并保留增量构建目录。
-
-```powershell
-$env:PYTHONUTF8 = '1'
-$env:CMAKE_BUILD_PARALLEL_LEVEL = '12' # 不超过 16；按可用内存调低
-$env:PATH = "${env:ProgramFiles(x86)}/Microsoft Visual Studio/Installer;$env:PATH"
-$out = Join-Path $src 'objs'
-$dist = Join-Path $src 'dist'
-Set-Location (Join-Path $src 'external/qemu')
-python android/build/python/cmake.py --out $out --dist $dist `
-  --task-disable clean --task-disable removeleftover --task-disable prebuilts `
-  --task-disable ctest --task-disable emugentest --task-disable genentriestest `
-  --task-disable coveragereport --task-disable packagesamples `
-  --task-disable zipintegrationtests --task-disable integrationtest
-if ($LASTEXITCODE) { throw 'build failed' }
-```
-
-可直接使用的模拟器目录位于 `$out/distribution/emulator/`，发行归档位于 `$dist/`。
-
-安装成自己的 SDK 时，完整复制 `emulator/`，并将其中 `source.properties` 的 `Pkg.BuildId` 设为相应构建号，例如 `0.53.0`。这里构建的是模拟器程序；adb、系统镜像、实例和游戏数据分别管理。
-
-这套流程使用 manifest 固定的 AOSP 预编译依赖。需要修改、重编或重新链接 Qt、GLib 等第三方库时，源码总包中有对应源码、补丁和构建文件，按 `SOURCES.txt` 以及主包 `LICENSES/NOTICE.txt` 的项目说明处理。

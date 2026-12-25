@@ -8,8 +8,8 @@ ModAVD 是 AOSP Android Emulator 加一批补丁，WHPX 加速，gfxstream 渲�
 
 | 分区 | 仓库 / 目录 | 主要语言 | 难度 | GitHub CI 能验证到哪 |
 |---|---|---|---|---|
-| [模拟器本体](./emulator)（qemu / gfxstream / crashpad 补丁） | [ModAVD](https://github.com/ModAVD/ModAVD) 的 `patches/`、`manifests/`；打好补丁的源码在 [ModAVDQemu](https://github.com/ModAVD/ModAVDQemu)、[ModAVDGfxstream](https://github.com/ModAVD/ModAVDGfxstream)、[ModAVDCrashpad](https://github.com/ModAVD/ModAVDCrashpad)（每个版本一个 `release/0.<N>` 分支，比如 `release/0.47`） | C / C++ | 高 | 只回放补丁、比对源码树；不编译 |
-| [arm64 执行桥](./bridge)和启动预读 | [ModAVDBridge](https://github.com/ModAVD/ModAVDBridge)（已归档，不再收改动） | C++（NDK） | — | — |
+| [模拟器本体](./emulator)（启动器、QEMU、图形、网络和窗口的补丁） | [ModAVD](https://github.com/ModAVD/ModAVD) 的 `patches/`；打好补丁的源码仓库和分支见[模拟器本体](./emulator) | C / C++ | 高 | 只回放补丁、比对源码树；不编译 |
+| [arm64 执行桥](../archive/bridge)和启动预读 | [ModAVDBridge](https://github.com/ModAVD/ModAVDBridge)（已归档，不再收改动） | C++（NDK） | — | — |
 | [管理器和命令行](./manager) | [ModAVDManager](https://github.com/ModAVD/ModAVDManager) | Go，页面是原生 JS / CSS | 中 | 单元测试、构建、可复现核对 |
 | [宿主输入法](./ime) | [ModAVDHostIME](https://github.com/ModAVD/ModAVDHostIME) | Java（Android） | 中低 | 协议自测、APK 构建、发布核对 |
 | [随包脚本](./package) | ModAVD 的 `package/` | PowerShell | 中低 | 隐私扫描 |
@@ -70,7 +70,7 @@ ModAVD 主仓的[整包发版流程](https://github.com/ModAVD/ModAVD/blob/main/
 
 | 分区 | CPU | 内存 | 硬盘可用空间 |
 |---|---|---|---|
-| [模拟器本体](./emulator) | 16 核 32 线程 / 8 核 16 线程 | 32 GB / 16 GB | 150 GB（SSD）/ 120 GB；重编经典引擎要 200 GB / 140 GB |
+| [模拟器本体](./emulator) | 16 核 32 线程 / 8 核 16 线程 | 32 GB / 16 GB | 150 GB（SSD）/ 120 GB |
 | [管理器和命令行](./manager) | 8 核 16 线程 / 4 核 8 线程 | 16 GB / 16 GB | 30 GB / 20 GB |
 | [宿主输入法](./ime) | 8 核 16 线程 / 4 核 8 线程 | 16 GB / 16 GB | 30 GB / 20 GB |
 | [随包脚本](./package) | 8 核 16 线程 / 4 核 8 线程 | 16 GB / 16 GB | 30 GB / 20 GB |
@@ -81,7 +81,7 @@ ModAVD 主仓的[整包发版流程](https://github.com/ModAVD/ModAVD/blob/main/
 
 几点说明：
 
-- **模拟器本体**：0.54 起只编新引擎和窗口程序，磁盘按[从源码构建](./build)的约数：编完实际占用新引擎约 27 GiB、窗口程序约 25 GB；新引擎的构建脚本编译时要求盘上留 60 GiB 余量，所以最低按 120 GB 空闲准备（把 `-MinFreeGB` 调低可以少一些），推荐的 150 GB 再算上测试实例和一个游戏（估计值）。重编经典引擎（正常不再需要）：16 核全量编译约 1.5 小时，8 核预计 3 小时以上（按核数估算，没实测）；16 GB 内存要调低编译并行数，编译时别开实例（估计值）；140 GB 是源码加产物约 110 GB，再加一台不装游戏的实例，200 GB 含编译产物、测试实例和一个游戏。增量编译比全量快得多。
+- **模拟器本体**：0.54 起只编新引擎和窗口程序，磁盘按[从源码构建](./build)的约数：编完实际占用新引擎约 27 GiB、窗口程序约 25 GB；新引擎的构建脚本编译时要求盘上留 60 GiB 余量，所以最低按 120 GB 空闲准备（把 `-MinFreeGB` 调低可以少一些），推荐的 150 GB 再算上测试实例和一个游戏（估计值）。16 GB 内存要调低编译并行数，编译时别开实例。增量编译比全量快得多。
 - **管理器和命令行**：只编译、跑单测、用 `--dev` 改界面，4 核、8 GB 内存、2 GB 硬盘就够；表里的 16 GB 是开实例实机测试要的。
 - **宿主输入法**：只编译的话，JDK 和两件 Android SDK 组件共约 1 GB，4 核、8 GB 内存就够。
 - **随包脚本**：要在装好的 ModAVD 上真跑，要开一台实例。

@@ -1,6 +1,6 @@
 # Install
 
-This page takes you through creating a new-engine Android 17 instance on Windows. From 0.54.0, Windows only creates Android 17 instances. On 0.53.0, select “New engine (preview)” when creating it. There is no need to delete or recreate an Android 14 instance; see [Existing Android 14 instances](./next-engine#migrate).
+This page takes you through creating an Android 17 instance on Windows. Android 14 instances you already have do not need to be deleted or recreated; see [Android 14 instances](../archive/).
 
 You can install and use ModAVD with the bundled manager. Administrator rights are only needed to turn on the Windows feature.
 
@@ -42,10 +42,10 @@ The extracted folder contains:
 
 <a id="_2-fetch-the-google-components"></a>
 
-Android 17 uses the Google Play image, with the Play Store built in. adb and the system image download from the official sources on your computer. **From 0.54.0**, Windows stops downloading Android 14 images and the Play Store components extracted from them. Old instances can still use components already installed. Use either method below to download the Android 17 components:
+Android 17 uses the Google Play image, with the Play Store built in. adb and the system image download from the official sources on your computer. Use either method below to download them:
 
-- **In the manager**: double-click `ModAVD.exe`, open **Components** in the top bar and click **Download**. In 0.53.0, choose “New engine (preview)” in **Create instance** and follow the form's download prompt if the Android 17 image is missing.
-- **On the command line**: type `cmd` in the folder's address bar, press Enter, and run `tools\modavd.exe components fetch`. Add `--engine next` on 0.53.0 so it does not fetch the classic image by default.
+- **In the manager**: double-click `ModAVD.exe`, open **Components** in the top bar and click **Download**.
+- **On the command line**: type `cmd` in the folder's address bar, press Enter, and run `tools\modavd.exe components fetch`.
 
 The steps below are the same for both ways. Only the interface differs.
 
@@ -57,8 +57,8 @@ The steps below are the same for both ways. Only the interface differs.
    - Manager: the full text is shown on the page. After reading it, click **Agree and download**. If you click **Disagree** or close the page, nothing is downloaded.
    - Command line: type `y` and press Enter to agree. If you just press Enter or type anything else, it exits without downloading anything.
 3. After you agree, it downloads two things and installs them into `sdk\`:
-   - Platform tools (adb). Version 0.53.0 uses 37.0.1, about 8 MB.
-   - The Android 17 Google Play image, about 2.2 GB. The 0.53.0 classic engine still uses Android 14 (API 34) Google APIs x86_64 r14, about 1.5 GB and 4.2 GB after extraction. That is not the image the new engine needs.
+   - Platform tools (adb), about 8 MB.
+   - The Android 17 Google Play image, about 2.2 GB.
 4. With the automatic choice it tries the mirrors in order: googledownloads.cn → Tencent Cloud mirror → dl.google.com. If one is unreachable or fails the check, it moves on to the next.
 5. After each file is downloaded, it checks the size and SHA-1 and extracts the file only if they match. If the download is interrupted, click **Resume download** in the manager or run the command again and it resumes.
 6. Done. In the manager, the **Components** page shows the current step, percentage, size downloaded and time left, with a button to cancel, and the check runs again by itself when it finishes. The command line prints 完成，可以新建实例了；用 AUTO-MAS 的，也可以在 AUTO-MAS 里添加这个文件夹了。 (Done. You can now create instances; if you use AUTO-MAS, you can also add this folder there.)

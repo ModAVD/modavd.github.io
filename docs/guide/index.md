@@ -1,6 +1,6 @@
 # 这是什么
 
-ModAVD 是基于 Google 开源 Android Emulator 的安卓模拟器。本指南以 Windows 上的 [Android 17 新引擎](./next-engine)为主。镜像自带 Google Play 商店，实例能带窗口或无头运行。经典实例和平台进展见[老实例（安卓 14）](./next-engine#migrate)和 [#27](https://github.com/ModAVD/ModAVD/issues/27)。
+ModAVD 是基于 Google 开源 Android Emulator 的安卓模拟器。本指南以 Windows 上的 [Android 17 新引擎](./next-engine)为主。镜像自带 Google Play 商店，实例能带窗口或无头运行。已有的安卓 14 实例见[归档](../archive/)，其他平台的进展见 [#27](https://github.com/ModAVD/ModAVD/issues/27)。
 
 包里带管理器 `ModAVD.exe` 和命令行 `tools\modavd.exe`，用来建实例、开机关机；也可以接入 [AUTO-MAS](https://github.com/AUTO-MAS-Project/AUTO-MAS) 这类自动化工具，由它们负责实例编排和任务流程。
 
@@ -25,7 +25,6 @@ ModAVD 是基于 Google 开源 Android Emulator 的安卓模拟器。本指南�
 | 部分 | 在包里的位置 | 仓库 |
 |---|---|---|
 | 模拟器本体（打过补丁的 AOSP Emulator） | `sdk\emulator\` | [ModAVD](https://github.com/ModAVD/ModAVD) 的 `patches/` |
-| 经典 arm64 执行桥 | `sdk\emulator\resources\modavd\` | [ModAVDBridge](https://github.com/ModAVD/ModAVDBridge)；新引擎的可选桥见[说明](./bridge#next-bridge) |
 | 装执行桥的脚本 | `tools\modavd-bridge.ps1` | ModAVD 的 `package/` |
 | 管理器和命令行（含下载组件、导出日志、复制配置信息） | `ModAVD.exe`、`tools\modavd.exe` | [ModAVDManager](https://github.com/ModAVD/ModAVDManager) |
 | 宿主输入法 | `components\modavd-ime.apk` | [ModAVDHostIME](https://github.com/ModAVD/ModAVDHostIME) |

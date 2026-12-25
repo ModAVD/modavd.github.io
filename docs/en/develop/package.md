@@ -4,7 +4,7 @@
 
 | File | What it does |
 | --- | --- |
-| `modavd-bridge.ps1` | Installs, removes or checks the arm64 execution bridge on an instance; see [Development: arm64 execution bridge](./bridge#installing-into-an-instance) |
+| `modavd-bridge.ps1` | Installs, removes or checks the arm64 execution bridge on an instance; see [Archive: the arm64 execution bridge](../archive/bridge) |
 
 Fetching the components, collecting a problem report and copying the configuration info are not bundled scripts; they are in the manager and the CLI. To change them, send a PR to [ModAVDManager](https://github.com/ModAVD/ModAVDManager); see [Manager and CLI](./manager).
 

@@ -1,6 +1,6 @@
-# The arm64 execution bridge
+# The arm64 execution bridge (no longer developed)
 
-The bridge helps some arm64-only games run in x86_64 ModAVD. It is an **optional feature for Android 17 on Windows from 0.54.0**; start with the [new-engine bridge](#next-bridge). Version 0.53.0 has only the [classic bridge](#classic-bridge).
+The bridge lets some arm64-only games run on Android 14 instances. It is no longer developed and the [ModAVDBridge](https://github.com/ModAVD/ModAVDBridge) repository is archived; Android 14 instances that have it keep working. Android 17 translates with Digitalis by default and normally does not need the bridge. If you installed it there, see [the optional bridge on the new engine](#next-bridge).
 
 ## Classic bridge for existing instances {#classic-bridge}
 
@@ -14,7 +14,7 @@ The bridge **does not modify, patch or bypass the game or its hardening librarie
 
 x86_64 images run arm64 apps through Google's translation layer: the system libraries stay native x86_64, and only the arm64 libraries that ship with the app are translated.
 
-A game's hardening library redirects the entry points of some functions in the system libraries to its own arm64 code. On a real device both sides are arm64, so this is fine. On an x86_64 image, the native code crashes as soon as it jumps into arm64 code, because the translation layer only supports translated code calling native code, not the other way round. The bridge fills this gap using the interfaces the translation layer itself exports. For the details, see [Develop: the arm64 execution bridge](../develop/bridge).
+A game's hardening library redirects the entry points of some functions in the system libraries to its own arm64 code. On a real device both sides are arm64, so this is fine. On an x86_64 image, the native code crashes as soon as it jumps into arm64 code, because the translation layer only supports translated code calling native code, not the other way round. The bridge fills this gap using the interfaces the translation layer itself exports. For how it works, the signal order and how to build it, see [bridge/README.en.md](https://github.com/ModAVD/ModAVDBridge/blob/main/bridge/README.en.md) in the archived repository.
 
 ## Only for games on the list
 
@@ -30,16 +30,17 @@ A game's hardening library redirects the entry points of some functions in the s
 - After a package upgrade, if the bridge files differ from the ones in the new package, the bridge is updated automatically the next time the manager or the CLI starts the instance, with one extra cold boot.
 - 0.44.0 fixed the occasional hang or crash of a child process started by a game that only has an arm64 build.
 
-The system installer in the instance is replaced by InstallerX-Revived; see [Apps and games](./apps#installerx).
+The system installer in the instance is replaced by InstallerX-Revived; see [Android 14 instances](./#installerx).
 
 ## If you do not want the bridge
 
-- When creating a classic instance, use `tools\modavd.exe create --no-bridge`;
 - For an existing instance, run `tools\modavd.exe bridge <index> uninstall`; after that, starts no longer install it automatically (run `install` again to restore it);
 - `start --no-bridge` applies to that one start only;
 - For a read-only check, use `bridge <index> verify` (the instance must be running).
 
-Before going back to a version earlier than 0.36.0, uninstall the bridge on every instance first; see [Going back to an older version](./upgrade#going-back-to-an-older-version).
+## Before going back to a version earlier than 0.36.0 {#downgrade}
+
+Run `tools\modavd.exe bridge <number> uninstall` once on each Android 14 instance, and swap the package only when the result says 没装 (not installed). If you go back without uninstalling, that instance keeps a system property pointing to a library that no longer exists. Every app that only has an arm64 build then fails to run, and nothing in the interface shows why.
 
 ## Optional bridge on the new engine {#next-bridge}
 

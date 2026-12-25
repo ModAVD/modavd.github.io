@@ -25,10 +25,7 @@ const guide: { group: [zh: string, en: string]; pages: Page[] }[] = [
       ['/guide/manager', '管理器', 'The manager'],
       ['/guide/next-engine', 'Android 17（新引擎）', 'Android 17 (new engine)'],
       ['/guide/apps', '应用和游戏', 'Apps and games'],
-      ['/guide/playstore', 'Google Play 商店', 'Google Play Store'],
-      ['/guide/bridge', 'arm64 执行桥', 'The arm64 execution bridge'],
       ['/guide/app-proxy', '按应用走代理', 'Per-app proxy'],
-      ['/guide/kernelsu', 'KernelSU（实验）', 'KernelSU (experimental)'],
     ],
   },
   {
@@ -81,7 +78,6 @@ const develop: { group: [zh: string, en: string]; pages: Page[] }[] = [
       ['/develop/graphics', '画面和截图', 'Graphics and screenshots'],
       ['/develop/network', '网络和按应用代理', 'Network and per-app proxy'],
       ['/develop/storage', '磁盘和数据', 'Disks and data'],
-      ['/develop/nextgen', '迁到新一代官方模拟器（预览版）', 'Moving to the next-generation official emulator (preview)'],
     ],
   },
   {
@@ -89,7 +85,6 @@ const develop: { group: [zh: string, en: string]; pages: Page[] }[] = [
     pages: [
       ['/develop/emulator', '模拟器本体', 'The emulator itself'],
       ['/develop/build', '从源码构建', 'Building from source'],
-      ['/develop/bridge', 'arm64 执行桥', 'The arm64 execution bridge'],
       ['/develop/manager', '管理器和命令行', 'The manager and CLI'],
       ['/develop/ime', '宿主输入法', 'The host IME'],
       ['/develop/package', '随包脚本', 'Bundled scripts'],
@@ -105,6 +100,27 @@ const develop: { group: [zh: string, en: string]; pages: Page[] }[] = [
       ['/develop/adapt-game', '适配新游戏', 'Adapting a new game'],
       ['/develop/performance', '卡顿、掉帧怎么查', 'Investigating stutter and frame drops'],
       ['/develop/troubleshooting', '排查记录', 'Investigation records'],
+    ],
+  },
+]
+
+// 归档：停用的东西和做完的计划。侧边栏里排在使用、参与开发两组的最后
+const archive: { group: [zh: string, en: string]; pages: Page[] }[] = [
+  {
+    group: ['归档：安卓 14', 'Archive: Android 14'],
+    pages: [
+      ['/archive/', '安卓 14 老实例', 'Android 14 instances'],
+      ['/archive/playstore', 'Google Play 商店', 'Google Play Store'],
+      ['/archive/kernelsu', 'KernelSU', 'KernelSU'],
+      ['/archive/bridge', 'arm64 执行桥', 'The arm64 execution bridge'],
+    ],
+  },
+  {
+    group: ['归档：开发记录', 'Archive: development records'],
+    pages: [
+      ['/archive/classic-engine', '经典引擎', 'The classic engine'],
+      ['/archive/next-migration', '新引擎迁移记录', 'New engine migration record'],
+      ['/archive/test-results', '旧测试结果', 'Old test results'],
     ],
   },
 ]
@@ -135,10 +151,12 @@ function sidebar(lang: Lang): DefaultTheme.Sidebar {
   const p = lang === 'en' ? '/en' : ''
   const items = (pages: Page[]) => pages.map(([link, zh, en]) => ({ text: lang === 'en' ? en : zh, link: p + link }))
   const i = lang === 'en' ? 1 : 0
+  const groups = (list: typeof guide) => list.map(({ group, pages }) => ({ text: group[i], items: items(pages) }))
   return {
-    [`${p}/guide/`]: guide.map(({ group, pages }) => ({ text: group[i], items: items(pages) })),
+    [`${p}/guide/`]: groups([...guide, archive[0]]),
     [`${p}/reference/`]: [{ text: label[lang].reference, items: items(reference) }],
-    [`${p}/develop/`]: develop.map(({ group, pages }) => ({ text: group[i], items: items(pages) })),
+    [`${p}/develop/`]: groups([...develop, archive[1]]),
+    [`${p}/archive/`]: groups(archive),
   }
 }
 

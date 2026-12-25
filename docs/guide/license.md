@@ -39,11 +39,11 @@
 
 | 组件 | 版本 | 许可证 | 来源 |
 |---|---|---|---|
-| [InstallerX-Revived](https://github.com/wxxsfxyzm/InstallerX-Revived)（`components\installerx-revived.apk`，0.44.0 起） | 26.09 | GPL-3.0-only | 随包，上游 Release 原包，没有改动；装进有执行桥的实例作系统安装器（见 [arm64 执行桥](./apps#installerx)）。对应源码可从 [ModAVDInstallerX 镜像](https://github.com/ModAVD/ModAVDInstallerX/releases) 下载 |
+| [InstallerX-Revived](https://github.com/wxxsfxyzm/InstallerX-Revived)（`components\installerx-revived.apk`，0.44.0 起） | 26.09 | GPL-3.0-only | 随包，上游 Release 原包，没有改动；装进有执行桥的实例作系统安装器（见 [arm64 执行桥](../archive/#installerx)）。对应源码可从 [ModAVDInstallerX 镜像](https://github.com/ModAVD/ModAVDInstallerX/releases) 下载 |
 | KernelSU 内核模块 `kernelsu.ko`（0.44.0 起） | KernelSU 3.3.1 | GPL-2.0-only | 不随包，用到时从 [ModAVD/ModAVDKernelSU](https://github.com/ModAVD/ModAVDKernelSU/releases) 的 Release 下载。对应源码和补丁见那个仓库的 THIRD_PARTY.md |
 | `ksuinit`、`ksud`、`KernelSU.apk`、`meta-overlayfs.zip`（0.44.0 起） | KernelSU 3.3.1、meta-overlayfs 1.3.1 | `ksuinit`、`ksud`、`KernelSU.apk`：GPL-3.0-or-later（KernelSU 仓库里 `kernel` 目录以外的部分都是它）；`meta-overlayfs.zip`：GPL-3.0（它的仓库只写了 GPL-3.0，没写是 only 还是 or-later） | 不随包，用到时从 [KernelSU](https://github.com/tiann/KernelSU) 和 [meta-overlayfs](https://github.com/KernelSU-Modules-Repo/meta-overlayfs) 的 Release 下载 |
 
-KernelSU 的用法见[管理器和命令行](./kernelsu)。
+KernelSU 的用法见[管理器和命令行](../archive/kernelsu)。
 
 ## 源码
 
