@@ -4,7 +4,7 @@ ModAVD connects to AUTO-MAS, MAA and other tools that work over ADB: see [AUTO-M
 
 ## AUTO-MAS {#auto-mas}
 
-Check the release notes for your ModAVD version to find a compatible AUTO-MAS version. Before upgrading to ModAVD 0.54.0 or later, update the ModAVD adapter plugin in AUTO-MAS first.
+The oldest AUTO-MAS version that works is listed under [Requirements](./#requirements). When both need an update, update AUTO-MAS first, then ModAVD.
 
 1. Open **模拟器管理** (Emulator Management).
 2. If you have no emulator configuration yet, click **手动添加模拟器** (Add emulator manually) and set the emulator type to **自动识别（推荐）** (Auto-detect (recommended)). If you already have such a configuration, use it.

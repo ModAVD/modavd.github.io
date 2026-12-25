@@ -18,8 +18,8 @@ In MAA, go to "Settings → Connection":
    - If you leave it empty, MAA takes screenshots only through adb, which is much slower.
 3. "Connection address": the instance's adb address, `127.0.0.1:<port>`: click the **A** mark after the instance name on its card in the manager to copy it (the list view also shows it as text). The default is `20001 + 10 × number`: instance 0 is `127.0.0.1:20001`, instance 1 is `127.0.0.1:20011`; if you changed the port range of the root, use what the manager shows. No instance number is needed.
 4. "ADB path": `<ModAVD root>\sdk\platform-tools\adb.exe`.
-5. "Touch Mode": "ModAVD Touch (Experimental)" or "MaaTouch (Experimental)". The default Minitouch does not work on ModAVD.
-   - With "ModAVD Touch", the capture library sends taps through the emulator console straight to the emulator's virtual touch screen, so nothing has to run inside Android; if the library cannot do it, MAA switches to MaaTouch by itself.
+5. "Touch Mode": "ModAVD Touch (Experimental)" is recommended. Screenshots and taps go through the same library, and taps go straight to the emulator's virtual touch screen, so nothing extra has to run inside Android; if the library cannot do it, MAA switches to MaaTouch by itself.
+   - "MaaTouch (Experimental)" and Minitouch work too.
 
 ## Let MAA start and stop the instance {#start-stop}
 
@@ -35,7 +35,7 @@ Notes:
 - Keep the double quotes around the program path. Without them MAA takes the arguments as part of the file name.
 - `-noWindow` is MAA's own option: it hides the command-line window and is not passed on to `modavd.exe`.
 - MAA waits for the script to finish before it goes on. `start` returns only after Android has booted and the after-boot setup is done, so when the boot succeeds the instance is ready by the time MAA connects, and there is no wait time to guess. MAA does not look at the script's result: if the boot fails or times out it still tries to connect; if it then cannot connect, run the same `start` by hand in a command line to see the error. If the instance is already running, `start` does not boot it again; it only redoes the setup that runs on every boot.
-- `--window` starts it with a window so you can watch it; without it the instance runs headless, with no window, and screenshots and taps still work. If the instance is already running headless, `start` with `--window` reports an error, which does not stop MAA from connecting.
+- `--window` starts it with a window so you can watch it; without it the instance runs headless, with no window, and screenshots and taps still work. If the instance is already running headless, `start` with `--window` opens the window at once, without a restart.
 - `stop` first asks Android for a clean shutdown, the same as "Shut down" in the manager.
 - To shut it down when you click "Stop" by hand as well, tick "Enable the above script during manual stop".
 

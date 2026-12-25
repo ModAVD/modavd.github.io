@@ -28,7 +28,7 @@ When the rules are in place but the daemon or the proxy program is gone, the lis
    - While the instance runs, the installed third-party apps and Google Play services are listed; just tick them. Games the manager knows are shown with their Chinese names.
    - While the instance is off, type a package name below (such as `com.example.game`) and click **Add**.
    - Selected apps that are not installed in the instance yet are marked **Not installed. Uses the proxy once installed**. At most 64 apps.
-5. Click **Save**. Android 17 instances take it at the next start, Android 14 instances at once while running.
+5. Click **Save**. It takes effect at the next start.
 
 The top of the page shows what the saved setting does now, matching the mark on the card.
 
@@ -38,7 +38,7 @@ Also select "Google Play services" (`com.google.android.gms`). When it is not se
 
 To turn it off, turn **Use a proxy** off and save. The address and the list are kept, so you do not need to enter them again next time.
 
-**From 0.54.0: instance startup.** A new-engine Google Play instance with per-app proxy enabled stays in **Starting**, not **Running**, until the manager confirms the proxy is active for this boot. A previous boot's status is not enough. When connecting to a running instance, the manager warns about and skips unreadable old service records.
+An instance with the per-app proxy on shows **Running** only once the proxy is in effect.
 
 ## The cat-head mark on the card {#mark}
 
@@ -56,7 +56,7 @@ While all is well, the cat head looks like the other marks next to the name, wit
 
 ## The CLI and HTTP API {#cli}
 
-For setting it from the command line, see [The CLI](../reference/cli#proxy); for program access, see [Local HTTP API](../reference/http).
+For setting it from the command line, see [The CLI](../reference/cli#proxy). The MCP tools are `get_app_proxy` and `set_app_proxy`. For program access, see [Local HTTP API](../reference/http).
 
 ## Common problems {#faq}
 

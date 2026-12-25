@@ -32,7 +32,7 @@ Packaging also removes a batch of unused files (drivers, the ARM builds of qemu,
 
 ## Crash handling {#crash}
 
-- crashpad_handler is a separate process with no upload address; dumps stay in the local temporary directory, and the newest 5 are kept by default (`ANDROID_EMU_CRASH_REPORTS_TO_KEEP` changes that).
+- crashpad_handler is a separate process with no upload address; dumps stay on this machine in `%TEMP%\AndroidEmulator\emu-crash-37.2.10-mas.db\`, and the newest 5 are kept by default (`ANDROID_EMU_CRASH_REPORTS_TO_KEEP` changes that). They contain the Windows user name.
 - Hang detection only records and saves a dump by default, without ending the process (`ANDROID_EMU_HANG_CRASH=1` restores the upstream behavior).
 
 ## Components in the guest {#guest}

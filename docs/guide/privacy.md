@@ -1,6 +1,6 @@
 # 隐私
 
-这里说的「模拟器」指 Release 包里 `sdk\emulator\` 下的程序，运行在你的 Windows 上。安卓系统和里面的应用另说，见后文。
+这里说的「模拟器」指整包里 `sdk\emulator\` 下的程序：模拟器引擎和显示画面的窗口程序。它们运行在你的 Windows 上。安卓系统和里面的应用另说，见后文。
 
 ## 模拟器不在后台访问 Google
 
@@ -8,33 +8,38 @@
 
 | 官方版的行为 | ModAVD |
 |---|---|
-| 带 `-metrics-collection` 时，把使用统计（含安装 ID、系统版本、本次会话的使用事件）上传到 `play.googleapis.com` | 不上传。`-metrics-collection` 按 `-no-metrics` 处理 |
-| 崩溃时按设置上传崩溃转储到 `clients2.google.com`，带窗口时可能弹窗询问 | 不上传，不询问，转储只留在本机 |
-| 每次开机（同一版本 4 小时一次）带安装 ID、系统和版本访问 `dl.google.com` 检查更新 | 不检查。开机日志里有一行 `Update check skipped: this build never checks for updates; upgrades come from whoever distributed it.` |
-| 每 24 小时从 `dl.google.com` 下载一次特性开关 | 不下载，用本地缓存或包里自带的那一份。开机日志里有一行 `Feature patterns are not downloaded: this build never fetches them and keeps using the cached or shipped ones.` |
+| 按设置或 `-metrics-collection` 参数，把使用统计（含安装 ID、系统版本、本次会话的使用事件）上传到 `play.googleapis.com` | 不上传，也不生成或读取安装 ID。加了这个参数也一样 |
+| 崩溃后按设置把崩溃转储上传到 `clients2.google.com` | 不上传，转储只留在本机 |
+| 开机时（最多 4 小时一次）带安装 ID、系统和版本访问 `dl.google.com` 检查更新 | 不检查 |
+| 开机时从 `dl.google.com` 下载特性开关 | 不下载，用本机缓存或包里自带的那一份 |
 
-我们在测试时同时用了三种办法核对：模拟器的 libcurl 详细日志（电脑这边所有 HTTP 请求都会记下）、每秒一轮的进程连接表、Windows 的 DNS 缓存。开机、压测、正常关机、故意让它崩溃，`emulator.exe`、`qemu-system` 自己的代码和 `crashpad_handler.exe` 都没有往外连。
+对应的改动在 ModAVD 仓库的 [`patches/next/goldfish/`](https://github.com/ModAVD/ModAVD/tree/main/patches/next/goldfish)，标题以 `MAS local` 开头的那几个补丁。窗口程序的同类补丁在 [`patches/window/`](https://github.com/ModAVD/ModAVD/tree/main/patches/window)。
 
-对应的改动见 ModAVD 仓库 `patches/qemu/` 下最新一版的目录（比如 `0.47.0/`）里标题以 `MAS local` 开头、讲崩溃报告、使用统计、更新检查和特性开关的那几个补丁（0036、0038、0039、0045–0049）。
-
-**例外**：
-
-- 带窗口运行时，如果打开扩展控制窗口里的「位置」页，它会从 `dl.google.com` 取地图密钥并加载 Google 地图。不打开这个页面就不会访问；无头运行时没有这个页面。默认的精简工具栏上没有打开扩展控制的按钮。
-- 虚拟场景相机的街景功能要设环境变量才会打开，默认关闭；Release 包也没有带虚拟场景的资源文件。
-- 扩展控制里帮助、反馈等页面上的链接，要你点了才会用浏览器打开。
+**例外**：在模拟器窗口里按 F1 可以打开扩展控制。打开其中的「位置」页时，它会从 `dl.google.com` 取地图密钥并加载 Google 地图；不打开这一页就不会访问。帮助、反馈等页面上的链接，要你点了才会用浏览器打开。
 
 `-metrics-to-file`、`-metrics-to-console` 这两个参数仍然有效，只在你显式给出时把统计写到本地文件或控制台。
 
 ## 安卓系统和应用照常联网
 
-安卓系统、游戏，以及 Google APIs 系统镜像里自带的 Google Play 服务，都通过模拟器的虚拟网络照常上网。这是它们自己的流量，和在手机上一样，模拟器不拦也不改。
+安卓系统、游戏和镜像自带的 Google Play 服务，都通过模拟器的虚拟网络照常上网。这是它们自己的流量，和在手机上一样，模拟器不拦也不改。
 
-## 崩溃转储只留在本机
+### 联网检测可能改用小米的地址 {#captive-portal}
 
-- 位置：`%TEMP%\AndroidEmulator\emu-crash-37.2.10-mas.db\`。可以用环境变量 `ANDROID_EMU_CRASH_REPORTING_DATABASE` 改到别处。
-- 保留最新 5 份，更旧的开机时自动删掉。份数可以用 `ANDROID_EMU_CRASH_REPORTS_TO_KEEP` 改（1 到 100）。
-- 内容：模拟器进程的线程栈、少量内存片段和本机路径（路径里有 Windows 用户名）。不包含安卓系统的完整内存，也不会有意收集账号密码。
-- 不想留：开机参数加 `-crash-report-mode disabled` 会完全关掉崩溃记录；已有的直接删掉上面那个文件夹即可。
+安卓会访问 Google 的一个地址来判断有没有联网。这个地址不通时（比如国内网络下），管理器把它换成小米的 `https://connect.rom.miui.com/generate_204`，否则游戏会以为没有网络。换了以后，小米能看到检测请求和你的 IP 地址。
+
+想用别的地址，在实例目录的 `modavd.toml` 里写一个你信任的、返回 HTTP 204 的 HTTPS 地址，下次开机生效：
+
+```toml
+[guest]
+captive_portal_https_url = "https://probe.example.com/generate_204"
+```
+
+## 崩溃转储只留在本机 {#crash-dumps}
+
+- 位置：`<根目录>\runtime\next\tmp\emu-dev-crash-<版本>.db\`。
+- 超过 7 天左右，或总大小超过 64 MiB 时，开机时自动删掉旧的。
+- 内容：模拟器进程的线程栈、内存片段和本机路径，路径里有 Windows 用户名。
+- 不想留，关掉所有实例后直接删掉这个文件夹。
 
 ## 随包的脚本和程序
 
@@ -47,7 +52,7 @@
 
 ## 使用统计 {#usage-count}
 
-管理器「设置 → 通用」里有「发送使用统计」开关（此前叫「使用统计」）的版本，会在一次开机结束后上报下面这几项，默认打开。成功或失败都会上报，启动前检查没通过也算。更早的版本不上报任何东西。
+管理器会在一次开机结束后上报下面这几项，默认打开。成功或失败都会上报，启动前检查没通过也算。
 
 | 上报什么 | 可能的值 | 用来做什么 |
 |---|---|---|

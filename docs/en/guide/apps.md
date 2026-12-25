@@ -1,18 +1,45 @@
 # Apps and games
 
-## Importing games from an existing instance {#from-old-instance}
+## Which games run {#compatibility}
 
-Use **Import games** to move games from a classic Android 14 instance to Android 17 in the same ModAVD root. It moves **app packages and readable game resources** (`Android/data` and `Android/obb`), **not sign-in state or app-private directories**. When you first open the game, it may still update or repair some resources, but you don't need to download the installation package again. Do not delete the old instance first.
+These are the games the maintainer has actually run on Android 17 instances:
 
-1. Create and start an Android 17 instance. From 0.54.0, every new instance is Android 17; on 0.53.0, choose “New engine (preview)” when creating it.
-2. Click **⋯** on the destination instance's card → **Import games**. Select the local classic instance under **Import from**, then the games to move. Keep the game closed on both sides during import.
-3. Check the result. Sign in yourself in the new instance and verify the games and resources before deciding whether to remove the old one. Let the game download any missing resources.
+| Game | Result | Last tested |
+|---|---|---|
+| *Arknights* | Playable; MAA completed a round of dailies | 0.58.0 |
+| *Reverse: 1999* | Starts; dailies not run | 0.52.0 |
 
-- There is only one direction: existing type → new type.
-- Both instances must be **running at the same time**: the manager starts the ones it needs and shuts down the one it started when it is done. So the computer needs enough memory for two instances at once, and the new instance's data disk and the computer's disk need enough room. If not, the manager stops and tells you how much is needed, how much you have and how much is missing.
-- A game's resources are usually a dozen or more GB, and a move takes about a dozen minutes; you can cancel it. When you pick several games at once, one failure does not affect the others.
-- When it is done it lists how much was moved for each game and whether any files were skipped. **From 0.54.0:** Source resource directories confirmed unreadable due to permissions are skipped. The APK and readable resources still move. The result says some files could not be read and were not imported. **History** in **Problem reports** and the CLI output list the skipped directories. The game may need to download those resources again. Other errors, such as a dropped transfer, still fail the import. Source permissions are not changed.
-- CLI: `game-sources --target <new instance number>` lists the sources (without `--target` it lists only MuMu and LDPlayer, not the old instances on this computer), `game-apps modavd <old instance number> --target <new instance number>` shows the games that can be moved, and `import-game modavd <old instance number> <new instance number> <package>` moves one.
+*Arknights: Endfield* starts and reaches the agreement page, but has not been tested after sign-in. *Honkai: Star Rail*, *Onmyoji* and *Ruyuan* have not been tested on Android 17 yet. For the instance settings and frame rates, see [Tested games](../develop/testing#tested-games). [Tell us](./feedback#tell-us-when-it-works-too) whether your game runs.
+
+If a game that only exists for ARM64 does not open, try [the other translator](./faq#arm64-game) first.
+
+## Importing games from MuMu, LDPlayer or another Android device {#from-other-emulators}
+
+<a id="importing-games-from-mumu-or-ldplayer"></a>Windows only. The import copies app packages (including split APKs), OBB files and the resources you tick. Sign-in state and saves in app-private storage are not imported, so sign in again in ModAVD.
+
+1. Start the ModAVD instance you want to import into (create one first if needed).
+2. Click **⋯** on that instance's card → **Import games**, and choose a MuMu or LDPlayer instance under **Import from**. A source that is off is started for you.
+3. Tick the games. To bring resources they have already downloaded, expand **Data to import** and tick files or folders; the `files` folder is ticked by default, and some games keep saves in it too.
+4. Exit the game on both sides, then click **Import**. You can leave the page during the import; the progress is shown at the top of the window.
+
+- **The source is not listed**: click **Choose folder** and select the installation folder of MuMu or LDPlayer. When instances in different folders share a name and number, a short ID at the end of the name (such as `#9b43e2f1`) tells them apart. The choice lasts until the manager exits.
+- **Other Android devices or emulators**: start the device and turn on ADB debugging, enter its debugging port on this computer under **Connect via ADB** and click **Connect**. For example, if the source shows `127.0.0.1:58526`, enter `58526`. Only this computer can be reached, and `5037` cannot be used.
+- **The game is already installed**: the import stops when the packages or files differ. To use those from the source, turn on **Overwrite installed games**. Files with the same name are replaced, saves included, so back them up first.
+- The game may still have to download some resources. Clean up the source only after you have checked that the game works in the new instance.
+
+For the command line, see [Importing games](../reference/cli#import-game).
+
+## Importing games from an existing instance on this computer {#from-old-instance}
+
+This moves games from an Android 14 instance to Android 17 in the same root folder. It moves the app packages and the readable resources in the whole `Android/data` and `Android/obb` folders, not sign-in state or app-private storage.
+
+1. Create an Android 17 instance and start it.
+2. Click **⋯** on its card → **Import games**, choose the old instance on this computer under **Import from**, then the games to move. Keep the games closed on both sides during the import.
+3. Sign in on the new instance and check the games and their resources before you decide whether to delete the old one.
+
+- Both instances have to run at the same time. The manager starts the one it needs and shuts it down again afterwards. When memory or disk space is short, it stops and tells you how much is missing.
+- A game's resources are usually a dozen or more GB, and a move takes about a dozen minutes; you can cancel it. When you pick several games, one failure does not affect the others.
+- Resource folders that cannot be read because of permissions are skipped, and you are told at the end. Which ones they were is listed under **History** in **Problem reports**. The game downloads missing resources again.
 
 ## Keep background apps
 
@@ -20,29 +47,23 @@ An instance's settings have a **Keep apps running** switch under **Running apps*
 
 - Off (the default): when a third-party app has been out of the foreground for 60 seconds, ModAVD stops it; bringing the app back to the foreground before then cancels the timer. The launcher, the active keyboard, system apps and Google services are left alone.
 - On: background apps stay. Turn it on if a game should keep downloading or running in the background.
-- On the command line it is `set <i> --app-keepalive on|off`; MCP's `update_instance` takes `app_keepalive`.
 
 ## Opening an app at start
 
 A start can carry an app's package name and open that app once the instance is ready. This suits a desktop shortcut that starts an instance straight into a game.
 
-- Manager: `ModAVD.exe --start <index> --launch <package>` starts that instance with a window and opens the app when it is ready. If the manager is already running, the running one does it.
-- CLI: `start <i> --launch <package>`.
-- MCP: the `launch` parameter of `start_instance`.
+- Manager: use `ModAVD.exe --start <number> --launch <package>` as the target of the shortcut. It starts that instance with a window and opens the app when it is ready. If the manager is already running, the running one does it.
+- CLI: `tools\modavd.exe start <number> --launch <package>`. To open an app in an instance that is already running, use `launch <number> <package>`.
 - You can also write `package/Activity` to open that activity directly. If the app is not installed or does not open, the instance stays running and only the result reports it.
-- The CLI's exit code is then not 0: 3 if the app is not installed (`app_not_installed`), 7 if it cannot be opened (no launcher entry, or `am start` fails; `app_launch_failed`), and 6 if it is not in the foreground within 30 seconds (`timeout`). With `--json` the envelope's `ok` is still `true`, and the app's result is in `data.app`: its `ok` is `false` and its `code` is one of the above. The exit code of `ModAVD.exe --start` does not reflect this; check the result of that start task in the manager.
 
-## Importing games from MuMu or LDPlayer
+## Faster games {#game-tweaks}
 
-Windows only.
+These are on by default and need no setup:
 
-1. Start the ModAVD instance you want to import into (create one first if needed).
-2. Click **⋯** on that instance's card → **Import games** and pick a MuMu or LDPlayer source instance and the game. A source instance that is not running is started when needed.
-3. Ticking a game copies its installer (with all split APKs) and its OBB files. To bring resources it has already downloaded, expand **Data to import** and tick resource files or folders; the `files` folder is ticked by default, and some games keep saves in it too.
-4. Keep the game closed on both sides while importing. When it is done you can close the source instance yourself.
+- **Download disk**: the download folders of *Arknights* and *Arknights: Endfield* are on a separate disk, which makes downloads and updates much faster. Force-killing the emulator loses at most the last 3 seconds of a download.
+- **Launch prefetch**: remembers which files a game reads when it starts and reads them ahead after the next boot.
+- **Boot prefetch**: reads the beginning of the instance's data disk into the Windows file cache at boot.
 
-- The game may still have to download some resources; sign in again inside the game on ModAVD.
-- From 0.54.0, when LDPlayer 14 and 9 are both installed, both are listed, with version and installation details to distinguish matching names or numbers. Resource browsing, time estimates and the actual import follow the installation you select. LDPlayer 9 resource listing and size estimates also work. In the CLI, use the `index@installation-id` from `game-sources`; a bare index still prefers 14. 0.53.0 reads only 14 when both are installed.
-- CLI: `game-sources` lists MuMu and LDPlayer instances, `game-apps <type> <source>` and `game-files <type> <source> <package> [path]` show apps and resources, and `import-game <type> <source> <target> <package> [--data path]` imports. The type is `mumu` or `ldplayer`; `--data` can be given several times. For example, to import the downloaded *Arknights* resources from LDPlayer instance 1 into the running ModAVD instance 2: `modavd import-game ldplayer 1 2 com.hypergryph.arknights --data files/Bundles`.
+To turn one off, set `download_disk` or `launch_prefetch` under `[guest]`, or `data_prefetch` under `[host]`, to `false` in `modavd.toml` in the instance folder. It takes effect at the next start.
 
 <a id="installerx"></a>The InstallerX-Revived system installer is only used on Android 14 instances with the execution bridge; see [the archive](../archive/#installerx).

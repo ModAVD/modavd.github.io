@@ -1,6 +1,6 @@
 # Privacy
 
-Here "the emulator" means the program under `sdk\emulator\` in the Release package, which runs on your Windows. The Android system and the apps in it are a separate matter; see below.
+Here "the emulator" means the programs under `sdk\emulator\` in the package: the emulator engine and the window program that shows its screen. They run on your Windows. The Android system and the apps in it are a separate matter; see below.
 
 ## The emulator does not contact Google in the background
 
@@ -8,33 +8,38 @@ The official Android Emulator contacts Google's servers in the background. ModAV
 
 | Behavior of the official build | ModAVD |
 |---|---|
-| With `-metrics-collection`, it uploads usage statistics (including an installation ID, the system version and the usage events of the session) to `play.googleapis.com` | Not uploaded. `-metrics-collection` is treated as `-no-metrics` |
-| On a crash, it uploads the crash dump to `clients2.google.com` according to the settings, and in windowed mode may pop up a question | Not uploaded, nothing asked. The dump stays on this machine |
-| At every boot (once per 4 hours for the same version), it contacts `dl.google.com` with the installation ID, the system and the version to check for updates | No check. The boot log has a line `Update check skipped: this build never checks for updates; upgrades come from whoever distributed it.` |
-| Every 24 hours, it downloads feature flags from `dl.google.com` | Not downloaded. It uses the local cache or the copy shipped in the package. The boot log has a line `Feature patterns are not downloaded: this build never fetches them and keeps using the cached or shipped ones.` |
+| Uploads usage statistics (including an installation ID, the system version and the usage events of the session) to `play.googleapis.com`, according to the settings or with `-metrics-collection` | Not uploaded, and no installation ID is created or read, even with that option |
+| After a crash, uploads the crash dump to `clients2.google.com` according to the settings | Not uploaded. The dump stays on this machine |
+| At boot (at most once per 4 hours), contacts `dl.google.com` with the installation ID, the system and the version to check for updates | No check |
+| At boot, downloads feature flags from `dl.google.com` | Not downloaded. It uses the local cache or the copy shipped in the package |
 
-In testing we checked this with three methods at the same time: the emulator's libcurl verbose log (every HTTP request on the host side is recorded), a once-per-second pass over the process connection table, and the Windows DNS cache. Through boot, stress tests, clean shutdown and deliberate crashes, `emulator.exe`, the code of `qemu-system` itself and `crashpad_handler.exe` made no outside connections.
+The changes are in [`patches/next/goldfish/`](https://github.com/ModAVD/ModAVD/tree/main/patches/next/goldfish) in the ModAVD repository, in the patches whose titles start with `MAS local`. The matching patches for the window program are in [`patches/window/`](https://github.com/ModAVD/ModAVD/tree/main/patches/window).
 
-The matching changes are the patches in the latest version's folder under `patches/qemu/` of the ModAVD repository (for example `0.47.0/`) whose titles start with `MAS local` and that cover crash reports, usage statistics, the update check and feature flags (0036, 0038, 0039, 0045–0049).
-
-**Exceptions**:
-
-- In windowed mode, if you open the Location page in the extended controls window, it fetches a map key from `dl.google.com` and loads Google Maps. If you do not open this page, nothing is contacted, and headless runs do not have this page. The default slim toolbar has no button for opening the extended controls.
-- The Street View feature of the virtual scene camera only turns on when you set an environment variable, and it is off by default. The Release package also does not include the virtual scene resource files.
-- The links on the Help, Feedback and similar pages in the extended controls open in a browser only when you click them.
+**Exception**: F1 in the emulator window opens the extended controls. Their Location page fetches a map key from `dl.google.com` and loads Google Maps; if you do not open that page, nothing is contacted. The links on the Help, Feedback and similar pages open in a browser only when you click them.
 
 The `-metrics-to-file` and `-metrics-to-console` options still work. They write the statistics to a local file or the console only when you give them explicitly.
 
 ## Android and its apps use the network as usual
 
-The Android system, games, and the Google Play services that come with the Google APIs system image all go online as usual through the emulator's virtual network. That is their own traffic, just like on a phone. The emulator neither blocks nor changes it.
+The Android system, games, and the Google Play services in the image all go online as usual through the emulator's virtual network. That is their own traffic, just like on a phone. The emulator neither blocks nor changes it.
 
-## Crash dumps stay on this machine
+### The connectivity check may use Xiaomi's address {#captive-portal}
 
-- Location: `%TEMP%\AndroidEmulator\emu-crash-37.2.10-mas.db\`. You can move it elsewhere with the environment variable `ANDROID_EMU_CRASH_REPORTING_DATABASE`.
-- The latest 5 are kept, and older ones are deleted automatically at boot. The number can be changed with `ANDROID_EMU_CRASH_REPORTS_TO_KEEP` (1 to 100).
-- Contents: the thread stacks of the emulator process, a few memory fragments and local paths (the paths contain the Windows user name). It does not contain the full memory of the Android system, and it does not deliberately collect account passwords.
-- If you do not want to keep them: adding `-crash-report-mode disabled` to the boot arguments turns crash recording off completely. To remove existing dumps, just delete the folder above.
+Android contacts a Google address to find out whether it is online. When that address cannot be reached (as on networks in mainland China), the manager replaces it with Xiaomi's `https://connect.rom.miui.com/generate_204`; otherwise games think there is no network. From then on Xiaomi can see the check requests and your IP address.
+
+To use another address, write an HTTPS address you trust that returns HTTP 204 in `modavd.toml` in the instance folder. It takes effect at the next start:
+
+```toml
+[guest]
+captive_portal_https_url = "https://probe.example.com/generate_204"
+```
+
+## Crash dumps stay on this machine {#crash-dumps}
+
+- Location: `<root folder>\runtime\next\tmp\emu-dev-crash-<version>.db\`.
+- Old dumps are deleted at boot once they are about 7 days old or the total exceeds 64 MiB.
+- Contents: the thread stacks of the emulator process, memory fragments and local paths, which contain the Windows user name.
+- If you do not want to keep them, shut down all instances and delete this folder.
 
 ## Bundled scripts and programs
 
@@ -47,7 +52,7 @@ The Android system, games, and the Google Play services that come with the Googl
 
 ## Usage count {#usage-count}
 
-Versions with a **Send usage statistics** switch (formerly **Usage count**) under **Settings → General** in the manager report the items below when a start attempt ends, whether it succeeds or fails, failed pre-launch checks included. It is on by default. Earlier versions report nothing.
+The manager reports the items below when a start attempt ends, whether it succeeds or fails, failed pre-launch checks included. It is on by default.
 
 | What is reported | Possible values | What it is for |
 |---|---|---|

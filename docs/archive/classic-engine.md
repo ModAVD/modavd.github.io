@@ -32,7 +32,7 @@
 
 ## 崩溃处理 {#crash}
 
-- crashpad_handler 是单独的进程，不给上传地址，转储只留在本机临时目录下，默认保留最新 5 份（`ANDROID_EMU_CRASH_REPORTS_TO_KEEP` 可改）。
+- crashpad_handler 是单独的进程，不给上传地址，转储只留在本机的 `%TEMP%\AndroidEmulator\emu-crash-37.2.10-mas.db\`，默认保留最新 5 份（`ANDROID_EMU_CRASH_REPORTS_TO_KEEP` 可改），里面有 Windows 用户名。
 - 卡死检测默认只记录、存一份转储，不结束进程（`ANDROID_EMU_HANG_CRASH=1` 恢复上游行为）。
 
 ## 客体里的组件 {#guest}
