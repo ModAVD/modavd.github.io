@@ -11,6 +11,14 @@ These are the games the maintainer has actually run on Android 17 instances, on 
 
 *Arknights: Endfield* starts and reaches the agreement page, but has not been tested after sign-in. *Honkai: Star Rail*, *Onmyoji* and *Ruyuan* have not been tested on Android 17 yet. Reports are welcome; see below for how. Their Android 14 results are in [Old test results](../archive/test-results#tested-games).
 
+## Games reported by users {#reported-games}
+
+Users ran these on their own computers and reported the results. The maintainer has not retested them.
+
+| Game | ModAVD | Result | Computer | Instance (memory / cores) | Source |
+|---|---|---|---|---|---|
+| *Houkai Gakuen 2* 13.5.8 | 0.59.0, Android 17 | Playable: manual play and the in-game auto-run both work | Windows 10 22H2, Intel Core i7-5960X, 64 GB RAM, NVIDIA TITAN V | 6 GB / 6 cores; the reporter noted "9G used" | [ModAVD#891](https://github.com/ModAVD/ModAVD/issues/891) |
+
 ## The easiest way to help
 
 Install on your own computer by following [Installation](../guide/install), create an instance, install the game you want to test and play it for a while (if you use AUTO-MAS, run one round of daily tasks in it), and then:
