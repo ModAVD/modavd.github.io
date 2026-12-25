@@ -5,7 +5,9 @@
 Versions from 0.54.0 all update this way: open **Settings** in the top bar and click **Update** under **Update**. The manager downloads and checks the new version, shuts down running instances, replaces the files and reopens itself.
 
 - Instances, games and sign-in state are in `avd\`, which an update does not touch. You do not need to download the components again or add anything again in AUTO-MAS.
-- Choose the update source in the same place: GitHub, or MirrorChyan (needs a CDK).
+- Choose the update source in the same place: GitHub, or MirrorChyan (needs a CDK). It decides where the download comes from.
+- In versions after 0.59.0, whichever source you choose, MirrorChyan decides whether there is a new version; GitHub is used only when MirrorChyan gives no answer. When GitHub already has a higher version, the manager also says “… is out on GitHub but not on MirrorChyan yet”. 0.59.0 and earlier check the source you chose.
+- After 0.59.0, both sources use the standard package, so community interfaces you have installed are not upgraded with it. See [Community interfaces](#community-ui).
 - <a id="home-screen"></a>If you have Android 14 instances, the update keeps the classic engine on your computer. See [Android 14 instances](../archive/#keep).
 
 On the command line, shut down all instances first, right-click the tray icon and choose **Exit** to close the manager, then run this in the root folder:
@@ -18,7 +20,7 @@ If an update was interrupted, run `.\tools\modavd.exe update recover`. It finish
 
 ## 0.53.0 and earlier {#from-old}
 
-<a id="update-guards"></a><a id="upgrading-from-a-beta-package"></a>These versions cannot update straight to the current one in the manager. First switch to the full [0.56.0](https://github.com/ModAVD/ModAVD/releases/tag/v0.56.0) package with [Replacing the package by hand](#manual) below, then update in the manager. Beta packages (for example `ModAVD-37.2.10-mas25`) upgrade the same way.
+<a id="update-guards"></a><a id="upgrading-from-a-beta-package"></a>These versions cannot update straight to the current one in the manager. First switch to the [0.56.0](https://github.com/ModAVD/ModAVD/releases/tag/v0.56.0) package with [Replacing the package by hand](#manual) below, then update in the manager. Beta packages (for example `ModAVD-37.2.10-mas25`) upgrade the same way.
 
 ## Replacing the package by hand {#manual}
 
@@ -28,8 +30,23 @@ Packages from 0.56.1 do not contain the classic engine. If you put one in by han
 
 1. Shut down all instances, then right-click the tray icon and choose **Exit** to close the manager. Wait half a minute and check in Task Manager that there is no `qemu-system-x86_64` process.
 2. Delete `sdk\emulator\` in the root folder. Delete only that folder; leave `avd\` and the other folders under `sdk\` alone.
-3. Extract the whole new package into the root folder and replace every file with the same name. The zip has no outer folder. **Extract All** creates a new folder by default, so change the destination to the root folder. If a file is in use, wait a little and try again.
+3. Extract everything in the new package (the standard one, if that version has two) into the root folder and replace every file with the same name. The zip has no outer folder. **Extract All** creates a new folder by default, so change the destination to the root folder. If a file is in use, wait a little and try again.
 4. Open `ModAVD.exe`, check the current version under **Update** in **Settings**, and start your instances as usual.
+
+## Community interfaces {#community-ui}
+
+The community interfaces are manager interfaces maintained by the community: `ModAVD-NuxtUI(beta).exe` and `ModAVD-FlutterUI(beta).exe`. After 0.59.0 they come only in the `-full` package on GitHub (`ModAVD-<version>-win-x64-full.zip`), and updates do not upgrade them. When you update to a version after 0.59.0:
+
+| Updating from | Community interfaces you have installed |
+|---|---|
+| 0.56.0 or later | Kept as they are, at the version you have |
+| 0.55.2 or earlier | Removed; the steps below bring them back |
+
+Instances and data are not affected either way. To update the community interfaces or get them back:
+
+1. Right-click the tray icon and choose **Exit** to close the manager. Close any community interface that is open too.
+2. Download the `-full` package from [ModAVD Releases](https://github.com/ModAVD/ModAVD/releases), in the same version as the package on your computer, and extract it to another folder. 0.59.0 and earlier have a single package, `ModAVD-<version>-win-x64.zip`, with the community interfaces in it; download that one.
+3. Copy `ModAVD-NuxtUI(beta).exe`, `ModAVD-FlutterUI(beta).exe` and the `ui` folder from it into the installation folder, replacing every file with the same name. Copy only these three; do not overwrite the installation folder with the whole package.
 
 ## What is replaced and what is left alone {#files}
 
@@ -37,6 +54,7 @@ Packages from 0.56.1 do not contain the classic engine. If you put one in by han
 |---|---|
 | `ModAVD.exe`, `tools\`, `sdk\emulator\`, `components\`, `extras\`, `mumu-shim\`, `LICENSES\`, `modavd-manifest.json` | Replaced with the ones in the new package |
 | `avd\` | **Left alone.** Instances, games and sign-in state are here |
+| `ModAVD-NuxtUI(beta).exe`, `ModAVD-FlutterUI(beta).exe`, `ui\` | Left alone when you update from 0.56.0 or later to a version after 0.59.0; see [Community interfaces](#community-ui) |
 | `sdk\platform-tools\`, `sdk\system-images\` | Left alone. If a release needs other versions, **Components** in the manager asks you to download them |
 | `mas-avd.json`, `logs\` | Left alone |
 

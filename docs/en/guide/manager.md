@@ -152,7 +152,7 @@ For the full steps of downloading components, the download sources and error han
 
 ### Settings {#manager-settings}
 
-- **Update**: checks once when the page is opened, or click **Check for updates**. The update source is GitHub or MirrorChyan; of a saved CDK or GitHub token only the last four characters are shown. When there is a new version, **Update available** appears next to the version number in the top bar. See [Upgrade](./upgrade).
+- **Update**: checks once when the page is opened, or click **Check for updates**. In versions after 0.59.0, MirrorChyan decides whether there is a new version, and a higher one on GitHub is mentioned separately; 0.59.0 and earlier check the source you chose. The update source for the download is GitHub or MirrorChyan; of a saved CDK or GitHub token only the last four characters are shown. When there is a new version, **Update available** appears next to the version number in the top bar. See [Upgrade](./upgrade).
 - **Color**: change the interface color (presets, more colors, a color code, or a color picked from the screen), saved per Windows user. Emulator title bars follow light and dark only.
 - **General**: the interface language, the installation folder (with a button to open it), and [Send usage statistics](./privacy#usage-count).
 - **Storage**: **View usage** shows how much disk space instances, programs and components, downloads and cache, and logs take.

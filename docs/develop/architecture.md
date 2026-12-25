@@ -93,7 +93,12 @@ Android 17 实例用的是 Google Play 版的系统镜像，镜像文件不改�
 
 ## 包里有什么、各来自哪 {#package}
 
-发版时只发一个 zip（`ModAVD-<版本>-win-x64.zip`），解压出来就是 ModAVD 根目录：
+Windows 每版发两个包，解压出来都是 ModAVD 根目录：
+
+- **标准包** `ModAVD-<版本>-win-x64.zip`：下表里除社区界面以外的内容。GitHub 和 Mirror 酱都有，更新用的也是它。
+- **full 包** `ModAVD-<版本>-win-x64-full.zip`：标准包原样加上社区界面，只在 GitHub。
+
+0.59.0 及以前只有一个包，社区界面也在里面。
 
 | 路径 | 是什么 | 来自 |
 |---|---|---|
@@ -109,8 +114,8 @@ Android 17 实例用的是 Google Play 版的系统镜像，镜像文件不改�
 | `components\installerx-revived.apk` | 第三方安装器，给装了执行桥的安卓 14 实例用 | [ModAVDInstallerX](https://github.com/ModAVD/ModAVDInstallerX/releases) 的上游镜像 |
 | `components\com.modavd.applist_<版本码>.apk`（应用列表桌面） | 独立编号、正式签名的 APK（MIT） | [ModAVDLauncher](https://github.com/ModAVD/ModAVDLauncher) |
 | `extras\modavd_extras.dll`、`mumu-shim\…` | 截图库、MuMu 兼容外壳 | ModAVDExtras |
-| `ModAVD-NuxtUI(beta).exe`、`ModAVD-FlutterUI(beta).exe`、`ui\flutter\` | 社区版的管理器界面 | [ModAVD-NuxtUI](https://github.com/ModAVD/ModAVD-NuxtUI)、[ModAVD-FlutterUI](https://github.com/ModAVD/ModAVD-FlutterUI) |
-| `LICENSES\`、`modavd-manifest.json` | 许可证；每个文件的大小和哈希，更新时核对 | 打包时生成 |
+| `ModAVD-NuxtUI(beta).exe`、`ModAVD-FlutterUI(beta).exe`、`ui\flutter\` | 社区版的管理器界面，只在 full 包里 | [ModAVD-NuxtUI](https://github.com/ModAVD/ModAVD-NuxtUI)、[ModAVD-FlutterUI](https://github.com/ModAVD/ModAVD-FlutterUI) |
+| `LICENSES\`、`modavd-manifest.json` | 许可证；标准包里每个文件的大小和哈希，更新时核对。两个包的清单相同，不列社区界面 | 打包时生成 |
 
 - 不在包里、在用户机器上按需下载的：adb 和 Android 17 的系统镜像（「下载组件」，放进 `sdk\platform-tools`、`sdk\system-images`）。
 - 源码另发一个 `ModAVD-<版本>-sources.zip`。

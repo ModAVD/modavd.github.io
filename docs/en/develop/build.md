@@ -9,7 +9,7 @@
 
 - To build both, have 120 GB free. For the CPU and memory, see [Areas and common requirements](./overview#hardware-by-area).
 - By default the engine's build script keeps 60 GB free on the output drive and stops below that; if you are short of space, lower it with `-MinFreeGB`.
-- Use source and patches of the same version. For how the full package's version number goes up, see [RELEASING.en.md](https://github.com/ModAVD/ModAVD/blob/main/RELEASING.en.md).
+- Use source and patches of the same version. For how the package version number goes up, see [RELEASING.en.md](https://github.com/ModAVD/ModAVD/blob/main/RELEASING.en.md).
 
 ## The engine {#next}
 

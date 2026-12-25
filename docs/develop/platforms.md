@@ -20,7 +20,7 @@ Windows 上的进程和组件细节见[整体架构](./architecture)。
 
 ## Windows x64 {#windows}
 
-- **状态**：正式发布，整包是 `ModAVD-<版本>-win-x64.zip`。
+- **状态**：正式发布，整包是 `ModAVD-<版本>-win-x64.zip`；另有带社区界面的 `ModAVD-<版本>-win-x64-full.zip`，见[包里有什么](./architecture#package)。
 - **引擎是自编的**：启动器来自 AOSP 的 goldfish，虚拟机是上游 QEMU 11，再加 gfxstream 和 libslirp，四份源码都带 ModAVD 的补丁（ModAVD 仓库的 `patches/next/`）。怎么编见[从源码构建](./build)。
 - **窗口**：`fishtank.exe`，自编，补丁在 `patches/window/`。
 - **客体**：Google Play 版的 Android 17 镜像，x86_64。

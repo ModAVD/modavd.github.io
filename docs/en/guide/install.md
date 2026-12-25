@@ -13,7 +13,14 @@ This page takes you through installing ModAVD on Windows and creating an Android
 
 ## 1. Download and extract
 
-Download `ModAVD-<version>-win-x64.zip` from the [latest release](https://github.com/ModAVD/ModAVD/releases/latest).
+Download one package from the [latest release](https://github.com/ModAVD/ModAVD/releases/latest):
+
+| File | When to choose it |
+|---|---|
+| `ModAVD-<version>-win-x64.zip` (the standard package) | For most people. Its manager is the official `ModAVD.exe` |
+| `ModAVD-<version>-win-x64-full.zip` (the `-full` package) | If you want the manager interfaces maintained by the community. It is the standard package plus two community interfaces; everything else is the same |
+
+You can also install the standard package now and [add the community interfaces later](./upgrade#community-ui). 0.59.0 and earlier have a single package, `ModAVD-<version>-win-x64.zip`, with the community interfaces in it.
 
 The zip has no outer folder. Right-click it and choose Extract All, or use 7-Zip to extract it to a folder named after the zip. Do not choose `Extract Here`, or the files end up loose in the folder that holds the zip.
 
@@ -32,7 +39,7 @@ These are the ones you will use:
 | `extras\`, `mumu-shim\` | The capture library and the MuMu compatibility shell, for tools such as [MAA](./maa) |
 | `avd\` | Instances and game data; it appears once you create the first instance |
 
-The two programs with `(beta)` in their names are manager interfaces maintained by the community, not official ones. For the other files, see [What is in the package and where it comes from](../develop/architecture#package).
+The `-full` package also has two programs with `(beta)` in their names. They are manager interfaces maintained by the community, not official ones. For the other files, see [What is in the package and where it comes from](../develop/architecture#package).
 
 ## 2. Download the components
 

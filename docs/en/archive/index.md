@@ -6,7 +6,7 @@ Android 14 instances run on the classic engine, which is frozen at 0.53.0 and ge
 
 - Starting, shutting down and changing settings work as before, with the images and components already installed. On Windows you can no longer create or copy Android 14 instances or download their image.
 - **Upgrade only with Update in the manager.** It keeps the classic engine on your computer. Do not extract a new package over the root folder, and do not extract it to a new folder and move the instances there: new packages have no classic engine, so Android 14 instances would not start.
-- On 0.53.0 or earlier, first switch to the full [0.56.0](https://github.com/ModAVD/ModAVD/releases/tag/v0.56.0) package by hand, then update in the manager. The steps are in [Upgrade](../guide/upgrade#manual).
+- On 0.53.0 or earlier, first switch to the [0.56.0](https://github.com/ModAVD/ModAVD/releases/tag/v0.56.0) package by hand, then update in the manager. The steps are in [Upgrade](../guide/upgrade#manual).
 - If the classic engine is damaged or was deleted, restore it from the 0.56.0 package.
 - The manager suggests moving to Android 17 once when you start an Android 14 instance. Close the message; startup is not affected.
 - Instances created before 0.50.0 switch to the [app grid](../guide/install#home-screen) the next time they are shut down and started. If you picked another Home app yourself, it stays.
