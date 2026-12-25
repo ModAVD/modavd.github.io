@@ -37,7 +37,7 @@ ALAS 系是指 [ALAS](https://github.com/LmeSzinc/AzurLaneAutoScript)（碧蓝�
 
 别的截图方案在 ModAVD 上用不了：
 
-- `nemu_ipc` 和 `ldopengl` 是 MuMu、雷电专用的。脚本按端口认模拟器，看到不是它们的端口，会自动改回「自动选择最快的」，所以把 MuMu 路径填成 `mumu-shim` 也不起作用。
+- `nemu_ipc` 和 `ldopengl` 是 MuMu、雷电专用的。脚本按端口认模拟器，看到不是它们的端口，会自动改回「自动选择最快的」，所以只把 MuMu 路径填成 `mumu-shim` 不起作用；愿意改几行源码的，见[改源码，用共享内存截图](#mumu-shim)。
 - `DroidCast` 和 `aScreenCap` 不支持 Android 17。
 
 想定时跑，可以用命令行开关实例，写进 Windows 的任务计划程序或自己的脚本，例如 1 号实例：
@@ -48,6 +48,39 @@ D:\ModAVD\tools\modavd.exe stop 1
 ```
 
 `start` 等安卓开完机、可以连接了才返回，加 `--window` 带窗口开机。`stop` 先让安卓正常关机，和管理器里的「关机」一样。
+
+### 改源码，用共享内存截图 {#mumu-shim}
+
+ModAVD 自带一个 [MuMu 兼容外壳](./maa#mumu)，把 ALAS 或 SRC 的源码改几行，就能通过它读共享内存，一张只要几毫秒。不想改源码的，照上面用 ADB 就行。
+
+先关掉脚本，用文本编辑器改脚本目录下的两个文件：
+
+1. `module\device\method\nemu_ipc.py`：找到 `serial_to_id` 里的 `index, offset = divmod(…)` 这一行，在它上面加两行，缩进和它对齐，让脚本认得 ModAVD 的端口：
+
+   ```python
+           if port >= 20001 and port % 10 == 1:
+               return port - 1
+           index, offset = divmod(port - 16384 + 16, 32)
+   ```
+
+2. 还是这个文件，找到 `nemu_capture_display failed during get_resolution()` 和 `nemu_capture_display failed during screenshot()` 这两行，把各自上一行的 `if ret > 0:` 改成 `if ret != 0:`。外壳截图失败时返回负数，不改的话脚本会把失败当成截到了图。
+3. `module\device\device.py`：找到 `method_check` 里判断 `nemu_ipc` 的地方，把 `if not (self.is_emulator and self.is_mumu_family):` 改成下面这样，脚本就不会把截图方案改回自动：
+
+   ```python
+           if self.config.Emulator_ScreenshotMethod == 'nemu_ipc':
+               if not self.is_emulator:
+   ```
+
+然后启动脚本，在「模拟器设置」里：
+
+1. 「模拟器 Serial」填连接地址，「模拟器控制方案」选「MaaTouch」，和上面一样。外壳只管截图，不管点击。
+2. 「模拟器安装路径」填 `<ModAVD 根目录>\mumu-shim\shell\MuMuPlayer.exe`，例如 `D:\ModAVD\mumu-shim\shell\MuMuPlayer.exe`。这个文件不存在，照填就行，脚本只用它推算目录。
+3. 「模拟器类型」留在「自动检测」，「模拟器实例名称」留空。
+4. 「模拟器截图方案」选「nemu_ipc」。
+
+连上以后，`<ModAVD 根目录>\mumu-shim\avdshim.log` 里会有 `connect index=<控制台端口> port=<控制台端口>`，例如 0 号实例是 20000。
+
+脚本更新时会还原源码，更新后截图方案变回了自动，就把上面的几处重新改一遍。实例仍然要自己先开机。
 
 ## 出问题时
 
