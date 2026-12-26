@@ -15,6 +15,9 @@ hero:
     - theme: alt
       text: 下载 Windows 版
       link: https://github.com/ModAVD/ModAVD/releases/latest
+    - theme: alt
+      text: B 站官号
+      link: https://space.bilibili.com/3747596036213428
 
 features:
   - title: Android 17，自带 Play 商店

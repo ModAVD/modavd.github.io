@@ -15,6 +15,9 @@ hero:
     - theme: alt
       text: Download for Windows
       link: https://github.com/ModAVD/ModAVD/releases/latest
+    - theme: alt
+      text: Official Bilibili channel
+      link: https://space.bilibili.com/3747596036213428
 
 features:
   - title: Android 17 with the Play Store
