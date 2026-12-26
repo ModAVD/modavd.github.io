@@ -13,7 +13,7 @@
 
 ## 引擎 {#next}
 
-用单独的 `emu-main-next` 源码树，一条命令检查源码树、回放 `patches/next/` 的补丁、用 Bazel 编、跑上游单测、出包：
+用单独的 `emu-main-next` 源码树，一条命令检查源码树、回放 `patches/engine/` 的补丁、用 Bazel 编、跑上游单测、出包：
 
 ```powershell
 $modavd = '<ModAVD 仓库的位置>'

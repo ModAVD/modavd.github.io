@@ -63,7 +63,7 @@ flowchart LR
 
 ## The emulator {#emulator}
 
-The engine is based on AOSP's next-generation emulator: the launcher and the Android-specific layer are in goldfish, and the virtual machine is upstream QEMU 11. Its patches are in `patches/next/` in the ModAVD repository; [`patches/series.json`](https://github.com/ModAVD/ModAVD/blob/main/patches/series.json) has the count and base of each group:
+The engine is based on AOSP's next-generation emulator: the launcher and the Android-specific layer are in goldfish, and the virtual machine is upstream QEMU 11. Its patches are in `patches/engine/` in the ModAVD repository; [`patches/series.json`](https://github.com/ModAVD/ModAVD/blob/main/patches/series.json) has the count and base of each group:
 
 | Project | What the patches do |
 |---|---|
@@ -103,7 +103,7 @@ Each Windows release has two packages; unpacked, either one is the ModAVD root d
 | Path | What it is | Comes from |
 |---|---|---|
 | `ModAVD.exe`, `tools\modavd.exe` | The manager, the CLI | ModAVDManager |
-| `sdk\emulator\engine-next\` | The engine | `patches/next/` in ModAVD |
+| `sdk\emulator\engine-next\` | The engine | `patches/engine/` in ModAVD |
 | `sdk\emulator\engine-next\kernelsu\` | KernelSU's ksuinit, ksud and kernel module | [ModAVDKernelSU](https://github.com/ModAVD/ModAVDKernelSU) |
 | `sdk\emulator\engine-next\bridge-next\` | The libraries of the [execution bridge](../archive/bridge) | [ModAVDBridge](https://github.com/ModAVD/ModAVDBridge) (archived) |
 | `sdk\emulator\engine-next\digitalis\` | The ARM64 translator Digitalis | [ModAVDDigitalis](https://github.com/ModAVD/ModAVDDigitalis) |

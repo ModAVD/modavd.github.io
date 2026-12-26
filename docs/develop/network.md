@@ -22,7 +22,7 @@ flowchart LR
 - 管理器第一次开机时存好开放网络 `VirtWifi`，安卓以后自己连。任何一步没成，安卓就用移动数据，开机照常。`modavd.toml` 里写 `next_wifi = "off"` 只留移动数据。
 - **不用 netsim**：开机参数带 `-no-netsim`，并关掉 `WiFiPacketStream`、`BluetoothEmulation`、`Uwb` 三个特性。同一个 Windows 用户的所有模拟器共用一个 netsimd 进程，它一卡死，所有实例都开不了机。没有蓝牙。
 - **slirp**：客体的网络全部由 qemu 里的 slirp 转成宿主上的普通套接字，宿主上看就是 qemu 进程自己在连网。客体里 `10.0.2.2` 就是宿主的 `127.0.0.1`，`10.0.2.3` 是 slirp 提供的 DNS，转给宿主系统设置的 DNS 服务器。Wi-Fi 那块网卡不给 IPv6。
-- **我们的补丁**，在 `patches/next/libslirp/` 和 `patches/next/qemu/`：
+- **我们的补丁**，在 `patches/engine/libslirp/` 和 `patches/engine/qemu/`：
   - 宿主这边连不上时，马上给客体回 RST，应用不用等到自己超时；
   - 用 `WSAPoll` 轮询全部套接字，不再只看前 64 个；
   - 宿主侧 TCP 保活（空闲 3 秒、间隔 1 秒、5 次），对端失联约 8 秒后断开，可以用 `ANDROID_EMU_SLIRP_TCP_KEEPALIVE` 改；

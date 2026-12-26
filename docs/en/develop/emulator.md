@@ -4,10 +4,10 @@
 
 | What to change | Source repository | Branch | Patches (ModAVD repository) |
 |---|---|---|---|
-| The launcher and the Android-specific layer | [ModAVDGoldfish](https://github.com/ModAVD/ModAVDGoldfish) | `release/0.<N>` | `patches/next/goldfish/` |
-| The virtual machine (QEMU 11) | [ModAVDQemu](https://github.com/ModAVD/ModAVDQemu) | `next/release/0.<N>` | `patches/next/qemu/` |
-| Graphics | [ModAVDGfxstream](https://github.com/ModAVD/ModAVDGfxstream) | `next/release/0.<N>` | `patches/next/gfxstream/` |
-| User-mode networking | [ModAVDLibslirp](https://github.com/ModAVD/ModAVDLibslirp) | `next/release/0.<N>` | `patches/next/libslirp/` |
+| The launcher and the Android-specific layer | [ModAVDGoldfish](https://github.com/ModAVD/ModAVDGoldfish) | `release/0.<N>` | `patches/engine/goldfish/` |
+| The virtual machine (QEMU 11) | [ModAVDQemu](https://github.com/ModAVD/ModAVDQemu) | `next/release/0.<N>` | `patches/engine/qemu/` |
+| Graphics | [ModAVDGfxstream](https://github.com/ModAVD/ModAVDGfxstream) | `next/release/0.<N>` | `patches/engine/gfxstream/` |
+| User-mode networking | [ModAVDLibslirp](https://github.com/ModAVD/ModAVDLibslirp) | `next/release/0.<N>` | `patches/engine/libslirp/` |
 | The window program `fishtank.exe` | [ModAVDQemu](https://github.com/ModAVD/ModAVDQemu) | `release/0.<N>`; the exact commit is in [`manifests/window.xml`](https://github.com/ModAVD/ModAVD/blob/main/manifests/window.xml) | `patches/window/qemu/` |
 
 For `<N>`, take the branch with the highest number. It is not always the one the repository page opens, so name it with `-b` when you clone.
@@ -37,9 +37,9 @@ For the hardware requirements (recommended and minimum), see the table in [Areas
    git config user.email "<your GitHub noreply e-mail>"
    ```
 
-4. Commit your changes and export them with `git format-patch -<count>`. Attach the `.patch` files to the issue, or open a PR that only adds `incoming/<topic>/*.patch`.
-   - The patch is exactly what will be taken in: based on the current series, with your noreply e-mail as the author and no `Co-authored-by`. Do not put test scripts into the patch itself; put them in the PR description or in `incoming/<topic>/tests/`. CI checks these points.
-   - The maintainer will say in the PR what needs to change, and you update it yourself. Once it is reviewed it is merged, and the maintainer takes it unchanged into `patches/next/` or `patches/window/` with your credit kept; the copy in `incoming/` is then deleted.
+4. Commit your changes and export them with `git format-patch -<count>`. Attach the `.patch` files to the issue, or open a PR that only adds patches to `incoming/` in the ModAVD repository: `incoming/engine/<topic>/` for the engine, `incoming/window/<topic>/` for the window program. A change to both gets one topic in each, with different names.
+   - The patch is exactly what will be taken in: based on the current series, with your noreply e-mail as the author and no `Co-authored-by`. Do not put test scripts into the patch itself; put them in the PR description or in `tests/` inside the topic. CI checks these points.
+   - The maintainer will say in the PR what needs to change, and you update it yourself. Once it is reviewed it is merged, and the maintainer later moves it unchanged into `patches/engine/` or `patches/window/` with your credit kept; the copy in `incoming/` is then deleted.
 5. You do not need to know how to build or run regression tests. After the review, the maintainer builds and tests on their own computer.
 
 ## Verification

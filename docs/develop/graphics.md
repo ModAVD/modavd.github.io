@@ -1,6 +1,6 @@
 # 画面和截图
 
-这一页讲 Android 17 实例的画面怎么画到宿主显卡上、怎么到窗口里，刷新率设置管什么，以及 MAA 这类工具用的共享内存截图是怎么来的。引擎的补丁在 ModAVD 仓库的 `patches/next/`（goldfish、gfxstream），窗口程序的在 `patches/window/`，截图库和 MuMu 兼容外壳在 [ModAVDExtras](https://github.com/ModAVD/ModAVDExtras)。
+这一页讲 Android 17 实例的画面怎么画到宿主显卡上、怎么到窗口里，刷新率设置管什么，以及 MAA 这类工具用的共享内存截图是怎么来的。引擎的补丁在 ModAVD 仓库的 `patches/engine/`（goldfish、gfxstream），窗口程序的在 `patches/window/`，截图库和 MuMu 兼容外壳在 [ModAVDExtras](https://github.com/ModAVD/ModAVDExtras)。
 
 安卓 14 实例的渲染路径见[归档](../archive/classic-engine#graphics)。
 

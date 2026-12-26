@@ -1,6 +1,6 @@
 # Graphics and screenshots
 
-This page explains how an Android 17 instance's picture is drawn on the host GPU and how it reaches the window, what the refresh rate setting controls, and where the shared-memory screenshots used by tools like MAA come from. The engine's patches are in `patches/next/` of the ModAVD repository (goldfish, gfxstream), the window program's in `patches/window/`; the capture library and the MuMu-compatible shell are in [ModAVDExtras](https://github.com/ModAVD/ModAVDExtras).
+This page explains how an Android 17 instance's picture is drawn on the host GPU and how it reaches the window, what the refresh rate setting controls, and where the shared-memory screenshots used by tools like MAA come from. The engine's patches are in `patches/engine/` of the ModAVD repository (goldfish, gfxstream), the window program's in `patches/window/`; the capture library and the MuMu-compatible shell are in [ModAVDExtras](https://github.com/ModAVD/ModAVDExtras).
 
 For the rendering path of Android 14 instances, see [the archive](../archive/classic-engine#graphics).
 
