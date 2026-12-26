@@ -1,6 +1,6 @@
 # Game testing and compatibility reports
 
-## Games that work {#verified-games}
+## Supported games {#supported-games}
 
 <GameIcons />
 

@@ -1,6 +1,6 @@
 # 游戏实测和兼容性报告
 
-## 已实测无问题的游戏 {#verified-games}
+## 支持游戏 {#supported-games}
 
 <GameIcons />
 

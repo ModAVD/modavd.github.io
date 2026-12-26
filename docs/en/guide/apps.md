@@ -9,7 +9,7 @@ These are the games the maintainer has actually run on Android 17 instances:
 | *Arknights* | Playable; MAA completed a round of dailies | 0.58.0 |
 | *Reverse: 1999* | Starts; dailies not run | 0.52.0 |
 
-For games that play normally, see [Games that work](../develop/testing#verified-games). *Honkai: Star Rail*, *Onmyoji* and *Ruyuan* have not been tested on Android 17 yet. For the instance settings and frame rates, see [Games tested by the maintainer](../develop/testing#tested-games) and [Games reported by users](../develop/testing#reported-games). [Tell us](./feedback#tell-us-when-it-works-too) whether your game runs.
+For games that play normally, see [Supported games](../develop/testing#supported-games). *Honkai: Star Rail*, *Onmyoji* and *Ruyuan* have not been tested on Android 17 yet. For the instance settings and frame rates, see [Games tested by the maintainer](../develop/testing#tested-games) and [Games reported by users](../develop/testing#reported-games). [Tell us](./feedback#tell-us-when-it-works-too) whether your game runs.
 
 If a game that only exists for ARM64 does not open, try [the other translator](./faq#arm64-game) first.
 

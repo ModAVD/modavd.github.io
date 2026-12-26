@@ -2,7 +2,7 @@
 import { computed } from 'vue'
 import { useData } from 'vitepress'
 
-// 已实测无问题的游戏：首页和「游戏实测和兼容性报告」页最上面共用这一份名单。
+// 支持游戏：首页和「游戏实测和兼容性报告」页最上面共用这一份名单。
 // 标准是在安卓 17 实例上能启动、能正常玩。加游戏时在这里加一行，图标放 docs/public/images/games/（192×192）。
 const props = defineProps<{ home?: boolean }>()
 
@@ -16,12 +16,12 @@ const games = [
 
 const { lang } = useData()
 const zh = computed(() => lang.value.startsWith('zh'))
-const link = computed(() => zh.value ? '/develop/testing#verified-games' : '/en/develop/testing#verified-games')
+const link = computed(() => zh.value ? '/develop/testing#supported-games' : '/en/develop/testing#supported-games')
 </script>
 
 <template>
   <section class="game-icons" :class="{ home: props.home }">
-    <h2 v-if="props.home" class="heading">{{ zh ? '已实测无问题的游戏' : 'Games that work' }}</h2>
+    <h2 v-if="props.home" class="heading">{{ zh ? '支持游戏' : 'Supported games' }}</h2>
     <ul>
       <li v-for="game in games" :key="game.icon">
         <img :src="`/images/games/${game.icon}.jpg`" alt="" width="72" height="72">

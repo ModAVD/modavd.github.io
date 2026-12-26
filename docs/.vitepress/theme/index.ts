@@ -9,7 +9,7 @@ import OverallArch from './OverallArch.vue'
 import './home.css'
 
 // 默认主题，加上归档页正文上方的提示（doc-before 插槽）以及首页的介绍动画和游戏图标（home-features-before 插槽）。
-// GameIcons 是「已实测无问题的游戏」的图标，首页和「游戏实测和兼容性报告」页共用。
+// GameIcons 是「支持游戏」的图标，首页和「游戏实测和兼容性报告」页共用。
 // PlatformArch 是「各平台的引擎和客体」页里可以切换平台的分层图，OverallArch 是「整体架构」页开头的总图。
 export default {
   extends: DefaultTheme,
