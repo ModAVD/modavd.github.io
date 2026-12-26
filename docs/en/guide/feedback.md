@@ -59,9 +59,12 @@ If a game works on your computer (or a round of daily tasks runs through), click
 
 ## Community
 
+<span id="qq"></span>
+
 Not sure whether it is a bug, or have a usage question? Ask in the community first:
 
-- QQ group: [1121101737](https://qm.qq.com/q/LhFTP5ii4w) (mostly in Chinese), also for news about new versions and calls for testers
+- QQ user group **1075218579** (mostly in Chinese) for usage questions, release news and beta testing
+- QQ developer group **333980661** (mostly in Chinese) for technical discussions and contributions
 - Discord: <https://discord.gg/jauZQgGBH2>, in Chinese or English
 - [GitHub Discussions](https://github.com/ModAVD/ModAVD/discussions)
 
