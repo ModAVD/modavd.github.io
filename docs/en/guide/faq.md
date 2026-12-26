@@ -11,7 +11,7 @@ If the screen is frozen, [export logs](#logs) before shutting down to capture wh
 |---|---|
 | Won’t open after extraction, path warning or missing files | [Extract again](#path) |
 | Antivirus warning or a file disappears | [Check quarantine](#security) |
-| “Download not finished” or “Every mirror failed” | [Resume a download](#components-failed) |
+| “Download not finished”, “No download source provided a usable component package” or “Every mirror failed” | [Resume a download](#components-failed) |
 | “Update failed” or “The update source cannot be reached” | [Retry an update](#update) |
 | “Not enough disk space” | [Check PC storage](#disk) |
 | Old Windows version or missing feature | [Check Windows](#windows) |
@@ -68,7 +68,7 @@ If the screen is frozen, [export logs](#logs) before shutting down to capture wh
 
 ## A download stops or the license won’t load {#components-failed}
 
-**What you see** **Components** shows **Download not finished**, “Every mirror failed” or a message about a different license.
+**What you see** **Components** shows **Download not finished**, “No download source provided a usable component package”, “Every mirror failed” or a message about a different license.
 
 **What to do**
 
