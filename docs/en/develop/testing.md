@@ -1,6 +1,12 @@
 # Game testing and compatibility reports
 
-## Tested games {#tested-games}
+## Games that work {#verified-games}
+
+<GameIcons />
+
+These games start and play normally on Android 17 instances. Some were tested by the maintainer and some were reported by users. How smoothly they run depends on your computer; the two tables below show what was tested.
+
+## Games tested by the maintainer {#tested-games}
 
 These are the games the maintainer has actually run on Android 17 instances, on a Windows 11 computer with an AMD CPU and an NVIDIA discrete GPU. The instances were 720p at 60 Hz. Full data for every release is in [Test results](./test-results).
 
@@ -9,7 +15,7 @@ These are the games the maintainer has actually run on Android 17 instances, on 
 | *Arknights* dailies | 0.59.1 | MAA ran the dailies with the Digitalis translator; median 61.2 fps (61.5 in base, 31.9 in sanity stages); in-game graphics low, limit 30 fps | 4 GB / 4 cores | qemu 0.73 / 1.28 cores; private commit 5.5 / 5.7 GB; lowest guest available memory 796 MB |
 | *Reverse: 1999* | 0.52.0 | Starts; dailies not run | — | — |
 
-*Arknights: Endfield* starts and reaches the agreement page, but has not been tested after sign-in. *Honkai: Star Rail*, *Onmyoji* and *Ruyuan* have not been tested on Android 17 yet. Reports are welcome; see below for how. Their Android 14 results are in [Old test results](../archive/test-results#tested-games).
+*Reverse: 1999* reaches its main screen after sign-in without crashing. *Arknights: Endfield* was tested on 0.58.1 with a 6 GB / 4-core instance: after sign-in the game loads and you can walk around, and it started 6 times without a crash. Combat was not tested. *Honkai: Star Rail*, *Onmyoji* and *Ruyuan* have not been tested on Android 17 yet. Reports are welcome; see below for how. Their Android 14 results are in [Old test results](../archive/test-results#tested-games).
 
 ## Games reported by users {#reported-games}
 
@@ -17,6 +23,7 @@ Users ran these on their own computers and reported the results. The maintainer 
 
 | Game | ModAVD | Result | Computer | Instance (memory / cores) | Source |
 |---|---|---|---|---|---|
+| *Azur Lane* 9.8.3 | 0.59.0, Android 17 | Playable: automated with AzurPilot | Windows 10 22H2, Intel Core i7-5960X, 64 GB RAM, NVIDIA TITAN V | 6 GB / 6 cores | [ModAVD#889](https://github.com/ModAVD/ModAVD/issues/889) |
 | *Houkai Gakuen 2* 13.5.8 | 0.59.0, Android 17 | Playable: manual play and the in-game auto-run both work | Windows 10 22H2, Intel Core i7-5960X, 64 GB RAM, NVIDIA TITAN V | 6 GB / 6 cores; the reporter noted "9G used" | [ModAVD#891](https://github.com/ModAVD/ModAVD/issues/891) |
 
 ## The easiest way to help
