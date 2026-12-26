@@ -55,7 +55,6 @@ From the next start there is no KernelSU, and the features above that need root 
 
 ## Limits {#limits}
 
-- An instance running with a window cannot be switched to the background directly. Shut it down, then use **Start hidden**.
 - <a id="rebuild-051"></a>Instances created with the 0.51.x preview can no longer be used; see [Common problems](./faq#rebuild-051).
 
 ## Existing Android 14 instances {#migrate}

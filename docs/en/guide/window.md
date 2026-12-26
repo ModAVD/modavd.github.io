@@ -2,7 +2,7 @@
 
 **Start** in the manager starts an instance with its window. An Android 17 instance running in the background can get a window at any time, without a restart: click **View** in the manager, then **Open window**; on the command line it is `tools\modavd.exe window <number> show`.
 
-Closing the window shuts the instance down: Android saves its data and shuts down normally, then the emulator ends. To just put the window away, minimize it or use the [boss key](./manager#boss-keys-and-the-tray).
+Closing the window shuts the instance down: Android saves its data and shuts down normally, then the emulator ends. To just put the window away, minimize it or use the [boss key](./manager#boss-keys-and-the-tray). To close it and keep the instance running in the background, click **⋯** on the card in the manager, then **Run hidden**.
 
 On a start with a window, a boot screen covers the window at first and shows the progress. It goes away when the boot settings are done; until then the picture cannot be clicked and the Android buttons such as Back do not work, but the window can still be moved, resized and minimized.
 
