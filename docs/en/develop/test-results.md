@@ -25,6 +25,7 @@ A game that has an automation script and tasks that do not consume resources can
 
 | Release | Date | Frame rate | Resource use | Notes |
 |---|---|---|---|---|
+| 0.60.0 | 2026-12-26 | Yes | Yes | Arknights dailies only; new engine and window program rebuilt, with the window picture now shown directly by the graphics card; new manager |
 | 0.59.1 | 2026-12-26 | Yes | Yes | Arknights dailies only; new manager, capture library and Digitalis translator, with the new engine and window program of 0.59.0; first split into standard and `-full` packages |
 | 0.59.0 | 2026-12-25 | Yes | Yes | Arknights dailies only; new engine and window program rebuilt, new manager and Digitalis translator |
 | 0.58.1 | 2026-12-25 | None | None | Only the manager and the Digitalis translator changed; the new engine and window program are those of 0.58.0, so only updating, booting and entering a game were tested |
@@ -32,6 +33,47 @@ A game that has an automation script and tasks that do not consume resources can
 | 0.57.0 | 2026-12-23 | Yes | Yes | Arknights dailies only, the first with Digitalis as the default translator; new engine rebuilt, window program reused from 0.56.0 |
 | 0.56.1 | 2026-12-22 | No | No | Classic engine removed from the package; new engine, window and manager reused from 0.56.0; only updates and boots tested |
 | 0.56.0 | 2026-12-22 | Yes | Yes | Arknights dailies only; window program rebuilt, new engine reused from 0.55.0 |
+
+## 0.60.0 (2026-12-26)
+
+**Conditions**: the released 0.60.0 Windows x64 packages (ZIP SHA-256 prefix `c515afad` for the standard package, `1084d008` for the `-full` package). This release rebuilt the new engine and the window program and moved to manager 1.6.1; the Android picture in the window is now shown directly by the graphics card. The tests ran on the very ZIP files that were released. The game ran on a new-engine instance (Android 17 Google Play) at 720p, 60 Hz, with 4 GB of memory and 4 cores. The in-game graphics quality and frame-rate limit were not checked this time and had not been changed; in the 0.59.1 run they were low quality and 30 fps.
+
+**Load**: total CPU use was about 5% during the dailies and 8–15% while startup was timed, with no other emulator running. The test machine got a new disk between the two releases, so startup times cannot be compared directly with earlier ones.
+
+### Frame rate and resource use by phase (0.60.0)
+
+Arknights dailies (MAA 6.23.5, translated by Digitalis). Phases with five or fewer samples are illustrative only.
+
+| Scenario | Samples | FPS (median / P10 / 1% low) | QEMU cores (median / max) | QEMU private commit GB (median / max) | Guest available memory MB (min / median) |
+|---|---:|---|---|---|---|
+| Arknights dailies · full run | 35 | 61.0 / 30.4 / 52.6 | 0.59 / 1.07 | 5.4 / 5.7 | 804 / 1039 |
+| Dailies · startup | 1 | 45.2 / 45.2 / 8.5 | 1.07 / 1.07 | 4.9 / 4.9 | 1328 / 1328 |
+| Dailies · sanity farming | 11 | 30.4 / 30.3 / 27.8 | 0.57 / 0.72 | 5.2 / 5.3 | 1176 / 1195 |
+| Dailies · base | 17 | 61.8 / 61.0 / 55.6 | 0.59 / 0.75 | 5.5 / 5.7 | 899 / 1005 |
+
+- **The window program uses much less CPU**: on the Arknights home screen it took 1.0% of one core at original size, 1.8% maximized and 2.0% in 2560×1440 full screen. On the same day and under the same conditions, the 0.59.1 window program took 3.4%, 27% and 31%. Setting `MODAVD_WINDOW_GPU=0` returns to the old way of drawing, at about the 0.59.1 level.
+- **Starting the game**: 48, 39, 48 and 46 seconds from the start of the task to the home screen, and 50 and 47 seconds with the window open, against 50 and 42 seconds, and 47 seconds, for 0.59.1.
+- **Frame rate**: the medians of the full run and the base phase are close to 0.59.1.
+- **Home screen**: over 60 seconds, three of the four runs drew all 3600 frames, with a longest frame interval of 19–20 ms. The first drew 3587 frames, with two long intervals (127 and 174 ms); the cause was not found, and it did not happen again.
+- **Resource use**: on the home screen the emulator process took 0.52–0.70 cores (0.72 and 0.67 in 0.59.1), and 0.08–0.10 cores when idle after startup (0.11–0.13 in 0.59.1).
+- **Returning memory**: after Android used 1.5 GB and released it, the memory of the emulator process first fell by only 0.15–0.3 GB. Once Android dropped its caches and compacted memory, it fell from 4.4 GB to 2.8 GB. Released memory goes back to Windows only in whole 2 MB blocks, so it does not all come back at once.
+
+### Functional regression (0.60.0)
+
+- **Passed**:
+  - updating from 0.59.1: 396 files match the new package, and the instance configuration, the game login and the community interfaces are kept. The update used the built-in updater with only the download address pointed at the local machine;
+  - in the `-full` package, both community interfaces and the main manager start with a normal home page;
+  - the picture in the window matches screenshots taken in Android at original size, enlarged and reduced, maximized, in full screen, after rotation, after minimizing, after hiding and reopening, after going to the background and reopening, and with the menu and the startup screen; taps land in the right place after rotation;
+  - after the monitor turns off, newly opened windows show a normal picture, and so do windows after it turns back on;
+  - macro editor: creating, dragging, changing values, previewing, saving, and editing again after reopening; when the key is pressed, the positions and durations Android receives match the settings one by one;
+  - force-stopping and reopening Arknights 10 times reached the title screen every time, with no black screen;
+  - restarting Android twice and shutting down and starting twice left the data disk clean; instances start with `ANDROID_EMU_WHPX_X2APIC=0` and with `ANDROID_EMU_WHPX_MAP_ON_TOUCH=0`;
+  - Android cannot connect to the host's adb, emulator console, instance adb and gRPC ports, or to the manager; ordinary services on the host and the internet are reachable;
+  - creating, starting in the background, shutting down, deleting, exporting and importing an instance from the manager, with all 202 files identical after the import; on the first boot of a new instance, Wi-Fi was connected;
+  - switching between update sources keeps the CDK and token already entered;
+  - the 1 GiB data check, growing the data disk from 16 GB to 32 GB, downloading components, and all 10 tasks of the Arknights dailies.
+- **Older problems not fixed in this release**: on the first normal boot of a new instance the system log still waits for UWB once a second, which stops from the next boot on; the FlutterUI log reports an incompatible backend interface version at startup, and its window is empty if it is opened while the monitor is off.
+- **Not tested**: the Update button on the manager page; moving the window to a monitor connected to the integrated graphics, and the window in a Remote Desktop session; the on-release part of macros and multi-touch; AMD and Intel graphics cards, Android 14 instances, and other games.
 
 ## 0.59.1 (2026-12-26)
 

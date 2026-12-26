@@ -197,7 +197,7 @@ If the screen is frozen, [export logs](#logs) before shutting down to capture wh
 
 ## The graphics driver or card is too old, or acceleration is off {#gpu-driver}
 
-**What you see** You see “The graphics driver is too old”, **No graphics acceleration**, or a warning that even the latest driver won’t work. Version 0.59.1 and earlier show a long log containing `GPU driver is not supported`; the version after `Minimum driver version required` is the one you need. A laptop may list two cards.
+**What you see** You see “The graphics driver is too old”, **No graphics acceleration**, or a warning that even the latest driver won’t work. Version 0.60.0 and earlier show a long log containing `GPU driver is not supported`; the version after `Minimum driver version required` is the one you need. A laptop may list two cards.
 
 **What to do**
 

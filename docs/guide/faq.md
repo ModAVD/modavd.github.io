@@ -197,7 +197,7 @@
 
 ## 显卡驱动过旧、显卡过旧或未使用显卡加速 {#gpu-driver}
 
-**你会看到什么** 「显卡驱动过旧」「未使用显卡加速」，或提示更新驱动也达不到要求。0.59.1 和更早的版本显示的是一大段英文，里面有 `GPU driver is not supported`，`Minimum driver version required` 后面就是要更新到的版本。笔记本上可能有两张显卡。
+**你会看到什么** 「显卡驱动过旧」「未使用显卡加速」，或提示更新驱动也达不到要求。0.60.0 和更早的版本显示的是一大段英文，里面有 `GPU driver is not supported`，`Minimum driver version required` 后面就是要更新到的版本。笔记本上可能有两张显卡。
 
 **怎么办**
 
