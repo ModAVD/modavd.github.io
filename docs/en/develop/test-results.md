@@ -1,12 +1,12 @@
 # Test results
 
-Before each ModAVD release, a regression run is done on a test machine: upgrade, start and shut down, the suites, game smoke tests, frame rate and resource use. This page records the results of each new-engine release, newest first, with performance data in the foreground. Results up to 0.53.0 are in [the archive](../archive/test-results).
+Before a ModAVD release with a rebuilt engine or window program, a regression run is done on a test machine: upgrade, start and shut down, the suites, game smoke tests, frame rate and resource use. After 0.60.0, releases that rebuild neither no longer get one: their engine and window program are the ones that were tested last time. This page records the results of each new-engine release, newest first, with performance data in the foreground. Results up to 0.53.0 are in [the archive](../archive/test-results).
 
 ## How we test {#how}
 
 - On the maintainer's machine, real tasks are run with each game's automation scripts (MAA, M9A, SRC, MaaEnd, MaaYYs), not by leaving the game unattended on the title screen;
 - Games run on Android 17 instances with the default Digitalis translator, the same as users' instances;
-- The items are picked by what changed in this version: a change to the emulator itself runs the full set, and a change only to the manager, the IME or the bundled scripts runs just the few relevant items;
+- The items are picked by what changed in this version: a rebuilt engine runs the full set, and a rebuilt window program alone runs just the relevant items;
 - The frame rate is compared with the baseline of the previous release, with a tolerance for each game. When more than 2 other emulators run on the same machine, it is only recorded and not judged;
 - It needs a logged-in test account, 32 GB or more of RAM, and few other emulators open on the same machine.
 

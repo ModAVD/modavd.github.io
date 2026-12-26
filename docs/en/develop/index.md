@@ -71,8 +71,8 @@ Changes reach `main` in every repository only through a PR. ModAVD, ModAVDManage
   - Under "How it was verified", list the commands you actually ran and their results (for example `go test ./...`, `ctest`, a test script).
   - If the change shows on an instance (UI, start and shutdown, games, capture, input and so on), also describe the test on a real instance: Windows version and GPU, the ModAVD version it is based on, the instance settings (resolution, memory, cores), the scenarios you tested and the results, with logs or screenshots.
   - If this is missing, or just says "tested", the maintainer will ask you to add it, and the pull request is not merged until it is there.
-  - For a change to a core path (data disks, package updates and package swaps, emulator patches, the start / shutdown path every instance goes through), the maintainer tests it again on their own instance before merging.
-  - The maintainer's own changes are still tested together in the pre-release regression; when it finds a problem, the pull request that caused it is tracked down and, if needed, its merge commit is reverted first and the fix comes in a new pull request.
+  - A change to a core path (data disks, package updates and package swaps, the start / shutdown path every instance goes through) is merged only after its author has tested it on a real instance; it is not left for the time before a release. If it could lose data or damage a disk, the maintainer tests it again on their own instance before merging.
+  - Only releases with a rebuilt engine or window program get a pre-release regression. The maintainer's own changes to those two are tested together there, and their other core changes are also tested on a real instance before they are merged; when the regression finds a problem, the pull request that caused it is tracked down and, if needed, its merge commit is reverted first and the fix comes in a new pull request.
 - **A large feature that is not finished** can go into `main` over several PRs as long as it is behind a switch that is off; it is turned on by default once it is finished and tested on a real instance.
 
 ## Credit and licensing
