@@ -242,7 +242,7 @@ export default withMermaid(defineConfig({
     socialLinks: [
       { icon: 'github', link: 'https://github.com/ModAVD' },
       { icon: 'discord', link: 'https://discord.gg/jauZQgGBH2' },
-      { icon: 'tencentqq', link: 'https://qm.qq.com/q/LhFTP5ii4w', ariaLabel: 'QQ' },
+      { icon: 'tencentqq', link: 'https://modavd.github.io/guide/feedback#qq', ariaLabel: 'QQ' },
     ],
 
     search: {

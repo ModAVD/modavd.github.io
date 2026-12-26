@@ -59,9 +59,12 @@
 
 ## 交流群
 
+<span id="qq"></span>
+
 不确定是不是 bug、想问用法，可以先到群里问：
 
-- QQ 群：[1121101737](https://qm.qq.com/q/LhFTP5ii4w)，也发新版本消息和测试版招募
+- QQ 用户群 **1075218579**，交流用法、接收版本通知、参与测试版招募
+- QQ 开发群 **333980661**，讨论技术问题和参与开发
 - Discord：<https://discord.gg/jauZQgGBH2>，中英文都可以
 - [GitHub Discussions](https://github.com/ModAVD/ModAVD/discussions)
 
