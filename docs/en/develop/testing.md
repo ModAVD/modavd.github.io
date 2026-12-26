@@ -6,7 +6,7 @@ These are the games the maintainer has actually run on Android 17 instances, on 
 
 | Game | Last tested | What was tested and the frame rate | Instance (memory / cores) | Resource use (median / max) |
 |---|---|---|---|---|
-| *Arknights* dailies | 0.59.0 | MAA ran the dailies with the Digitalis translator; median 61.4 fps (61.9 in base, 30.2 in sanity stages) | 4 GB / 4 cores | qemu 0.69 / 1.37 cores; private commit 5.5 / 5.7 GB; lowest guest available memory 788 MB |
+| *Arknights* dailies | 0.59.1 | MAA ran the dailies with the Digitalis translator; median 61.2 fps (61.5 in base, 31.9 in sanity stages); in-game graphics low, limit 30 fps | 4 GB / 4 cores | qemu 0.73 / 1.28 cores; private commit 5.5 / 5.7 GB; lowest guest available memory 796 MB |
 | *Reverse: 1999* | 0.52.0 | Starts; dailies not run | — | — |
 
 *Arknights: Endfield* starts and reaches the agreement page, but has not been tested after sign-in. *Honkai: Star Rail*, *Onmyoji* and *Ruyuan* have not been tested on Android 17 yet. Reports are welcome; see below for how. Their Android 14 results are in [Old test results](../archive/test-results#tested-games).

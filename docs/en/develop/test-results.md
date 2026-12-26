@@ -25,12 +25,52 @@ A game that has an automation script and tasks that do not consume resources can
 
 | Release | Date | Frame rate | Resource use | Notes |
 |---|---|---|---|---|
+| 0.59.1 | 2026-12-26 | Yes | Yes | Arknights dailies only; new manager, capture library and Digitalis translator, with the new engine and window program of 0.59.0; first split into standard and `-full` packages |
 | 0.59.0 | 2026-12-25 | Yes | Yes | Arknights dailies only; new engine and window program rebuilt, new manager and Digitalis translator |
 | 0.58.1 | 2026-12-25 | None | None | Only the manager and the Digitalis translator changed; the new engine and window program are those of 0.58.0, so only updating, booting and entering a game were tested |
 | 0.58.0 | 2026-12-24 | Yes | Yes | Arknights dailies only; new engine and window program rebuilt, manager with a new interface |
 | 0.57.0 | 2026-12-23 | Yes | Yes | Arknights dailies only, the first with Digitalis as the default translator; new engine rebuilt, window program reused from 0.56.0 |
 | 0.56.1 | 2026-12-22 | No | No | Classic engine removed from the package; new engine, window and manager reused from 0.56.0; only updates and boots tested |
 | 0.56.0 | 2026-12-22 | Yes | Yes | Arknights dailies only; window program rebuilt, new engine reused from 0.55.0 |
+
+## 0.59.1 (2026-12-26)
+
+**Conditions**: the released 0.59.1 Windows x64 packages (ZIP SHA-256 prefix `66f8571b` for the standard package, `4cfc4cb4` for the `-full` package). This release moves to manager 1.6.0, capture library 1.0.2 and Digitalis 1.2.3. The new engine and window program are those of 0.59.0, and no engine or window file differs from the 0.59.0 package. It is the first release assembled on GitHub, and the first split into a standard and a `-full` package. The tests ran on the very ZIP files that were released. The game ran on a new-engine instance (Android 17 Google Play) at 720p, 60 Hz, with 4 GB of memory and 4 cores. In the game, graphics quality was low and the frame-rate limit 30, which is why sanity farming runs at about 30 fps; the home screen and the base are not held to that limit. This in-game setting was not checked in the 0.59.0 run.
+
+**Load**: the host was busier than in the 0.59.0 run. Total CPU use was about 6% during the dailies (about 4% last time) and 12–32% while startup was timed (about 10% last time). Another emulator was running while performance was measured. Compare the two releases only roughly.
+
+### Frame rate and resource use by phase (0.59.1)
+
+Arknights dailies (MAA 6.23.5, translated by Digitalis). Phases with five or fewer samples are illustrative only.
+
+| Scenario | Samples | FPS (median / P10 / 1% low) | QEMU cores (median / max) | QEMU private commit GB (median / max) | Guest available memory MB (min / median) |
+|---|---:|---|---|---|---|
+| Arknights dailies · full run | 30 | 61.2 / 31.9 / 52.6 | 0.73 / 1.28 | 5.5 / 5.7 | 796 / 961 |
+| Dailies · startup | 1 | 44.6 / 44.6 / 8.5 | 1.07 / 1.07 | 4.9 / 4.9 | 1376 / 1376 |
+| Dailies · sanity farming | 5 | 31.9 / 27.0 / 6.7 | 0.73 / 0.80 | 5.2 / 5.2 | 1100 / 1130 |
+| Dailies · base | 17 | 61.5 / 60.9 / 52.6 | 0.72 / 0.86 | 5.5 / 5.7 | 871 / 960 |
+
+- **Starting the game**: 50 and 42 seconds from the start of the task to the home screen, and 47 seconds with the window open, against 48 and 46 seconds, and 43 seconds, for 0.59.0.
+- **Frame rate**: the medians of the full run and the base phase are close to 0.59.0, and the 1% low of the base phase is 52.6 in both. Sanity farming has only five samples, whose 1% lows range from 2.9 to 52.6, so it is not compared.
+- **Home screen**: over 60 seconds, the two runs drew 3600 and 3599 frames, with longest frame intervals of 19.8 and 23.3 ms.
+- **Resource use**: on the home screen the emulator process took 0.72 and 0.67 cores (0.65 both times in 0.59.0), and 0.11–0.13 cores when idle after startup (0.09–0.11 in 0.59.0). The window program took 6.2% of one core (4.5% in 0.59.0). The engine and window program did not change and the load was higher this time; the cause of the difference was not investigated separately.
+- **Translator**: with Digitalis 1.2.3, the game process took 25.1% and 25.5% of one core on the home screen, against 26.3% and 25.8% in 0.59.0.
+
+### Functional regression (0.59.1)
+
+- **Passed**:
+  - updating from 0.59.0: 395 files match the new package, and settings and the game login are kept. The update used the 0.59.0 updater with only the download address pointed at the local machine. The first start after it kept Digitalis 1.2.2, and the second moved to 1.2.3;
+  - the community interfaces stay where they were after the update, and both open and list the instances;
+  - in the `-full` package, both community interfaces and the main manager each start on their own with a normal home page (no instance was created);
+  - switching between a window and the background 13 times with Arknights running did not restart the game, and the picture and taps were fine. Going to the background took about 0.4 seconds and opening the window about 1.7–2.3 seconds; once it took 16 seconds to open, and the cause was not found;
+  - installing a 403 MB APK from drive E: uses the original file directly, without copying it first;
+  - on the first boot of a new instance, Wi-Fi was connected and online;
+  - **Problem reports** in the top bar exports a report; checking for updates in Settings says the version is up to date; all pre-boot checks pass;
+  - the frame-rate limit of the large picture can be set to 15, 30 or 60, and is remembered after the manager is reopened;
+  - capture library: screenshots and taps work; when the emulator console is not listening, does not answer or disconnects at once, it reports the matching error;
+  - creating an instance, starting and shutting down, the data disk check, and all 10 tasks of the Arknights dailies.
+- **Older problems not fixed in this release**: NuxtUI in the `-full` package carries an old backend and shows a running new-engine instance as shut down; the FlutterUI log reports an incompatible backend interface version at startup. FlutterUI was not used to start or shut down instances.
+- **Not tested**: the Update button on the manager page; updating from 0.55.2 or earlier (the community interfaces of those versions are removed); borrowing system memory when video memory is full on AMD graphics cards; the warning when Windows has `useplatformclock` turned on; Wi-Fi recovery after the first connectivity check fails; the messages for running out of disk space or a failed transfer during an install; the notice about a higher version on GitHub; whether a limit of 60 really reaches 60 fps; the 1 GiB data check, growing the data disk and downloading components; AMD and Intel graphics cards, Android 14 instances, and other games.
 
 ## 0.59.0 (2026-12-25)
 
