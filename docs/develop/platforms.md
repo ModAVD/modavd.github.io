@@ -1,6 +1,6 @@
 # 各平台的引擎和客体
 
-ModAVD 在每个平台上都分两层：宿主上的**引擎**，和跑在虚拟机里的**客体**安卓。管理器三个平台共用一份代码，引擎和客体各平台不一样。只有 Windows 发过整包；Linux 和 macOS 还没有整包，要自己准备引擎和镜像。
+ModAVD 在每个平台上都分两层：宿主上的**引擎**，和跑在虚拟机里的**客体**安卓。管理器三个平台共用一份代码，引擎和客体各平台不一样。Windows 的整包开箱就能用；Linux 从 0.61.0 起也有整包，但引擎和镜像要自己准备；macOS 还没有整包。
 
 Windows 上的进程和组件细节见[整体架构](./architecture)。
 
@@ -28,9 +28,9 @@ Windows 上的进程和组件细节见[整体架构](./architecture)。
 
 ## Linux x64（实验性） {#linux}
 
-- **状态**：没有 ModAVD 整包。管理器可以在 [ModAVDManager 的 Releases](https://github.com/ModAVD/ModAVDManager/releases) 单独下载（`linux-x64.zip`），SDK、引擎、系统镜像和窗口程序自己准备，步骤见管理器的 [Linux 指南](https://github.com/ModAVD/ModAVDManager/blob/main/docs/zh/linux.md)。
+- **状态**：0.61.0 起有整包 `ModAVD-<版本>-linux-x64.tar.gz`，在 [ModAVD 的 Releases](https://github.com/ModAVD/ModAVD/releases) 下载，带社区维护的 Flutter 管理器、命令行和窗口程序。解压到路径只含英文字符的新目录，运行 `./modavd-gui`。SDK 平台工具、模拟器、引擎和系统镜像要自己准备，步骤见包里的 `README.md`。没有 Linux 包的版本也照常发布，看每一版的附件。
 - **引擎是官方的**：Google 新一代模拟器的 Linux 预览版（QEMU 11），原样使用，放在 `sdk/emulator/engine-next/`；常规 SDK 只提供 `qemu-img` 这类工具。虚拟化用 KVM。截图共享内存这些 ModAVD 自己加的功能，官方引擎里没有。
-- **窗口**：Linux 版的 Fishtank，单独编，装在 `ui/fishtank/`，要 X11 或 XWayland。没装它只能无头开机。
+- **窗口**：Linux 版的 Fishtank，整包里带着，要 X11 或 XWayland。单独下载管理器的要自己装到 `ui/fishtank/`，没装只能无头开机。
 - **客体**：和 Windows 用同一份 Android 17 Google Play 镜像。默认完全原样，ARM64 应用走镜像自带的 Google 转译。
 - **可选的 KernelSU**：在实例的 `modavd.toml` 里写明 `next_kernelsu = "on"` 以后，可以换机型、用 [Digitalis](https://github.com/ModAVD/ModAVDDigitalis) 转译、给 `linker64` 加旧符号名。
 - **还没有**：复制实例、离线磁盘工具、给应用 root、客体库补丁、在线下载组件。
@@ -49,10 +49,10 @@ Windows 上的进程和组件细节见[整体架构](./architecture)。
 
 | | Windows x64 | Linux x64 | macOS（Apple Silicon） |
 |---|---|---|---|
-| 整包 | 有 | 没有 | 没有 |
+| 整包 | 有 | 有，引擎和镜像自己准备 | 没有 |
 | 引擎 | 自编：goldfish、QEMU 11、gfxstream、libslirp，带补丁 | 官方预览版，原样 | 官方预览版，原样 |
 | 虚拟化 | WHPX | KVM | Hypervisor.framework |
-| 窗口 | `fishtank.exe`，随包 | Fishtank，自己装 | NextDisplay，自己编、绑定 |
+| 窗口 | `fishtank.exe`，随包 | Fishtank，随包 | NextDisplay，自己编、绑定 |
 | 客体镜像 | Android 17，Google Play，x86_64 | 同 Windows | Android 17，Google Play，arm64-v8a |
 | ARM64 应用 | 默认 Digitalis，用不了时退回 Google 转译 | 默认 Google 转译，可选 Digitalis | 直接运行 |
 | KernelSU | 随包，默认开 | 可选，自己准备组件 | 没有 |

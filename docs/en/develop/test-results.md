@@ -25,6 +25,7 @@ A game that has an automation script and tasks that do not consume resources can
 
 | Release | Date | Frame rate | Resource use | Notes |
 |---|---|---|---|---|
+| 0.61.0 | 2026-12-27 | Yes | Yes | Arknights dailies only; new engine rebuilt, window program reused from 0.60.0, new manager; the first with a Linux x64 package, which was not tested here |
 | 0.60.1 | 2026-12-27 | None | None | No regression run; only the manager and the Digitalis translator changed, with the new engine and window program of 0.60.0 |
 | 0.60.0 | 2026-12-26 | Yes | Yes | Arknights dailies only; new engine and window program rebuilt, with the window picture now shown directly by the graphics card; new manager |
 | 0.59.1 | 2026-12-26 | Yes | Yes | Arknights dailies only; new manager, capture library and Digitalis translator, with the new engine and window program of 0.59.0; first split into standard and `-full` packages |
@@ -34,6 +35,46 @@ A game that has an automation script and tasks that do not consume resources can
 | 0.57.0 | 2026-12-23 | Yes | Yes | Arknights dailies only, the first with Digitalis as the default translator; new engine rebuilt, window program reused from 0.56.0 |
 | 0.56.1 | 2026-12-22 | No | No | Classic engine removed from the package; new engine, window and manager reused from 0.56.0; only updates and boots tested |
 | 0.56.0 | 2026-12-22 | Yes | Yes | Arknights dailies only; window program rebuilt, new engine reused from 0.55.0 |
+
+## 0.61.0 (2026-12-27) {#v0-61-0}
+
+**Conditions**: the released 0.61.0 Windows x64 packages (ZIP SHA-256 prefix `ec97f530` for the standard package, `c43fd602` for the `-full` package). This release rebuilt the new engine and moved to manager 1.7.1; the window program is the one released with 0.60.0, with no file changed. The tests ran on the very ZIP files that were released. The game ran on a new-engine instance (Android 17 Google Play) at 720p, 60 Hz, with 4 GB of memory and 4 cores. In the game, graphics quality was low and the frame-rate limit 30, which is why sanity farming runs at about 30 fps.
+
+**Load**: total CPU use was about 7% during the dailies and 10–12% while startup was timed, with no other emulator running.
+
+### Frame rate and resource use by phase (0.61.0)
+
+Arknights dailies (MAA 6.23.5, translated by Digitalis). Phases with five or fewer samples are illustrative only.
+
+| Scenario | Samples | FPS (median / P10 / 1% low) | QEMU cores (median / max) | QEMU private commit GB (median / max) | Guest available memory MB (min / median) |
+|---|---:|---|---|---|---|
+| Arknights dailies · full run | 31 | 61.7 / 30.5 / 58.8 | 0.57 / 1.13 | 5.4 / 5.7 | 777 / 979 |
+| Dailies · startup | 1 | 44.9 / 44.9 / 7.5 | 1.11 / 1.11 | 4.9 / 4.9 | 1320 / 1320 |
+| Dailies · sanity farming | 8 | 30.5 / 28.1 / 24.7 | 0.58 / 0.65 | 5.2 / 5.3 | 1145 / 1179 |
+| Dailies · base | 16 | 62.0 / 61.7 / 58.8 | 0.57 / 0.68 | 5.5 / 5.7 | 893 / 953 |
+
+- **Frame rate**: the medians of the full run, sanity farming and the base phase are close to 0.60.0. The P10 of sanity farming is 28.1 against 30.3 in 0.60.0, from only 8 and 11 samples.
+- **Starting the game**: 46, 40, 46 and 48 seconds from the start of the task to the home screen, and 49 seconds with the window open, against 48, 39, 48 and 46 seconds, and 50 and 47 seconds, for 0.60.0.
+- **Home screen**: over 60 seconds, the two runs drew 3599 and 3600 frames, with longest frame intervals of 34 and 20 ms.
+- **Resource use**: on the home screen the emulator process took 0.55 and 0.52 cores (0.52–0.70 in 0.60.0), and 0.07–0.11 cores when idle after startup (0.08–0.10 in 0.60.0).
+- **Memory freed while paused**: a paused instance held 52–67 MB less when newly created, but only 2–3 MB less on the Arknights home screen, and went back to the earlier figure once resumed. The manager has no pause button; the instance was paused from the emulator console.
+
+### Functional regression (0.61.0)
+
+- **Passed**:
+  - updating from 0.60.1: 396 files match the new package, and the instance configuration, the game login and the community interfaces are kept. The update used the built-in updater with only the download address pointed at the local machine;
+  - in the `-full` package, both community interfaces and the main manager start with a normal home page;
+  - screen recording: videos at five sizes (reduced, original, with bars above and below, with bars at the sides, and reduced with another aspect ratio) all play in full, and rotating while recording works. When the size is reduced and the aspect ratio differs from the screen, the picture is stretched instead of getting black bars, as before;
+  - pausing and resuming 5 times, for up to 3 minutes: the picture, sound and adb work afterwards; after 3 more pauses, taps work too;
+  - taking 64 and 256 MB of memory back from Android and returning it, after which 1 GiB of data reads back as written;
+  - shutting down during startup, starting two instances one after the other, and arranging two windows; the picture in the window matches screenshots taken in Android;
+  - restarting Android twice and shutting down and starting several times left the data disk clean;
+  - Android cannot connect to the host's adb, emulator console, instance adb or manager ports; ordinary services on the host and the internet are reachable;
+  - the 1 GiB data check, growing the data disk from 16 GB to 32 GB, downloading components, and all 10 tasks of the Arknights dailies.
+- **Problems found**:
+  - adb on the host sometimes gives no answer for about 21 seconds: 1 of 50 starts waited about 20 seconds longer, and 1 of 8 new instances reported that the first-time setup was not finished; deleting and creating it again worked. 0.60.0 has the same wait; see [ModAVD#983](https://github.com/ModAVD/ModAVD/issues/983);
+  - shutting down an instance that was paused from the emulator console, without resuming it first, takes about 26 seconds; the next start works normally.
+- **Not tested**: the Linux x64 package (it only passed the automatic checks made for a release); the Update button on the manager page; recording through the gRPC interface; the window in a Remote Desktop session; AMD and Intel graphics cards, Android 14 instances, and other games.
 
 ## 0.60.1 (2026-12-27)
 

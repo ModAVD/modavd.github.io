@@ -47,7 +47,7 @@ const zh: Platform[] = [
   {
     id: 'linux', name: 'Linux x64', host: '宿主：Linux x64',
     lch: ['emulator', '官方预览版的启动器', 'stock'],
-    win: ['fishtank', '单独的窗口程序，自己装', 'ours'],
+    win: ['fishtank', '单独的窗口程序，随包', 'ours'],
     hv: ['KVM', '内核自带的虚拟化', 'stock'],
     vm: 'qemu-system-x86_64：官方预览版，QEMU 11',
     vio: ['virtio 虚拟硬件', '磁盘、网卡、输入', 'stock'],
@@ -58,7 +58,7 @@ const zh: Platform[] = [
     ksu: ['KernelSU 模块', '可选，默认不装', 'ours'],
     sys: ['安卓系统', '镜像原样，文件不改', 'stock'],
     app: ['应用和游戏', 'ARM64 经 Google 转译', 'stock'],
-    status: '实验性：没有整包。管理器单独下载，引擎、镜像和窗口自己准备。',
+    status: '实验性：0.61.0 起有整包，引擎和镜像自己准备。',
   },
   {
     id: 'mac', name: 'macOS（Apple Silicon）', host: '宿主：macOS，Apple Silicon',
@@ -98,7 +98,7 @@ const enData: Platform[] = [
   {
     id: 'linux', name: 'Linux x64', host: 'Host: Linux x64',
     lch: ['emulator', 'official preview launcher', 'stock'],
-    win: ['fishtank', 'separate window, you install', 'ours'],
+    win: ['fishtank', 'separate window, in the package', 'ours'],
     hv: ['KVM', 'built into the kernel', 'stock'],
     vm: 'qemu-system-x86_64: official preview, QEMU 11',
     vio: ['virtio hardware', 'disk, network, input', 'stock'],
@@ -109,7 +109,7 @@ const enData: Platform[] = [
     ksu: ['KernelSU module', 'optional, off by default', 'ours'],
     sys: ['Android system', 'the image as it comes, files unmodified', 'stock'],
     app: ['Apps and games', "ARM64 via Google's translator", 'stock'],
-    status: 'Experimental: no package. Download the manager separately and prepare the engine, the image and the window yourself.',
+    status: 'Experimental: packages from 0.61.0 on. You prepare the engine and the image yourself.',
   },
   {
     id: 'mac', name: 'macOS (Apple Silicon)', host: 'Host: macOS, Apple Silicon',

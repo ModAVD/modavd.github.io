@@ -1,6 +1,6 @@
 # Engine and guest on each platform
 
-On every platform ModAVD has two layers: the **engine** on the host, and the **guest** Android running inside a virtual machine. The manager is one codebase shared by all three platforms; the engine and the guest differ per platform. Only Windows has released packages. There is no ModAVD package for Linux or macOS yet; there you prepare the engine and the image yourself.
+On every platform ModAVD has two layers: the **engine** on the host, and the **guest** Android running inside a virtual machine. The manager is one codebase shared by all three platforms; the engine and the guest differ per platform. The Windows package works out of the box. Linux has a package too from 0.61.0 on, but you prepare the engine and the image yourself. There is no package for macOS yet.
 
 For the processes and components on Windows, see [Overall architecture](./architecture).
 
@@ -28,9 +28,9 @@ The diagram below switches between platforms. Solid boxes are built or patched b
 
 ## Linux x64 (experimental) {#linux}
 
-- **Status**: there is no ModAVD package. The manager can be downloaded separately from [ModAVDManager Releases](https://github.com/ModAVD/ModAVDManager/releases) (`linux-x64.zip`); you prepare the SDK, the engine, the system image and the window program yourself, following the manager's [Linux guide](https://github.com/ModAVD/ModAVDManager/blob/main/docs/en/linux.md).
+- **Status**: from 0.61.0 on there is a package, `ModAVD-<version>-linux-x64.tar.gz`, in [ModAVD Releases](https://github.com/ModAVD/ModAVD/releases), with the community-maintained Flutter manager, the command line and the window program. Extract it to a new folder whose path has only ASCII characters and run `./modavd-gui`. You prepare the SDK Platform-Tools, the emulator, the engine and the system image yourself, following `README.en.md` in the package. Releases can also come out without a Linux package, so look at the files of each release.
 - **The engine is the official one**: the Linux preview of Google's next-generation emulator (QEMU 11), used as it comes, in `sdk/emulator/engine-next/`; the regular SDK only supplies tools such as `qemu-img`. Virtualization is KVM. Features ModAVD adds itself, such as the screenshot shared memory, are not in the official engine.
-- **The window**: a Linux build of Fishtank, built separately and installed in `ui/fishtank/`; it needs X11 or XWayland. Without it, instances only run headless.
+- **The window**: a Linux build of Fishtank, included in the package; it needs X11 or XWayland. If you download the manager separately, install it in `ui/fishtank/` yourself; without it, instances only run headless.
 - **Guest**: the same Android 17 Google Play image as on Windows. By default it is entirely unmodified, and ARM64 apps go through Google's translator in the image.
 - **KernelSU is optional**: with `next_kernelsu = "on"` written in the instance's `modavd.toml`, you can change the device model, use the [Digitalis](https://github.com/ModAVD/ModAVDDigitalis) translator, and add the old symbol names to `linker64`.
 - **Not there yet**: copying instances, offline disk tools, root for apps, guest library patches, downloading components.
@@ -49,10 +49,10 @@ The diagram below switches between platforms. Solid boxes are built or patched b
 
 | | Windows x64 | Linux x64 | macOS (Apple Silicon) |
 |---|---|---|---|
-| Package | Yes | No | No |
+| Package | Yes | Yes; you prepare the engine and the image | No |
 | Engine | Built by ModAVD: goldfish, QEMU 11, gfxstream, libslirp, patched | Official preview, as it comes | Official preview, as it comes |
 | Virtualization | WHPX | KVM | Hypervisor.framework |
-| Window | `fishtank.exe`, in the package | Fishtank, installed by you | NextDisplay, built and bound by you |
+| Window | `fishtank.exe`, in the package | Fishtank, in the package | NextDisplay, built and bound by you |
 | Guest image | Android 17, Google Play, x86_64 | Same as Windows | Android 17, Google Play, arm64-v8a |
 | ARM64 apps | Digitalis by default, falling back to Google's translator | Google's translator by default, Digitalis optional | Run directly |
 | KernelSU | In the package, on by default | Optional; you prepare the files | No |
