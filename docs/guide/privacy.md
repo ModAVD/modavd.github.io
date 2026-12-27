@@ -64,7 +64,7 @@ captive_portal_https_url = "https://probe.example.com/generate_204"
 | 开机结果 | 成功，或固定的错误码（比如 `insufficient_memory`、`hypervisor_access_denied`、`launch_spawn_failed`、`emulator_exited_before_boot`、`emulator_exited_during_setup`、`kernelsu_setup_failed`、`precheck_path`、`precheck_acceleration`、`precheck_disk`、`precheck_data_encryption`、`precheck_disk_backing`） | 看哪种开机失败最多 |
 
 - **不上报**：用户名、电脑名、安装 ID、实例名、路径、装了哪些游戏、显卡和处理器型号、报错原文、日志、截图和崩溃转储。
-- **次数**：安卓版本、是否加密、开机结果都相同的情况，每个系统用户每月最多上报一次。报过没有只记在你的电脑上。发不出去就算了，不重试，不影响开机。
+- **次数**：安卓版本、是否加密、开机结果都相同的情况，每个系统用户每天最多上报一次（按 UTC 算一天；0.60.1 及以前的版本是每月最多一次）。报过没有只记在你的电脑上。发不出去就算了，不重试，不影响开机。
 - **发给谁**：[Sentry](https://sentry.io/privacy/) 在美国的服务器，保存 90 天，只有 ModAVD 的维护者能看。发送时 Sentry 会像任何网站一样看到你的 IP 地址，但我们收到的记录里不保存 IP，也不保存由它推算的地区。
 - **怎么关**：管理器「设置 → 通用 → 发送使用统计」。关掉以后，用命令行或 AUTO-MAS 开机也不再上报。只用命令行的，可以在 `%LOCALAPPDATA%\ModAVD\boot-count.json` 里写 `{"enabled":false}`。
 - **已经上报的**：记录里没有能认出你的内容，所以我们也没法找出并单独删除某个人的记录，到期会自动删除。
