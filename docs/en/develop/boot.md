@@ -99,7 +99,10 @@ Environment variables that concern the engine:
 - `ANDROID_ADB_SERVER_PORT` tells the engine the port of the private adb server;
 - `LOCALAPPDATA` and `ANDROID_TMP` point into `<root>\runtime\next\`, so the engines of two root folders do not disturb each other; crash dumps stay there too and are not uploaded;
 - the GPU driver's shader cache goes to `<root>\shader-cache`;
-- `ANDROID_EMU_VK_HIDE_REBAR=1`, see [Graphics and screenshots](./graphics#render).
+- `ANDROID_EMU_VK_HIDE_REBAR=1`, see [Graphics and screenshots](./graphics#render);
+- when `next_gpu_check`, `next_cpu_xsave`, `next_cpu_invariant_tsc`, `next_gpu_low_latency` or `next_window_gpu` in `modavd.toml` is `"off"`, it is passed on as the variable that the engine or the window reads, and the first three are also passed when they are `"on"`. Nothing is passed at `"auto"`. The table is in the manager's `internal/instsettings/next_env.go`.
+
+For investigation only, not set by the manager: `ANDROID_EMU_HANG_CRASH=1` makes the emulator quit when the whole computer stalls, as the official one does.
 
 Ports: instance `i`'s console is `20000 + 10 × i` (`portBase` can change this), adb is 1 more, gRPC 2 more. Instance 5's ports would collide with the private adb server (20050), so the numbers 0–9 do not include 5.
 

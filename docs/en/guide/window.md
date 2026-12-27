@@ -66,7 +66,7 @@ The graphics card shows the Android picture directly, and the old ways of captur
 
 - **Other recorders**: choose the option that uses Windows Graphics Capture (WGC), or record the whole display.
 - **Your own scripts**: `BitBlt`, and `PrintWindow` without `PW_RENDERFULLCONTENT`, get black too. Use WGC, or add that flag to `PrintWindow`. Automation does not need to capture the window; see [Connecting automation tools](./automation).
-- **Software that only knows the old ways**: set the environment variable `MODAVD_WINDOW_GPU` to `0`. The CPU then draws the picture as well and the old ways work, at the cost of some more CPU time. For the steps, see [Setting an environment variable](./faq#env).
+- **Software that only knows the old ways**: set `next_window_gpu` in `modavd.toml` to `"off"`. The CPU then draws the picture as well and the old ways work, at the cost of some more CPU time. For the steps, see [Change a switch](./faq#env).
 
 ## Mouse and wheel {#mouse}
 

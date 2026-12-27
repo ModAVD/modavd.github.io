@@ -9,7 +9,7 @@ The emulator does not upload usage statistics or crash reports, does not check f
 ## Survives a force-kill
 
 - When the emulator process is force-killed, data that Android has finished writing is not lost and the virtual disk is not damaged. A power cut or a blue screen can still lose data that has not reached the drive.
-- When the whole computer stalls for about half a minute, the emulator does not quit. It carries on afterwards, and only logs the stall and saves a dump. The environment variable `ANDROID_EMU_HANG_CRASH=1` restores the official behavior.
+- When the whole computer stalls for about half a minute, the emulator does not quit. It carries on afterwards, and only logs the stall and saves a dump.
 - When you sign out of, restart or shut down Windows, instances that are still running sync their data first and then have Android shut down.
 
 ## Uses less memory and disk
@@ -24,23 +24,23 @@ The emulator does not upload usage statistics or crash reports, does not check f
 ## Windows Hypervisor Platform (WHPX)
 
 - Fixed the guest clock going out of sync around pause and resume, and the emulator sometimes quitting when Android is rebooted from inside.
-- Reports an invariant TSC to Android, so that Android does not fall back to a slow clock on some computers and load several times slower. `ANDROID_EMU_WHPX_INVTSC=0` turns it off.
-- Keeps the XSAVE / AVX instructions on Windows 10. `ANDROID_EMU_WHPX_KEEP_XSAVE=0` turns them off.
+- Reports an invariant TSC to Android, so that Android does not fall back to a slow clock on some computers and load several times slower. `next_cpu_invariant_tsc = "off"` turns it off.
+- Keeps the XSAVE / AVX instructions on Windows 10. `next_cpu_xsave = "off"` turns them off.
 
 ## Network
 
 - With more than 64 connections open at once, every one of them still receives data.
 - When the other side refuses a connection, the app knows within seconds instead of waiting for a timeout.
-- A connection whose other side has gone away closes after about 8 seconds, so the app can retry sooner. `ANDROID_EMU_SLIRP_TCP_KEEPALIVE=0` turns this off.
+- A connection whose other side has gone away closes after about 8 seconds, so the app can retry sooner.
 
 ## Graphics (gfxstream) {#graphics}
 
 - On discrete GPUs, games do not write directly to the part of video memory that the CPU can reach (ReBAR), because some games would wait for the GPU on every write. This is always on when you start with the manager or the CLI.
-- When the thread that reads graphics commands runs out of work, it waits 200 microseconds before it sleeps. The graphics thread in Android then sends far fewer wake-up notifications and uses less CPU. `ANDROID_EMU_ASG_AWAKE_SPIN_US=0` turns this off.
-- Some ASTC color textures can be converted to BC3, a format the GPU supports directly, to use less video memory. This is off by default; `ANDROID_EMU_VK_ASTC_BC3=2` turns it on.
+- When the thread that reads graphics commands runs out of work, it waits 200 microseconds before it sleeps. The graphics thread in Android then sends far fewer wake-up notifications and uses less CPU. `next_gpu_low_latency = "off"` turns this off.
+- Some ASTC color textures can be converted to BC3, a format the GPU supports directly, to use less video memory. This is off by default; see [Graphics and screenshots](../develop/graphics#render).
 - Fixed colored noise when the screen changes on AMD GPUs, overly dark backgrounds behind some Android dialogs, and several Vulkan problems that made the emulator crash or hang.
 
-For how to set environment variables and what to try first when the picture looks wrong, see [Common problems](./faq#graphics).
+For what to try first when the picture looks wrong, see [Common problems](./faq#graphics). The switches on this page are in the instance's `modavd.toml`; for the steps, see [Change a switch](./faq#env).
 
 ## Screenshots and touch
 
@@ -49,7 +49,7 @@ The screen is written to shared memory, so tools such as MAA get it without goin
 ## Window and home screen
 
 - ModAVD has its own window, with app tabs in the title bar, full screen, key mapping and macros, and typing with your Windows input method; see [The emulator window](./window).
-- The graphics card scales and shows the Android picture in the window, which takes less CPU. `MODAVD_WINDOW_GPU=0` goes back to drawing it with the CPU. To record the window with OBS, change the capture method; see [Recording the window](./window#record).
+- The graphics card scales and shows the Android picture in the window, which takes less CPU. `next_window_gpu = "off"` goes back to drawing it with the CPU. To record the window with OBS, change the capture method; see [Recording the window](./window#record).
 - The Android home screen is replaced with an [app grid](./install#home-screen).
 - KernelSU is loaded at boot for the settings that need root. Apps get no root by default; see [KernelSU and root](./next-engine#kernelsu).
 

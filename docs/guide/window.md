@@ -66,7 +66,7 @@
 
 - **别的录屏软件**：选用 Windows Graphics Capture（WGC）的方式，或者录整个显示器。
 - **自己写的脚本**：`BitBlt` 和不带 `PW_RENDERFULLCONTENT` 的 `PrintWindow` 截到的也是黑的，改用 WGC，或者给 `PrintWindow` 加上这个参数。做自动化不用截窗口，见[接入自动化工具](./automation)。
-- **软件只支持老方法**：把环境变量 `MODAVD_WINDOW_GPU` 设为 `0`，窗口改回由 CPU 画，老方法就能用了，会多占一些 CPU。步骤见[设环境变量](./faq#env)。
+- **软件只支持老方法**：把 `modavd.toml` 里的 `next_window_gpu` 改成 `"off"`，窗口改回由 CPU 画，老方法就能用了，会多占一些 CPU。步骤见[改开关](./faq#env)。
 
 ## 鼠标和滚轮 {#mouse}
 

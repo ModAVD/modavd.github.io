@@ -99,7 +99,10 @@ Vulkan 有问题只警告，不挡开机。不查宿主内存：页面文件会�
 - 私有 adb server 的端口用 `ANDROID_ADB_SERVER_PORT` 告诉引擎；
 - `LOCALAPPDATA` 和 `ANDROID_TMP` 指到 `<根>\runtime\next\` 下，两个根目录的引擎互不干扰；崩溃转储也留在这里，不上传；
 - 显卡驱动的着色器缓存放在 `<根>\shader-cache`；
-- `ANDROID_EMU_VK_HIDE_REBAR=1`，见[画面和截图](./graphics#render)。
+- `ANDROID_EMU_VK_HIDE_REBAR=1`，见[画面和截图](./graphics#render)；
+- `modavd.toml` 里 `next_gpu_check`、`next_cpu_xsave`、`next_cpu_invariant_tsc`、`next_gpu_low_latency`、`next_window_gpu` 写成 `"off"` 时，换成引擎或窗口认的变量传过去，前三个写成 `"on"` 时也传；写 `"auto"` 时不传。对照表在管理器的 `internal/instsettings/next_env.go`。
+
+只在排查时用、管理器不设的：`ANDROID_EMU_HANG_CRASH=1` 让模拟器在电脑整体卡住时照官方的做法退出。
 
 端口：实例 `i` 的控制台是 `20000 + 10 × i`（`portBase` 可以改），adb 加 1，gRPC 加 2。5 号实例的端口和私有 adb server（20050）撞，所以编号 0–9 里没有 5。
 

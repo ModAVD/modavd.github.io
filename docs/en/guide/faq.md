@@ -37,7 +37,7 @@ If the screen is frozen, [export logs](#logs) before shutting down to capture wh
 | Scripts can’t connect or capture is slow | [Connect tools](#automation) |
 | “This instance is from an early preview” | [Keep old files](#rebuild-051) |
 | Windows 10 with AMD processor fails after update | [Add a setting](#windows-10-amd) |
-| Setting an environment variable, or it has no effect | [Set a variable](#env) |
+| Changing a switch in `modavd.toml`, or it has no effect | [Change a switch](#env) |
 | High hotspot data use | [Metered data](#metered) |
 | Proxy icon changes color or older game keeps retrying | [More guides](#elsewhere) |
 | Unknown cause or repeated failures | [Export logs](#logs) |
@@ -249,7 +249,7 @@ If the line is missing, leave the file alone and [export logs](#logs). Include t
 10. Press Ctrl + S to save.
 11. Click **Start** and repeat the action that caused the glitch.
 
-**Still stuck?** If the window flickers, goes black or looks corrupted but a picture saved with **Screenshot** under ⋮ in the title bar is fine, follow [Set an environment variable](#env) to set `MODAVD_WINDOW_GPU` to `0` and try again. If only some games stutter or look wrong, follow [Set an environment variable](#env) to set `ANDROID_EMU_ASG_AWAKE_SPIN_US` to `0` and try again. If nothing helps, undo your changes and [export logs](#logs). Say whether all of Android is slow or just one game. For crashes in one title, see [game crashes](#arm64-game).
+**Still stuck?** If the window flickers, goes black or looks corrupted but a picture saved with **Screenshot** under ⋮ in the title bar is fine, follow [Change a switch](#env) to set `next_window_gpu` to `"off"` and try again. If only some games stutter or look wrong, follow [Change a switch](#env) to set `next_gpu_low_latency` to `"off"` and try again. If nothing helps, undo your changes and [export logs](#logs). Say whether all of Android is slow or just one game. For crashes in one title, see [game crashes](#arm64-game).
 
 ## The emulator window is black in OBS {#obs}
 
@@ -449,25 +449,26 @@ Deleting an instance permanently removes its games and local saves. Keep it inta
 **What to do**
 
 1. In Windows, open **Settings → System → About** and check that you have Windows 10 and an AMD processor. If not, see [failed starts](#boot).
-2. Follow [Set an environment variable](#env) to add a variable named `ANDROID_EMU_WHPX_KEEP_XSAVE` with the value `0`, then start the instance.
-3. If it still fails, add `ANDROID_EMU_WHPX_INVTSC`, also with the value `0`, and start it again.
+2. Follow [Change a switch](#env) to set `next_cpu_xsave` to `"off"`, then start the instance.
+3. If it still fails, set `next_cpu_invariant_tsc` to `"off"` too and start it again. Android as a whole may be slower with it off.
 
-**Still stuck?** Delete the variables you added and [export logs](#logs), saying which version you updated from. If one of them helped, please [tell us](./feedback) which.
+**Still stuck?** Set the switches you changed back to `"auto"` and [export logs](#logs), saying which version you updated from. If one of them helped, please [tell us](./feedback) which.
 
-## Set an environment variable {#env}
+## Change a switch in modavd.toml {#env}
 
-**What you see** This page or a reply to your report asks you to set an environment variable. It’s a setting stored in Windows, made of a name and a value. Programs already running won’t see a new value, so you need to reopen them.
+**What you see** This page or a reply to your report asks you to set a switch to `"off"`. The switches are in `modavd.toml` in the instance folder, one file per instance. From 0.60.1 on this is the way to change them, with no environment variables to set.
 
 **What to do**
 
-1. Shut down all instances in the manager.
-2. Right-click the manager icon by the Windows clock and choose **Exit**. If you start instances through AUTO-MAS, exit it too.
-3. Search Start for **Edit environment variables for your account** and open it.
-4. Under the user variables in the upper half, click **New**.
-5. Enter the name and value, then click **OK** in both windows. Copy the name rather than typing it; one wrong letter and it does nothing.
-6. Open the manager (or AUTO-MAS) again and start the instance.
+1. Update ModAVD to 0.60.1 or later.
+2. Click **Shut down** on the card.
+3. Choose **⋯ → Open folder**.
+4. Open `modavd.toml` in Notepad.
+5. Find the line with the name of the switch, delete the `#` at its start and change `"auto"` to `"off"`, for example `next_window_gpu = "off"`. If there is no such line, add it right below `[emulator]`.
+6. Press Ctrl + S to save.
+7. Start the instance.
 
-**Still stuck?** Go back to step 3 and check the name and value. When you no longer need it, select that entry, click **Delete**, and reopen the manager and the instance. Leave other variables alone.
+**Still stuck?** Check the name of the switch, that the quotes are straight ones, and that the line is under `[emulator]`. A line written wrong does nothing, and does not stop the instance from starting. When you no longer need it, set it back to `"auto"`. An environment variable you set earlier still works after the update. To remove it, search Start for **Edit environment variables for your account**, open it, delete the entry and reopen the manager.
 
 ## A mobile hotspot uses too much data {#metered}
 
