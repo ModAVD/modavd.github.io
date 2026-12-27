@@ -25,6 +25,7 @@ A game that has an automation script and tasks that do not consume resources can
 
 | Release | Date | Frame rate | Resource use | Notes |
 |---|---|---|---|---|
+| 0.60.1 | 2026-12-27 | None | None | No regression run; only the manager and the Digitalis translator changed, with the new engine and window program of 0.60.0 |
 | 0.60.0 | 2026-12-26 | Yes | Yes | Arknights dailies only; new engine and window program rebuilt, with the window picture now shown directly by the graphics card; new manager |
 | 0.59.1 | 2026-12-26 | Yes | Yes | Arknights dailies only; new manager, capture library and Digitalis translator, with the new engine and window program of 0.59.0; first split into standard and `-full` packages |
 | 0.59.0 | 2026-12-25 | Yes | Yes | Arknights dailies only; new engine and window program rebuilt, new manager and Digitalis translator |
@@ -34,7 +35,22 @@ A game that has an automation script and tasks that do not consume resources can
 | 0.56.1 | 2026-12-22 | No | No | Classic engine removed from the package; new engine, window and manager reused from 0.56.0; only updates and boots tested |
 | 0.56.0 | 2026-12-22 | Yes | Yes | Arknights dailies only; window program rebuilt, new engine reused from 0.55.0 |
 
-## 0.60.0 (2026-12-26)
+## 0.60.1 (2026-12-27)
+
+This release had no regression run (Windows x64 ZIP SHA-256 prefix `a6ec7249` for the standard package, `f27b11a3` for the `-full` package). It only moved to manager 1.7.0 and Digitalis 1.2.5; the new engine and window program are the files released with 0.60.0, so see [0.60.0](#v0-60-0) for frame rate and resource use.
+
+Digitalis 1.2.5 was compared with 1.2.4 on its own before it was released. On a 0.60.0 new-engine instance (720p, 60 Hz, 4 GB of memory and 4 cores), each version cold-started Arknights 5 times, and CPU use was measured on the home screen. The game ran at low quality with a 30 fps limit.
+
+| Metric (median of 5 rounds) | 1.2.4 | 1.2.5 |
+|---|---|---|
+| From the start of the task to the home screen | 49.0 s | 49.4 s |
+| Game process CPU, without the kernel part of the graphics thread (of one core) | 32.4% | 32.6% |
+| QEMU cores | 0.78 | 0.73 |
+
+- **Result**: the two versions are equally fast, with no crashes and no dropped frames. The QEMU difference is within the spread between rounds and does not count as an improvement.
+- **Not tested**: battles, returning from the background, other games and higher graphics quality; manager 1.7.0 was not tested again on a device as part of the package.
+
+## 0.60.0 (2026-12-26) {#v0-60-0}
 
 **Conditions**: the released 0.60.0 Windows x64 packages (ZIP SHA-256 prefix `c515afad` for the standard package, `1084d008` for the `-full` package). This release rebuilt the new engine and the window program and moved to manager 1.6.1; the Android picture in the window is now shown directly by the graphics card. The tests ran on the very ZIP files that were released. The game ran on a new-engine instance (Android 17 Google Play) at 720p, 60 Hz, with 4 GB of memory and 4 cores. The in-game graphics quality and frame-rate limit were not checked this time and had not been changed; in the 0.59.1 run they were low quality and 30 fps.
 
