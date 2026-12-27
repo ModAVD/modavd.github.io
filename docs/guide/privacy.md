@@ -62,12 +62,17 @@ captive_portal_https_url = "https://probe.example.com/generate_204"
 | 系统和架构 | Windows 10 / Windows 11 / macOS / Linux，x64 / arm64 | 决定各平台支持到什么程度 |
 | 显卡厂商 | NVIDIA / AMD / Intel / 高通 / Apple / 其他 / 未知 | 决定先修哪家显卡的问题 |
 | 开机结果 | 成功，或固定的错误码（比如 `insufficient_memory`、`hypervisor_access_denied`、`launch_spawn_failed`、`emulator_exited_before_boot`、`emulator_exited_during_setup`、`kernelsu_setup_failed`、`precheck_path`、`precheck_acceleration`、`precheck_disk`、`precheck_data_encryption`、`precheck_disk_backing`） | 看哪种开机失败最多 |
+| 运行环境 | 正式使用（`production`）、开发（`development`）、回归测试（`test`） | 分开统计日常使用、开发和测试 |
+| 随机用户 ID | 首次上报时在本机随机生成的 128 位标识 | 估算每种环境下有多少个系统用户遇到了同一个问题 |
 
-- **不上报**：用户名、电脑名、安装 ID、实例名、路径、装了哪些游戏、显卡和处理器型号、报错原文、日志、截图和崩溃转储。
-- **次数**：安卓版本、是否加密、开机结果都相同的情况，每个系统用户每天最多上报一次（按 UTC 算一天；0.60.1 及以前的版本是每月最多一次）。报过没有只记在你的电脑上。发不出去就算了，不重试，不影响开机。
+同一台电脑上，同一个系统用户通过管理器、命令行或不同安装目录开机，都共用一份统计设置。每种环境各有一个固定 ID，跨月、升级后仍会沿用。因此，同一环境下的报告可以通过 ID 关联起来。ID 保存在用户设置目录的 `boot-count-<环境>.id` 里，比如 Windows 上的 `%LOCALAPPDATA%\ModAVD\boot-count-production.id`。
+
+- **环境怎么分**：回归脚本开机优先算作 `test`。其余情况下，源码开发版、PR 预览版或使用非默认 `portBase` 的根目录算作 `development`，其他算作 `production`。
+- **不上报**：用户名、电脑名、安装 ID、实例名、路径、端口号、装了哪些游戏、显卡和处理器型号、报错原文、日志、截图和崩溃转储。生成随机 ID 不读取硬件序列号。
+- **次数**：对同一个系统用户，在每种环境下，安卓版本、是否加密、开机结果都相同的情况，每个 UTC 日最多上报一次（0.60.1 及以前的版本是每月最多一次）。报过没有只记在你的电脑上。发不出去就算了，不重试，不影响开机。一个人可能用多个系统账号，多人也可能共用一个账号。统计结果不能用来计算实际人数或开机成功率。
 - **发给谁**：[Sentry](https://sentry.io/privacy/) 在美国的服务器，保存 90 天，只有 ModAVD 的维护者能看。发送时 Sentry 会像任何网站一样看到你的 IP 地址，但我们收到的记录里不保存 IP，也不保存由它推算的地区。
-- **怎么关**：管理器「设置 → 通用 → 发送使用统计」。关掉以后，用命令行或 AUTO-MAS 开机也不再上报。只用命令行的，可以在 `%LOCALAPPDATA%\ModAVD\boot-count.json` 里写 `{"enabled":false}`。
-- **已经上报的**：记录里没有能认出你的内容，所以我们也没法找出并单独删除某个人的记录，到期会自动删除。
+- **怎么关**：在管理器「设置 → 通用」里关掉「发送使用统计」，会清除本机保存的随机 ID。再打开时，下次上报会生成新 ID。只用命令行的，可以在 `%LOCALAPPDATA%\ModAVD\boot-count.json` 里写 `{"enabled":false}`，这样只停发，保留已有 ID。
+- **关掉以后**：两种关法都对命令行和 AUTO-MAS 生效。关闭前已经通过发送检查的报告仍可能发出。已经发出的报告不会撤回，到期自动删除。
 
 ## 我们还能看到什么
 
