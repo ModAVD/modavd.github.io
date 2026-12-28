@@ -57,7 +57,7 @@ This output does not contain your user name, computer name, full paths or game a
 
 ## How pull requests are reviewed and merged {#review-and-merge}
 
-Changes reach `main` in every repository only through a PR. ModAVD, ModAVDManager, ModAVDHostIME, ModAVDExtras and this site merge through GitHub's merge queue. ModAVDDigitalis, ModAVDKernelSU and ModAVDLauncher have no queue, and GitHub does not block a PR whose checks failed, so whoever merges makes sure CI is green.
+Changes reach `main` in every repository only through a PR. ModAVD, ModAVDManager, ModAVDHostIME, ModAVDExtras, ModAVDDigitalis and this site merge through GitHub's merge queue. ModAVDKernelSU and ModAVDLauncher have no queue, and GitHub does not block a PR whose checks failed, so whoever merges makes sure CI is green.
 
 - **PR description**: say what changed and why, and which checks you actually ran and how they went. Name the issue on a line of its own, `Refs ModAVD/ModAVD#<number>`, in full even in the other repositories; on PRs in the ModAVD repository, the type and `area:*` labels are then copied from the issue automatically.
 - If AI helped, give the model name, version and actual reasoning effort for each task in the PR description. See [minimum effort and the PR example](./ai#ai-pr).

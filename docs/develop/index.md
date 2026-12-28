@@ -57,7 +57,7 @@ issue、PR、评论和提交说明用中文或英文都可以。
 
 ## PR 怎么审、怎么合 {#review-and-merge}
 
-各仓库的 `main` 只能通过 PR 进。ModAVD、ModAVDManager、ModAVDHostIME、ModAVDExtras 和本站的合并走 GitHub 的合并队列。ModAVDDigitalis、ModAVDKernelSU 和 ModAVDLauncher 没有队列，GitHub 也不拦检查没过的 PR，合并的人自己确认 CI 全绿。
+各仓库的 `main` 只能通过 PR 进。ModAVD、ModAVDManager、ModAVDHostIME、ModAVDExtras、ModAVDDigitalis 和本站的合并走 GitHub 的合并队列。ModAVDKernelSU 和 ModAVDLauncher 没有队列，GitHub 也不拦检查没过的 PR，合并的人自己确认 CI 全绿。
 
 - **PR 正文**：写改了什么、为什么，实际跑过哪些检查、结果怎样。对应的 issue 单独写一行 `Refs ModAVD/ModAVD#<编号>`，在别的仓库里也写全称；ModAVD 仓库的 PR，类型和 `area:*` 标签会从 issue 自动抄过来。
 - 用过 AI 的 PR，正文必须按任务写明模型名称、版本和实际推理强度。见[最低推理强度和填写示例](./ai#ai-pr)。
