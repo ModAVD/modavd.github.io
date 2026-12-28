@@ -21,7 +21,7 @@ flowchart LR
 - **两块网卡**：`eth0` 是引擎自带的，安卓把它当移动数据。`wlan0` 是 ModAVD 加的：开机参数多给一块 virtio 网卡，KernelSU 模块在安卓的 Wi-Fi 启动之前，用镜像自带的 `virt_wifi` 内核模块把它包成一块已连接的 Wi-Fi。它不模拟 802.11，速度和网卡一样，应用看到的网络类型是 Wi-Fi。
 - 管理器第一次开机时存好开放网络 `VirtWifi`，安卓以后自己连。任何一步没成，安卓就用移动数据，开机照常。`modavd.toml` 里写 `next_wifi = "off"` 只留移动数据。
 - **不用 netsim**：开机参数带 `-no-netsim`，并关掉 `WiFiPacketStream`、`BluetoothEmulation`、`Uwb` 三个特性。同一个 Windows 用户的所有模拟器共用一个 netsimd 进程，它一卡死，所有实例都开不了机。没有蓝牙。
-- **slirp**：客体的网络全部由 qemu 里的 slirp 转成宿主上的普通套接字，宿主上看就是 qemu 进程自己在连网。客体里 `10.0.2.2` 就是宿主的 `127.0.0.1`，`10.0.2.3` 是 slirp 提供的 DNS，转给宿主系统设置的 DNS 服务器。Wi-Fi 那块网卡不给 IPv6。
+- **slirp**：客体的网络全部由 qemu 里的 slirp 转成宿主上的普通套接字，宿主上看就是 qemu 进程自己在连网。客体里 `10.0.2.2` 就是宿主的 `127.0.0.1`，`10.0.2.3` 是 slirp 提供的 DNS，只转给宿主 DNS 列表里的第一个。Windows 上管理器每次开机前先检查这些 DNS，有没有回应的就用 `-dns-server` 参数只传正常的，全都没有回应时传一个公共 DNS；可以用 `modavd.toml` 的 `next_dns` 改。Wi-Fi 那块网卡不给 IPv6。
 - **我们的补丁**，在 `patches/engine/libslirp/` 和 `patches/engine/qemu/`：
   - 宿主这边连不上时，马上给客体回 RST，应用不用等到自己超时；
   - 用 `WSAPoll` 轮询全部套接字，不再只看前 64 个；

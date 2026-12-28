@@ -34,6 +34,17 @@
 captive_portal_https_url = "https://probe.example.com/generate_204"
 ```
 
+### 电脑的 DNS 都没有回应时会改用公共 DNS {#public-dns}
+
+Windows 上从 0.61.2 起，管理器每次开机前向电脑自带的 DNS 各查一次 `www.microsoft.com`，看有没有回应。全都没有回应时，再问 `223.5.5.5`（阿里云）、`119.29.29.29`（腾讯云 DNSPod）、`8.8.8.8`（Google）和 `1.1.1.1`（Cloudflare），把回应最快的给安卓用。这次开机期间，它能看到安卓查询的域名和你的 IP 地址。电脑自带的 DNS 只要有一个正常，就不会用公共 DNS。
+
+不想用公共 DNS，在实例目录的 `modavd.toml` 里关掉检查，下次开机生效：
+
+```toml
+[emulator]
+next_dns = "off"
+```
+
 ## 崩溃转储只留在本机 {#crash-dumps}
 
 - 位置：`<根目录>\runtime\next\tmp\emu-dev-crash-<版本>.db\`。

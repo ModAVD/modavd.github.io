@@ -34,6 +34,17 @@ To use another address, write an HTTPS address you trust that returns HTTP 204 i
 captive_portal_https_url = "https://probe.example.com/generate_204"
 ```
 
+### A public DNS server is used when none of the PC's answers {#public-dns}
+
+On Windows, from 0.61.2 on, the manager asks each of the PC's own DNS servers for `www.microsoft.com` before every start to see whether it answers. When none does, it also asks `223.5.5.5` (Alibaba Cloud), `119.29.29.29` (Tencent Cloud DNSPod), `8.8.8.8` (Google) and `1.1.1.1` (Cloudflare), and gives Android the one that answers first. Until the instance shuts down, that server can see the names Android looks up and your IP address. As long as one of the PC's own servers works, no public one is used.
+
+To never use a public server, turn the check off in `modavd.toml` in the instance folder. It takes effect at the next start:
+
+```toml
+[emulator]
+next_dns = "off"
+```
+
 ## Crash dumps stay on this machine {#crash-dumps}
 
 - Location: `<root folder>\runtime\next\tmp\emu-dev-crash-<version>.db\`.

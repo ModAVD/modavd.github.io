@@ -127,7 +127,7 @@ Each item can be turned off in the `[guest]` section of the instance's `modavd.t
 ### Waiting for Android to finish booting {#wait}
 
 - `sys.boot_completed` is checked every 5 seconds until the private adb sees the device, and once per second after that, for up to 300 seconds.
-- When adb answers `unauthorized` for 10 seconds in a row, the private adb server is restarted once, unless another instance is online on the same server. If that does not help, the instance is shut down and started once more.
+- When adb answers `unauthorized` and this start launched the emulator, the manager first presses Allow in "Allow USB debugging?" through the emulator console, at most twice. If the answer is still `unauthorized` after 10 seconds in a row, the private adb server is restarted once, unless another instance is online on the same server. If that does not help, the start fails, the instance keeps running, and the user is told to press Allow in the window.
 - If `WHPX: Failed to setup partition, hr=80070005` (or `create partition`) appears in the emulator log, a game with anti-cheat is occupying virtualization; this is reported as `hypervisor_access_denied`.
 - If the user closes the window during a start, the window program shuts Android down and exits, and the manager returns "cancelled". If the window program cannot start or crashes, there is only a warning and the instance goes on headless.
 
