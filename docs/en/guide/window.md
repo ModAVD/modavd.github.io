@@ -48,6 +48,19 @@ Press F11, or click **Full screen** in the More menu. The picture fills the moni
 - There is no **Stop** button in full screen. To stop mapped keys, press F11 first.
 - F11 is kept for full screen and cannot be bound in key mapping.
 
+## Frame generation and super resolution (test) {#frame-generation}
+
+From 0.62.0 on, the window on Windows can add frames and enlarge the picture. Both are off by default and only change what you see in the window: the frame rate inside Android and screenshots stay the same, and automation scripts do not benefit.
+
+1. For frame generation, first download AMD FSR, Intel XeSS or NVIDIA DLSS under **Components** → **Optional components** in the manager. You have to accept the vendor's license before the download, and the files come from the vendor. Super resolution alone needs no download.
+2. Open the instance's settings and choose **Frame generation (test)** or **Super resolution (test)**.
+3. Close the window and open it again.
+
+- **Which one**: NVIDIA RTX 40 series cards and newer can use DLSS. On AMD, try FSR first: on one AMD integrated GPU, XeSS was too slow to double the frame rate, see [Test results](../develop/test-results#v0-62-0).
+- DLSS takes about 1.4 GB more memory and pauses while the window is not in the foreground.
+- Both pause while the screen is in portrait and resume in landscape.
+- If the picture looks wrong, turn both off and open the window again.
+
 ## Recording the window {#record}
 
 To record or stream this window with OBS:
