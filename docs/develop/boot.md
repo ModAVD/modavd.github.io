@@ -127,7 +127,7 @@ Google Play 镜像里没有 `su`，文件也不改。要 root 的事都交给随
 ### 等安卓开完 {#wait}
 
 - 私有 adb 认到设备以前每 5 秒查一次 `sys.boot_completed`，认到以后每秒查一次，最多等 300 秒。
-- adb 连续 10 秒回 `unauthorized` 时，重启一次私有 adb server；同一个 server 下有别的实例在线就不重启。还是不行，就关机重开一次。
+- adb 回 `unauthorized` 时，如果模拟器是这次启动拉起来的，管理器先通过模拟器控制台在「允许 USB 调试吗？」里按「允许」，最多两次。连续 10 秒还是 `unauthorized`，就重启一次私有 adb server；同一个 server 下有别的实例在线就不重启。还是不行就报错，实例保持运行，提示用户在窗口里点「允许」。
 - 模拟器日志里出现 `WHPX: Failed to setup partition, hr=80070005`（或 `create partition`），说明有带反作弊的游戏占着虚拟化，报 `hypervisor_access_denied`。
 - 开机途中用户关了窗口，窗口程序让安卓关机再退出，管理器按「已取消」返回。窗口程序起不来或者崩了，只记警告，实例继续无头开机。
 

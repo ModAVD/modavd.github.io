@@ -25,6 +25,8 @@ A game that has an automation script and tasks that do not consume resources can
 
 | Release | Date | Frame rate | Resource use | Notes |
 |---|---|---|---|---|
+| 0.61.2 | 2026-12-28 | None | None | No regression run, only a quick try on another PC; only the manager changed, with the new engine and window program of 0.61.1 |
+| 0.61.1 | 2026-12-27 | None | None | No regression run; only the manager changed, with the new engine of 0.61.0 and the window program of 0.60.0 |
 | 0.61.0 | 2026-12-27 | Yes | Yes | Arknights dailies only; new engine rebuilt, window program reused from 0.60.0, new manager; the first with a Linux x64 package, which was not tested here |
 | 0.60.1 | 2026-12-27 | None | None | No regression run; only the manager and the Digitalis translator changed, with the new engine and window program of 0.60.0 |
 | 0.60.0 | 2026-12-26 | Yes | Yes | Arknights dailies only; new engine and window program rebuilt, with the window picture now shown directly by the graphics card; new manager |
@@ -35,6 +37,24 @@ A game that has an automation script and tasks that do not consume resources can
 | 0.57.0 | 2026-12-23 | Yes | Yes | Arknights dailies only, the first with Digitalis as the default translator; new engine rebuilt, window program reused from 0.56.0 |
 | 0.56.1 | 2026-12-22 | No | No | Classic engine removed from the package; new engine, window and manager reused from 0.56.0; only updates and boots tested |
 | 0.56.0 | 2026-12-22 | Yes | Yes | Arknights dailies only; window program rebuilt, new engine reused from 0.55.0 |
+
+## 0.61.2 (2026-12-28) {#v0-61-2}
+
+This release had no regression run (Windows x64 ZIP SHA-256 prefix `9e373e08` for the standard package, `dc0b9710` for the `-full` package). The standard package only moved to manager 1.9.0; the new engine and window program are the files released with 0.61.1, so see [0.61.0](#v0-61-0) for frame rate and resource use.
+
+It was tried quickly around the release on another PC: AMD Ryzen AI MAX+ 395 with its integrated Radeon 8060S, 128 GB of memory, Windows 11 (26300). The instances ran Android 17 Google Play at 1080p, 60 Hz. The update used the released standard package; everything else used programs built on that PC from the same manager source.
+
+- **Passed**:
+  - Updating from 0.61.1 on the command line downloaded 35.6 MB, and 396 files matched the new package. After it the instance started once without and once with a window, online both times. The first start used Google's translator and the second switched to Digitalis by itself;
+  - The PC's DNS servers: nothing changes when they work; the first one is skipped when it does not answer, and a public one is used when none answers. Names resolved in Android in every case. The silent servers were made up by a test program, without changing the PC's network settings;
+  - Creating an instance in another folder. Deleting it while the folder was in use showed "Deletion incomplete"; once the folder was free, deleting it again succeeded and its number was available again;
+  - The private adb server exits by itself after the last instance shuts down;
+  - Arknights started in a window and reached its title screen without a crash.
+- **Not tested**: logging in to a game, battles and other games; clicking "Update" on the manager page; the community interfaces in the `-full` package; the Linux x64 package.
+
+## 0.61.1 (2026-12-27)
+
+This release had no regression run (Windows x64 ZIP SHA-256 prefix `d0450603` for the standard package, `78b3de0f` for the `-full` package). The standard package only moved to manager 1.8.1; the new engine is the one released with 0.61.0 and the window program the one from 0.60.0, so see [0.61.0](#v0-61-0) for frame rate and resource use.
 
 ## 0.61.0 (2026-12-27) {#v0-61-0}
 
