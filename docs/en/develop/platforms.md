@@ -31,8 +31,10 @@ The diagram below switches between platforms. Solid boxes are built or patched b
 - **Status**: from 0.61.0 on there is a package, `ModAVD-<version>-linux-x64.tar.gz`, in [ModAVD Releases](https://github.com/ModAVD/ModAVD/releases), with the community-maintained Flutter manager, the command line and the window program. Extract it to a new folder whose path has only ASCII characters and run `./modavd-gui`. You prepare the SDK Platform-Tools, the emulator, the engine and the system image yourself, following `README.en.md` in the package. Releases can also come out without a Linux package, so look at the files of each release.
 - **The engine is the official one**: the Linux preview of Google's next-generation emulator (QEMU 11), used as it comes, in `sdk/emulator/engine-next/`; the regular SDK only supplies tools such as `qemu-img`. Virtualization is KVM. Features ModAVD adds itself, such as the screenshot shared memory, are not in the official engine.
 - **The window**: a Linux build of Fishtank, included in the package; it needs X11 or XWayland. If you download the manager separately, install it in `ui/fishtank/` yourself; without it, instances only run headless.
-- **Guest**: the same Android 17 Google Play image as on Windows. By default it is entirely unmodified, and ARM64 apps go through Google's translator in the image.
-- **KernelSU is optional**: with `next_kernelsu = "on"` written in the instance's `modavd.toml`, you can change the device model, use the [Digitalis](https://github.com/ModAVD/ModAVDDigitalis) translator, and add the old symbol names to `linker64`.
+- **The guest** uses the same Android 17 x86_64 Google Play image as on Windows. The Linux package includes KernelSU and [Digitalis](https://github.com/ModAVD/ModAVDDigitalis).
+- For **ARM64 apps**, the manager loads Digitalis through KernelSU by default. If Digitalis is unavailable, the manager falls back to Google's translator in the image. The instance cold boots one extra time when the manager first installs or updates the module.
+- With KernelSU enabled, **the guest ADB shell has root access**. Apps have no root access by default. To disable both KernelSU and Digitalis, set `next_kernelsu = "off"` under `[guest]` in the instance's `modavd.toml`. The change takes effect on the next cold boot.
+- **Device presets** still require an explicit `next_kernelsu = "on"` in the same section. With the standalone manager, you can also set `next_linker_alias = true` alongside it to add legacy symbol names to `linker64`.
 - **Not there yet**: copying instances, offline disk tools, root for apps, guest library patches, downloading components.
 
 ## macOS (Apple Silicon) {#macos}
@@ -54,8 +56,8 @@ The diagram below switches between platforms. Solid boxes are built or patched b
 | Virtualization | WHPX | KVM | Hypervisor.framework |
 | Window | `fishtank.exe`, in the package | Fishtank, in the package | NextDisplay, built and bound by you |
 | Guest image | Android 17, Google Play, x86_64 | Same as Windows | Android 17, Google Play, arm64-v8a |
-| ARM64 apps | Digitalis by default, falling back to Google's translator | Google's translator by default, Digitalis optional | Run directly |
-| KernelSU | In the package, on by default | Optional; you prepare the files | No |
+| ARM64 apps | Digitalis by default, falling back to Google's translator | Digitalis by default, falling back to Google's translator | Run directly |
+| KernelSU | In the package, on by default | Bundled, loads automatically as needed | No |
 | Screenshot shared memory | Yes | No | No |
 
 ## Where the architecture is heading {#target}

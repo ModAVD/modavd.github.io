@@ -31,8 +31,10 @@ Windows 上的进程和组件细节见[整体架构](./architecture)。
 - **状态**：0.61.0 起有整包 `ModAVD-<版本>-linux-x64.tar.gz`，在 [ModAVD 的 Releases](https://github.com/ModAVD/ModAVD/releases) 下载，带社区维护的 Flutter 管理器、命令行和窗口程序。解压到路径只含英文字符的新目录，运行 `./modavd-gui`。SDK 平台工具、模拟器、引擎和系统镜像要自己准备，步骤见包里的 `README.md`。没有 Linux 包的版本也照常发布，看每一版的附件。
 - **引擎是官方的**：Google 新一代模拟器的 Linux 预览版（QEMU 11），原样使用，放在 `sdk/emulator/engine-next/`；常规 SDK 只提供 `qemu-img` 这类工具。虚拟化用 KVM。截图共享内存这些 ModAVD 自己加的功能，官方引擎里没有。
 - **窗口**：Linux 版的 Fishtank，整包里带着，要 X11 或 XWayland。单独下载管理器的要自己装到 `ui/fishtank/`，没装只能无头开机。
-- **客体**：和 Windows 用同一份 Android 17 Google Play 镜像。默认完全原样，ARM64 应用走镜像自带的 Google 转译。
-- **可选的 KernelSU**：在实例的 `modavd.toml` 里写明 `next_kernelsu = "on"` 以后，可以换机型、用 [Digitalis](https://github.com/ModAVD/ModAVDDigitalis) 转译、给 `linker64` 加旧符号名。
+- Linux 和 Windows 的**客体**都用 Android 17 x86_64 Google Play 镜像。Linux 整包自带 KernelSU 和 [Digitalis](https://github.com/ModAVD/ModAVDDigitalis)。
+- **ARM64 转译**默认用 Digitalis，管理器会通过 KernelSU 自动加载它。Digitalis 不可用时，管理器会改用镜像自带的 Google 转译。首次安装或更新模块时，实例会自动多冷启动一次。
+- 启用 KernelSU 后，**客体的 ADB shell 有 root 权限**，普通应用默认没有。要同时关闭 KernelSU 和 Digitalis，打开实例目录里的 `modavd.toml`，在 `[guest]` 下设 `next_kernelsu = "off"`，下次冷启动生效。
+- **机型预设**仍需在同一节写明 `next_kernelsu = "on"`。用独立管理器时，还可以同时设 `next_linker_alias = true`，给 `linker64` 加旧符号名。
 - **还没有**：复制实例、离线磁盘工具、给应用 root、客体库补丁、在线下载组件。
 
 ## macOS（Apple Silicon） {#macos}
@@ -54,8 +56,8 @@ Windows 上的进程和组件细节见[整体架构](./architecture)。
 | 虚拟化 | WHPX | KVM | Hypervisor.framework |
 | 窗口 | `fishtank.exe`，随包 | Fishtank，随包 | NextDisplay，自己编、绑定 |
 | 客体镜像 | Android 17，Google Play，x86_64 | 同 Windows | Android 17，Google Play，arm64-v8a |
-| ARM64 应用 | 默认 Digitalis，用不了时退回 Google 转译 | 默认 Google 转译，可选 Digitalis | 直接运行 |
-| KernelSU | 随包，默认开 | 可选，自己准备组件 | 没有 |
+| ARM64 应用 | 默认 Digitalis，用不了时退回 Google 转译 | 默认 Digitalis，用不了时退回 Google 转译 | 直接运行 |
+| KernelSU | 随包，默认开 | 随包，按需自动加载 | 没有 |
 | 截图共享内存 | 有 | 没有 | 没有 |
 
 ## 往哪里走 {#target}
