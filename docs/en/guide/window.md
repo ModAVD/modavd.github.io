@@ -50,7 +50,7 @@ Press F11, or click **Full screen** in the More menu. The picture fills the moni
 
 ## Frame generation and super resolution (test) {#frame-generation}
 
-From 0.62.0 on, the window on Windows can add frames and enlarge the picture. Both are off by default and only change what you see in the window: the frame rate inside Android and screenshots stay the same, and automation scripts do not benefit.
+From 0.62.0 on, the window of an Android 17 instance on Windows can add frames and enlarge the picture; old Android 14 instances do not have this. Both are off by default and only change what you see in the window: the frame rate inside Android and screenshots stay the same, and automation scripts do not benefit.
 
 1. For frame generation, first download AMD FSR, Intel XeSS or NVIDIA DLSS under **Components** → **Optional components** in the manager. You have to accept the vendor's license before the download, and the files come from the vendor. Super resolution alone needs no download.
 2. Open the instance's settings and choose **Frame generation (test)** or **Super resolution (test)**.
