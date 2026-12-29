@@ -61,7 +61,7 @@ The manager reports the items below when a start attempt ends, whether it succee
 | Whether the data disk is encrypted | yes / no | Deciding when to remove data disk encryption |
 | System and architecture | Windows 10 / Windows 11 / macOS / Linux, x64 / arm64 | Deciding how far to support each platform |
 | GPU maker | NVIDIA / AMD / Intel / Qualcomm / Apple / other / unknown | Deciding whose GPU problems to fix first |
-| Start result | success, or a fixed error code (such as `insufficient_memory`, `hypervisor_access_denied`, `launch_spawn_failed`, `emulator_exited_before_boot`, `emulator_exited_during_setup`, `kernelsu_setup_failed`, `precheck_path`, `precheck_acceleration`, `precheck_disk`, `precheck_data_encryption`, `precheck_disk_backing`) | Seeing which start failures are most common |
+| Start result | success, or a fixed error code (such as `insufficient_memory`, `hypervisor_access_denied`, `graphics_driver_too_old`, `graphics_card_too_old`, `launch_spawn_failed`, `emulator_crashed_before_boot`, `emulator_exited_before_boot`, `emulator_exited_during_setup`, `kernelsu_setup_failed`, `precheck_path`, `precheck_acceleration`, `precheck_disk`, `precheck_data_encryption`, `precheck_disk_backing`) | Seeing which start failures are most common |
 | Environment | `production`, `development` or `test` | Keeping everyday use separate from development and regression tests |
 | Random user ID | A 128-bit ID generated at random on this computer when it first sends a report for that environment | Estimating how many system accounts encountered the same problem in each environment |
 
