@@ -18,6 +18,19 @@ On the command line, shut down all instances first, right-click the tray icon an
 
 If an update was interrupted, run `.\tools\modavd.exe update recover`. It finishes the last update or rolls it back.
 
+## Previews {#preview}
+
+A version with a rebuilt engine or window may come out as a preview before its release. Its version is written as `0.<Y>.<Z>-beta.<K>`, and it is currently available as the Windows package only. A preview may not be fully tested on real computers yet, so back up important instances and data before you update.
+
+Open **Settings** → **Update** → **Update channel** in the manager and choose **Preview**. From then on you are offered the newer of the latest release and the latest preview. The setting applies to the current installation folder only; the default is **Release**.
+
+- Once the release is out, update to it in the manager directly.
+- Switching back to **Release** does not downgrade: the installed preview stays until a newer release is out.
+- If **Settings** in your manager has no **Update channel**, do not put a preview into the same folder. Update to the latest release first, or extract the preview into a new folder and use it there.
+- To look for previews just once on the command line, add `--channel beta`: `.\tools\modavd.exe update check --channel beta`.
+
+If something goes wrong with a preview, give its full version number when you [open an issue](https://github.com/ModAVD/ModAVD/issues).
+
 ## 0.53.0 and earlier {#from-old}
 
 <a id="update-guards"></a><a id="upgrading-from-a-beta-package"></a>These versions cannot update straight to the current one in the manager. First switch to the [0.56.0](https://github.com/ModAVD/ModAVD/releases/tag/v0.56.0) package with [Replacing the package by hand](#manual) below, then update in the manager. Beta packages (for example `ModAVD-37.2.10-mas25`) upgrade the same way.
@@ -70,6 +83,7 @@ If the root folder has Android 14 instances and you are going back to a version 
 
 - 0 means it is still in beta;
 - the middle number Y goes up when the new engine is rebuilt, or for a large change that needs to stand out;
-- the last number Z goes up when only the window program, the manager or components change.
+- the last number Z goes up when only the window program, the manager or components change;
+- with `-beta.<K>` at the end it is a [preview](#preview) of that version, older than the release with the same number.
 
 The manager and the components have their own version numbers, separate from the package. The package version on your computer is shown under **Update** in the manager's **Settings**.
