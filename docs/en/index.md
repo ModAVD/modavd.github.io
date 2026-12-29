@@ -3,21 +3,11 @@ layout: home
 
 hero:
   name: ModAVD
-  text: Run Android 17 apps and games on Windows
-  tagline: A free, open-source Android emulator. Use it in a window or run it headless.
+  text: Run Android 17 apps and games on your PC
+  tagline: No ads. No ads.
   image:
     src: /images/home/hero.webp
     alt: The ModAVD character holding a screen with a volcano
-  actions:
-    - theme: brand
-      text: Quick start
-      link: /en/guide/#quick-start
-    - theme: alt
-      text: Download for Windows
-      link: https://github.com/ModAVD/ModAVD/releases/latest
-    - theme: alt
-      text: Official Bilibili channel
-      link: https://space.bilibili.com/3747596036213428
 
 features:
   - title: Android 17 with the Play Store

@@ -146,7 +146,7 @@ function nav(lang: Lang): DefaultTheme.NavItem[] {
     { text: l.guide, link: `${p}/guide/`, activeMatch: `${p}/guide/` },
     { text: l.reference, link: `${p}/reference/cli`, activeMatch: `${p}/reference/` },
     { text: l.develop, link: `${p}/develop/`, activeMatch: `${p}/develop/` },
-    { text: l.download, link: 'https://github.com/ModAVD/ModAVD/releases/latest' },
+    { component: 'DownloadButton', props: { text: l.download } },
   ]
 }
 
@@ -177,6 +177,8 @@ function alternates(relativePath: string): [string, Record<string, string>][] {
 // 架构页里的图用 Mermaid 写在 Markdown 里，随站点打包，不往外取东西
 export default withMermaid(defineConfig({
   title: 'ModAVD',
+  // Mermaid 用的 fastdom 是 CommonJS 模块，开发预览时需要先由 Vite 转换。
+  vite: { optimizeDeps: { include: ['fastdom', 'fastdom/extensions/fastdom-promised.js'] } },
   cleanUrls: true,
   lastUpdated: true,
   // 不往外取字体、统计脚本，页面只用本站自己的文件

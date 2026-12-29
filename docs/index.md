@@ -3,21 +3,11 @@ layout: home
 
 hero:
   name: ModAVD
-  text: 在 Windows 上运行 Android 17 应用和游戏
-  tagline: 开源免费的安卓模拟器，可以开窗口使用，也可以无头运行。
+  text: 在电脑上运行 Android&nbsp;17 应用和游戏
+  tagline: 没有广告的没有广告
   image:
     src: /images/home/hero.webp
     alt: 抱着火山屏幕的 ModAVD 角色
-  actions:
-    - theme: brand
-      text: 快速上手
-      link: /guide/#quick-start
-    - theme: alt
-      text: 下载 Windows 版
-      link: https://github.com/ModAVD/ModAVD/releases/latest
-    - theme: alt
-      text: B 站官号
-      link: https://space.bilibili.com/3747596036213428
 
 features:
   - title: Android 17，自带 Play 商店

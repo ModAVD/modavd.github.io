@@ -1,11 +1,15 @@
 import { h } from 'vue'
-import type { Theme } from 'vitepress'
+import { inBrowser, type Theme } from 'vitepress'
 import DefaultTheme from 'vitepress/theme'
 import ArchiveNote from './ArchiveNote.vue'
+import DownloadButton from './DownloadButton.vue'
+import DownloadDialog from './DownloadDialog.vue'
 import GameIcons from './GameIcons.vue'
+import HomeActions from './HomeActions.vue'
 import HomeIntro from './HomeIntro.vue'
 import PlatformArch from './PlatformArch.vue'
 import OverallArch from './OverallArch.vue'
+import { setupPageTransitions } from './transitions'
 import './home.css'
 
 // 默认主题，加上归档页正文上方的提示（doc-before 插槽）以及首页的介绍动画和游戏图标（home-features-before 插槽）。
@@ -14,10 +18,15 @@ import './home.css'
 export default {
   extends: DefaultTheme,
   Layout: () => h(DefaultTheme.Layout, null, {
+    'layout-bottom': () => h(DownloadDialog),
     'doc-before': () => h(ArchiveNote),
+    'home-hero-actions-after': () => h(HomeActions),
     'home-features-before': () => [h(HomeIntro), h(GameIcons, { home: true })],
   }),
-  enhanceApp({ app }) {
+  enhanceApp({ app, router }) {
+    if (inBrowser) setupPageTransitions(router)
+
+    app.component('DownloadButton', DownloadButton)
     app.component('GameIcons', GameIcons)
     app.component('PlatformArch', PlatformArch)
     app.component('OverallArch', OverallArch)
