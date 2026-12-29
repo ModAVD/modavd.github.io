@@ -25,7 +25,7 @@ A version with a rebuilt engine or window may come out as a preview before its r
 Open **Settings** → **Update** → **Update channel** in the manager and choose **Preview**. From then on you are offered the newer of the latest release and the latest preview. The setting applies to the current installation folder only; the default is **Release**.
 
 - Once the release is out, update to it in the manager directly.
-- Switching back to **Release** does not downgrade: the installed preview stays until a newer release is out.
+- Switching back to **Release** does not downgrade: the installed preview stays until a newer release is out. If you cannot wait, download the release from [Releases](https://github.com/ModAVD/ModAVD/releases/latest), extract it into a new folder and use it there, and keep the old folder.
 - If **Settings** in your manager has no **Update channel**, do not put a preview into the same folder. Update to the latest release first, or extract the preview into a new folder and use it there.
 - To look for previews just once on the command line, add `--channel beta`: `.\tools\modavd.exe update check --channel beta`.
 

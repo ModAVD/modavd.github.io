@@ -14,7 +14,7 @@ A game that has an automation script and tasks that do not consume resources can
 
 ## How to read this page
 
-- **Test machine**: a desktop PC with an AMD Ryzen 9 7950X3D (16 cores, 32 threads), an NVIDIA GeForce RTX 4070 SUPER, 63 GB of memory and Windows 11 25H2. All tests were done on this machine; the configuration was not recorded release by release for the earliest releases. Other programs were also running on it; each section states the load that was known at the time.
+- **Test machine**: a desktop PC with an AMD Ryzen 9 7950X3D (16 cores, 32 threads), an NVIDIA GeForce RTX 4070 SUPER, 63 GB of memory and Windows 11 25H2. The full regression always runs on this machine, and a section says so when a release was tested on another PC; the configuration was not recorded release by release for the earliest releases. Other programs were also running on it; each section states the load that was known at the time.
 - **Instance configuration**: from 2026-11-29 the permanent test instances are 720p, 60 Hz, with the in-game frame-rate limit set to 60; instance A has 6 GB of memory and 6 cores, instance B has 4 GB and 4 cores. Earlier releases differ (1080p, 45 Hz, a 30 fps limit and so on); each section says so at the top.
 - **Criterion**: two runs under the same conditions that differ by 5% or less count as the same.
 - **Numbers from different conditions are not compared directly**: resolution, refresh rate, in-game limit, graphics quality, one instance or several running at once, and the task that was run. If any of these differs, no conclusion is drawn between the numbers.
@@ -25,8 +25,9 @@ A game that has an automation script and tasks that do not consume resources can
 
 | Release | Date | Frame rate | Resource use | Notes |
 |---|---|---|---|---|
-| 0.61.2 | 2026-12-28 | None | None | No regression run, only a quick try on another PC; only the manager changed, with the new engine and window program of 0.61.1 |
-| 0.61.1 | 2026-12-27 | None | None | No regression run; only the manager changed, with the new engine of 0.61.0 and the window program of 0.60.0 |
+| 0.62.0 | 2026-12-29 | Home screen only | None | Functions tested on another PC with AMD integrated graphics, no full regression; new engine and window program rebuilt, frame generation and super resolution added as test features, new manager |
+| 0.61.2 | 2026-12-28 | None | None | No regression run, only a quick try on another PC; only the manager changed in the standard package, with the new engine and window program of 0.61.1 |
+| 0.61.1 | 2026-12-27 | None | None | No regression run; only the manager changed in the standard package, with the new engine of 0.61.0 and the window program of 0.60.0 |
 | 0.61.0 | 2026-12-27 | Yes | Yes | Arknights dailies only; new engine rebuilt, window program reused from 0.60.0, new manager; the first with a Linux x64 package, which was not tested here |
 | 0.60.1 | 2026-12-27 | None | None | No regression run; only the manager and the Digitalis translator changed, with the new engine and window program of 0.60.0 |
 | 0.60.0 | 2026-12-26 | Yes | Yes | Arknights dailies only; new engine and window program rebuilt, with the window picture now shown directly by the graphics card; new manager |
@@ -37,6 +38,33 @@ A game that has an automation script and tasks that do not consume resources can
 | 0.57.0 | 2026-12-23 | Yes | Yes | Arknights dailies only, the first with Digitalis as the default translator; new engine rebuilt, window program reused from 0.56.0 |
 | 0.56.1 | 2026-12-22 | No | No | Classic engine removed from the package; new engine, window and manager reused from 0.56.0; only updates and boots tested |
 | 0.56.0 | 2026-12-22 | Yes | Yes | Arknights dailies only; window program rebuilt, new engine reused from 0.55.0 |
+
+## 0.62.0 (2026-12-29) {#v0-62-0}
+
+**Conditions**: the released 0.62.0 Windows x64 packages (ZIP SHA-256 prefix `d2f8b21e` for the standard package, `26543145` for the `-full` package). This release rebuilt the new engine and the window program and has manager 1.10.0. The ZIPs tested are the ones that were released.
+
+The full regression was not run on the usual test machine. This release was tested on another PC: AMD Ryzen AI MAX+ 395 (integrated Radeon 8060S), 128 GB of memory, Windows 11 (26300). The instance was Android 17 Google Play at 1080p and 60 Hz with 6 GB / 6 cores. The frame rate was only read on the Arknights home screen and cannot be compared with the releases below.
+
+### Functions (0.62.0)
+
+- **Upgrade**: 0.61.2 updated to 0.62.0 with its own update code, with only the addresses for the version check and the download replaced by local ones. All 398 files match the manifest, and the instance kept its settings and data;
+- **Creating, starting and stopping**: creating took 57 s; five headless cold boots in a row took 11.0–11.6 s and normal shutdowns 2.5–2.7 s; two instances at once and deleting work;
+- **Window**: the picture, minimizing and restoring, resizing, closing and reopening, and key mapping work;
+- **Game**: Arknights works from login to the home screen, at 62 fps there;
+- **`-full` package**: both community interfaces and the official manager open.
+
+### Frame generation and super resolution (0.62.0)
+
+These are test features and off by default. Each was read once on the Arknights home screen, on the AMD integrated graphics above:
+
+| Setting | Android fps | Window fps | Notes |
+|---|---|---|---|
+| Super resolution 1440p (FSR 1) | 60 | 60 | the window program's memory rose from 206 MB to 388 MB |
+| FSR ×2 | 60 | 120 | no dropped frames |
+| FSR ×2 + super resolution 1440p | 60 | 120 | no dropped frames |
+| XeSS ×2 | 60 | about 89 | each frame takes about 15.5 ms to compute, and some original frames are dropped |
+
+**Not tested**: NVIDIA and Intel graphics cards, DLSS, battles and long play sessions, screen recording, and clicking **Update** in the manager.
 
 ## 0.61.2 (2026-12-28) {#v0-61-2}
 

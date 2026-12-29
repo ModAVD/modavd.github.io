@@ -34,7 +34,7 @@ One package holds the emulator, the manager, the CLI, the capture library, the i
 | CPU | x86_64 (Intel / AMD), with virtualization turned on in the BIOS (Intel VT-x / AMD SVM) |
 | Windows feature | Windows Hypervisor Platform (WHPX) |
 | GPU | A discrete GPU or a recent integrated GPU with Vulkan support |
-| Memory | 6 GB per instance by default, 1–6 GB can be chosen; the emulator itself needs about 1.5 GB more |
+| Memory | 6 GB per instance by default, 1–8 GB can be chosen (up to 6 GB in 0.61.2 and earlier); the emulator itself needs about 1.5 GB more |
 | Disk | Put it on an NTFS drive. Downloading the components needs about 5.5 GB free. Every start needs at least 8 GB free on the drive that holds the instance. After that it grows with game data, usually tens of GB per game |
 | Path | A path with only English letters and digits, for example `D:\ModAVD` |
 | AUTO-MAS (optional) | 5.9.0-beta.1 or newer |
