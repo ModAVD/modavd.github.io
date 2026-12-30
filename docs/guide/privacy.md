@@ -72,7 +72,7 @@ next_dns = "off"
 | 数据盘是否加密 | 是 / 否 | 决定什么时候去掉数据盘加密 |
 | 系统和架构 | Windows 10 / Windows 11 / macOS / Linux，x64 / arm64 | 决定各平台支持到什么程度 |
 | 显卡厂商 | NVIDIA / AMD / Intel / 高通 / Apple / 其他 / 未知 | 决定先修哪家显卡的问题 |
-| 开机结果 | 成功，或固定的错误码（比如 `insufficient_memory`、`hypervisor_access_denied`、`launch_spawn_failed`、`emulator_exited_before_boot`、`emulator_exited_during_setup`、`kernelsu_setup_failed`、`precheck_path`、`precheck_acceleration`、`precheck_disk`、`precheck_data_encryption`、`precheck_disk_backing`） | 看哪种开机失败最多 |
+| 开机结果 | 成功，或固定的错误码（比如 `insufficient_memory`、`hypervisor_access_denied`、`graphics_driver_too_old`、`graphics_card_too_old`、`launch_spawn_failed`、`emulator_crashed_before_boot`、`emulator_exited_before_boot`、`emulator_exited_during_setup`、`kernelsu_setup_failed`、`precheck_path`、`precheck_acceleration`、`precheck_disk`、`precheck_data_encryption`、`precheck_disk_backing`） | 看哪种开机失败最多 |
 | 运行环境 | 正式使用（`production`）、开发（`development`）、回归测试（`test`） | 分开统计日常使用、开发和测试 |
 | 随机用户 ID | 首次上报时在本机随机生成的 128 位标识 | 估算每种环境下有多少个系统用户遇到了同一个问题 |
 
