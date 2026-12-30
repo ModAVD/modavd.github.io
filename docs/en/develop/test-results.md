@@ -25,6 +25,7 @@ A game that has an automation script and tasks that do not consume resources can
 
 | Release | Date | Frame rate | Resource use | Notes |
 |---|---|---|---|---|
+| 0.63.0 | 2026-12-30 | Yes | Yes | Arknights dailies only; new engine and window program rebuilt, textures stored as BC7 by default, touch screens work in the window, new manager |
 | 0.62.0 | 2026-12-29 | Home screen only | None | Functions tested on another PC with AMD integrated graphics, no full regression; new engine and window program rebuilt, frame generation and super resolution added as test features, new manager |
 | 0.61.2 | 2026-12-28 | None | None | No regression run, only a quick try on another PC; only the manager changed in the standard package, with the new engine and window program of 0.61.1 |
 | 0.61.1 | 2026-12-27 | None | None | No regression run; only the manager changed in the standard package, with the new engine of 0.61.0 and the window program of 0.60.0 |
@@ -38,6 +39,68 @@ A game that has an automation script and tasks that do not consume resources can
 | 0.57.0 | 2026-12-23 | Yes | Yes | Arknights dailies only, the first with Digitalis as the default translator; new engine rebuilt, window program reused from 0.56.0 |
 | 0.56.1 | 2026-12-22 | No | No | Classic engine removed from the package; new engine, window and manager reused from 0.56.0; only updates and boots tested |
 | 0.56.0 | 2026-12-22 | Yes | Yes | Arknights dailies only; window program rebuilt, new engine reused from 0.55.0 |
+
+## 0.63.0 (2026-12-30) {#v0-63-0}
+
+**Conditions**: the released 0.63.0 Windows x64 packages (ZIP SHA-256 prefix `2d2557bf` for the standard package, `81bef90e` for the `-full` package). This release rebuilt the new engine and the window program and has manager 1.11.0. The ZIPs tested are the ones that were released. The game ran on a new-engine instance (Android 17 Google Play) at 720p, 60 Hz, with 4 GB of memory and 4 cores. In the game, graphics quality was low and the frame-rate limit 30, which is why sanity farming runs at about 30 fps.
+
+**Load**: one other emulator was running all the time, and total CPU use was about 12% during the dailies. No other emulator was running for 0.61.0, so the resource use of the two releases cannot be compared directly. 0.62.0 had no full regression on this test machine, so frame rates are compared with 0.61.0.
+
+Some items were also tested on a PC with AMD graphics (integrated Radeon 8060S, Windows 11 26300, an instance with 6 GB / 6 cores), called "the AMD PC" below.
+
+### Frame rate and resource use by phase (0.63.0)
+
+Arknights dailies (MAA 6.23.5, translated by Digitalis). Phases with five or fewer samples are illustrative only.
+
+| Scenario | Samples | FPS (median / P10 / 1% low) | QEMU cores (median / max) | QEMU private commit GB (median / max) | Guest available memory MB (min / median) |
+|---|---:|---|---|---|---|
+| Arknights dailies · full run | 29 | 61.7 / 30.3 / 58.8 | 0.76 / 1.32 | 5.4 / 5.6 | 807 / 929 |
+| Dailies · startup | 1 | 47.7 / 47.7 / 8.5 | 1.06 / 1.06 | 4.9 / 4.9 | 1267 / 1267 |
+| Dailies · sanity farming | 5 | 30.3 / 29.7 / 20.0 | 0.70 / 0.79 | 5.2 / 5.2 | 1112 / 1138 |
+| Dailies · base | 18 | 61.9 / 61.4 / 58.8 | 0.72 / 0.84 | 5.5 / 5.6 | 846 / 923 |
+
+- **Frame rate**: the medians of the full run, sanity farming and the base phase are close to 0.61.0.
+- **Starting the game**: 47, 47, 41 and 47 seconds from the start of the task to the home screen, and 47 seconds with the window open, against 46, 40, 46 and 48 seconds, and 49 seconds, for 0.61.0.
+- **Home screen**: over 60 seconds, both runs drew 3600 frames, with longest frame intervals of 23 and 21 ms.
+- **Resource use**: the emulator process took 0.78 and 0.91 cores on the home screen, and 0.10 cores when idle after startup. With one other emulator running as well, 0.60.0 took 0.63–0.86 cores on the home screen. 0.91 is slightly higher, but the conditions were not exactly the same, so this does not show that it got worse.
+
+### Less VRAM for textures (0.63.0)
+
+Our own texture program, with 2048×2048 ASTC textures only, half 6x6 and half 8x8. This release stores them as BC7 by default:
+
+| Graphics | Textures | Added VRAM, off | Added VRAM, on |
+|---|---:|---:|---:|
+| RTX 4070 SUPER | 333 | 5909 MB | 1904, 1912 MB |
+| Radeon 8060S (the AMD PC) | 120 | 2152 MB | 702–710 MB |
+
+- Loading takes a little longer: 0.4 s instead of 0.25 s on the RTX 4070 SUPER, and 2.4 s instead of about 1.5 s on the AMD PC.
+- Quality: on the RTX 4070 SUPER, tested with blocks of plain color, the picture differs by at most 2 out of 255. On the AMD PC, tested with real images, photos show almost no difference; in an interface image full of small text, about 0.1% of the color values differ by more than 16, with nothing obvious to see when enlarged.
+
+### DLSS frame generation (0.63.0)
+
+A test feature, off by default. RTX 4070 SUPER, Arknights home screen, ×2:
+
+| Setting | Android fps | Window fps | CPU of the window program | Memory of the window program |
+|---|---|---|---|---|
+| Off | 62 | — | 0.04 cores | 155 MB |
+| DLSS ×2, two runs | 62 | 120 | 0.53, 0.57 cores | 888, 891 MB |
+
+No frames were dropped. It keeps working after the window is minimized and restored or resized, and everything goes back to normal once it is turned off.
+
+### Functional regression (0.63.0)
+
+- **Passed**:
+  - updating from 0.62.0: the files match the new package, the instance settings, the game login and the community interfaces are kept, and custom CPU and GPU names set earlier stay the same. The update used the built-in updater with only the download address pointed at the local machine. It passed on the AMD PC too;
+  - shutting down while adb does not work: with adb stopped in Android, the authorization refused, or the device not registered, 7 shutdowns by command or by clicking × all finished normally in 5.9–11.4 seconds and kept the data;
+  - 12 cold boots, with Android up in 6.9–7.8 seconds; shutting down during startup and running two instances at once work;
+  - resizing the window, minimizing and restoring it, full screen, and closing and reopening it: the picture matches screenshots taken in Android;
+  - touch, injected through a system interface: taps, swipes and two fingers arrive; "Swipe to cursor" ends where the pointer is;
+  - dragging, two fingers, typing Chinese and English, Backspace and Enter work in the enlarged preview. They work on the phone page too, tested with a manager built from the same source that accepts connections from the same computer;
+  - new instances have sound on by default, except when started in the background; existing instances are unchanged;
+  - both community interfaces and the main manager in the `-full` package open;
+  - the 1 GiB data check, growing the data disk from 16 GB to 32 GB, downloading components, and all 10 tasks of the Arknights dailies.
+- **Problems found**: the two community interfaces in the `-full` package cannot be opened one after the other. While one is open or still in the tray, the other does not open. Quit the first one from the tray, then open the other.
+- **Not tested**: touching with real fingers; a real phone connected to the released package; really signing out of or shutting down Windows; the Update button on the manager page; Intel graphics cards; DLSS in battles and long play sessions; other games.
 
 ## 0.62.0 (2026-12-29) {#v0-62-0}
 

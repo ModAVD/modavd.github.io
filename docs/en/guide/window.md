@@ -4,6 +4,8 @@
 
 Closing the window shuts the instance down: Android saves its data and shuts down normally, then the emulator ends. To just put the window away, minimize it or use the [boss key](./manager#boss-keys-and-the-tray). To close it and keep the instance running in the background, click **⋯** on the card in the manager, then **Run hidden**.
 
+From 0.63.0 on, you can tap, swipe and pinch in the window with your fingers on a Windows computer with a touch screen.
+
 On a start with a window, a boot screen covers the window at first and shows the progress. It goes away when the boot settings are done; until then the picture cannot be clicked and the Android buttons such as Back do not work, but the window can still be moved, resized and minimized.
 
 ## Title bar {#title-bar}
