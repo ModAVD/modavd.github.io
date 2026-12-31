@@ -19,12 +19,12 @@ ModAVD 由四部分组成：
   - 起一个只听 `127.0.0.1` 随机端口的服务，再开一个窗口显示页面：先开 Wails 的原生窗口；开不了，或者设了 `MODAVD_UI_WINDOW=edge`，就用 Edge 的应用模式；找不到 Edge 时用默认浏览器。
   - 页面嵌在程序里。服务只认本机的 Host、每次启动随机生成的登录 cookie 和本站 Origin，别的网页用不了它。第三方界面用的是同一套接口，见[本机 HTTP 接口](../reference/http)。
   - 一个根目录只开一个管理器，再双击只是把窗口重新打开。Windows 上关窗口后留在托盘。
-- **命令行** `tools\modavd.exe`：给脚本、AUTO-MAS 用；`modavd mcp` 是给 AI 助手用的 MCP 服务，走 stdio。
+- **命令行** `tools\modavd.exe`：给脚本、AUTO-MAS 用；`modavd mcp` 是给 AI 助手用的 MCP 服务，走 stdio。`ModAVD.exe` 后面带命令时也只运行命令、不开界面，见[管理器和命令行](./manager)。
 - **共用的核心**：管理器、命令行、MCP 都是 `internal/emu` 里 `emu.Manager` 上的薄薄一层，同一个操作三边行为一样。
 - **引擎**：
   - `sdk\emulator\engine-next\emulator.exe` 是启动器：它拼好参数拉起 `bin\qemu-system-x86_64.exe`。引擎一律不带窗口运行。
-  - 要窗口时，管理器另外拉起 `fishtank.exe`，它连到这台实例的控制台端口，显示画面、送输入，按键映射也在它里面。
-  - 引擎自己的临时目录和发现目录按根目录隔开，放在 `<根>\runtime\next\` 下，两个根目录的实例互不干扰。
+  - 要窗口时，管理器另外拉起 `fishtank.exe`，它连到这台实例的控制台端口，显示画面、送输入。按键映射（包括循环宏）、操作录制和回放也在它里面，管理器只编辑存下来的录制。
+  - 引擎自己的临时目录和发现目录按根目录隔开，放在 `<根>\runtime\next\` 下，两个根目录的实例互不干扰。ModAVD 文件夹是别的 Windows 账号建的，或者路径里有链接时，临时目录改放 `%LOCALAPPDATA%\ModAVD\tmp\` 下。
 - 管理器经一个中间进程拉起引擎，所以命令行被 Ctrl+C、MCP 客户端断开、管理器退出，都不影响实例。
 - **辅助进程**：每台开着的实例还挂着开机守护（恢复被遮罩盖住的窗口、记录占用）和一个 logcat 采集进程；带窗口开机时有开机遮罩。见[开机和关机](./boot#after)。
 - **adb server**：ModAVD 用自己的 adb server（20050），给脚本另开一个（20049），都不碰默认的 5037。
@@ -81,15 +81,19 @@ flowchart LR
 Android 17 实例用的是 Google Play 版的系统镜像，镜像文件不改，下面这些都是另外加的：
 
 - **KernelSU 模块**：
-  - 文件随包带（ksuinit、ksud、内核模块 `kernelsu.ko`）。管理器把它们加进镜像的 ramdisk，另存一份，开机时用 `-ramdisk` 指过去；同一个根目录的实例共用这一份。
+  - 文件随包带（ksuinit、ksud、内核模块 `kernelsu.ko`）。管理器把它们加进镜像的 ramdisk，另存一份，开机时用 `-ramdisk` 指过去；内容相同的实例共用一份。
   - ModAVD 自己的 KernelSU 模块装在每台实例的数据盘里，在应用进程启动之前挂上需要的补丁；要 root 才能做的开机设置也由它做。见[开机和关机](./boot#modules)。
   - 默认不给应用 root。要给，先在这台实例的「应用 root 权限」里打开「允许应用申请 root 权限」，再到实例里的 KernelSU 应用中选给哪些应用。
+- **客体程序** `modavd-preinit`：管理器自带，随 ramdisk 进客体，在 init 之前启动。KernelSU 和 `next_control` 都开着时，它做下面这些事，两个默认都开。源码在管理器的 `cmd/modavd-preinit` 和 `internal/guestctl`。
+  - 它在一个 virtio-serial 端口上应答保存、退回桌面、关机、查状态、查开机后各步骤的结果这五种请求，不能执行别的命令。adb 连不上时，管理器经它保存数据、正常关机，见[开机和关机](./boot#stop)。
+  - `/data` 不加密的实例上，它还让安卓信任这台电脑的 adb，并启动一部分开机后的设置。
 - **ARM64 转译层**：默认用随包的 [Digitalis](https://github.com/ModAVD/ModAVDDigitalis)，用不了时退回镜像自带的 Google 转译。
 - **Google Play 商店**：镜像自带，不用另装。
 - **宿主输入法**：`org.modavd.ime` 是一个没有界面的输入法。窗口程序经这台实例的 adb 连到它，把 Windows 输入法打的字交给当前编辑框。它不拦按键，`adb shell input` 照旧直达应用。详见[宿主输入法](./ime)。
 - **应用列表桌面**：新建实例时装上。
+- **应用安装器**：新建实例默认用随包的 InstallerX-Revived，由 KernelSU 模块挂上，从第一次开机起生效；用不了时是安卓自带的。
 - **按应用代理**：`modavd-proxyd` 在客体里以 root 运行，用 iptables 和策略路由截下名单里应用的流量，见[网络和按应用代理](./network)。
-- **开机后的设置**：网络、刷新率、宿主调度、下载盘等，由管理器经 adb 做，见[开机和关机](./boot#after-boot)。
+- **开机后的设置**：网络、刷新率、宿主调度等由管理器做，客体里的部分经 adb。下载盘、启动预读、资源文件监视和联网检测，在 `/data` 不加密的实例上一般由客体程序自己启动，其他情况由管理器经 adb 做。见[开机和关机](./boot#after-boot)。
 
 ## 包里有什么、各来自哪 {#package}
 
@@ -111,7 +115,7 @@ Windows 每版发两个包，解压出来都是 ModAVD 根目录：
 | `sdk\emulator\resources\modavd\modavd-prefetch` | 启动预读 | [ModAVDBridge](https://github.com/ModAVD/ModAVDBridge)（已归档） |
 | `tools\modavd-bridge.ps1` | 装、卸、核对安卓 14 实例的执行桥 | ModAVD 的 `package/` |
 | `components\modavd-ime.apk` | 宿主输入法 | ModAVDHostIME |
-| `components\installerx-revived.apk` | 第三方安装器，给装了执行桥的安卓 14 实例用 | [ModAVDInstallerX](https://github.com/ModAVD/ModAVDInstallerX/releases) 的上游镜像 |
+| `components\installerx-revived.apk` | 应用安装器 InstallerX-Revived：安卓 17 新建的实例默认用它，已有实例可以在设置里换；装了执行桥的安卓 14 实例也用 | [ModAVDInstallerX](https://github.com/ModAVD/ModAVDInstallerX/releases) 的上游镜像 |
 | `components\com.modavd.applist_<版本码>.apk`（应用列表桌面） | 独立编号、正式签名的 APK（MIT） | [ModAVDLauncher](https://github.com/ModAVD/ModAVDLauncher) |
 | `extras\modavd_extras.dll`、`mumu-shim\…` | 截图库、MuMu 兼容外壳 | ModAVDExtras |
 | `ModAVD-NuxtUI(beta).exe`、`ModAVD-FlutterUI(beta).exe`、`ui\flutter\` | 社区版的管理器界面，只在 full 包里 | [ModAVD-NuxtUI](https://github.com/ModAVD/ModAVD-NuxtUI)、[ModAVD-FlutterUI](https://github.com/ModAVD/ModAVD-FlutterUI) |

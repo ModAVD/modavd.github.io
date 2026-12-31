@@ -28,8 +28,10 @@ flowchart TD
   DISP --> SHM["the screenshot shared memory (below)"]
 ```
 
-- **Hardware and software rendering**: set by `hw.gpu.mode` in `config.ini`. `host` uses the GPU; `software` uses the bundled lavapipe, which runs entirely on the CPU and is slow for games. Without a usable GPU driver the engine also ends up on lavapipe; the manager reads the renderer after boot and warns about it.
-- **The window**: `fishtank.exe` connects to the engine over gRPC. The engine writes the pixels straight into shared memory, and gRPC only carries the frame information. The window has the graphics card scale the picture to its real pixels and show it (D3D11 with DirectComposition); Qt still draws the title bar and the menus. After an error of the graphics card, over Remote Desktop, or while a notice covers the picture, Qt draws the picture with the CPU instead. `MODAVD_WINDOW_GPU=0` always uses the CPU, and the line `Window picture:` in the window's log says which way is in use and why. While the window is minimized or hidden, or the computer is locked, it receives no frames.
+- **Hardware and software rendering**: set by `next_render_mode` under `[emulator]` in `modavd.toml`; when it is missing or `"auto"`, by `hw.gpu.mode` in `config.ini`. Hardware rendering (`"hardware"`, `host` in `config.ini`) uses the GPU; software rendering (`"software"`) uses the bundled lavapipe, which runs entirely on the CPU and is slow for games. Without a usable GPU driver the engine also ends up on lavapipe.
+- **The software rendering warning**: at the first initialization, after the render setting has changed, or when no renderer has been read yet, the manager reads the Vulkan device name from `dumpsys SurfaceFlinger` and warns when it is a software renderer. Instances with a custom GPU vendor or name are skipped.
+- **The window**: `fishtank.exe` connects to the engine over gRPC. The engine writes the pixels straight into shared memory, and gRPC only carries the frame information. The window has the graphics card scale the picture to its real pixels and show it (D3D11 with DirectComposition); Qt still draws the title bar and the menus. After an error of the graphics card, over Remote Desktop, or while a notice covers the picture, Qt draws the picture with the CPU instead. `next_window_gpu = "off"` under `[emulator]` always uses the CPU, from the next time the window opens. The line `Window picture:` in the window's log says which way is in use and why. While the window is minimized or hidden, or the computer is locked, it receives no frames.
+- **The orientation**: the window reads it through the instance's private adb. After adb disconnects, the window goes on showing the picture and taking touches with the last orientation it confirmed, and confirms it again once adb is back. Before the first reading it takes no touches.
 - **Composition**: by default the host puts the layers together. If you suspect it of a garbled picture, write `next_host_composer = "off"` under `[emulator]` in the instance's `modavd.toml`; after a cold boot Android composes by itself.
 
 What we changed on this path, by purpose:
@@ -37,14 +39,22 @@ What we changed on this path, by purpose:
 | Change | Notes |
 |---|---|
 | ReBAR hidden | On a discrete GPU, memory that is both device-local and host-visible is reported to Android as device-local only, so games do not write into video memory piece by piece. The manager always starts the engine with `ANDROID_EMU_VK_HIDE_REBAR=1` |
-| Render threads sleep less | When a thread runs out of commands it spins for 200 microseconds before sleeping, which saves a wake-up. `ANDROID_EMU_ASG_AWAKE_SPIN_US` changes the time, `0` turns it off |
-| ASTC textures | Decoded to RGBA8 by default. `ANDROID_EMU_VK_ASTC_BC3=2` converts two-dimensional, single-layer SRGB color textures to BC3, which takes less video memory; the rest stays as it is |
+| Render threads sleep less | When a thread runs out of commands it spins for 200 microseconds before sleeping, which saves a wake-up. `next_gpu_low_latency = "off"` turns it off from the next start |
+| ASTC textures | Stored as BC7 by default, which takes less video memory. `next_texture_compression = "off"` goes back to RGBA8 from the next start. Details are below the table |
 | Batched descriptor updates | The start arguments turn on `VulkanBatchedDescriptorSetUpdate`, which removes a large number of synchronous round trips between the guest and the host |
 | Memory use | The Vulkan staging area grows on demand, thread stacks are reserved but not committed, large buffers are returned after use, and on NVIDIA image memory is allocated later |
 | Correct pictures | Buffers are composed in the layout the guest released them in (garbled pictures on AMD), and the dimming behind dialogs is no longer too dark |
 | Process exit | When a game is force-killed, its render threads are cleaned up properly instead of spinning |
 
-Set environment variables before you start the manager; a manager that is already running does not see new values. The launcher only passes the variables it knows on to QEMU, so a new switch also needs a change to `env_passthrough_device.cc` in goldfish.
+ASTC textures stored as BC7:
+
+- **Size**: 1 byte per pixel, where RGBA8 takes 4.
+- **What is converted**: the LDR formats, SRGB and UNORM, with any block size. Only two-dimensional, single-layer, single-sample textures that are just sampled are converted, up to 8192×8192 pixels in total. The rest is decoded to RGBA8, and so is everything when the GPU lacks something the conversion needs.
+- **How**: in tiles of 2048×2048, one dispatch each, so that the GPU can switch to other work in between.
+- **The cost**: when a game changes a small part of a large atlas in every frame, the whole mip level is converted again each time, which is slower than RGBA8 ([ModAVD#1076](https://github.com/ModAVD/ModAVD/issues/1076)).
+- **Which one is in use**: the number after `ASTC BC3 mode` in the emulator log is what this boot really uses. `0` is RGBA8, `2` converts only SRGB to BC3, and `3` is the default, BC7. When the GPU cannot use BC7 it is `0`, and the same line says what is missing.
+
+The `next_` switches above go under `[emulator]` in the instance's `modavd.toml`. `next_window_gpu`, `next_gpu_low_latency` and `next_texture_compression` exist only on Windows. The manager turns them into environment variables for the engine or the window; the mapping is in the manager's [`next_env.go`](https://github.com/ModAVD/ModAVDManager/blob/main/internal/instsettings/next_env.go). The launcher only passes the variables it knows on to QEMU, so a new switch also needs a change to `env_passthrough_device.cc` in goldfish.
 
 ## Refresh rate {#fps}
 

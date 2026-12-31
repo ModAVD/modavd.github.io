@@ -19,6 +19,7 @@ flowchart TD
     DATA["userdata.img.qcow2<br/>the data disk (writable)"]
     UB["userdata.img<br/>blank base disk (sparse)"]
     KEY["encryptionkey.img.qcow2<br/>the key disk (writable)"]
+    WIN["modavd-keymap.json<br/>modavd-recordings\library.json"]
   end
   AVD --> inst
   DATA -.->|"backing (read-only)"| UB
@@ -28,6 +29,7 @@ flowchart TD
 - **The data disk** is a pair of files, and an instance does not start without both. `userdata.img` is the blank ext4 disk the engine creates on the first boot; it is made at the full size, but as a sparse file. `userdata.img.qcow2` is the writable layer on top of it. Games, login state, settings and the KernelSU modules are all in the writable layer.
 - **The key disk**: `encryptionkey.img.qcow2` is a very small writable layer on the `encryptionkey.img` of the system image. If that image is lost or replaced, the instance does not start, so its SHA-256 is checked before every start.
 - **The system disk**: instances use the images in `sdk\system-images\` directly and read-only, and have no system disk files of their own. Instances with an unencrypted `/data` use a copy in `guest-patches\`, which is shared too.
+- **Key mapping and recordings**: `modavd-keymap.json` holds the key mapping profiles, and `modavd-recordings\library.json` holds the recordings, at most 128 of them and 8 MiB.
 - There is no SD card image (`hw.sdCard=no`).
 - `mas-avd.json` uses the same format as AUTO-MAS; each instance's settings are under `instances.<i>` (memory, DPI, the per-app proxy, app keep-alive, the boss key, and so on). Switches for investigating problems are in `modavd.toml` in the instance's folder.
 
@@ -49,7 +51,8 @@ If step 2 fails and the original disk is intact, the instance starts at its old 
 
 - The source instance must be off. The new instance takes the number after the highest one in use, or an earlier gap when there is none left; the ports and adb serials are new.
 - `config.ini` is copied as is, only `avd.id`, `avd.name` and the display name change; this instance's settings in `mas-avd.json` are copied as is, dropping state that belongs to the instance such as the creation record, diagnostics and the boss key.
-- The disks are copied in full, and the two instances share no writable file. Only the parts of `userdata.img` that hold data are written, so its holes are kept; the key disk keeps its backing in the system image. Snapshots, lock files and the files the engine rewrites at every start are not copied.
+- The disks are copied in full, and the two instances share no writable file. Only the parts of `userdata.img` that hold data are written, so its holes are kept; the key disk keeps its backing in the system image. The key mapping profiles and the recordings are copied too. Snapshots, lock files and the files the engine rewrites at every start are not copied.
+- On Windows, a sparse source file is flushed to disk before the copy looks up which parts hold data: right after a shutdown, NTFS can leave out parts that are not written yet. If the flush fails, the copy stops.
 - **The Android device identifiers (Android ID, GSF ID) are copied as they are**, on purpose: changing them would make games log out. So a copied instance comes with the original games and login state.
 - Before starting, free space of at least the copy size + 2 GB is required; on failure or cancellation, the half-copied files are deleted.
 
@@ -82,6 +85,8 @@ flowchart LR
 - **Compacting the disk (while off)**: `disk <i> compact` on the CLI.
   - First `qemu-img check`; if the estimated saving is less than 16 MiB or 1% of the space used, it is skipped;
   - Otherwise convert makes a new file, compare verifies the content matches, then it is replaced atomically. The original disk is untouched until the replacement succeeds;
+  - Both files are checked once more right before the replacement. If either has changed, it stops and leaves the copy `userdata.cmp` and the mark `userdata.cmp.keep`; `error.details.reason` is `compact_image_changed`;
+  - While the mark is there, the instance cannot be started, copied or exported. Back up the whole instance folder first, check the data, and then remove the mark;
   - This requires NTFS or ReFS.
 - **Free up space**: the button of that name in the manager and `disk <i> reclaim` on the CLI do both steps in a row: start the instance headless if it is off, trim and wait until the guest is done (up to 5 minutes), shut down, compact, and start it again if it was running before.
 

@@ -45,7 +45,7 @@ For the hardware requirements (recommended and minimum), see the table in [Areas
 ## Verification
 
 - After building, start an instance on a machine with WHPX and a Vulkan driver, and run real games;
-- Graphics-related changes need to be checked on different GPUs. The maintainer has only one configuration, AMD CPU with NVIDIA GPU, so this part especially lacks people;
+- Graphics-related changes need to be checked on different GPUs. The maintainer has two computers, one with an integrated AMD GPU (Radeon 8060S) and one with a discrete NVIDIA GPU (RTX 4070 SUPER), both with AMD processors. Help is especially needed with Intel GPUs, discrete AMD GPUs and laptops with dual GPUs;
 - For changes to the disk I/O path or the shutdown flow (block devices, disk writes, anything related to sync, the data disk format, guest writeback parameters), the maintainer will run the hard-kill regression.
 
 ## Upstream

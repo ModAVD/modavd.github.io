@@ -33,7 +33,7 @@
 | ARM64 转译层 Digitalis（`sdk\emulator\engine-next\digitalis\`） | 多数是 Apache-2.0，bionic 部分多为 BSD | [ModAVDDigitalis](https://github.com/ModAVD/ModAVDDigitalis)，由上游 [Digitalis](https://github.com/DigitalisX64) 加 ModAVD 的补丁编成；组件里的 `SOURCES.json` 列出每个上游项目和提交 |
 | KernelSU 内核模块 `kernelsu.ko`（`engine-next\kernelsu\`） | GPL-2.0-only | [ModAVDKernelSU](https://github.com/ModAVD/ModAVDKernelSU) 为 ModAVD 用的安卓内核编译，对应源码和补丁见那个仓库的 THIRD_PARTY.md |
 | KernelSU 的 `ksuinit`、`ksud` 和管理应用（`engine-next\kernelsu\`） | GPL-3.0-or-later | 上游 [KernelSU](https://github.com/tiann/KernelSU) 原件 |
-| 系统安装器 InstallerX-Revived（`components\installerx-revived.apk`） | GPL-3.0-only | 上游 [InstallerX-Revived](https://github.com/wxxsfxyzm/InstallerX-Revived) 原件，源码可从 [ModAVDInstallerX](https://github.com/ModAVD/ModAVDInstallerX/releases) 下载；只装在[带执行桥的安卓 14 实例](../archive/#installerx)上 |
+| 系统安装器 InstallerX-Revived（`components\installerx-revived.apk`） | GPL-3.0-only | 上游 [InstallerX-Revived](https://github.com/wxxsfxyzm/InstallerX-Revived) 原件，源码可从 [ModAVDInstallerX](https://github.com/ModAVD/ModAVDInstallerX/releases) 下载。新建的安卓 17 实例默认用它，已有的可以[自己换](./apps#installerx)；[带执行桥的安卓 14 实例](../archive/#installerx)也用它 |
 | 社区版管理器界面 `ModAVD-NuxtUI(beta).exe`、`ModAVD-FlutterUI(beta).exe`（0.59.0 及以前在整包里，之后的版本只在 full 包里） | AGPL-3.0-or-later | [ModAVD-NuxtUI](https://github.com/ModAVD/ModAVD-NuxtUI)、[ModAVD-FlutterUI](https://github.com/ModAVD/ModAVD-FlutterUI) |
 
 不随包、只给安卓 14 实例按需下载的：

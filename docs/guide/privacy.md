@@ -45,6 +45,22 @@ Windows 上从 0.61.2 起，管理器每次开机前向电脑自带的 DNS 各�
 next_dns = "off"
 ```
 
+## 安卓会自动信任这台电脑的 adb {#adb-key}
+
+Windows 上，数据盘没加密、KernelSU 也开着的安卓 17 实例（新建的默认就是这样），每次开机都会把这台电脑的 adb 公钥加进安卓的信任名单。脚本和 MAA 这类工具连接时，不用再到安卓里点「允许」。
+
+- 公钥取自当前 Windows 用户的 `%USERPROFILE%\.android\adbkey.pub`，不带里面的用户名和电脑名。私钥不读取。
+- 名单里其他电脑的公钥不改动。
+
+不想自动信任，在实例目录的 `modavd.toml` 里关掉，下次开机生效：
+
+```toml
+[guest]
+next_control = "off"
+```
+
+关掉以后，管理器只能通过 adb 关机，adb 连不上时就没法正常关机。已经加进名单的公钥还在，要在安卓的开发者选项里选「撤消 USB 调试授权」清掉。
+
 ## 崩溃转储只留在本机 {#crash-dumps}
 
 - 位置：`<根目录>\runtime\next\tmp\emu-dev-crash-<版本>.db\`。

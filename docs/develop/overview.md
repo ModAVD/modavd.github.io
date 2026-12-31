@@ -55,7 +55,7 @@ ModAVD 主仓的[整包发版流程](https://github.com/ModAVD/ModAVD/blob/main/
 好几个分区的验证都要开实例：
 
 - **CPU**：x86_64，BIOS 里开着虚拟化（Intel VT-x / AMD SVM）。实例可以用 1–6 核，默认 6 核。
-- **内存**：实例内存可选 1–6 GB，默认 6 GB。模拟器进程占的内存比这个数多约 1.5 GB。
+- **内存**：实例内存可选 1–8 GB，默认 6 GB。模拟器进程占的内存比这个数多约 1.5 GB。
 - **硬盘**：放在 NTFS 盘上，装 ModAVD 和建实例要多少空间见[安装](../guide/install)。装了游戏的实例要几十 GB。
 
 ## 各分区要的硬件

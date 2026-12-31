@@ -15,10 +15,10 @@ Before the first one you need to download the Android 17 system image, about 2.2
 
 | Setting | Choices | Default |
 | --- | --- | --- |
-| Memory | 1024–6144 MB | 6144 MB |
+| Memory | 1024–8192 MB | 6144 MB |
 | Processor | 1–6 cores | 6 cores |
 | Frame rate | Common steps between 15 and 500 Hz | 60 Hz |
-| Resolution | 1080p or 720p, landscape or portrait | 1080p landscape |
+| Resolution | 1080p, 720p or a custom size (even numbers from 160 to 4096, width not below height), landscape or portrait | 1080p landscape |
 
 - The frame rate is the refresh rate of Android's screen. If a game locks its own frame rate, choose a multiple of it, for example 60 or 120 for a game locked at 60.
 - 720p uses fewer resources. Automation tools such as MAA need landscape, and the resolution set in the tool has to match.
@@ -30,6 +30,8 @@ Before the first one you need to download the Android 17 system image, about 2.2
 An instance runs x86_64 Android. Apps and games that only exist for ARM64 are run by a translator, by default the bundled [Digitalis](https://github.com/ModAVD/ModAVDDigitalis). When it cannot be used, the instance starts as usual with the Google translator from the image instead.
 
 If a game does not open or keeps crashing, choose the other one under **System → ARM64 translator** in the instance settings and try again; the change takes effect at the next start after you save it. After the package is updated, the first start still uses the previous Digitalis, and the start after that uses the new one.
+
+With **Auto**, a start that cannot use Digitalis uses Google instead, and later starts try Digitalis again. Only after three failures in a row does it stay on Google. To have it try again, choose **Google** under **ARM64 translator** and save, then choose **Auto** and save again; it takes effect at the next start. On the command line it is `tools\modavd.exe set <number> --next-translator auto`.
 
 ## Network {#network}
 
@@ -70,3 +72,10 @@ They show a running Android 17 instance as “Shut down”.
 - Extract the older version to a different folder and keep the current root folder; the instances and their data stay there as they are.
 - If you really must go back in the same root folder, first copy the whole folder somewhere else as a backup and check that it can be restored. The manager lists instances from their `.ini` files and the records in `mas-avd.json`; deleting an instance removes its folder, with the games and data in it, and those records. Do not delete anything until you have confirmed that the backup can be restored.
 :::
+
+0.63.1 cannot read these key mapping features added in 0.64.0:
+
+- the wheel, directional skills, and new keys such as the middle mouse button, the F keys, the numeric keypad and punctuation keys;
+- macros that repeat, macros with **When pressed again** set to **Restart**, macros with a Back or Home step, and macros triggered by Ctrl, Shift or Alt alone.
+
+If a single profile or macro uses one of them, 0.63.1 cannot read any key mapping profile of that instance. The instance still starts, the profile file is not damaged, and everything is back after you update again. If you want to keep using key mapping after going back, first export these profiles and macros in the 0.64.0 manager, then delete them from the instance.

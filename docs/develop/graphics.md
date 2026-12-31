@@ -28,8 +28,10 @@ flowchart TD
   DISP --> SHM["截图共享内存（见下）"]
 ```
 
-- **硬件和软件渲染**：由 `config.ini` 的 `hw.gpu.mode` 定。`host` 用显卡；`software` 用随包的 lavapipe，全靠 CPU，游戏会很卡。没有可用的显卡驱动时也会落到 lavapipe，管理器在开机后读出渲染器并警告。
-- **窗口**：`fishtank.exe` 连到引擎的 gRPC，像素由引擎直接写进共享内存，gRPC 只传帧信息。窗口用显卡把画面缩放到实际像素再显示（D3D11 加 DirectComposition），标题栏、菜单仍由 Qt 画。显卡出错、远程桌面，或有提示盖在画面上时，画面退回由 Qt 用 CPU 画；`MODAVD_WINDOW_GPU=0` 固定用 CPU，窗口日志里 `Window picture:` 一行写着用的是哪种和原因。窗口最小化、被藏起来或锁屏时不再接收画面。
+- **硬件和软件渲染**：由 `modavd.toml` 的 `[emulator]` 下 `next_render_mode` 定，没写或写 `"auto"` 时看 `config.ini` 的 `hw.gpu.mode`。硬件渲染（`"hardware"`，`config.ini` 里是 `host`）用显卡；软件渲染（`"software"`）用随包的 lavapipe，全靠 CPU，游戏会很卡。没有可用的显卡驱动时也会落到 lavapipe。
+- **软件渲染的提醒**：管理器在首次初始化、换了渲染设置，或以前没读到过渲染器时，从 `dumpsys SurfaceFlinger` 的 Vulkan 设备名认出渲染器，是软件渲染就警告。改了 GPU 厂商或名称的实例不读。
+- **窗口**：`fishtank.exe` 连到引擎的 gRPC，像素由引擎直接写进共享内存，gRPC 只传帧信息。窗口用显卡把画面缩放到实际像素再显示（D3D11 加 DirectComposition），标题栏、菜单仍由 Qt 画。显卡出错、远程桌面，或有提示盖在画面上时，画面退回由 Qt 用 CPU 画。`[emulator]` 下写 `next_window_gpu = "off"` 固定用 CPU，下次打开窗口生效。窗口日志里 `Window picture:` 一行写着用的是哪种和原因。窗口最小化、被藏起来或锁屏时不再接收画面。
+- **画面方向**：窗口经实例的私有 adb 读取。adb 断开后按最后确认的方向继续显示和触摸，连上后重新确认；第一次读到方向之前不接受触摸。
 - **合成**：默认由宿主拼合各个图层。怀疑花屏和它有关时，在实例的 `modavd.toml` 的 `[emulator]` 下写 `next_host_composer = "off"`，冷启动后改由安卓自己合成。
 
 我们在这条路上改的，按用处分：
@@ -37,14 +39,22 @@ flowchart TD
 | 改了什么 | 说明 |
 |---|---|
 | 隐藏 ReBAR | 独立显卡上，「显存且主机可见」的内存对安卓只报成显存，避免游戏往显存里逐点写。管理器开机时总带 `ANDROID_EMU_VK_HIDE_REBAR=1` |
-| 渲染线程少睡眠 | 指令读空以后先空转 200 微秒再睡，少一次唤醒。`ANDROID_EMU_ASG_AWAKE_SPIN_US` 改时长，`0` 关掉 |
-| ASTC 纹理 | 默认解成 RGBA8。`ANDROID_EMU_VK_ASTC_BC3=2` 把二维、单层的 SRGB 颜色纹理转成 BC3，少占显存；其余照旧 |
+| 渲染线程少睡眠 | 指令读空以后先空转 200 微秒再睡，少一次唤醒。`next_gpu_low_latency = "off"` 关掉，下次开机生效 |
+| ASTC 纹理 | 默认存成 BC7，少占显存。`next_texture_compression = "off"` 退回 RGBA8，下次开机生效。细节见表后 |
 | 描述符批量更新 | 开机参数打开 `VulkanBatchedDescriptorSetUpdate`，少掉大量客体和宿主之间的同步往返 |
 | 占用 | Vulkan 暂存区按需增长，线程栈只保留不提交，大块缓冲用完归还，NVIDIA 上推迟分配图像内存 |
 | 画面正确性 | 按客体交出时的布局合成（AMD 花屏），修正对话框背后的遮罩过暗 |
 | 进程退出 | 游戏被强杀后能正常清理它的渲染线程，不留空转 |
 
-环境变量要在管理器启动之前设好，已经开着的管理器读不到新值。启动器只把它认识的变量交给 QEMU，新加开关时要同时改 goldfish 的 `env_passthrough_device.cc`。
+ASTC 纹理存成 BC7：
+
+- **占多少**：每像素 1 字节，RGBA8 要 4 字节。
+- **哪些会转**：LDR 的 SRGB 和 UNORM 格式，块大小不限。只转二维、单层、单采样、只用来采样的纹理，总像素不超过 8192×8192。其余的解成 RGBA8；显卡缺少需要的功能时，全部解成 RGBA8。
+- **怎么转**：按 2048×2048 一块拆开，每块一次 dispatch，显卡在两块之间能切去做别的。
+- **代价**：游戏每帧都改大图集的一小块时，每次都要把那一级 mip 整个重转，比 RGBA8 慢（[ModAVD#1076](https://github.com/ModAVD/ModAVD/issues/1076)）。
+- **看用的是哪种**：模拟器日志里 `ASTC BC3 mode` 后面的数字是这次开机实际用的，`0` 是 RGBA8，`2` 只把 SRGB 转成 BC3，`3` 是默认的 BC7。显卡用不了 BC7 时是 `0`，同一行写着缺什么。
+
+上面这些 `next_` 开关写在实例 `modavd.toml` 的 `[emulator]` 下。`next_window_gpu`、`next_gpu_low_latency` 和 `next_texture_compression` 只有 Windows 上有，由管理器换成环境变量，交给引擎或窗口，对照表在管理器的 [`next_env.go`](https://github.com/ModAVD/ModAVDManager/blob/main/internal/instsettings/next_env.go)。启动器只把它认识的变量交给 QEMU，新加开关时要同时改 goldfish 的 `env_passthrough_device.cc`。
 
 ## 刷新率 {#fps}
 

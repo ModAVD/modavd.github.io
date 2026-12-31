@@ -37,7 +37,7 @@ ModAVD 用 Google 新一代的 Android Emulator（goldfish 启动器、QEMU 11�
 
 - 独立显卡上，不让游戏直接写显存里能被 CPU 访问的那一块（ReBAR），避免有的游戏每次写都要等显卡。用管理器或命令行开机时这一项总是打开。
 - 读图形命令的线程没活时先等 200 微秒再睡，安卓里的图形线程少发很多唤醒通知，少占 CPU。`next_gpu_low_latency = "off"` 关掉。
-- 可以把一部分 ASTC 彩色贴图转成显卡直接支持的 BC3 格式，少占显存。默认关闭，见[画面和截图](../develop/graphics#render)。
+- ASTC 贴图默认存成显卡直接支持的 BC7 格式，贴图多的游戏少占很多显存；显卡不支持时自动不用。贴图颜色或细节不对时，用 `next_texture_compression = "off"` 关掉。细节见[画面和截图](../develop/graphics#render)。
 - 修了 AMD 显卡上切换画面时的彩色噪点、部分安卓对话框背后过暗，以及几处 Vulkan 应用让模拟器崩溃或卡死的问题。
 
 画面异常时先试哪个，见[常见问题](./faq#graphics)。本页的开关都写在实例的 `modavd.toml` 里，步骤见[改开关](./faq#env)。

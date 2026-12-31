@@ -14,7 +14,9 @@
 
 - 带 `--json` 时，stdout 是一行 JSON，日志在 stderr，两个要分开收；
 - 成没成、错在哪，看 `error.code`；
-- `create` 建完会先开机做首次初始化（装 KernelSU 模块和转译层），中间多冷启动一次，再关机，一般要几分钟，时限要放宽；
+- `create` 建完会先开机做首次初始化（装 KernelSU 模块和转译层），再关机。一般只开一次机，少数情况中间多冷启动一次（见[新建时的那次开机](./boot#create)），时限要放宽，管理器自己的上限是 20 分钟；
+- 安卓已开好但 adb 连不上时，`start` 约 30 秒后返回 `timeout`，`error.details.reason` 是 `adb_unavailable`。实例继续运行，不要当成没开起来去强杀。`/data` 不加密、开着 KernelSU 和 `next_control` 的实例（新建的默认就是）才会这样报；
+- 这时 `status`、`info`、`list` 里仍是 `online`，另带 `adb_unavailable: true`。`shell`、`install`、`launch` 这些走 adb 的命令会失败，要恢复连接，先正常关机再开机；
 - 关机走 `modavd stop`，它先 sync 再关；
 - adb 只走根目录的私有 server，不碰 5037。
 

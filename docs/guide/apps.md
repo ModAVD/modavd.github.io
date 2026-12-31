@@ -6,10 +6,12 @@
 
 | 游戏 | 结果 | 最近一次 |
 |---|---|---|
-| 《明日方舟》 | 能玩，用 MAA 跑完了一轮日常 | 0.58.0 |
+| 《明日方舟》 | 能玩，用 MAA 跑完了一轮日常 | 0.63.0 |
 | 《重返未来：1999》 | 能启动，没跑日常 | 0.52.0 |
 
-能正常玩的游戏见[支持游戏](../develop/testing#supported-games)。《崩坏：星穹铁道》《阴阳师》《如鸢》还没在 Android 17 上测过。实例设置和帧率见[维护者实测的游戏](../develop/testing#tested-games)和[用户报告的游戏](../develop/testing#reported-games)。你玩的游戏能不能跑，欢迎[告诉我们](./feedback#能跑起来也欢迎说一声)。
+《阴阳师》国服和《蔚蓝档案》国服能走到登录，登录以后没测。这两款要用默认的 Digitalis 转译，别换成 Google。《蔚蓝档案》偶尔会停在「游戏数据初始化中…」，这时关掉游戏再打开（[#1092](https://github.com/ModAVD/ModAVD/issues/1092)）。
+
+能正常玩的游戏见[支持游戏](../develop/testing#supported-games)。《崩坏：星穹铁道》《如鸢》还没在 Android 17 上测过。实例设置和帧率见[维护者实测的游戏](../develop/testing#tested-games)和[用户报告的游戏](../develop/testing#reported-games)。你玩的游戏能不能跑，欢迎[告诉我们](./feedback#能跑起来也欢迎说一声)。
 
 只有 ARM64 版本的游戏打不开时，先[换一种转译层](./faq#arm64-game)试试。
 
@@ -66,4 +68,10 @@
 
 想关掉，在实例目录的 `modavd.toml` 里把 `[guest]` 下的 `download_disk`、`launch_prefetch` 或 `[host]` 下的 `data_prefetch` 设为 `false`，下次开机生效。
 
-<a id="installerx"></a>系统安装器 InstallerX-Revived 只装在带执行桥的安卓 14 实例上，见[归档](../archive/#installerx)。
+## 应用安装器 {#installerx}
+
+只有 Windows。在新建的安卓 17 实例里打开安装包或卸载应用时，用的是 InstallerX-Revived。除了 APK，它还能装 XAPK、APKS 和 APKM。
+
+- 0.63.1 以前建的实例和导入的实例，仍用安卓自带的安装器。要更换，在实例设置的「系统」→「应用安装器」里选，下次开机生效。第一次换成 InstallerX 会多重启一次。
+- Play 商店、管理器的「安装 APK」和「导入游戏」不经过它。
+- 安卓 14 实例见[归档](../archive/#installerx)。

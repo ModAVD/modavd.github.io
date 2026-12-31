@@ -5,6 +5,8 @@
 - 管理器 `ModAVD.exe`：给人用的界面。页面在 `internal/ui/web/`，原生 JS / CSS；
 - 命令行 `modavd.exe` 和它的 MCP 服务：给脚本、AUTO-MAS、AI 助手用。
 
+`ModAVD.exe` 后面带命令时也走命令行那份 `internal/cli`，只运行命令、不打开界面，例如 `ModAVD.exe list`。`update install`、`update recover` 和 `mcp` 只能用 `tools\modavd.exe`。新加的命令两个程序里都能用；不能在 `ModAVD.exe` 里跑的，写进 `internal/cli/manager_exe.go` 的 `managerRefusal`。
+
 想找活干，从[管理器的 issue](https://github.com/ModAVD/ModAVD/issues?q=is%3Aissue%20is%3Aopen%20label%3Aarea%3Amanager) 里挑。使用者看的介绍见[组件：管理器和命令行](../guide/manager)，它在整个 ModAVD 里的位置见[整体架构](./architecture)。
 
 | 想知道 | 看哪里 |

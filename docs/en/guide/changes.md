@@ -37,7 +37,7 @@ The emulator does not upload usage statistics or crash reports, does not check f
 
 - On discrete GPUs, games do not write directly to the part of video memory that the CPU can reach (ReBAR), because some games would wait for the GPU on every write. This is always on when you start with the manager or the CLI.
 - When the thread that reads graphics commands runs out of work, it waits 200 microseconds before it sleeps. The graphics thread in Android then sends far fewer wake-up notifications and uses less CPU. `next_gpu_low_latency = "off"` turns this off.
-- Some ASTC color textures can be converted to BC3, a format the GPU supports directly, to use less video memory. This is off by default; see [Graphics and screenshots](../develop/graphics#render).
+- ASTC textures are stored as BC7, a format the GPU supports directly, so games with many textures use much less video memory. This is skipped when the GPU does not support BC7. If the colors or details of textures look wrong, `next_texture_compression = "off"` turns it off. For details, see [Graphics and screenshots](../develop/graphics#render).
 - Fixed colored noise when the screen changes on AMD GPUs, overly dark backgrounds behind some Android dialogs, and several Vulkan problems that made the emulator crash or hang.
 
 For what to try first when the picture looks wrong, see [Common problems](./faq#graphics). The switches on this page are in the instance's `modavd.toml`; for the steps, see [Change a switch](./faq#env).

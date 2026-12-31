@@ -18,6 +18,15 @@ On the command line, shut down all instances first, right-click the tray icon an
 
 If an update was interrupted, run `.\tools\modavd.exe update recover`. It finishes the last update or rolls it back.
 
+## The Linux package {#linux}
+
+The Linux x64 package is updated only in the manager. Save your progress in games, run `./modavd-gui` in the root folder and click **Update** under **Settings** → **Update**.
+
+- It always downloads the whole package from GitHub. MirrorChyan cannot be used.
+- `sdk`, `avd` and `mas-avd.json` are left alone.
+- The command line cannot update it. `./modavd update check` only tells you whether there is a new version.
+- If the manager says it cannot update by itself, do not extract the new package over the old one. Follow [Updating the Linux full package by hand](https://github.com/ModAVD/ModAVDManager/blob/main/docs/en/maintenance.md#updating-the-linux-full-package-by-hand).
+
 ## Previews {#preview}
 
 A version with a rebuilt engine or window may come out as a preview before its release. Its version is written as `0.<Y>.<Z>-beta.<K>`, and it is currently available as the Windows package only. A preview may not be fully tested on real computers yet, so back up important instances and data before you update.

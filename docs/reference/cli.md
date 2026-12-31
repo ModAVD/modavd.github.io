@@ -9,6 +9,19 @@
 - `<编号>` 是实例编号，写成 `3` 或 `mas_3`。可用的编号是 0–9，没有 5。
 - 脚本里加 `--json`，标准输出只有一行 JSON，日志走标准错误。
 - adb 用根目录自己的服务，不会启动默认的 5037。电脑上已经有 5037 的 adb 服务在运行时，开着的实例也会登记进去（名字像 `emulator-20010`），方便别的工具找到；不想要就在 `mas-avd.json` 里把 `shareDefaultAdbServer` 设成 `false`。实例的 adb 地址在 `list` 里看。
+- Windows 上，根目录里的 `ModAVD.exe` 也能直接运行这些命令，例如 `ModAVD.exe --json list`，输出和退出码相同，给只认 `ModAVD.exe` 的程序用。`update install`、`update recover` 和 `mcp` 除外。自己在终端里操作还是用 `tools\modavd.exe`：终端不等 `ModAVD.exe` 结束就回到提示符。
+
+### Linux 上的差别 {#linux}
+
+Linux x64 整包的命令行是根目录里的 `./modavd`，例如 `./modavd list`。本页的例子按 Windows 写，把 `.\tools\modavd.exe` 换成 `./modavd` 就行。实例默认不登记到 5037 的 adb 服务，要登记就把 `shareDefaultAdbServer` 设成 `true`。
+
+下面这些在 Linux 上不能用：
+
+- 复制和备份：`clone`、`export`、`import`
+- 应用代理和导入游戏：`proxy`、`game-sources`、`game-apps`、`game-files`、`import-game`
+- 磁盘和窗口：`disk` 里除了 `info` 的操作、`window` 的 `hide`
+- 组件和更新：`components fetch`、`update install`、`update recover`（更新整包见[升级](../guide/upgrade#linux)）
+- `set` 的选项：`--data-gb`、`--app-keepalive`、`--next-installer`、`--boss-key`
 
 ## 常用命令 {#common}
 
@@ -30,6 +43,7 @@
 ```
 
 - `start` 等安卓开完、开机设置做完才返回。没有 `restart`，要重启就先 `stop` 再 `start`。
+- Linux 上带窗口打开游戏时，可以加 `--wait`，等游戏退出才返回：`./modavd start 1 --window --launch com.example.game --wait`。Windows 不支持 `--wait`，会报错（退出码 4），不开机。
 - 带窗口运行的实例要换成后台运行，先 `stop` 再 `start`。
 - `stop` 先让前台应用保存，再同步数据、让安卓正常关机。`--force` 跳过安卓的关机步骤，只在实例没有反应时用。
 
@@ -45,15 +59,17 @@
 
 | 选项 | 可以填 | 新建时的默认值 |
 | --- | --- | --- |
-| `--memory` | 1024–6144 MB，写成 `6144`、`6144M` 或 `6G` | 6144 MB |
+| `--memory` | 1024–8192 MB，写成 `6144`、`6144M` 或 `6G` | 6144 MB |
 | `--cpu` | 1–6 | 6 |
 | `--fps` | 15、30、60、75、90、100、120、144、165、180、200、240、280、300、360、480、500 | 60 |
-| `--resolution` | `1080`（1920×1080）或 `720`（1280×720） | `1080` |
+| `--resolution` | `1080`（1920×1080）、`720`（1280×720），或自己定宽高，如 `1600x900`（160–4096 的偶数，宽不小于高） | `1080` |
 | `--dpi` | `auto`，或 160、240、280、320、400、480 | `auto`：1080p 是 280，720p 是 240 |
 | `--orientation` | `landscape`（横屏）或 `portrait`（竖屏） | `landscape` |
 | `--data-gb` | `auto`（按实际写入增长，最多 256 GB），或 16–512 | `auto` |
 
-`set` 改的设置下次开机生效，老板键马上生效。`set` 还能改声音（`--sound always|window|off`）、[应用保活](../guide/apps#应用保活)（`--app-keepalive on|off`）、[转译层](../guide/next-engine#translator)（`--next-translator auto|google|digitalis`）、机型（`--device-profile`）和[老板键](../guide/manager#老板键和托盘)（`--boss-key`）。
+`set` 改的设置下次开机生效，老板键马上生效。`set` 还能改声音（`--sound always|window|off`）、[应用保活](../guide/apps#应用保活)（`--app-keepalive on|off`）、[转译层](../guide/next-engine#translator)（`--next-translator auto|google|digitalis`）、[应用安装器](../guide/apps#installerx)（`--next-installer installerx|stock`）、机型（`--device-profile`）和[老板键](../guide/manager#老板键和托盘)（`--boss-key`）。
+
+Windows 上新建的实例默认带 InstallerX。想用安卓自带的安装器，给 `create` 加 `--stock-installer`。
 
 ## 按应用走代理 {#proxy}
 

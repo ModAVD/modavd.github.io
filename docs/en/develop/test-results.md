@@ -25,6 +25,8 @@ A game that has an automation script and tasks that do not consume resources can
 
 | Release | Date | Frame rate | Resource use | Notes |
 |---|---|---|---|---|
+| 0.64.0 | 2026-12-31 | Home screen only | None | Functions tested on a PC with AMD integrated graphics, with the window and textures also tested on an NVIDIA PC; no full regression. New engine and window program rebuilt, more ASTC textures stored as BC7, wheel bindings, directional skills, looping macros and operation recordings in the window, new manager and Digitalis translator. Comes with a Linux x64 package, which was not tested here |
+| 0.63.1 | 2026-12-30 | None | None | No regression run; only the manager changed, with the new engine and window program of 0.63.0 |
 | 0.63.0 | 2026-12-30 | Yes | Yes | Arknights dailies only; new engine and window program rebuilt, textures stored as BC7 by default, touch screens work in the window, new manager |
 | 0.62.0 | 2026-12-29 | Home screen only | None | Functions tested on another PC with AMD integrated graphics, no full regression; new engine and window program rebuilt, frame generation and super resolution added as test features, new manager |
 | 0.61.2 | 2026-12-28 | None | None | No regression run, only a quick try on another PC; only the manager changed in the standard package, with the new engine and window program of 0.61.1 |
@@ -39,6 +41,45 @@ A game that has an automation script and tasks that do not consume resources can
 | 0.57.0 | 2026-12-23 | Yes | Yes | Arknights dailies only, the first with Digitalis as the default translator; new engine rebuilt, window program reused from 0.56.0 |
 | 0.56.1 | 2026-12-22 | No | No | Classic engine removed from the package; new engine, window and manager reused from 0.56.0; only updates and boots tested |
 | 0.56.0 | 2026-12-22 | Yes | Yes | Arknights dailies only; window program rebuilt, new engine reused from 0.55.0 |
+
+## 0.64.0 (2026-12-31) {#v0-64-0}
+
+**Conditions**: the released 0.64.0 Windows x64 packages (ZIP SHA-256 prefix `e05fe4cd` for the standard package, `3d214d7f` for the `-full` package). This release rebuilt the new engine and the window program and has manager 1.13.0 and Digitalis 1.2.6. The ZIPs tested are the ones that were released.
+
+No daily tasks were run for this release. Functions were tested on two PCs, with Android 17 Google Play instances on both:
+
+- **AMD PC**: AMD Ryzen AI MAX+ 395 (integrated Radeon 8060S), 128 GB of memory, Windows 11 (26300). The instance ran at 1080p, 60 Hz with 6 GB / 6 cores. Unless noted otherwise, results are from this PC;
+- **NVIDIA PC**: RTX 4070 SUPER, driver 610.88, a 2560×1440 screen at 100% scaling. The instance ran at 720p with 6 GB / 6 cores. The window was tested with the released package. Textures, creating, starting and stopping were tested with the candidate package before it, which has the same new engine, manager and Digitalis.
+
+### Functional regression (0.64.0)
+
+- **Passed**:
+  - **Upgrade**: updating with the updater built into 0.63.1 downloaded 75 MB of the 322 MB package. All 399 files match the new package, and the instance data and the existing key mapping profiles are kept;
+  - **Starting**: three starts in a row without a window after the update took 18.4, 12.1 and 12.0 seconds. The first one still used the old Digitalis; from the second one on it is 1.2.6;
+  - **Creating an instance**: 46 seconds, against 61 seconds with 0.63.1 on the same PC, one run each; 37.7 seconds on the NVIDIA PC;
+  - **Key mapping**: the wheel, a directional skill, F6, the middle mouse button, a hold-to-repeat macro and direct clicks arrive the right number of times in the right places;
+  - **Operation recordings**: opening the menu, maximizing, and entering and leaving full screen do not interrupt a recording, and saving and playback work. On the NVIDIA PC, minimizing, switching to another program and rotating the screen end the recording with a notice, and the part already recorded can be saved;
+  - **Looping macros**: clicking Home in the title bar stops the macro. On the NVIDIA PC, Back, quick settings, a right click on the picture, and switching or closing the current tab stop it too;
+  - **Copying and reclaiming space**: a copy made right after shutdown has the same data as the original, and the data is unchanged after reclaiming space and starting again;
+  - **Game**: Arknights starts cold to its home screen without a crash and runs at 60 fps there;
+  - **`-full` package**: both community interfaces open.
+- **Not tested**: Intel graphics cards; a physical wheel; recording while touching with fingers; frame generation; daily tasks and battles; screens with scaling other than 100%; the Update button on the manager page; the Linux x64 package.
+
+### Less VRAM for textures (0.64.0)
+
+From 0.64.0, ASTC textures with smaller blocks, such as 5x5, are stored as BC7 too. Measured with a purpose-made texture program, using only 4096×4096 textures with 5x5 blocks:
+
+| Graphics card | Textures | Extra VRAM, not compressed | Extra VRAM, 0.64.0 default |
+|---|---:|---:|---:|
+| Radeon 8060S (AMD PC) | 24 | 2309 MB (engine of 0.63.0) | 686 MB |
+| RTX 4070 SUPER (NVIDIA PC) | 48 | 3697 MB (0.64.0 with compression off) | 1403 MB |
+
+- **Picture quality**: compared with decoding on the CPU on the AMD PC, 5x5 photos reach a PSNR of 56 dB. An interface picture full of small text reaches 42 dB, with about 0.2% of the color values off by more than 16. On the NVIDIA PC, photos reach 50–56 dB and interface pictures 44–46 dB, with no color cast.
+- **Cost**: when a game changes a small part of a large texture every frame, the whole texture is converted again, which takes about 40 milliseconds each time instead of 13. If such a game gets slower, turn this off with `next_texture_compression = "off"`.
+
+## 0.63.1 (2026-12-30)
+
+This release had no regression run (Windows x64 ZIP SHA-256 prefix `edde797c` for the standard package, `d2198280` for the `-full` package). The standard package only moved to manager 1.12.0; the new engine and window program are the files released with 0.63.0, so see [0.63.0](#v0-63-0) for frame rate and resource use.
 
 ## 0.63.0 (2026-12-30) {#v0-63-0}
 

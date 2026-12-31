@@ -12,7 +12,7 @@ Windows 上的进程和组件细节见[整体架构](./architecture)。
   - gfxstream 的宿主端把客体发来的绘制指令交给宿主显卡；
   - 窗口是单独的程序，连到引擎上显示画面、送输入。
 - **客体**是一整套安卓，从内核到应用，来自 Google 的系统镜像。镜像文件不改，要加的东西在开机时加。
-- 两层之间只经虚拟硬件和显卡管道打交道。**管理器**在宿主上，经 adb 和模拟器控制台管理客体。
+- 两层之间只经虚拟硬件和显卡管道打交道。**管理器**在宿主上，经 adb 和模拟器控制台管理客体。Windows 上还有一条不经 adb 的客体通道，adb 连不上时也能保存数据、正常关机，见[客体里的组件](./architecture#guest)。
 
 下面这张图可以切换平台。实色框是 ModAVD 自己编或打了补丁的，虚线框是原样拿来用的。
 
@@ -24,17 +24,19 @@ Windows 上的进程和组件细节见[整体架构](./architecture)。
 - **引擎是自编的**：启动器来自 AOSP 的 goldfish，虚拟机是上游 QEMU 11，再加 gfxstream 和 libslirp，四份源码都带 ModAVD 的补丁（ModAVD 仓库的 `patches/engine/`）。怎么编见[从源码构建](./build)。
 - **窗口**：`fishtank.exe`，自编，补丁在 `patches/window/`。
 - **客体**：Google Play 版的 Android 17 镜像，x86_64。
-- **开机时加的**：带 KernelSU 的 ramdisk，由同一个根目录的实例共用；ModAVD 的 KernelSU 模块和 Digitalis 转译层装在每台实例自己的数据盘里，在应用进程启动之前挂上。见[开机和关机](./boot#modules)。
+- **开机时加的**：带 KernelSU 的 ramdisk，内容相同的实例共用一份；ModAVD 的 KernelSU 模块和 Digitalis 转译层装在每台实例自己的数据盘里，在应用进程启动之前挂上。见[开机和关机](./boot#modules)。
 
 ## Linux x64（实验性） {#linux}
 
 - **状态**：0.61.0 起有整包 `ModAVD-<版本>-linux-x64.tar.gz`，在 [ModAVD 的 Releases](https://github.com/ModAVD/ModAVD/releases) 下载，带社区维护的 Flutter 管理器、命令行和窗口程序。解压到路径只含英文字符的新目录，运行 `./modavd-gui`。SDK 平台工具、模拟器、引擎和系统镜像要自己准备，步骤见包里的 `README.md`。没有 Linux 包的版本也照常发布，看每一版的附件。
+- **更新**：在管理器的「设置」→「更新」里检查并安装，SDK、实例和配置都保留，每次下载整包。命令行只能查有没有新版，不能装。不要把新包直接解压到旧目录上。
 - **引擎是官方的**：Google 新一代模拟器的 Linux 预览版（QEMU 11），原样使用，放在 `sdk/emulator/engine-next/`；常规 SDK 只提供 `qemu-img` 这类工具。虚拟化用 KVM。截图共享内存这些 ModAVD 自己加的功能，官方引擎里没有。
-- **窗口**：Linux 版的 Fishtank，整包里带着，要 X11 或 XWayland。单独下载管理器的要自己装到 `ui/fishtank/`，没装只能无头开机。
+- **窗口**：Linux 版的 Fishtank 0.1.1，整包里带着，要 X11 或 XWayland。单独下载管理器的要自己装到 `ui/fishtank/`，没装只能无头开机。Windows 窗口的操作录制和回放、循环宏、滚轮和 F 键等扩展按键，Linux 上还没有。
 - Linux 和 Windows 的**客体**都用 Android 17 x86_64 Google Play 镜像。Linux 整包自带 KernelSU 和 [Digitalis](https://github.com/ModAVD/ModAVDDigitalis)。
 - **ARM64 转译**默认用 Digitalis，管理器会通过 KernelSU 自动加载它。Digitalis 不可用时，管理器会改用镜像自带的 Google 转译。首次安装或更新模块时，实例会自动多冷启动一次。
+- **带 IBT 防护的电脑**：较新的 Intel 处理器（如 12 代酷睿）配 Linux 6.18 或更新的内核时，KVM 会把 IBT 防护交给安卓，随包的 KernelSU 模块遇到它会让安卓反复重启（[ModAVD#1045](https://github.com/ModAVD/ModAVD/issues/1045)）。管理器每次开机前先问 KVM，遇到这种电脑就不加载 KernelSU，改用 Google 转译并给出提示。这种电脑上不要写 `next_kernelsu = "on"`，写了仍会加载，只多一条警告。
 - 启用 KernelSU 后，**客体的 ADB shell 有 root 权限**，普通应用默认没有。要同时关闭 KernelSU 和 Digitalis，打开实例目录里的 `modavd.toml`，在 `[guest]` 下设 `next_kernelsu = "off"`，下次冷启动生效。
-- **机型预设**仍需在同一节写明 `next_kernelsu = "on"`。用独立管理器时，还可以同时设 `next_linker_alias = true`，给 `linker64` 加旧符号名。
+- **机型预设**仍需在同一节写明 `next_kernelsu = "on"`，所以带 IBT 防护的电脑上用不了。用独立管理器时，还可以同时设 `next_linker_alias = true`，给 `linker64` 加旧符号名。
 - **还没有**：复制实例、离线磁盘工具、给应用 root、客体库补丁、在线下载组件。
 
 ## macOS（Apple Silicon） {#macos}

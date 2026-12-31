@@ -6,10 +6,12 @@ These are the games the maintainer has actually run on Android 17 instances:
 
 | Game | Result | Last tested |
 |---|---|---|
-| *Arknights* | Playable; MAA completed a round of dailies | 0.58.0 |
+| *Arknights* | Playable; MAA completed a round of dailies | 0.63.0 |
 | *Reverse: 1999* | Starts; dailies not run | 0.52.0 |
 
-For games that play normally, see [Supported games](../develop/testing#supported-games). *Honkai: Star Rail*, *Onmyoji* and *Ruyuan* have not been tested on Android 17 yet. For the instance settings and frame rates, see [Games tested by the maintainer](../develop/testing#tested-games) and [Games reported by users](../develop/testing#reported-games). [Tell us](./feedback#tell-us-when-it-works-too) whether your game runs.
+The mainland China releases of *Onmyoji* and *Blue Archive* get as far as sign-in; what comes after has not been tested. Keep the default Digitalis translator for these two, not Google. *Blue Archive* sometimes hangs while it initializes its game data; if it does, close the game and open it again ([#1092](https://github.com/ModAVD/ModAVD/issues/1092)).
+
+For games that play normally, see [Supported games](../develop/testing#supported-games). *Honkai: Star Rail* and *Ruyuan* have not been tested on Android 17 yet. For the instance settings and frame rates, see [Games tested by the maintainer](../develop/testing#tested-games) and [Games reported by users](../develop/testing#reported-games). [Tell us](./feedback#tell-us-when-it-works-too) whether your game runs.
 
 If a game that only exists for ARM64 does not open, try [the other translator](./faq#arm64-game) first.
 
@@ -66,4 +68,10 @@ These are on by default and need no setup:
 
 To turn one off, set `download_disk` or `launch_prefetch` under `[guest]`, or `data_prefetch` under `[host]`, to `false` in `modavd.toml` in the instance folder. It takes effect at the next start.
 
-<a id="installerx"></a>The InstallerX-Revived system installer is only used on Android 14 instances with the execution bridge; see [the archive](../archive/#installerx).
+## Package installer {#installerx}
+
+Windows only. When you open an app package or uninstall an app in a new Android 17 instance, InstallerX-Revived handles it. Besides APK files, it installs XAPK, APKS and APKM files.
+
+- Instances created before 0.63.1 and imported ones keep Android's own installer. To change it, choose one under **System** → **Package installer** in the instance settings. It takes effect at the next start. The first switch to InstallerX restarts the instance once more.
+- The Play Store, and **Install APK** and **Import games** in the manager, do not go through it.
+- For Android 14 instances, see [the archive](../archive/#installerx).

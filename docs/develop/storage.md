@@ -19,6 +19,7 @@ flowchart TD
     DATA["userdata.img.qcow2<br/>数据盘（可写）"]
     UB["userdata.img<br/>空白底盘（稀疏）"]
     KEY["encryptionkey.img.qcow2<br/>密钥盘（可写）"]
+    WIN["modavd-keymap.json<br/>modavd-recordings\library.json"]
   end
   AVD --> inst
   DATA -.->|"底层（只读）"| UB
@@ -28,6 +29,7 @@ flowchart TD
 - **数据盘**：两个文件配成一对，缺一个都开不了机。`userdata.img` 是引擎第一次开机时建的空白 ext4，按上限的大小建，但是稀疏文件；`userdata.img.qcow2` 是压在它上面的可写层。游戏、登录状态、设置，还有 KernelSU 的模块都在可写层里。
 - **密钥盘**：`encryptionkey.img.qcow2` 是很小的可写层，底层是系统镜像里的 `encryptionkey.img`。底层丢了或者换了，实例开不了机，所以每次开机前按 SHA-256 核对。
 - **系统盘**：各实例直接只读用 `sdk\system-images\` 里的镜像，没有自己的系统盘文件。`/data` 不加密的实例用 `guest-patches\` 里的一份副本，也是共用的。
+- **按键方案和操作录制**：`modavd-keymap.json` 是按键方案，`modavd-recordings\library.json` 是录制库，最多 128 条、8 MiB。
 - 没有 SD 卡镜像（`hw.sdCard=no`）。
 - `mas-avd.json` 写法和 AUTO-MAS 一致；每台实例的设置在 `instances.<i>` 下（内存、DPI、按应用代理、应用保活、老板键等）。排查用的开关在实例目录的 `modavd.toml`。
 
@@ -49,7 +51,8 @@ flowchart TD
 
 - 源实例要关着。新实例的编号接在现有最大的编号后面，后面没有空位时才补前面的；端口和 adb 序列号都是新的。
 - `config.ini` 照抄，只改 `avd.id`、`avd.name`、显示名；`mas-avd.json` 里这台的设置照抄，去掉新建记录、诊断、老板键这类跟着实例走的状态。
-- 磁盘整份复制，两台不共用任何可写文件。`userdata.img` 只写有数据的部分，保留空洞；密钥盘连同指向系统镜像的后备关系一起保留。不复制快照、锁文件和引擎每次开机重写的文件。
+- 磁盘整份复制，两台不共用任何可写文件。`userdata.img` 只写有数据的部分，保留空洞；密钥盘连同指向系统镜像的后备关系一起保留。按键方案和操作录制也一起复制。不复制快照、锁文件和引擎每次开机重写的文件。
+- Windows 上复制稀疏文件，要先把源文件刷到磁盘，再查哪些部分有数据：刚关机时 NTFS 可能漏报还没写完的部分。刷不下去就停止复制。
 - **安卓设备标识（Android ID、GSF ID）照原样复制**，这是有意的：改了会让游戏掉登录。所以复制出来的实例带着原来的游戏和登录状态。
 - 动手前要求剩余空间 ≥ 复制量 + 2 GB；失败或取消时把复制到一半的删掉。
 
@@ -82,6 +85,8 @@ flowchart LR
 - **整理磁盘（关着时）**：命令行 `disk <i> compact`。
   - 先 `qemu-img check`，估计能省的不到 16 MiB 或占用的 1% 就跳过；
   - 否则 convert 出新文件，compare 核对内容一致，再原子替换。替换成功以前原盘不动；
+  - 替换前再核对一次，原盘或副本变过就停止，留下副本 `userdata.cmp` 和标记 `userdata.cmp.keep`，`error.details.reason` 是 `compact_image_changed`；
+  - 标记还在时，这台实例不能开机、复制和导出。先备份整个实例目录，核对完数据再移走标记；
   - 要求 NTFS 或 ReFS。
 - **释放空间**：管理器里的「释放空间」和命令行 `disk <i> reclaim` 把两步连起来做：没开的先无头开机，trim 并等客体做完（最多 5 分钟），关机，整理，原来开着的再开回来。
 
