@@ -8,14 +8,18 @@ These games start and play normally on Android 17 instances. Some were tested by
 
 ## Games tested by the maintainer {#tested-games}
 
-These are the games the maintainer has actually run on Android 17 instances, on a Windows 11 computer with an AMD CPU and an NVIDIA discrete GPU. The instances were 720p at 60 Hz. Full data for every release is in [Test results](./test-results).
+These are the games the maintainer has actually run on Android 17 instances. The main test computer has Windows 11, an AMD CPU and an NVIDIA discrete GPU, and the instances in the table were 720p at 60 Hz. A second test computer has an integrated AMD GPU. Full data for every release is in [Test results](./test-results).
 
 | Game | Last tested | What was tested and the frame rate | Instance (memory / cores) | Resource use (median / max) |
 |---|---|---|---|---|
 | *Arknights* dailies | 0.63.0 | MAA ran the dailies with the Digitalis translator; median 61.7 fps (61.9 in base, 30.3 in sanity stages); low graphics quality and a 30 fps limit in the game | 4 GB / 4 cores | qemu 0.76 / 1.32 cores (with one other emulator running); private commit 5.4 / 5.6 GB; lowest guest available memory 807 MB |
 | *Reverse: 1999* | 0.52.0 | Starts; dailies not run | — | — |
 
-*Reverse: 1999* reaches its main screen after sign-in without crashing. *Arknights: Endfield* was tested on 0.58.1 with a 6 GB / 4-core instance: after sign-in the game loads and you can walk around, and it started 6 times without a crash. Combat was not tested. *Honkai: Star Rail*, *Onmyoji* and *Ruyuan* have not been tested on Android 17 yet. Reports are welcome; see below for how. Their Android 14 results are in [Old test results](../archive/test-results#tested-games).
+*Reverse: 1999* reaches its main screen after sign-in without crashing. *Arknights: Endfield* was tested on 0.58.1 with a 6 GB / 4-core instance: after sign-in the game loads and you can walk around, and it started 6 times without a crash. Combat was not tested.
+
+With the default Digitalis translator (1.2.6), the mainland Chinese releases of *Onmyoji* (2.8.97) and *Blue Archive* (3.0.2) start without crashing: *Onmyoji* reaches the NetEase sign-in window and *Blue Archive* its sign-in box. Nothing after sign-in was tested. On a very busy computer, *Blue Archive* sometimes stops at "游戏数据初始化中" (initializing game data); starting the game again gets past it ([ModAVD#1092](https://github.com/ModAVD/ModAVD/issues/1092)).
+
+*Honkai: Star Rail* and *Ruyuan* have not been tested on Android 17 yet. Reports are welcome; see below for how. The Android 14 results of *Honkai: Star Rail*, *Onmyoji* and *Ruyuan* are in [Old test results](../archive/test-results#tested-games).
 
 ## Games reported by users {#reported-games}
 
@@ -34,7 +38,7 @@ Install on your own computer by following [Installation](../guide/install), crea
 2. Open an issue in the ModAVD repository with the [Issue in English](https://github.com/ModAVD/ModAVD/issues/new?template=04-english.yml) form, choose **Game or app compatibility** and paste it under **Configuration info**;
 3. In the description, say what you tried and how well it ran.
 
-These configurations are missing most: Intel CPU, AMD or Intel GPU, laptops with dual GPUs, Windows 10, and 16 GB of RAM. For compatibility reports, low-end machines are in fact the most wanted. As long as you meet the [requirements](../guide/#requirements), you are welcome to test. The frame rate is strongly affected by other emulators open at the same time.
+These configurations are missing most: Intel CPU, Intel GPU, AMD discrete GPU, laptops with dual GPUs, Windows 10, and 16 GB of RAM. For compatibility reports, low-end machines are in fact the most wanted. As long as you meet the [requirements](../guide/#requirements), you are welcome to test. The frame rate is strongly affected by other emulators open at the same time.
 
 <a id="hardware"></a>For the hardware requirements when you run game tests yourself, see the table in [Areas and common requirements](./overview#hardware-by-area).
 

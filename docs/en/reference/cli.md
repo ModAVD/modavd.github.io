@@ -9,6 +9,19 @@ Open a terminal in the ModAVD root folder and run, for example, `.\tools\modavd.
 - `<number>` is the instance number, written as `3` or `mas_3`. The numbers are 0–9, without 5.
 - With `--json`, standard output is a single line of JSON and the log goes to standard error.
 - adb uses the root folder's own server and never starts the default one on 5037. If an adb server is already running on 5037, running instances are registered there too (with names like `emulator-20010`) so that other tools can find them; to turn that off, set `shareDefaultAdbServer` to `false` in `mas-avd.json`. `list` shows each instance's adb address.
+- On Windows, `ModAVD.exe` in the root folder runs these commands too, for example `ModAVD.exe --json list`, with the same output and exit codes. This is for programs that only know `ModAVD.exe`. `update install`, `update recover` and `mcp` are the exceptions. In a terminal, keep using `tools\modavd.exe`: the terminal does not wait for `ModAVD.exe` to finish.
+
+### Differences on Linux {#linux}
+
+In the Linux x64 package, the CLI is `./modavd` in the root folder, for example `./modavd list`. The examples on this page are written for Windows; replace `.\tools\modavd.exe` with `./modavd`. Instances are not registered with the adb server on 5037 by default; to register them, set `shareDefaultAdbServer` to `true`.
+
+These do not work on Linux:
+
+- Copies and backups: `clone`, `export`, `import`
+- The app proxy and game import: `proxy`, `game-sources`, `game-apps`, `game-files`, `import-game`
+- Disk and window: everything in `disk` except `info`, and `hide` in `window`
+- Components and updates: `components fetch`, `update install`, `update recover` (to update the package, see [Upgrade](../guide/upgrade#linux))
+- Options of `set`: `--data-gb`, `--app-keepalive`, `--next-installer`, `--boss-key`
 
 ## Common commands {#common}
 
@@ -30,6 +43,7 @@ Open a terminal in the ModAVD root folder and run, for example, `.\tools\modavd.
 ```
 
 - `start` returns once Android has booted and the boot settings are done. There is no `restart`; use `stop`, then `start`.
+- On Linux, add `--wait` when you open a game with a window, and the command returns once the game has exited: `./modavd start 1 --window --launch com.example.game --wait`. Windows does not support `--wait`: the command fails with exit code 4 and does not start the instance.
 - To move an instance from a window to the background, use `stop`, then `start`.
 - `stop` lets the app in the foreground save, syncs the data and has Android shut down normally. `--force` skips Android's shutdown; use it only when the instance does not respond.
 
@@ -45,15 +59,17 @@ Open a terminal in the ModAVD root folder and run, for example, `.\tools\modavd.
 
 | Option | Values | Default for a new instance |
 | --- | --- | --- |
-| `--memory` | 1024–6144 MB, written as `6144`, `6144M` or `6G` | 6144 MB |
+| `--memory` | 1024–8192 MB, written as `6144`, `6144M` or `6G` | 6144 MB |
 | `--cpu` | 1–6 | 6 |
 | `--fps` | 15, 30, 60, 75, 90, 100, 120, 144, 165, 180, 200, 240, 280, 300, 360, 480, 500 | 60 |
-| `--resolution` | `1080` (1920×1080) or `720` (1280×720) | `1080` |
+| `--resolution` | `1080` (1920×1080), `720` (1280×720), or your own size such as `1600x900` (even numbers from 160 to 4096, width not below height) | `1080` |
 | `--dpi` | `auto`, or 160, 240, 280, 320, 400, 480 | `auto`: 280 at 1080p, 240 at 720p |
 | `--orientation` | `landscape` or `portrait` | `landscape` |
 | `--data-gb` | `auto` (grows with what is written, up to 256 GB), or 16–512 | `auto` |
 
-Changes made with `set` take effect at the next start; the boss key changes at once. `set` also changes the sound (`--sound always|window|off`), [keeping background apps](../guide/apps#keep-background-apps) (`--app-keepalive on|off`), the [translator](../guide/next-engine#translator) (`--next-translator auto|google|digitalis`), the device profile (`--device-profile`) and the [boss key](../guide/manager#boss-keys-and-the-tray) (`--boss-key`).
+Changes made with `set` take effect at the next start; the boss key changes at once. `set` also changes the sound (`--sound always|window|off`), [keeping background apps](../guide/apps#keep-background-apps) (`--app-keepalive on|off`), the [translator](../guide/next-engine#translator) (`--next-translator auto|google|digitalis`), the [package installer](../guide/apps#installerx) (`--next-installer installerx|stock`), the device profile (`--device-profile`) and the [boss key](../guide/manager#boss-keys-and-the-tray) (`--boss-key`).
+
+On Windows, new instances come with InstallerX by default. To use Android's own installer, add `--stock-installer` to `create`.
 
 ## Per-app proxy {#proxy}
 

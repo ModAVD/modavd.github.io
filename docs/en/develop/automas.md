@@ -14,7 +14,9 @@ In addition to AUTO-MAS's own development environment. If you need to start inst
 
 - with `--json`, stdout is a single line of JSON and the log goes to stderr; collect the two separately;
 - read `error.code` to see whether a command worked and what went wrong;
-- after creating an instance, `create` boots it for the first-time setup (installing the KernelSU module and the translator, with one more cold boot) and then shuts it down; this usually takes a few minutes, so allow a longer time limit;
+- after creating an instance, `create` boots it for the first-time setup (installing the KernelSU module and the translator) and then shuts it down. This normally takes one boot; in some cases there is one more cold boot in between (see [The start when creating](./boot#create)), so allow a longer time limit. The manager's own limit is 20 minutes;
+- when Android has booted but adb cannot connect, `start` returns `timeout` after about 30 seconds, and `error.details.reason` is `adb_unavailable`. The instance keeps running, so do not treat it as a failed start and force-kill it. Only instances with an unencrypted `/data` and with KernelSU and `next_control` on report this; new instances are set up that way by default;
+- meanwhile `status`, `info` and `list` still say `online`, with `adb_unavailable: true` next to it. Commands that go through adb, such as `shell`, `install` and `launch`, fail; to get the connection back, shut down normally and start again;
 - shut down with `modavd stop`, which syncs first and then stops;
 - adb uses only the root folder's private server and never touches 5037.
 

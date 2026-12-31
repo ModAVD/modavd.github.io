@@ -34,8 +34,8 @@
 | 原因 | 先试（不用重新编译） | 真要改的话改哪 |
 |---|---|---|
 | 只有 arm64，崩在转译层或刚启动就退 | 在实例设置里换一个「ARM64 转译层」（Digitalis 或 Google），冷启动后再试，看是不是两种都崩 | 开 issue，写明两种转译层各是什么结果，附上 tombstone 和启动 logcat。Digitalis 的改动到 [ModAVDDigitalis](https://github.com/ModAVD/ModAVDDigitalis) 提 PR |
-| 图形：黑屏、花屏、Vulkan 报错、设备丢失 | 一次只换一样，换完冷启动再看：在实例设置里换分辨率；`modavd.toml` 的 `[emulator]` 下写 `next_host_composer = "off"`，让安卓自己合成；`config.ini` 里写 `hw.gpu.mode=software`，看是不是显卡驱动的问题（会很慢）。各是什么意思见[画面和截图](./graphics#render) | 模拟器本体的 gfxstream 补丁，见[模拟器本体](./emulator) |
-| 卡顿、掉帧 | 按[卡顿、掉帧怎么查](./performance)先找到瓶颈在哪条线程、哪一段；再对比 `ANDROID_EMU_ASG_AWAKE_SPIN_US=0`（渲染线程不空转）和另一种 ARM64 转译层 | 瓶颈在图形往返：改本体的 gfxstream；在转译：开 issue 讨论；在游戏主线程本身：先接受，或调低画质 |
+| 图形：黑屏、花屏、Vulkan 报错、设备丢失 | 一次只换一样，换完冷启动再看：在实例设置里换分辨率；`modavd.toml` 的 `[emulator]` 下写 `next_host_composer = "off"`，让安卓自己合成；贴图颜色或细节不对时，同一节写 `next_texture_compression = "off"`，看是不是 ASTC 存成 BC7 引起的；写 `next_render_mode = "software"`，看是不是显卡驱动的问题（会很慢）。各是什么意思见[画面和截图](./graphics#render) | 模拟器本体的 gfxstream 补丁，见[模拟器本体](./emulator) |
+| 卡顿、掉帧 | 按[卡顿、掉帧怎么查](./performance)先找到瓶颈在哪条线程、哪一段；再对比 `[emulator]` 下的 `next_gpu_low_latency = "off"`（渲染线程不空转）和另一种 ARM64 转译层 | 瓶颈在图形往返：改本体的 gfxstream；在转译：开 issue 讨论；在游戏主线程本身：先接受，或调低画质 |
 | 检测到模拟器、root，或进游戏后被踢 | — | 不做。ModAVD 不绕过游戏的保护，也不改游戏文件。记下提示原文，开 issue 说明情况就行 |
 | 网络请求超时、热更新失败 | 换网络；查游戏数据目录里有没有 0 字节的文件（硬杀留下的） | 一般不在 ModAVD 里改 |
 | 游戏能跑，但自动化脚本认不出画面、点不准 | 看脚本用的截图方式、输入方式和分辨率设置 | 改在脚本那边（例如给它加一个 ModAVD 用的资源覆盖层），不改 ModAVD |

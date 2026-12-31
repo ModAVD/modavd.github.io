@@ -22,7 +22,7 @@ issue、PR、评论和提交说明用中文或英文都可以。
 
 ## 最需要的：在你的电脑上试
 
-维护者的测试机是 Windows 11、AMD CPU、NVIDIA 独显。最缺这些配置的实测：Intel CPU，AMD 或 Intel 显卡，笔记本双显卡，Windows 10，16 GB 内存。只想试一下显卡能不能用：新建一台实例，带窗口开机，看能不能进桌面、画面正不正常，再关机重开一次。有问题就[新开 issue](https://github.com/ModAVD/ModAVD/issues/new/choose)，写上显卡型号和驱动版本，附上问题包。
+维护者有两台测试机，都是 Windows 11、AMD CPU，显卡一台是 NVIDIA 独显，一台是 AMD 核显。最缺这些配置的实测：Intel CPU，Intel 显卡，AMD 独显，笔记本双显卡，Windows 10，16 GB 内存。只想试一下显卡能不能用：新建一台实例，带窗口开机，看能不能进桌面、画面正不正常，再关机重开一次。有问题就[新开 issue](https://github.com/ModAVD/ModAVD/issues/new/choose)，写上显卡型号和驱动版本，附上问题包。
 
 1. 照[安装](../guide/install)装好，在管理器里建一台实例、开机，装上你玩的游戏玩一会儿；用 AUTO-MAS 的，在 AUTO-MAS 里添加，跑一轮日常任务。
 2. 在管理器的「问题反馈」里点「复制配置信息」（或运行 `tools\modavd.exe report-config`），用 ModAVD 仓库的「[游戏和应用兼容性](https://github.com/ModAVD/ModAVD/issues/new?template=02-compat.yml)」模板新开 issue，把它贴到「配置信息」一栏，再选结果、写上测了什么。

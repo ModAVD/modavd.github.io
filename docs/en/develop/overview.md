@@ -55,7 +55,7 @@ The [ModAVD package release workflow](https://github.com/ModAVD/ModAVD/blob/main
 Verification in several areas needs a running instance:
 
 - **CPU**: x86_64, with virtualization turned on in the BIOS (Intel VT-x / AMD SVM). An instance can use 1–6 cores, 6 by default.
-- **RAM**: An instance can have 1–6 GB of memory, 6 GB by default. The emulator process takes about 1.5 GB more than that.
+- **RAM**: An instance can have 1–8 GB of memory, 6 GB by default. The emulator process takes about 1.5 GB more than that.
 - **Disk**: On an NTFS drive; for the space ModAVD and a new instance need, see [Installation](../guide/install). An instance with games installed takes tens of GB.
 
 ## Hardware by area

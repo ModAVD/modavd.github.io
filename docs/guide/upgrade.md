@@ -18,6 +18,15 @@
 
 更新中途断了，运行 `.\tools\modavd.exe update recover`，它会补完或退回上次的更新。
 
+## Linux 整包 {#linux}
+
+Linux x64 整包只能在管理器里更新：先保存游戏进度，运行根目录里的 `./modavd-gui`，在「设置」→「更新」里点「更新」。
+
+- 每次都从 GitHub 下载整包，不能用 Mirror 酱。
+- `sdk`、`avd` 和 `mas-avd.json` 不动。
+- 命令行不能更新，只能用 `./modavd update check` 查有没有新版。
+- 提示不能自动更新时，不要把新包直接解压到旧包上，照[手动更新 Linux 整包](https://github.com/ModAVD/ModAVDManager/blob/main/docs/zh/maintenance.md#手动更新-linux-整包)做。
+
 ## 预览版 {#preview}
 
 重编了引擎或窗口的版本，正式发布前可能先出预览版，版本号写成 `0.<Y>.<Z>-beta.<K>`，目前只有 Windows 整包。预览版可能还没做完上机测试，更新前请先备份重要的实例和数据。

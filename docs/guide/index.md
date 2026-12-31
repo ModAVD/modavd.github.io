@@ -13,7 +13,7 @@ ModAVD 是基于 Google 开源 Android Emulator 的安卓模拟器，在 Windows
 
 adb 和安卓系统镜像属于 Google，受《Android 软件开发套件许可协议》约束，我们不能分发，所以不在 Release 里。管理器里的「下载组件」（或 `tools\modavd.exe components fetch`）在你的电脑上从官方渠道下载它们。
 
-已有的安卓 14 实例见[归档](../archive/)。其他平台的进展见 [#27](https://github.com/ModAVD/ModAVD/issues/27)。
+已有的安卓 14 实例见[归档](../archive/)。Linux x64 也有整包，还是实验性的，adb、模拟器引擎和系统镜像要自己准备，见[Linux x64](../develop/platforms#linux)。macOS 还没有整包，进展见 [#27](https://github.com/ModAVD/ModAVD/issues/27)。
 
 ## 快速上手 {#quick-start}
 

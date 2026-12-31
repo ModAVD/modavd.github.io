@@ -1,6 +1,6 @@
 # 安装
 
-本页带你在 Windows 上装好 ModAVD，建一台 Android 17 实例。只有开启 Windows 功能那一步要管理员权限。
+本页带你在 Windows 上装好 ModAVD，建一台 Android 17 实例。只有开启 Windows 功能那一步要管理员权限。Linux x64 见[各平台的引擎和客体](../develop/platforms#linux)。
 
 ## 开始前确认
 

@@ -17,7 +17,7 @@ const t = computed(() =>
         engZone: 'Engine: built by ModAVD',
         engine: [['fishtank.exe', 'window, key mapping'], ['emulator.exe', 'launcher'], ['QEMU 11', 'the VM, on WHPX']],
         capture: ['Capture library', 'reads shared memory'],
-        guest: ['Guest: Android 17 (Google Play image)', 'managed over the private adb and the emulator console'],
+        guest: ['Guest: Android 17 (Google Play image)', 'managed over the private adb, the emulator console and a guest channel without adb'],
       }
     : {
         title: 'Windows 上的 ModAVD：谁在用、管理器、引擎和客体',
@@ -29,7 +29,7 @@ const t = computed(() =>
         engZone: '引擎：ModAVD 自编',
         engine: [['fishtank.exe', '窗口、按键映射'], ['emulator.exe', '启动器'], ['QEMU 11', '虚拟机，用 WHPX']],
         capture: ['截图库', '读截图共享内存'],
-        guest: ['客体：Android 17（Google Play 镜像）', '管理器经私有 adb 和模拟器控制台管理它'],
+        guest: ['客体：Android 17（Google Play 镜像）', '管理器经私有 adb、模拟器控制台和不经 adb 的客体通道管理它'],
       },
 )
 const cols = [36, 202, 368, 534]

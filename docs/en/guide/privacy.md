@@ -45,6 +45,22 @@ To never use a public server, turn the check off in `modavd.toml` in the instanc
 next_dns = "off"
 ```
 
+## Android trusts this PC's adb automatically {#adb-key}
+
+On Windows, Android 17 instances with an unencrypted data disk and KernelSU on (the default for new ones) add this PC's adb public key to Android's list of trusted computers at every start. Scripts and tools such as MAA can then connect without anyone having to click **Allow** in Android.
+
+- The key comes from `%USERPROFILE%\.android\adbkey.pub` of the current Windows user, without the user name and computer name in that file. The private key is not read.
+- Keys of other computers in the list are not changed.
+
+To stop this, turn it off in `modavd.toml` in the instance folder. It takes effect at the next start:
+
+```toml
+[guest]
+next_control = "off"
+```
+
+With it off, the manager can only shut the instance down through adb, so there is no normal shutdown while adb cannot connect. Keys that are already in the list stay there. To remove them, choose **Revoke USB debugging authorizations** in Android's developer options.
+
 ## Crash dumps stay on this machine {#crash-dumps}
 
 - Location: `<root folder>\runtime\next\tmp\emu-dev-crash-<version>.db\`.

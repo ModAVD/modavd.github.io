@@ -35,6 +35,7 @@ If the screen is frozen, [export logs](#logs) before shutting down to capture wh
 | Can’t copy or games missing after moving | [Copy or move](#copy) |
 | Won’t start after a power cut | [Protect your data](#power) |
 | Scripts can’t connect or capture is slow | [Connect tools](#automation) |
+| “Apps cannot be opened from the manager” or “the manager cannot connect to it (ADB)” | [Restore the connection](#automation) |
 | “This instance is from an early preview” | [Keep old files](#rebuild-051) |
 | Windows 10 with AMD processor fails after update | [Add a setting](#windows-10-amd) |
 | Changing a switch in `modavd.toml`, or it has no effect | [Change a switch](#env) |
@@ -249,7 +250,7 @@ If the line is missing, leave the file alone and [export logs](#logs). Include t
 10. Press Ctrl + S to save.
 11. Click **Start** and repeat the action that caused the glitch.
 
-**Still stuck?** If the window flickers, goes black or looks corrupted but a picture saved with **Screenshot** under ⋮ in the title bar is fine, follow [Change a switch](#env) to set `next_window_gpu` to `"off"` and try again. If only some games stutter or look wrong, follow [Change a switch](#env) to set `next_gpu_low_latency` to `"off"` and try again. If nothing helps, undo your changes and [export logs](#logs). Say whether all of Android is slow or just one game. For crashes in one title, see [game crashes](#arm64-game).
+**Still stuck?** If the window flickers, goes black or looks corrupted but a picture saved with **Screenshot** under ⋮ in the title bar is fine, follow [Change a switch](#env) to set `next_window_gpu` to `"off"` and try again. If only some games stutter or look wrong, follow [Change a switch](#env) to set `next_gpu_low_latency` to `"off"` and try again. If the colors or details of textures look wrong, or one game got slower after you updated ModAVD, set `next_texture_compression` to `"off"` and try again. This uses more video memory, and games may crash on a card with little of it. If nothing helps, undo your changes and [export logs](#logs). Say whether all of Android is slow or just one game. For crashes in one title, see [game crashes](#arm64-game).
 
 ## The emulator window is black in OBS {#obs}
 
@@ -378,6 +379,8 @@ If the line is missing, leave the file alone and [export logs](#logs). Include t
 
 **Still stuck?** **No space to free up right now** means there’s nothing more to reclaim this time. If the manager says the job is unfinished, try again later.
 
+If you see “Replacement stopped because the disk or its copy may have changed during compaction” or “Check the data disk after the last compaction”, the instance stays off. For now it can’t be started, copied or exported. Don’t delete the files in the instance folder whose names end in `.cmp` or `.cmp.keep`. Choose **⋯ → Open folder**, make a copy of the whole instance folder, then [export logs](#logs) and report the problem.
+
 ## Copying fails or you need to move an instance {#copy}
 
 **What you see** **Copy instance** isn’t available, or games are missing in a new installation.
@@ -427,6 +430,10 @@ Deleting an instance permanently removes its games and local saves. Keep it inta
 8. Click **Screenshot test**. If it shows `ModAvdExtras`, MAA is using ModAVD’s capture feature.
 
 **Still stuck?** If an old capture tool is still open, quit it normally before restarting the instance. See [MAA troubleshooting](./maa#if-it-does-not-work) or [other tools](./automation).
+
+If the manager says “Apps cannot be opened from the manager” or that it “cannot connect to it (ADB)”, Android is still running. You can keep tapping in an open window and in **View**. Scripts, installing APKs and opening apps from the manager don’t work until the connection is back. Save your progress in the game, then shut down the instance and start it again.
+
+If adb says `unauthorized` after you moved to another PC or reinstalled Windows, shutting down and starting the instance again fixes that too. Unencrypted Android 17 instances trust this PC at every start; see [Privacy](./privacy#adb-key).
 
 ## An instance is from an early preview {#rebuild-051}
 

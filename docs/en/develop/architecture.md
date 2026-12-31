@@ -19,12 +19,12 @@ The diagram shows an Android 17 instance. Automation tools tap through the captu
   - It starts a service that listens only on a random port of `127.0.0.1`, then opens a window for the page: first a native Wails window; if that fails, or `MODAVD_UI_WINDOW=edge` is set, Edge in app mode; if Edge is not found, the default browser.
   - The pages are embedded in the program. The service only accepts the local Host, a login cookie generated at every start, and its own Origin, so other web pages cannot use it. Third-party interfaces use the same API; see [Local HTTP API](../reference/http).
   - One root directory runs one manager; starting it again just reopens the window. On Windows it stays in the tray after the window is closed.
-- **The CLI** `tools\modavd.exe`: for scripts and AUTO-MAS; `modavd mcp` is the MCP server for AI assistants, over stdio.
+- **The CLI** `tools\modavd.exe`: for scripts and AUTO-MAS; `modavd mcp` is the MCP server for AI assistants, over stdio. `ModAVD.exe` followed by a command also just runs the command, without opening the interface; see [The manager and CLI](./manager).
 - **The shared core**: the manager, the CLI and MCP are thin layers over `emu.Manager` in `internal/emu`, so the same operation behaves the same in all three.
 - **The engine**:
   - `sdk\emulator\engine-next\emulator.exe` is the launcher: it builds the arguments and starts `bin\qemu-system-x86_64.exe`. The engine always runs without a window.
-  - When a window is wanted, the manager starts `fishtank.exe` separately. It connects to the instance's console port, shows the picture and sends input; key mapping lives in it too.
-  - The engine's own temporary and discovery directories are kept per root directory, under `<root>\runtime\next\`, so instances of two root directories do not disturb each other.
+  - When a window is wanted, the manager starts `fishtank.exe` separately. It connects to the instance's console port, shows the picture and sends input. Key mapping (looping macros included) and the recording and playback of operations live in it too; the manager only edits saved recordings.
+  - The engine's own temporary and discovery directories are kept per root directory, under `<root>\runtime\next\`, so instances of two root directories do not disturb each other. When another Windows account made the ModAVD folder, or its path goes through a link, the temporary directory is under `%LOCALAPPDATA%\ModAVD\tmp\` instead.
 - The manager starts the engine through an intermediate process, so Ctrl+C in the CLI, an MCP client disconnecting, or the manager exiting does not affect instances.
 - **Helper processes**: every running instance also has a boot guard (which gives back windows the boot screen left covered and records resource use) and a logcat collector, plus the boot screen when started with a window. See [Startup and shutdown](./boot#after).
 - **adb server**: ModAVD uses its own adb server (20050) and a separate one for scripts (20049); neither touches the default 5037.
@@ -81,15 +81,19 @@ The window program `fishtank.exe` is built separately; its patches are in `patch
 Android 17 instances use the Google Play system image. The image files are not modified; everything below is added on top:
 
 - **The KernelSU module**:
-  - Its files ship in the package (ksuinit, ksud and the kernel module `kernelsu.ko`). The manager adds them to the image's ramdisk, stores the result separately and points `-ramdisk` at it on boot; the instances of a root folder share this one file.
+  - Its files ship in the package (ksuinit, ksud and the kernel module `kernelsu.ko`). The manager adds them to the image's ramdisk, stores the result separately and points `-ramdisk` at it on boot; instances with the same contents share one file.
   - ModAVD's own KernelSU module is installed on each instance's data disk. It mounts the patches that are needed before any app process starts, and also does the boot-time setup that needs root. See [Startup and shutdown](./boot#modules).
   - Apps get no root by default. To give it, turn on **Let apps ask for root access** under **Root access for apps** for that instance, then choose the apps in the KernelSU app inside the instance.
+- **The guest program** `modavd-preinit`: it comes with the manager, enters the guest in the ramdisk and starts before init. It does the following while KernelSU and `next_control` are on, which both are by default. Its source is in the manager's `cmd/modavd-preinit` and `internal/guestctl`.
+  - It answers five requests on a virtio-serial port and cannot run other commands: sync, go to the home screen, shut down, report the state, and report how the steps after the boot went. When adb cannot connect, the manager uses it to save the data and shut Android down properly; see [Startup and shutdown](./boot#stop).
+  - On instances with an unencrypted `/data`, it also has Android trust this computer's adb and starts part of the after-boot setup.
 - **The ARM64 translator**: the bundled [Digitalis](https://github.com/ModAVD/ModAVDDigitalis) by default, falling back to Google's translator in the image if it cannot be used.
 - **Google Play Store**: comes with the image; nothing to install.
 - **The host IME**: `org.modavd.ime` is an input method with no UI. The window program connects to it through the instance's adb and hands what the Windows IME types to the focused text field. It does not intercept keys, so `adb shell input` still goes straight to the app. See [The host IME](./ime).
 - **The app list launcher**: installed when an instance is created.
+- **The app installer**: new instances use the bundled InstallerX-Revived by default. A KernelSU module puts it in place, and it takes effect from the first start; when it cannot be used, Android's own installer is.
 - **The per-app proxy**: `modavd-proxyd` runs as root in the guest and uses iptables and policy routing to capture the traffic of the listed apps; see [Network and per-app proxy](./network).
-- **After-boot setup**: the network, the refresh rate, host scheduling, the download disk and so on are done by the manager over adb; see [Startup and shutdown](./boot#after-boot).
+- **After-boot setup**: the manager does the network, the refresh rate, host scheduling and so on, using adb for what happens in the guest. On instances with an unencrypted `/data`, the guest program itself normally starts the download disk, the launch prefetch, the resource file watch and the connectivity check; otherwise the manager does it over adb. See [Startup and shutdown](./boot#after-boot).
 
 ## What is in the package and where it comes from {#package}
 
@@ -108,10 +112,10 @@ Each Windows release has two packages; unpacked, either one is the ModAVD root d
 | `sdk\emulator\engine-next\bridge-next\` | The libraries of the [execution bridge](../archive/bridge) | [ModAVDBridge](https://github.com/ModAVD/ModAVDBridge) (archived) |
 | `sdk\emulator\engine-next\digitalis\` | The ARM64 translator Digitalis | [ModAVDDigitalis](https://github.com/ModAVD/ModAVDDigitalis) |
 | `sdk\emulator\window\` | The window program `fishtank.exe` | `patches/window/` in ModAVD (source repository ModAVDQemu) |
-| `sdk\emulator\resources\modavd\modavd-prefetch` | Boot prefetch | [ModAVDBridge](https://github.com/ModAVD/ModAVDBridge) (archived) |
+| `sdk\emulator\resources\modavd\modavd-prefetch` | Launch prefetch | [ModAVDBridge](https://github.com/ModAVD/ModAVDBridge) (archived) |
 | `tools\modavd-bridge.ps1` | Installs, removes and verifies the execution bridge on Android 14 instances | `package/` in ModAVD |
 | `components\modavd-ime.apk` | The host IME | ModAVDHostIME |
-| `components\installerx-revived.apk` | The third-party installer, for Android 14 instances with the execution bridge | The upstream mirror at [ModAVDInstallerX](https://github.com/ModAVD/ModAVDInstallerX/releases) |
+| `components\installerx-revived.apk` | The app installer InstallerX-Revived: the default on new Android 17 instances, and a choice in the settings of existing ones; also for Android 14 instances with the execution bridge | The upstream mirror at [ModAVDInstallerX](https://github.com/ModAVD/ModAVDInstallerX/releases) |
 | `components\com.modavd.applist_<version code>.apk` (the app list launcher) | An independently versioned, release-signed APK (MIT) | [ModAVDLauncher](https://github.com/ModAVD/ModAVDLauncher) |
 | `extras\modavd_extras.dll`, `mumu-shim\…` | The capture library, the MuMu-compatible shell | ModAVDExtras |
 | `ModAVD-NuxtUI(beta).exe`, `ModAVD-FlutterUI(beta).exe`, `ui\flutter\` | The community manager UIs, only in the `-full` package | [ModAVD-NuxtUI](https://github.com/ModAVD/ModAVD-NuxtUI), [ModAVD-FlutterUI](https://github.com/ModAVD/ModAVD-FlutterUI) |

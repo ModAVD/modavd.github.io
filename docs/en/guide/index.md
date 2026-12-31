@@ -13,7 +13,7 @@ The emulator uses the Windows Hypervisor Platform (WHPX) for hardware accelerati
 
 adb and the Android system images belong to Google and are covered by the Android Software Development Kit License Agreement. We cannot distribute them, so they are not in the Release. **Download** (under **Components**) in the manager, or `tools\modavd.exe components fetch`, downloads them from the official channels on your computer.
 
-For Android 14 instances you already have, see [the archive](../archive/). For other platforms, see [#27](https://github.com/ModAVD/ModAVD/issues/27).
+For Android 14 instances you already have, see [the archive](../archive/). There is also a package for Linux x64. It is experimental, and you have to provide adb, the emulator engine and the system image yourself; see [Linux x64](../develop/platforms#linux). There is no package for macOS yet; for progress, see [#27](https://github.com/ModAVD/ModAVD/issues/27).
 
 ## Quick start {#quick-start}
 

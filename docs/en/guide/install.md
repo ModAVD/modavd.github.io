@@ -1,6 +1,6 @@
 # Install
 
-This page takes you through installing ModAVD on Windows and creating an Android 17 instance. Administrator rights are only needed to turn on the Windows feature.
+This page takes you through installing ModAVD on Windows and creating an Android 17 instance. Administrator rights are only needed to turn on the Windows feature. For Linux x64, see [Engine and guest on each platform](../develop/platforms#linux).
 
 ## Check before you start
 
