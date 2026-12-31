@@ -103,9 +103,9 @@ If you used AI, give more than the tier number. List the **full model name, vers
 | Reproduction and log collection | Gemini Helium | Low |
 | Independent review | GPT-6.3 Astra | High |
 
-For a tool with only a switch, write “thinking on” or “thinking off”. If the tool chooses automatically and hides the value, write “auto (undisclosed)” for that field. Avoid guessing. If you cannot verify the [model and effort requirements](#model-tiers), have a model with a known setting check that step and list it too.
+For a tool with only a switch, write “thinking on” or “thinking off”. Write “not shown” for a hidden model variant, version or effort. Use “auto (undisclosed)” only when you know the tool chose automatically and the value is hidden. Do not guess. If you cannot verify the [model and effort requirements](#model-tiers), have a model with a known setting check that step and list it too.
 
-You can remove the AI section if you used no AI. Keep test commands and results under “How it was verified”.
+For an independent review, identify the reviewed commit and link the review if it is public. It only covers that revision. You can remove the AI section if you used no AI. Keep test commands and results under “How it was verified”.
 
 ## Prompting the AI
 
