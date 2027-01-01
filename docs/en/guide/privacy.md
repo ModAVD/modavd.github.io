@@ -103,6 +103,12 @@ The manager, the command line and all installations on this computer share the s
 
 ## What else we can see
 
-Besides the usage count above, all we can see is what you post yourself in Issues and the problem reports you send to the feedback email.
+Besides the usage count above, all we can see is what you post yourself in Issues, the problem reports you send to the feedback email, and what you submit on the "What people play" page.
+
+### What people play {#player-reports}
+
+What you fill in on [that page](./players) is passed to the Feishu form when you open it, and is saved in a Feishu Base table only when you click 匿名提交 (Submit anonymously). Only the maintainers can see the whole table. Like any website, Feishu sees your IP address.
+
+For what this site publishes, see [What becomes public](./players#public). To withdraw a report, tell us which one it is in one of the ways listed in [Report a problem](./feedback).
 
 This site is a set of static pages on GitHub Pages. It has no analytics scripts and loads no fonts from other sites. GitHub keeps its own access logs; see GitHub's privacy statement.

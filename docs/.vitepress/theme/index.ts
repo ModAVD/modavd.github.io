@@ -7,6 +7,7 @@ import DownloadDialog from './DownloadDialog.vue'
 import GameIcons from './GameIcons.vue'
 import HomeActions from './HomeActions.vue'
 import HomeIntro from './HomeIntro.vue'
+import PlayerReports from './PlayerReports.vue'
 import PlatformArch from './PlatformArch.vue'
 import OverallArch from './OverallArch.vue'
 import { setupPageTransitions } from './transitions'
@@ -28,6 +29,7 @@ export default {
 
     app.component('DownloadButton', DownloadButton)
     app.component('GameIcons', GameIcons)
+    app.component('PlayerReports', PlayerReports)
     app.component('PlatformArch', PlatformArch)
     app.component('OverallArch', OverallArch)
   },
