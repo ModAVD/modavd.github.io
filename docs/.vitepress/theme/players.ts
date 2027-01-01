@@ -1,0 +1,200 @@
+// 「大家在玩什么」的规则，网页（PlayerReports.vue）和同步脚本（scripts/sync_players.mjs）共用。
+// 表单谁都能填、链接里的内容也能改，所以能不能上官网只看 publicReports，不看网页有没有拦。
+
+export const FORM_URL = 'https://wcnsi3opmdo5.feishu.cn/share/base/form/shrcnPHyIy8lm9Wd3cwJUNfjFXb'
+
+// 飞书表单的问题名，和表里的列名一字不差；改了列名，预填和同步会一起失效。
+export const FIELD = {
+  game: '游戏',
+  result: '结果',
+  fps: '帧率',
+  version: 'ModAVD 版本',
+  os: '系统',
+  cpu: '处理器',
+  gpu: '显卡',
+  ram: '内存 GB',
+  note: '备注',
+} as const
+
+// 这两列只在表里，不放进表单，由维护者勾
+export const REVIEW = { approve: '公开', hide: '不公开' } as const
+
+export type Key = keyof typeof FIELD
+export type Values = Partial<Record<Key, string>>
+
+// 名单里的游戏提交后直接上官网，别的要维护者勾了才上。icon 在 docs/public/images/games/
+export const GAMES: { zh: string; en: string; icon?: string }[] = [
+  { zh: '明日方舟', en: 'Arknights', icon: 'arknights' },
+  { zh: '明日方舟：终末地', en: 'Arknights: Endfield', icon: 'endfield' },
+  { zh: '重返未来：1999', en: 'Reverse: 1999', icon: 'reverse1999' },
+  { zh: '碧蓝航线', en: 'Azur Lane', icon: 'azurlane' },
+  { zh: '崩坏学园2', en: 'Houkai Gakuen 2', icon: 'houkai2' },
+  { zh: '崩坏：星穹铁道', en: 'Honkai: Star Rail' },
+  { zh: '崩坏3', en: 'Honkai Impact 3rd' },
+  { zh: '原神', en: 'Genshin Impact' },
+  { zh: '绝区零', en: 'Zenless Zone Zero' },
+  { zh: '鸣潮', en: 'Wuthering Waves' },
+  { zh: '阴阳师', en: 'Onmyoji' },
+  { zh: '蔚蓝档案', en: 'Blue Archive' },
+  { zh: '如鸢', en: 'Ruyuan' },
+  { zh: '命运-冠位指定', en: 'Fate/Grand Order' },
+  { zh: '植物大战僵尸2', en: 'Plants vs. Zombies 2' },
+]
+
+export const RESULTS = [
+  { id: 'good', zh: '流畅', en: 'Runs well' },
+  { id: 'issues', zh: '能玩但有问题', en: 'Playable with problems' },
+  { id: 'broken', zh: '打不开', en: 'Does not run' },
+] as const
+export type ResultId = typeof RESULTS[number]['id']
+
+export interface Report {
+  game: string
+  result: ResultId
+  date: string
+  fps?: number
+  version?: string
+  os?: string
+  cpu?: string
+  gpu?: string
+  ram?: number
+  note?: string
+}
+
+// 硬件名按产品线逐类写死型号的样子，对不上就算认不出。
+// 不要放宽成「几个字母加数字」：表单谁都能填，群号、手机号拆开就能混进来。
+const VRAM = '(?: (?:[1-468]|10|11|12|16|20|24|32|48) ?GB)?'
+const INTEL = '(?:K|KF|KS|F|T|S|H|HK|HF|HX|HQ|U|P|Y|X|XE|V|G[1-7]|HL|M|MQ)?' // 酷睿的后缀
+const AMD = '(?:X3D2?|HX3D|X|XT|G|GE|GT|F|E|U|H|HS|HX|WX)?' // 锐龙的后缀
+const shape = (...parts: string[]) => new RegExp(`^(?:${parts.join('')})$`, 'i')
+const GPUS = [
+  shape('NVIDIA (?:GeForce )?(?:RTX|GTX|GT|MX) ?\\d{3,4}M?(?: ?(?:Ti|SUPER|D)){0,2}', VRAM, '(?: (?:Laptop GPU|Mobile|with Max-Q Design))?'),
+  shape('NVIDIA GeForce [89]\\d0MX?'),
+  shape('NVIDIA (?:GeForce )?(?:GTX )?TITAN(?: (?:V|X|Xp|Z|RTX|Black))?'),
+  shape('NVIDIA (?:Quadro |Tesla )?(?:RTX A?|GV|GP|[AKMPTV])\\d{2,4}(?: SFF)?(?: Ada Generation)?', VRAM, '(?: Laptop GPU)?'),
+  shape('(?:AMD )?Radeon(?: Pro)?(?: RX)?(?: Vega)? W?\\d{1,4}(?:M|S|XT)?(?: (?:XT|XTX|GRE|GME|2048SP))?', VRAM, '(?: Series)?(?: Graphics)?'),
+  shape('(?:AMD )?Radeon R[579](?: [MW]?\\d{3}X?)?(?: Series| Graphics)?'),
+  shape('(?:AMD )?Radeon(?: VII|(?: RX)? Vega)?(?: Graphics)?'),
+  shape('Intel (?:U?HD|Iris(?: Xe| Plus| Pro)?)(?: Graphics)?(?: P?\\d{3,4})?'),
+  shape('Intel(?: Arc)?(?: Pro)?(?: [AB]?\\d{2,3}[MTV]?)? (?:Graphics|GPU)'),
+  shape('Intel Arc(?: Pro)? [AB]\\d{2,3}M?'),
+  shape('Apple M\\d(?: (?:Pro|Max|Ultra))?'),
+  shape('Qualcomm Adreno(?: X\\d-\\d{2})?(?: GPU)?'),
+]
+const CPUS = [
+  shape('AMD Ryzen (?:AI )?(?:Max\\+? )?(?:Threadripper )?(?:[3579] )?(?:PRO )?(?:HX )?(?:PRO )?\\d{3,4}', AMD),
+  shape('AMD Ryzen Z\\d(?: Extreme)?'),
+  shape('AMD (?:FX-\\d{4}|EPYC \\d{4}[FPX]?|Athlon (?:Gold |Silver )?\\d{3,4}(?:G|GE|U)?)'),
+  shape('(?:\\d\\dth Gen )?Intel Core (?:i[3579]-(?:\\d{3,5}|N\\d{3})', INTEL, '|i[3579] \\d{3}|(?:Ultra )?X?[3579] \\d{3}', INTEL, '(?: Plus)?)'),
+  shape('Intel Xeon (?:(?:Gold|Silver|Bronze|Platinum) \\d{4}[A-Z]?|E[357]?-\\d{4}[GLMPW]?(?: v\\d)?|w[3579]?-\\d{4}X?|[EXLW]\\d{4})'),
+  shape('Intel (?:(?:Pentium|Celeron)(?: Gold| Silver)? |Processor )?[GJNU]?\\d{3,4}[TUY]?'),
+  shape('Apple M\\d(?: (?:Pro|Max|Ultra))?'),
+  shape('Snapdragon X(?: (?:Elite|Plus))?'),
+]
+
+const squeeze = (s: string) => s.replace(/\s+/g, ' ').trim()
+
+function hardware(text: string, shapes: RegExp[]): string {
+  const s = squeeze(text.replace(/\((?:R|TM|C)\)|[®™]/gi, ' ').replace(/ -(?=\d)/g, '-'))
+  return s.length <= 60 && shapes.some(r => r.test(s)) ? s : ''
+}
+
+export function cleanCpu(text: string): string {
+  const s = text.slice(0, 200).replace(/\s+@.*$/, '').replace(/\s+(?:with|w\/)\s+Radeon.*$/i, '').replace(/(Snapdragon.*?)\s+-\s.*$/i, '$1')
+    .replace(/\s+(?:\d+|Dual|Quad|Six|Eight|Twelve|Sixteen)-Cores?(?: Processor)?\s*$/i, '').replace(/\s+CPU\b/i, '')
+  return hardware(s, CPUS)
+}
+
+export const cleanGpu = (text: string) => hardware(text.slice(0, 200).replace(/\(\d{1,2} ?GB\)/i, ''), GPUS)
+
+export function cleanOs(text: string): string {
+  const win = /Windows (10|11)\b/.exec(text)
+  if (win) return squeeze(`Windows ${win[1]} ${/\b2\dH\d\b/.exec(text)?.[0] ?? ''}`)
+  const mac = /macOS (\d{1,2}(?:\.\d{1,2}){0,2})/.exec(text)
+  if (mac) return `macOS ${mac[1]}`
+  return /\bLinux\b/i.test(text) ? 'Linux' : ''
+}
+
+export const cleanVersion = (text: string) => /^v?(\d{1,2}\.\d{1,3}\.\d{1,3})(?![\d.])/.exec(text.trim())?.[1] ?? ''
+
+function cleanNumber(text: string, max: number): number | undefined {
+  const m = /^(\d{1,4})(?:\.\d+)?$/.exec(text.trim())
+  const n = m ? Number(m[1]) : 0
+  return n >= 1 && n <= max ? n : undefined
+}
+
+export type GpuMaker = 'nvidia' | 'amd' | 'intel' | 'other'
+export function gpuMaker(gpu = ''): GpuMaker {
+  if (/NVIDIA|GeForce/i.test(gpu)) return 'nvidia'
+  if (/AMD|Radeon/i.test(gpu)) return 'amd'
+  return /Intel/i.test(gpu) ? 'intel' : 'other'
+}
+
+export interface Config { version: string; os: string; cpu: string; gpus: string[]; ram: string; games: string[] }
+
+// 认管理器「复制配置信息」的输出。只取下面这几项，别的行（硬盘、驱动、实例）不带走。
+export function parseConfig(text: string): Config {
+  const all = (label: string) => text.split(/\r?\n/).filter(l => l.startsWith(`${label}：`)).map(l => l.slice(label.length + 1))
+  const bare = (s: string) => squeeze(s.replace(/（.*$/, ''))
+  const gpus = all('显卡').map(s => cleanGpu(bare(s))).filter(Boolean)
+  // 笔记本双显卡：独显排前面，默认选它
+  const rank = (g: string) => (/NVIDIA|Radeon RX|Arc [AB]\d/i.test(g) ? 0 : 1)
+  const played = text.split(/\r?\n/).filter(l => /^实例 \d+.*：/.test(l))
+    .flatMap(l => l.slice(l.indexOf('：') + 1).split('、')).map(s => squeeze(s.replace(/（.*$/, '').replace(/\s[\d.]+$/, '')))
+  return {
+    version: cleanVersion(all('ModAVD 整包')[0] ?? ''),
+    os: cleanOs(all('系统')[0] ?? ''),
+    cpu: cleanCpu(bare(all('CPU')[0] ?? '')),
+    gpus: [...new Set(gpus)].sort((a, b) => rank(a) - rank(b)),
+    ram: /^(\d+) GB/.exec(all('内存')[0] ?? '')?.[1] ?? '',
+    games: GAMES.map(g => g.zh).filter(zh => played.includes(zh)),
+  }
+}
+
+// 带预填的表单链接。游戏和结果留着给人核对，其余的题藏起来。
+export function formLink(values: Values, base = FORM_URL): string {
+  const q: string[] = []
+  for (const key of Object.keys(FIELD) as Key[]) {
+    const name = encodeURIComponent(FIELD[key])
+    const value = squeeze(values[key] ?? '')
+    if (value) q.push(`prefill_${name}=${encodeURIComponent(value)}`)
+    if (key !== 'game' && key !== 'result') q.push(`hide_${name}=1`)
+  }
+  return `${base}?${q.join('&')}`
+}
+
+export interface Row { values: Values; approved: boolean; hidden: boolean; created: number }
+
+// 表里的行 → 能公开的内容。
+// 没勾「公开」：名单外的游戏整行不要，认不出的硬件和备注只去掉那一项。勾了「不公开」：整行不要。
+export function publicReports(rows: Row[]): Report[] {
+  const seen = new Set<string>()
+  const out: Report[] = []
+  for (const { values, approved, hidden, created } of rows.filter(r => r.created > 0).sort((a, b) => b.created - a.created)) {
+    const get = (k: Key) => squeeze(values[k] ?? '')
+    const raw = (k: Key) => (approved ? get(k).slice(0, 60) : '')
+    const game = GAMES.find(g => g.zh === get('game'))?.zh || raw('game')
+    const result = RESULTS.find(r => r.zh === get('result'))?.id
+    if (hidden || !game || !result) continue
+    const report: Report = {
+      game,
+      result,
+      date: new Date(created).toISOString().slice(0, 10),
+      fps: cleanNumber(get('fps'), 240),
+      version: cleanVersion(get('version')) || undefined,
+      os: cleanOs(get('os')) || undefined,
+      cpu: cleanCpu(get('cpu')) || raw('cpu') || undefined,
+      gpu: cleanGpu(get('gpu')) || raw('gpu') || undefined,
+      ram: cleanNumber(get('ram'), 1024),
+      note: (approved && get('note').slice(0, 200)) || undefined,
+    }
+    // 内容完全一样的重复提交只算最新的一份。配置不全的认不出是不是同一台，都算；勾过「公开」的不会被挤掉
+    if (!approved && report.cpu && report.gpu) {
+      const same = JSON.stringify([game, result, report.fps, report.version, report.os, report.cpu, report.gpu, report.ram])
+      if (seen.has(same)) continue
+      seen.add(same)
+    }
+    out.push(report)
+  }
+  return out
+}

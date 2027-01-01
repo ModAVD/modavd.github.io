@@ -27,6 +27,7 @@ const guide: { group: [zh: string, en: string]; pages: Page[] }[] = [
       ['/guide/next-engine', 'Android 17 实例（新引擎）', 'Android 17 instances (new engine)'],
       ['/guide/apps', '应用和游戏', 'Apps and games'],
       ['/guide/app-proxy', '按应用走代理', 'Per-app proxy'],
+      ['/guide/players', '大家在玩什么', 'What people play'],
     ],
   },
   {
