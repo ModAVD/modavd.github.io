@@ -38,6 +38,13 @@ test('常见硬件名认得出', () => {
     ['Intel(R) Xeon(R) CPU E5-2680 v4 @ 2.40GHz', 'Intel Xeon E5-2680 v4'],
     ['Intel(R) N100', 'Intel N100'],
     ['Apple M4 Pro', 'Apple M4 Pro'],
+    ['AMD Ryzen 9 7945HX3D with Radeon Graphics', 'AMD Ryzen 9 7945HX3D'],
+    ['AMD Ryzen AI 9 HX PRO 370 w/ Radeon 890M', 'AMD Ryzen AI 9 HX PRO 370'],
+    ['Intel(R) Core(TM) i3-N305', 'Intel Core i3-N305'],
+    ['Intel(R) Core(TM) i7 CPU 920 @ 2.67GHz', 'Intel Core i7 920'],
+    ['Intel(R) Core(TM) i9-14900KF', 'Intel Core i9-14900KF'],
+    ['Intel(R) Xeon(R) w7-2495X', 'Intel Xeon w7-2495X'],
+    ['Intel(R) Xeon(R) CPU X5650 @ 2.67GHz', 'Intel Xeon X5650'],
     ['AMD Ryzen Z1 Extreme', 'AMD Ryzen Z1 Extreme'],
     ['AMD Ryzen AI 9 HX 370 w/ Radeon 890M', 'AMD Ryzen AI 9 HX 370'],
     ['AMD Ryzen 7 PRO 5850U with Radeon Graphics', 'AMD Ryzen 7 PRO 5850U'],
@@ -49,7 +56,8 @@ test('常见硬件名认得出', () => {
     ['Snapdragon(R) X Elite - X1E80100 - Qualcomm(R) Oryon(TM) CPU', 'Snapdragon X Elite'],
   ]) assert.equal(cleanCpu(raw), want, raw)
   for (const raw of ['NVIDIA GeForce RTX 4060 Laptop GPU', 'NVIDIA TITAN V', 'AMD Radeon RX 7900 XTX', 'AMD Radeon 780M Graphics',
-    'Intel Arc B580 Graphics', 'NVIDIA GeForce GTX 1060 6GB', 'NVIDIA GeForce RTX 4070 Ti SUPER', 'NVIDIA Tesla P40',
+    'Intel Arc B580 Graphics', 'NVIDIA GeForce GTX 1060 6GB', 'NVIDIA GeForce RTX 4070 Ti SUPER', 'NVIDIA Tesla P40', 'NVIDIA GeForce 940MX', 'NVIDIA GeForce GTX 965M',
+    'AMD Radeon RX 580 2048SP', 'AMD Radeon RX 590 GME', 'AMD Radeon R7 200 Series', 'Radeon RX Vega', 'NVIDIA RTX A2000 12GB',
     'NVIDIA RTX 4000 SFF Ada Generation', 'NVIDIA RTX A2000 Laptop GPU', 'NVIDIA T1000', 'Radeon RX 580 Series', 'AMD Radeon RX 6600M',
     'AMD Radeon RX Vega 56', 'AMD Radeon Pro W6800', 'Intel Iris Xe Graphics', 'Intel HD Graphics 4600', 'Apple M4']) assert.equal(cleanGpu(raw), raw)
   assert.equal(cleanGpu('AMD Radeon(TM) Graphics'), 'AMD Radeon Graphics')
@@ -61,7 +69,8 @@ test('常见硬件名认得出', () => {
 
 test('硬件栏塞不进广告、网址和拆开的号码', () => {
   for (const s of ['NVIDIA QQ12345 67890', 'NVIDIA 12345 67890', 'AMD vx138 0013 8000', 'NVIDIA GeForce RTX 4070 12345',
-    'AMD Radeon 1380 0138', 'Intel 12345 678 GPU', 'AMD Ryzen 1380 0138', 'Intel N1234 5678']) {
+    'AMD Radeon 1380 0138', 'Intel 12345 678 GPU', 'AMD Ryzen 1380 0138', 'Intel N1234 5678', 'AMD Radeon 1075QQ 41GB', 'Intel Core i7-10754QQ1',
+    'NVIDIA RTX 1075 TiTiDDMM 41GB', 'Snapdragon '.repeat(9000)]) {
     assert.equal(cleanGpu(s), '', s)
     assert.equal(cleanCpu(s), '', s)
   }

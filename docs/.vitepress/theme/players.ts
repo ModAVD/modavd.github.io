@@ -63,27 +63,33 @@ export interface Report {
 
 // 硬件名按产品线逐类写死型号的样子，对不上就算认不出。
 // 不要放宽成「几个字母加数字」：表单谁都能填，群号、手机号拆开就能混进来。
+const VRAM = '(?: (?:[1-468]|10|11|12|16|20|24|32|48) ?GB)?'
+const INTEL = '(?:K|KF|KS|F|T|S|H|HK|HF|HX|HQ|U|P|Y|X|XE|V|G[1-7]|HL|M|MQ)?' // 酷睿的后缀
+const AMD = '(?:X3D2?|HX3D|X|XT|G|GE|GT|F|E|U|H|HS|HX|WX)?' // 锐龙的后缀
+const shape = (...parts: string[]) => new RegExp(`^(?:${parts.join('')})$`, 'i')
 const GPUS = [
-  /^NVIDIA (?:GeForce )?(?:RTX|GTX|GT|MX) ?\d{3,4}(?: ?(?:Ti|SUPER|D|M))*(?: \d{1,2} ?GB)?(?: (?:Laptop GPU|Mobile|with Max-Q Design))?$/i,
-  /^NVIDIA (?:GeForce )?(?:GTX )?TITAN(?: (?:V|X|Xp|Z|RTX|Black))?$/i,
-  /^NVIDIA (?:Quadro |Tesla )?(?:RTX A?|GV|GP|[AKMPTV])\d{2,4}(?: SFF)?(?: Ada Generation)?(?: Laptop GPU)?$/i,
-  /^(?:AMD )?Radeon(?: Pro)?(?: RX)?(?: Vega)? [W]?\d{1,4}[A-Z]{0,2}(?: (?:XT|XTX|GRE))?(?: \d{1,2} ?GB)?(?: Series)?(?: Graphics)?$/i,
-  /^(?:AMD )?Radeon(?: VII| Vega)?(?: Graphics)?$/i,
-  /^Intel (?:U?HD|Iris(?: Xe| Plus| Pro)?)(?: Graphics)?(?: P?\d{3,4})?$/i,
-  /^Intel(?: Arc)?(?: Pro)?(?: [AB]?\d{2,3}[MTV]?)?(?: (?:Graphics|GPU))$/i,
-  /^Intel Arc(?: Pro)? [AB]\d{2,3}M?$/i,
-  /^Apple M\d(?: (?:Pro|Max|Ultra))?$/i,
-  /^Qualcomm Adreno(?: X\d-\d{2})?(?: GPU)?$/i,
+  shape('NVIDIA (?:GeForce )?(?:RTX|GTX|GT|MX) ?\\d{3,4}M?(?: ?(?:Ti|SUPER|D)){0,2}', VRAM, '(?: (?:Laptop GPU|Mobile|with Max-Q Design))?'),
+  shape('NVIDIA GeForce [89]\\d0MX?'),
+  shape('NVIDIA (?:GeForce )?(?:GTX )?TITAN(?: (?:V|X|Xp|Z|RTX|Black))?'),
+  shape('NVIDIA (?:Quadro |Tesla )?(?:RTX A?|GV|GP|[AKMPTV])\\d{2,4}(?: SFF)?(?: Ada Generation)?', VRAM, '(?: Laptop GPU)?'),
+  shape('(?:AMD )?Radeon(?: Pro)?(?: RX)?(?: Vega)? W?\\d{1,4}(?:M|S|XT)?(?: (?:XT|XTX|GRE|GME|2048SP))?', VRAM, '(?: Series)?(?: Graphics)?'),
+  shape('(?:AMD )?Radeon R[579](?: [MW]?\\d{3}X?)?(?: Series| Graphics)?'),
+  shape('(?:AMD )?Radeon(?: VII|(?: RX)? Vega)?(?: Graphics)?'),
+  shape('Intel (?:U?HD|Iris(?: Xe| Plus| Pro)?)(?: Graphics)?(?: P?\\d{3,4})?'),
+  shape('Intel(?: Arc)?(?: Pro)?(?: [AB]?\\d{2,3}[MTV]?)? (?:Graphics|GPU)'),
+  shape('Intel Arc(?: Pro)? [AB]\\d{2,3}M?'),
+  shape('Apple M\\d(?: (?:Pro|Max|Ultra))?'),
+  shape('Qualcomm Adreno(?: X\\d-\\d{2})?(?: GPU)?'),
 ]
 const CPUS = [
-  /^AMD Ryzen (?:AI )?(?:Max\+? )?(?:Threadripper )?(?:[3579] )?(?:PRO )?(?:HX )?\d{3,4}(?:X3D2?|[A-Z]{0,2})$/i,
-  /^AMD Ryzen Z\d(?: Extreme)?$/i,
-  /^AMD (?:FX-\d{4}|EPYC \d{4}[A-Z]?|Athlon (?:Gold |Silver )?\d{3,4}[A-Z]{0,2})$/i,
-  /^(?:\d\dth Gen )?Intel Core (?:i[3579]-\d{3,5}[A-Z]{0,2}\d?|(?:Ultra )?X?[3579] \d{3}[A-Z]{0,2}(?: Plus)?)$/i,
-  /^Intel Xeon (?:(?:Gold|Silver|Bronze|Platinum) \d{4}[A-Z]?|E[357]?-\d{4}[A-Z]{0,2}(?: v\d)?|W-\d{4}[A-Z]{0,2})$/i,
-  /^Intel (?:(?:Pentium|Celeron)(?: Gold| Silver)? |Processor )?[GJNU]?\d{3,4}[A-Z]?$/i,
-  /^Apple M\d(?: (?:Pro|Max|Ultra))?$/i,
-  /^Snapdragon X(?: (?:Elite|Plus))?$/i,
+  shape('AMD Ryzen (?:AI )?(?:Max\\+? )?(?:Threadripper )?(?:[3579] )?(?:PRO )?(?:HX )?(?:PRO )?\\d{3,4}', AMD),
+  shape('AMD Ryzen Z\\d(?: Extreme)?'),
+  shape('AMD (?:FX-\\d{4}|EPYC \\d{4}[FPX]?|Athlon (?:Gold |Silver )?\\d{3,4}(?:G|GE|U)?)'),
+  shape('(?:\\d\\dth Gen )?Intel Core (?:i[3579]-(?:\\d{3,5}|N\\d{3})', INTEL, '|i[3579] \\d{3}|(?:Ultra )?X?[3579] \\d{3}', INTEL, '(?: Plus)?)'),
+  shape('Intel Xeon (?:(?:Gold|Silver|Bronze|Platinum) \\d{4}[A-Z]?|E[357]?-\\d{4}[GLMPW]?(?: v\\d)?|w[3579]?-\\d{4}X?|[EXLW]\\d{4})'),
+  shape('Intel (?:(?:Pentium|Celeron)(?: Gold| Silver)? |Processor )?[GJNU]?\\d{3,4}[TUY]?'),
+  shape('Apple M\\d(?: (?:Pro|Max|Ultra))?'),
+  shape('Snapdragon X(?: (?:Elite|Plus))?'),
 ]
 
 const squeeze = (s: string) => s.replace(/\s+/g, ' ').trim()
@@ -94,12 +100,12 @@ function hardware(text: string, shapes: RegExp[]): string {
 }
 
 export function cleanCpu(text: string): string {
-  const s = text.replace(/\s+@.*$/, '').replace(/\s+(?:with|w\/)\s+Radeon.*$/i, '').replace(/(Snapdragon.*?)\s+-\s.*$/i, '$1')
+  const s = text.slice(0, 200).replace(/\s+@.*$/, '').replace(/\s+(?:with|w\/)\s+Radeon.*$/i, '').replace(/(Snapdragon.*?)\s+-\s.*$/i, '$1')
     .replace(/\s+(?:\d+|Dual|Quad|Six|Eight|Twelve|Sixteen)-Cores?(?: Processor)?\s*$/i, '').replace(/\s+CPU\b/i, '')
   return hardware(s, CPUS)
 }
 
-export const cleanGpu = (text: string) => hardware(text.replace(/\(\d{1,2} ?GB\)/i, ''), GPUS)
+export const cleanGpu = (text: string) => hardware(text.slice(0, 200).replace(/\(\d{1,2} ?GB\)/i, ''), GPUS)
 
 export function cleanOs(text: string): string {
   const win = /Windows (10|11)\b/.exec(text)
