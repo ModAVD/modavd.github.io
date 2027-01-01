@@ -82,7 +82,7 @@ Click a card's picture or **View**: the instance becomes large in place and the 
 
 - A click on the large picture is a tap in Android, and a drag is a swipe. Android 17 instances on Windows follow the mouse or your fingers as they move, up to five at a time on a touch screen. Other instances get a gesture once, on release, without support for several fingers or dragging while holding.
 - From 0.64.0 on, touch still works on Android 17 instances on Windows while adb is disconnected, except with encrypted data or with [KernelSU](./next-engine#kernelsu) turned off.
-- On an Android 17 instance without an open window, click a text field in the picture and type on your keyboard.
+- On an Android 17 instance, click a text field in the picture and type on your keyboard, also while its window is open.
 - Below the picture are Back, Home, Recents, Screenshot and Open window.
 - While the instance is rotating, clicks do nothing until the picture is steady; click again when the hint says so.
 - Screenshots are saved at full size to the current user's Pictures folder.
@@ -180,7 +180,7 @@ Windows only, off by default. Once it is on, a phone in the same local network a
 - **On the phone**: one card per instance; running ones show their picture. Hold a card, or tap **Layout**, to move and resize the cards; this is kept on that phone only. Taps, holds and drags on the picture follow your fingers as they move, up to five at a time. Android 14 instances still get a gesture once, when the finger is lifted, without support for several fingers or dragging while holding. From 0.64.0 on, touch still works while adb is disconnected; for the exceptions, see [Viewing the screen](#view). The picture quality can be Auto, Smooth, Standard or Sharp. There is no sound.
 - **Full screen**: an Android browser goes full screen by itself while the phone is held sideways, and leaves it when the phone is upright again; or tap **Full screen**. After you leave it sideways, it does not come back by itself until the phone has been upright. Browsers on the iPhone have no full screen for web pages: add the page to the Home Screen and open it from there; the page says so the first time you turn the phone sideways.
 - **Starting and shutting down**: a start from a phone shows no emulator window. A shutdown waits 3 seconds and can be canceled meanwhile; phones cannot force one.
-- **Typing**: text goes into Android through the host input method, in any language. Tap where the text goes on the picture, then **Keyboard** (also there in full screen). Instances whose window is open on the computer take no typing from a phone: **Keyboard** is grey then, and tapping it says why.
+- **Typing**: text goes into Android through the host input method, in any language. Tap where the text goes on the picture, then **Keyboard** (also there in full screen). It also works while the instance's window is open on the computer. When **Keyboard** is grey, tapping it says why.
 - Two phones can watch a screen at once, and each instance is given to one phone at a time. While phone access is on, closing the manager window does not end the program.
 - **The phone and the computer are on different networks**: you can build the [remote access module](https://github.com/ModAVD/ModAVDRemote) yourself and import it under **Components**. It does not come with the package, and phones connected through it can only watch the screen.
 
