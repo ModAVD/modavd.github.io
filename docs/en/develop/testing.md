@@ -30,7 +30,7 @@ Users ran these on their own computers and reported the results. The maintainer 
 | *Azur Lane* 9.8.3 | 0.59.0, Android 17 | Playable: automated with AzurPilot | Windows 10 22H2, Intel Core i7-5960X, 64 GB RAM, NVIDIA TITAN V | 6 GB / 6 cores | [ModAVD#889](https://github.com/ModAVD/ModAVD/issues/889) |
 | *Houkai Gakuen 2* 13.5.8 | 0.59.0, Android 17 | Playable: manual play and the in-game auto-run both work | Windows 10 22H2, Intel Core i7-5960X, 64 GB RAM, NVIDIA TITAN V | 6 GB / 6 cores; the reporter noted "9G used" | [ModAVD#891](https://github.com/ModAVD/ModAVD/issues/891) |
 
-More reports from players are on [What people play](../guide/players), where you can add yours on the page without opening an issue.
+For the fewest cores and least memory each game runs on, as reported by players, see [Lowest settings per game](../guide/players). You can add yours on the page without opening an issue.
 
 ## The easiest way to help
 

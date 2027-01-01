@@ -30,7 +30,7 @@
 | 《碧蓝航线》9.8.3 | 0.59.0，安卓 17 | 能玩：用 AzurPilot 挂机 | Windows 10 22H2、Intel Core i7-5960X、64 GB 内存、NVIDIA TITAN V | 6 GB / 6 核 | [ModAVD#889](https://github.com/ModAVD/ModAVD/issues/889) |
 | 《崩坏学园2》13.5.8 | 0.59.0，安卓 17 | 能玩：手动操作和游戏里的自动套跑图都正常 | Windows 10 22H2、Intel Core i7-5960X、64 GB 内存、NVIDIA TITAN V | 6 GB / 6 核，报告者写「占用 9G」 | [ModAVD#891](https://github.com/ModAVD/ModAVD/issues/891) |
 
-更多玩家报的见[大家在玩什么](../guide/players)，在网页上就能填，不用开 issue。
+每个游戏最低几核几 GB 能跑，见玩家报的[游戏最低配置](../guide/players)，在网页上就能填，不用开 issue。
 
 ## 协助者最容易帮上的
 

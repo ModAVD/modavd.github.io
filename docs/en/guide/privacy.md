@@ -103,9 +103,9 @@ The manager, the command line and all installations on this computer share the s
 
 ## What else we can see
 
-Besides the usage count above, all we can see is what you post yourself in Issues, the problem reports you send to the feedback email, and what you submit on the "What people play" page.
+Besides the usage count above, all we can see is what you post yourself in Issues, the problem reports you send to the feedback email, and what you submit on the "Lowest settings per game" page.
 
-### What people play {#player-reports}
+### Lowest settings per game {#player-reports}
 
 What you fill in on [that page](./players) is passed to the Feishu form when you open it, and is saved in a Feishu Base table only when you click 匿名提交 (Submit anonymously). Only the maintainers can see the whole table. Like any website, Feishu sees your IP address.
 

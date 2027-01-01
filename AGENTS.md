@@ -13,7 +13,7 @@
   - `docs/reference/`：命令行、MCP 和 HTTP 接口；
   - `docs/develop/`：架构、构建、各分区怎么改怎么测、测试结果。
 - `docs/.vitepress/config.mts` 是站点配置；导航和侧边栏的页面标题两种语言写在同一张表里（`[链接, 中文标题, 英文标题]`），新加页面加一行。
-- `docs/.vitepress/theme/*.vue` 里有架构图：`OverallArch.vue`（整体架构）、`PlatformArch.vue`（各平台的引擎和客体），还有首页的介绍动画 `HomeIntro.vue`（视频和封面在 `docs/public/videos/`，中英各一份）和「支持游戏」的图标 `GameIcons.vue`（名单写在组件里，图标在 `docs/public/images/games/`），以及「大家在玩什么」页的 `PlayerReports.vue`（名单、解析和哪些能公开的规则在 `players.ts`；数据由 `scripts/sync_players.mjs` 在发布时从飞书表读，不进仓库）。中英两份文字都写在组件里，`i18n.py` 查不到，改对应页面时一起改。
+- `docs/.vitepress/theme/*.vue` 里有架构图：`OverallArch.vue`（整体架构）、`PlatformArch.vue`（各平台的引擎和客体），还有首页的介绍动画 `HomeIntro.vue`（视频和封面在 `docs/public/videos/`，中英各一份）和「支持游戏」的图标 `GameIcons.vue`（名单写在组件里，图标在 `docs/public/images/games/`），以及「游戏最低配置」页的 `PlayerReports.vue`（按游戏查）和 `PlayerForm.vue`（上报）（名单、解析和哪些能公开的规则在 `players.ts`；数据由 `scripts/sync_players.mjs` 在发布时从飞书表读，不进仓库）。中英两份文字都写在组件里，`i18n.py` 查不到，改对应页面时一起改。
 - `docs/archive/` 放停用的东西（安卓 14、经典引擎、执行桥）和已经做完的计划，不再跟着新版更新。其他页面只写现在的做法。
 - `docs/public/` 放图片等静态文件，两种语言共用。里面的 `.html` 是旧地址的跳转页，中英各一份：挪页面时在 `docs/public/` 和 `docs/public/en/` 下各加一个，`i18n.py` 不查这个。
 - `scripts/` 保存检查脚本：`i18n.py`（中英对照）、`privacy.py`（隐私扫描），以及它们的测试。`privacy.py` 和 ModAVD 主仓库的逐字节相同，先在主仓库改再抄过来，CI 会比对；只有 `privacy-allowlist.json` 是本仓库自己的。

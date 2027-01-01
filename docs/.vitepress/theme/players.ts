@@ -1,4 +1,4 @@
-// 「大家在玩什么」的规则，网页（PlayerReports.vue）和同步脚本（scripts/sync_players.mjs）共用。
+// 「游戏最低配置」页的规则，网页（PlayerReports.vue、PlayerForm.vue）和同步脚本（scripts/sync_players.mjs）共用。
 // 表单谁都能填、链接里的内容也能改，所以能不能上官网只看 publicReports，不看网页有没有拦。
 
 export const FORM_URL = 'https://wcnsi3opmdo5.feishu.cn/share/base/form/shrcnPHyIy8lm9Wd3cwJUNfjFXb'
@@ -7,12 +7,14 @@ export const FORM_URL = 'https://wcnsi3opmdo5.feishu.cn/share/base/form/shrcnPHy
 export const FIELD = {
   game: '游戏',
   result: '结果',
+  cores: '实例核数',
+  mem: '实例内存 GB',
   fps: '帧率',
   version: 'ModAVD 版本',
   os: '系统',
   cpu: '处理器',
   gpu: '显卡',
-  ram: '内存 GB',
+  ram: '内存 GB', // 电脑的内存
   note: '备注',
 } as const
 
@@ -51,6 +53,8 @@ export type ResultId = typeof RESULTS[number]['id']
 export interface Report {
   game: string
   result: ResultId
+  cores: number
+  mem: number
   date: string
   fps?: number
   version?: string
@@ -123,42 +127,72 @@ function cleanNumber(text: string, max: number): number | undefined {
   return n >= 1 && n <= max ? n : undefined
 }
 
-export type GpuMaker = 'nvidia' | 'amd' | 'intel' | 'other'
-export function gpuMaker(gpu = ''): GpuMaker {
-  if (/NVIDIA|GeForce/i.test(gpu)) return 'nvidia'
-  if (/AMD|Radeon/i.test(gpu)) return 'amd'
-  return /Intel/i.test(gpu) ? 'intel' : 'other'
+// 实例能给的范围，和管理器一致（ModAVDManager 的 NextMinCPU、NextMaxMemoryMB 等），那边改了这里跟着改
+export const CORES = [1, 2, 3, 4, 5, 6]
+export const MEMORY = [1, 1.5, 2, 2.5, 3, 3.5, 4, 5, 6]
+
+function cleanSetting(text: string, max: number, shape: RegExp): number | undefined {
+  const n = shape.test(text.trim()) ? Number(text) : 0
+  return n >= 1 && n <= max ? n : undefined
 }
 
-export interface Config { version: string; os: string; cpu: string; gpus: string[]; ram: string; games: string[] }
+export interface Setting { cores: number; mem: number }
+const fits = (a: Setting, b: Setting) => a.cores <= b.cores && a.mem <= b.mem
 
-// 认管理器「复制配置信息」的输出。只取下面这几项，别的行（硬盘、驱动、实例）不带走。
+// 一组配置里最低的几个：没有别的配置核数和内存都不比它高。2 核 4 GB 和 4 核 3 GB 分不出高低，都留下。
+function lowestOf(list: Setting[]): Setting[] {
+  const all = [...new Map(list.map(({ cores, mem }) => [`${cores}/${mem}`, { cores, mem }])).values()]
+  return all.filter(a => !all.some(b => b !== a && fits(b, a))).sort((a, b) => a.mem - b.mem)
+}
+
+// 一个游戏最低要几核几 GB：good 是有人报流畅的，issues 是比它们更低、能玩但有问题的
+export function lowest(reports: Report[]): { good: Setting[]; issues: Setting[] } {
+  const good = lowestOf(reports.filter(r => r.result === 'good'))
+  const issues = lowestOf(reports.filter(r => r.result === 'issues')).filter(a => !good.some(b => fits(b, a)))
+  return { good, issues }
+}
+
+export interface Config {
+  version: string; os: string; cpu: string; gpus: string[]; ram: string
+  instances: { mem: string; games: string[] }[]
+}
+
+// 认管理器「复制配置信息」的输出。只取下面这几项，别的行（硬盘、驱动）不带走。里面没有核数，要自己选。
 export function parseConfig(text: string): Config {
-  const all = (label: string) => text.split(/\r?\n/).filter(l => l.startsWith(`${label}：`)).map(l => l.slice(label.length + 1))
+  const lines = text.split(/\r?\n/)
+  const all = (label: string) => lines.filter(l => l.startsWith(`${label}：`)).map(l => l.slice(label.length + 1))
   const bare = (s: string) => squeeze(s.replace(/（.*$/, ''))
   const gpus = all('显卡').map(s => cleanGpu(bare(s))).filter(Boolean)
   // 笔记本双显卡：独显排前面，默认选它
   const rank = (g: string) => (/NVIDIA|Radeon RX|Arc [AB]\d/i.test(g) ? 0 : 1)
-  const played = text.split(/\r?\n/).filter(l => /^实例 \d+.*：/.test(l))
-    .flatMap(l => l.slice(l.indexOf('：') + 1).split('、')).map(s => squeeze(s.replace(/（.*$/, '').replace(/\s[\d.]+$/, '')))
+  const known = (s: string) => {
+    const names = s.split('、').map(x => squeeze(x.replace(/（.*$/, '').replace(/\s[\d.]+$/, '')))
+    return GAMES.map(g => g.zh).filter(zh => names.includes(zh))
+  }
+  // 开着的每台一行「实例 1，6 GB（新引擎）：游戏、游戏」；都没开时是一行「实例：2 个（实例 1，4 GB；实例 2，3 GB）」
+  const instances = lines.filter(l => /^实例 \d+.*：/.test(l))
+    .map(l => ({ mem: /^实例 \d+，(\d+) GB/.exec(l)?.[1] ?? '', games: known(l.slice(l.indexOf('：') + 1)) }))
+  if (!instances.length) {
+    for (const m of (all('实例')[0] ?? '').matchAll(/实例 \d+，(\d+) GB/g)) instances.push({ mem: m[1], games: [] })
+  }
   return {
     version: cleanVersion(all('ModAVD 整包')[0] ?? ''),
     os: cleanOs(all('系统')[0] ?? ''),
     cpu: cleanCpu(bare(all('CPU')[0] ?? '')),
     gpus: [...new Set(gpus)].sort((a, b) => rank(a) - rank(b)),
     ram: /^(\d+) GB/.exec(all('内存')[0] ?? '')?.[1] ?? '',
-    games: GAMES.map(g => g.zh).filter(zh => played.includes(zh)),
+    instances,
   }
 }
 
-// 带预填的表单链接。游戏和结果留着给人核对，其余的题藏起来。
+// 带预填的表单链接。游戏、结果和实例配置留着给人核对，其余的题藏起来。
 export function formLink(values: Values, base = FORM_URL): string {
   const q: string[] = []
   for (const key of Object.keys(FIELD) as Key[]) {
     const name = encodeURIComponent(FIELD[key])
     const value = squeeze(values[key] ?? '')
     if (value) q.push(`prefill_${name}=${encodeURIComponent(value)}`)
-    if (key !== 'game' && key !== 'result') q.push(`hide_${name}=1`)
+    if (!['game', 'result', 'cores', 'mem'].includes(key)) q.push(`hide_${name}=1`)
   }
   return `${base}?${q.join('&')}`
 }
@@ -166,7 +200,7 @@ export function formLink(values: Values, base = FORM_URL): string {
 export interface Row { values: Values; approved: boolean; hidden: boolean; created: number }
 
 // 表里的行 → 能公开的内容。
-// 没勾「公开」：名单外的游戏整行不要，认不出的硬件和备注只去掉那一项。勾了「不公开」：整行不要。
+// 实例核数和内存必须有：这一页就是查它的。没勾「公开」：名单外的游戏整行不要，认不出的硬件和备注只去掉那一项。勾了「不公开」：整行不要。
 export function publicReports(rows: Row[]): Report[] {
   const seen = new Set<string>()
   const out: Report[] = []
@@ -175,10 +209,14 @@ export function publicReports(rows: Row[]): Report[] {
     const raw = (k: Key) => (approved ? get(k).slice(0, 60) : '')
     const game = GAMES.find(g => g.zh === get('game'))?.zh || raw('game')
     const result = RESULTS.find(r => r.zh === get('result'))?.id
-    if (hidden || !game || !result) continue
+    const cores = cleanSetting(get('cores'), Math.max(...CORES), /^\d{1,2}$/)
+    const mem = cleanSetting(get('mem'), Math.max(...MEMORY), /^\d{1,2}(?:\.\d{1,3})?$/)
+    if (hidden || !game || !result || !cores || !mem) continue
     const report: Report = {
       game,
       result,
+      cores,
+      mem,
       date: new Date(created).toISOString().slice(0, 10),
       fps: cleanNumber(get('fps'), 240),
       version: cleanVersion(get('version')) || undefined,
@@ -190,7 +228,7 @@ export function publicReports(rows: Row[]): Report[] {
     }
     // 内容完全一样的重复提交只算最新的一份。配置不全的认不出是不是同一台，都算；勾过「公开」的不会被挤掉
     if (!approved && report.cpu && report.gpu) {
-      const same = JSON.stringify([game, result, report.fps, report.version, report.os, report.cpu, report.gpu, report.ram])
+      const same = JSON.stringify([game, result, cores, mem, report.fps, report.version, report.os, report.cpu, report.gpu, report.ram])
       if (seen.has(same)) continue
       seen.add(same)
     }
