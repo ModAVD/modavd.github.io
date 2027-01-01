@@ -38,16 +38,33 @@ test('常见硬件名认得出', () => {
     ['Intel(R) Xeon(R) CPU E5-2680 v4 @ 2.40GHz', 'Intel Xeon E5-2680 v4'],
     ['Intel(R) N100', 'Intel N100'],
     ['Apple M4 Pro', 'Apple M4 Pro'],
+    ['AMD Ryzen Z1 Extreme', 'AMD Ryzen Z1 Extreme'],
+    ['AMD Ryzen AI 9 HX 370 w/ Radeon 890M', 'AMD Ryzen AI 9 HX 370'],
+    ['AMD Ryzen 7 PRO 5850U with Radeon Graphics', 'AMD Ryzen 7 PRO 5850U'],
+    ['AMD Ryzen Threadripper PRO 5995WX 64-Cores', 'AMD Ryzen Threadripper PRO 5995WX'],
+    ['AMD FX(tm)-8350 Eight-Core Processor', 'AMD FX-8350'],
+    ['Intel(R) Core(TM) i7-1065G7 CPU @ 1.30GHz', 'Intel Core i7-1065G7'],
+    ['Intel(R) Core(TM) i7-5960X CPU @ 3.00GHz', 'Intel Core i7-5960X'],
+    ['Intel(R) Core(TM) Ultra 9 285K', 'Intel Core Ultra 9 285K'],
+    ['Snapdragon(R) X Elite - X1E80100 - Qualcomm(R) Oryon(TM) CPU', 'Snapdragon X Elite'],
   ]) assert.equal(cleanCpu(raw), want, raw)
   for (const raw of ['NVIDIA GeForce RTX 4060 Laptop GPU', 'NVIDIA TITAN V', 'AMD Radeon RX 7900 XTX', 'AMD Radeon 780M Graphics',
-    'Intel Arc B580 Graphics', 'NVIDIA GeForce GTX 1060 6GB']) assert.equal(cleanGpu(raw), raw)
+    'Intel Arc B580 Graphics', 'NVIDIA GeForce GTX 1060 6GB', 'NVIDIA GeForce RTX 4070 Ti SUPER', 'NVIDIA Tesla P40',
+    'NVIDIA RTX 4000 SFF Ada Generation', 'NVIDIA RTX A2000 Laptop GPU', 'NVIDIA T1000', 'Radeon RX 580 Series', 'AMD Radeon RX 6600M',
+    'AMD Radeon RX Vega 56', 'AMD Radeon Pro W6800', 'Intel Iris Xe Graphics', 'Intel HD Graphics 4600', 'Apple M4']) assert.equal(cleanGpu(raw), raw)
   assert.equal(cleanGpu('AMD Radeon(TM) Graphics'), 'AMD Radeon Graphics')
+  assert.equal(cleanGpu('Intel(R) Arc(TM) 140V GPU (16GB)'), 'Intel Arc 140V GPU')
   assert.equal(cleanOs('Windows 10 家庭版 22H2（19045.1）'), 'Windows 10 22H2')
   assert.deepEqual(['NVIDIA TITAN V', 'AMD Radeon 780M', 'Intel Arc B580', 'Apple M4', undefined].map(g => gpuMaker(g)),
     ['nvidia', 'amd', 'intel', 'other', 'other'])
 })
 
-test('硬件栏塞不进广告和网址', () => {
+test('硬件栏塞不进广告、网址和拆开的号码', () => {
+  for (const s of ['NVIDIA QQ12345 67890', 'NVIDIA 12345 67890', 'AMD vx138 0013 8000', 'NVIDIA GeForce RTX 4070 12345',
+    'AMD Radeon 1380 0138', 'Intel 12345 678 GPU', 'AMD Ryzen 1380 0138', 'Intel N1234 5678']) {
+    assert.equal(cleanGpu(s), '', s)
+    assert.equal(cleanCpu(s), '', s)
+  }
   for (const s of ['NVIDIA 加群 123456', 'NVIDIA example.com', 'NVIDIA <b>RTX</b>', 'RTX 4070', 'NVIDIA buy cheap RTX 4070',
     `NVIDIA ${'RTX '.repeat(30)}`]) assert.equal(cleanGpu(s), '', s)
   assert.equal(cleanCpu('Intel visit example.com'), '')
@@ -84,15 +101,24 @@ test('勾了公开就都上，勾了不公开就都不上', () => {
   assert.deepEqual(publicReports([row(values, { approved: true, hidden: true })]), [])
 })
 
-test('离谱的数字不要，重复提交只留最新', () => {
+test('离谱的数字不要，内容一样的重复提交只留最新', () => {
   const [r] = publicReports([row({ fps: '99999', ram: '-1' })])
   assert.deepEqual([r.fps, r.ram], [undefined, undefined])
-  const many = publicReports([row({}), row({ fps: '30' }, { created: Date.UTC(2027, 0, 3) }), row({ version: '0.64.0' })])
-  assert.equal(many.length, 2)
-  assert.deepEqual([many[0].date, many[0].fps], ['2027-01-03', 30])
+  const pc = { cpu: 'AMD Ryzen 7 7800X3D', gpu: 'NVIDIA GeForce RTX 4070' }
+  const later = { created: Date.UTC(2027, 0, 3) }
+  const many = publicReports([row(pc), row(pc, later), row({ ...pc, fps: '30' }), row({ ...pc, version: '0.64.0' })])
+  assert.equal(many.length, 3)
+  assert.equal(many[0].date, '2027-01-03')
+  // 配置不全的不合并；审过的备注不会被后来的挤掉
+  assert.equal(publicReports([row({}), row({}), row({ ...pc, gpu: 'Foo' }), row({ ...pc, gpu: 'Bar' })]).length, 4)
+  assert.deepEqual(publicReports([row({ ...pc, note: '好' }, { approved: true }), row(pc, later)]).map(r => r.note), [undefined, '好'])
 })
 
-const ENV = { FEISHU_APP_ID: 'id', FEISHU_APP_SECRET: 'top-secret', FEISHU_BASE: 'base', FEISHU_TABLE: 'tbl' }
+test('缺时间的坏行跳过，不影响别的', () => {
+  assert.equal(publicReports([row({}), row({}, { created: undefined })]).length, 1)
+})
+
+const ENV = { FEISHU_APP_ID: 'id', FEISHU_APP_SECRET: 'top-secret', FEISHU_BASE: 'base', FEISHU_TABLE: 'tbl', GITHUB_SHA: 'new' }
 const item = (game, extra = {}) => ({
   created_time: Date.UTC(2027, 0, 1), created_by: { name: 'Guest User 1' },
   fields: { 游戏: [{ text: game, type: 'text' }], 结果: [{ text: '流畅', type: 'text' }], ...extra },
@@ -122,22 +148,36 @@ test('同步：翻完所有页，不带出提交人', async () => {
 
 test('同步：和线上一样就不用重新发布', async () => {
   const first = await sync(ENV, fake().fetcher)
-  const live = () => reply({ reports: first.reports })
-  assert.equal((await sync(ENV, fake({ live }).fetcher)).changed, false)
+  const live = commit => () => reply({ reports: first.reports, commit })
+  assert.equal((await sync(ENV, fake({ live: live('new') }).fetcher)).changed, false)
+  // 线上还是旧提交：push 的发布被挤掉或失败了，补发
+  assert.equal((await sync(ENV, fake({ live: live('old') }).fetcher)).changed, true)
 })
 
 test('同步：飞书出错沿用线上，不打印返回内容；两边都不行就失败', async () => {
   const reports = [{ game: '明日方舟', result: 'good', date: '2027-01-01' }]
   const logs = []
-  const ok = await sync(ENV, fake({ code: 99, live: () => reply({ reports }) }).fetcher, m => logs.push(m))
+  const ok = await sync(ENV, fake({ code: 99, live: () => reply({ reports, commit: 'new' }) }).fetcher, m => logs.push(m))
   assert.deepEqual(ok, { reports, changed: false })
   assert.match(logs.join(), /错误码 99/)
   assert.doesNotMatch(logs.join(), /top-secret/)
   await assert.rejects(sync(ENV, fake({ code: 99, live: () => reply({}, 500) }).fetcher, () => {}))
 })
 
+test('同步：分页异常和非 JSON 都当失败，日志不带原文', async () => {
+  const live = () => reply({ reports: [], commit: 'new' })
+  for (const body of ['{"code":0,"data":{"items":[],"has_more":true}}', '{"code":0,"data":{"items":[],"has_more":true,"page_token":"1"}}', '\n::error::x']) {
+    const logs = []
+    const fetcher = async url => url.includes('/auth/') ? reply({ code: 0, tenant_access_token: 'tok' })
+      : url.startsWith('https://modavd') ? live() : new Response(body)
+    assert.deepEqual(await sync(ENV, fetcher, m => logs.push(m)), { reports: [], changed: false })
+    assert.match(logs.join(), /^::warning::读飞书失败/)
+    assert.doesNotMatch(logs.join(), /::error/)
+  }
+})
+
 test('同步：没配密钥不访问飞书', async () => {
-  const { fetcher, calls } = fake()
-  assert.deepEqual(await sync({}, fetcher, () => {}), { reports: [], changed: false })
+  const { fetcher, calls } = fake({ live: () => reply({ reports: [], commit: 'new' }) })
+  assert.deepEqual(await sync({ GITHUB_SHA: 'new' }, fetcher, () => {}), { reports: [], changed: false })
   assert.equal(calls.some(c => c.url.includes('feishu')), false)
 })

@@ -4,7 +4,7 @@ on:
   push:
     branches: [main]
   schedule:
-    - cron: '23 * * * *' # 玩家上报每小时同步一次，没有变化就不发布
+    - cron: '23 * * * *' # 玩家上报每小时同步一次；上报没变、线上也是当前提交就不发布
   workflow_dispatch:
 
 permissions:
@@ -34,7 +34,7 @@ jobs:
       - name: Fetch the player reports
         id: players
         env:
-          FEISHU_APP_ID: ${{ secrets.FEISHU_APP_ID }}
+          FEISHU_APP_ID: cli_abb2a54307f8dbd2
           FEISHU_APP_SECRET: ${{ secrets.FEISHU_APP_SECRET }}
           FEISHU_BASE: YzKLbD3jHawUFCsD2HkcwHgKn1c
           FEISHU_TABLE: tblHqDfJsp8BVODw

@@ -61,31 +61,45 @@ export interface Report {
   note?: string
 }
 
-const GPU_WORDS = new Set(('nvidia geforce rtx gtx gt mx titan quadro ti super laptop gpu mobile max-q with design ada generation '
-  + 'amd radeon rx pro wx xt xtx gre vega graphics vii intel arc iris xe plus uhd hd apple max ultra v x xp '
-  + 'qualcomm adreno').split(' '))
-const CPU_WORDS = new Set(('amd ryzen threadripper athlon epyc pro ai max max+ hx intel core ultra xeon gold silver bronze platinum '
-  + 'pentium celeron processor apple gen qualcomm snapdragon x elite plus').split(' '))
-const GPU_MODEL = /^[a-z]{0,2}\d{1,5}[a-z]{0,3}$/i
-const CPU_MODEL = /^(?:i[3579]-|[ew]\d?-)?[a-z]{0,2}\d{1,5}(?:x3d|[a-z]{0,4}\d?)$/i
+// 硬件名按产品线逐类写死型号的样子，对不上就算认不出。
+// 不要放宽成「几个字母加数字」：表单谁都能填，群号、手机号拆开就能混进来。
+const GPUS = [
+  /^NVIDIA (?:GeForce )?(?:RTX|GTX|GT|MX) ?\d{3,4}(?: ?(?:Ti|SUPER|D|M))*(?: \d{1,2} ?GB)?(?: (?:Laptop GPU|Mobile|with Max-Q Design))?$/i,
+  /^NVIDIA (?:GeForce )?(?:GTX )?TITAN(?: (?:V|X|Xp|Z|RTX|Black))?$/i,
+  /^NVIDIA (?:Quadro |Tesla )?(?:RTX A?|GV|GP|[AKMPTV])\d{2,4}(?: SFF)?(?: Ada Generation)?(?: Laptop GPU)?$/i,
+  /^(?:AMD )?Radeon(?: Pro)?(?: RX)?(?: Vega)? [W]?\d{1,4}[A-Z]{0,2}(?: (?:XT|XTX|GRE))?(?: \d{1,2} ?GB)?(?: Series)?(?: Graphics)?$/i,
+  /^(?:AMD )?Radeon(?: VII| Vega)?(?: Graphics)?$/i,
+  /^Intel (?:U?HD|Iris(?: Xe| Plus| Pro)?)(?: Graphics)?(?: P?\d{3,4})?$/i,
+  /^Intel(?: Arc)?(?: Pro)?(?: [AB]?\d{2,3}[MTV]?)?(?: (?:Graphics|GPU))$/i,
+  /^Intel Arc(?: Pro)? [AB]\d{2,3}M?$/i,
+  /^Apple M\d(?: (?:Pro|Max|Ultra))?$/i,
+  /^Qualcomm Adreno(?: X\d-\d{2})?(?: GPU)?$/i,
+]
+const CPUS = [
+  /^AMD Ryzen (?:AI )?(?:Max\+? )?(?:Threadripper )?(?:[3579] )?(?:PRO )?(?:HX )?\d{3,4}(?:X3D2?|[A-Z]{0,2})$/i,
+  /^AMD Ryzen Z\d(?: Extreme)?$/i,
+  /^AMD (?:FX-\d{4}|EPYC \d{4}[A-Z]?|Athlon (?:Gold |Silver )?\d{3,4}[A-Z]{0,2})$/i,
+  /^(?:\d\dth Gen )?Intel Core (?:i[3579]-\d{3,5}[A-Z]{0,2}\d?|(?:Ultra )?X?[3579] \d{3}[A-Z]{0,2}(?: Plus)?)$/i,
+  /^Intel Xeon (?:(?:Gold|Silver|Bronze|Platinum) \d{4}[A-Z]?|E[357]?-\d{4}[A-Z]{0,2}(?: v\d)?|W-\d{4}[A-Z]{0,2})$/i,
+  /^Intel (?:(?:Pentium|Celeron)(?: Gold| Silver)? |Processor )?[GJNU]?\d{3,4}[A-Z]?$/i,
+  /^Apple M\d(?: (?:Pro|Max|Ultra))?$/i,
+  /^Snapdragon X(?: (?:Elite|Plus))?$/i,
+]
 
 const squeeze = (s: string) => s.replace(/\s+/g, ' ').trim()
 
-// 每个词都得是认识的词或型号，才算一个正常的硬件名；认不出来返回空
-function hardware(text: string, vendor: RegExp, words: Set<string>, model: RegExp): string {
-  const s = squeeze(text.replace(/\((?:R|TM|C)\)|[®™]/gi, ' '))
-  if (!s || s.length > 60 || !vendor.test(s)) return ''
-  return s.split(' ').every(w => words.has(w.toLowerCase()) || model.test(w)) ? s : ''
+function hardware(text: string, shapes: RegExp[]): string {
+  const s = squeeze(text.replace(/\((?:R|TM|C)\)|[®™]/gi, ' ').replace(/ -(?=\d)/g, '-'))
+  return s.length <= 60 && shapes.some(r => r.test(s)) ? s : ''
 }
 
 export function cleanCpu(text: string): string {
-  const s = text.replace(/\s+@.*$/, '').replace(/\s+(?:with|w\/)\s+Radeon.*$/i, '')
-    .replace(/\s+\d+-Core Processor\s*$/i, '').replace(/\s+CPU\b/i, '')
-  return hardware(s, /^(?:\d+th Gen )?(?:AMD|Intel|Apple|Qualcomm|Snapdragon)\b/i, CPU_WORDS, CPU_MODEL)
+  const s = text.replace(/\s+@.*$/, '').replace(/\s+(?:with|w\/)\s+Radeon.*$/i, '').replace(/(Snapdragon.*?)\s+-\s.*$/i, '$1')
+    .replace(/\s+(?:\d+|Dual|Quad|Six|Eight|Twelve|Sixteen)-Cores?(?: Processor)?\s*$/i, '').replace(/\s+CPU\b/i, '')
+  return hardware(s, CPUS)
 }
 
-export const cleanGpu = (text: string) =>
-  hardware(text, /^(?:NVIDIA|AMD|Radeon|Intel|Apple|Qualcomm)\b/i, GPU_WORDS, GPU_MODEL)
+export const cleanGpu = (text: string) => hardware(text.replace(/\(\d{1,2} ?GB\)/i, ''), GPUS)
 
 export function cleanOs(text: string): string {
   const win = /Windows (10|11)\b/.exec(text)
@@ -150,7 +164,7 @@ export interface Row { values: Values; approved: boolean; hidden: boolean; creat
 export function publicReports(rows: Row[]): Report[] {
   const seen = new Set<string>()
   const out: Report[] = []
-  for (const { values, approved, hidden, created } of [...rows].sort((a, b) => b.created - a.created)) {
+  for (const { values, approved, hidden, created } of rows.filter(r => r.created > 0).sort((a, b) => b.created - a.created)) {
     const get = (k: Key) => squeeze(values[k] ?? '')
     const raw = (k: Key) => (approved ? get(k).slice(0, 60) : '')
     const game = GAMES.find(g => g.zh === get('game'))?.zh || raw('game')
@@ -168,10 +182,12 @@ export function publicReports(rows: Row[]): Report[] {
       ram: cleanNumber(get('ram'), 1024),
       note: (approved && get('note').slice(0, 200)) || undefined,
     }
-    // 同一台电脑、同一版本、同一个结果反复提交，只算最新的一份
-    const same = JSON.stringify([game, result, report.version, report.os, report.cpu, report.gpu, report.ram])
-    if (seen.has(same)) continue
-    seen.add(same)
+    // 内容完全一样的重复提交只算最新的一份。配置不全的认不出是不是同一台，都算；勾过「公开」的不会被挤掉
+    if (!approved && report.cpu && report.gpu) {
+      const same = JSON.stringify([game, result, report.fps, report.version, report.os, report.cpu, report.gpu, report.ram])
+      if (seen.has(same)) continue
+      seen.add(same)
+    }
     out.push(report)
   }
   return out

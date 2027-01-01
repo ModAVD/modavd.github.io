@@ -11,7 +11,7 @@ const t = computed(() => zh.value ? {
   noMatch: '没认出配置，请检查是不是完整粘贴，或者在下面手填。',
   game: '游戏', choose: '请选择', other: '其他游戏', otherName: '游戏名字', result: '玩起来怎么样', fps: '帧率（选填）',
   version: 'ModAVD 版本', os: '系统', cpu: '处理器', gpu: '显卡', ram: '内存（GB）', note: '备注（选填）',
-  submit: '去提交', need: '先选游戏和结果',
+  submit: '去提交', need: '先选游戏和结果', range: '帧率填 1–240，内存填 1–1024',
   after: '会打开飞书表单，内容已经填好，点「匿名提交」就行，不用登录。',
   closed: '表单还没开放。',
   all: '全部显卡', otherGpu: '其他显卡', loading: '正在读取……', failed: '没读到数据，请刷新重试。',
@@ -23,7 +23,7 @@ const t = computed(() => zh.value ? {
   noMatch: 'No configuration found. Check that you pasted all of it, or fill in the fields below.',
   game: 'Game', choose: 'Choose', other: 'Another game', otherName: 'Name of the game', result: 'How does it run?', fps: 'Frame rate (optional)',
   version: 'ModAVD version', os: 'System', cpu: 'CPU', gpu: 'GPU', ram: 'RAM (GB)', note: 'Notes (optional)',
-  submit: 'Continue to submit', need: 'Choose a game and a result first',
+  submit: 'Continue to submit', need: 'Choose a game and a result first', range: 'Frame rate must be 1–240 and RAM 1–1024',
   after: 'This opens a Feishu form (in Chinese) that is already filled in. Click 匿名提交 (Submit anonymously). No sign-in needed.',
   closed: 'The form is not open yet.',
   all: 'All GPUs', otherGpu: 'Other GPUs', loading: 'Loading…', failed: 'Could not load the reports. Please refresh the page.',
@@ -48,7 +48,9 @@ watch(config, text => {
 })
 
 const game = computed(() => form.game === OTHER ? form.otherGame.trim() : form.game)
-const ready = computed(() => !!FORM_URL && !!game.value && !!form.result)
+const within = (v: string | number, max: number) => v === '' || (Number(v) >= 1 && Number(v) <= max)
+const inRange = computed(() => within(form.fps, 240) && within(form.ram, 1024))
+const ready = computed(() => !!FORM_URL && !!game.value && !!form.result && inRange.value)
 // 数字框会把值变成 number
 const href = computed(() => formLink({ ...form, game: game.value, fps: String(form.fps), ram: String(form.ram) }))
 
@@ -133,7 +135,7 @@ const machine = (r: Report) => [r.cpu, r.ram && `${r.ram} GB`, r.os, r.version &
       <div class="wide go">
         <a v-if="ready" class="submit" :href="href" target="_blank" rel="noopener noreferrer">{{ t.submit }}</a>
         <button v-else class="submit" type="button" disabled>{{ t.submit }}</button>
-        <small>{{ !FORM_URL ? t.closed : ready ? t.after : t.need }}</small>
+        <small>{{ !FORM_URL ? t.closed : ready ? t.after : inRange ? t.need : t.range }}</small>
       </div>
     </form>
 

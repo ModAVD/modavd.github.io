@@ -22,7 +22,7 @@ For general contribution, branch, commit, privacy and release rules, see [AGENTS
 
 - Locally: `npm ci --ignore-scripts`, then `npm run build` (fails on dead links), `python scripts/i18n.py` and `python scripts/privacy.py .`. After changing `scripts/i18n.py`, also run `python -I -X utf8 scripts/test_i18n.py`.
 - Use the [site PR template](.github/pull_request_template.md). Say which Chinese and English pages, links or procedures you checked and what remains untested. If the docs depend on a release, link the companion PRs and give the version and merge order.
-- CI (`.github/workflows/check.yml`) does the same on a PR and also checks workflow security; `deploy.yml` publishes to GitHub Pages after a merge into `main`.
+- CI (`.github/workflows/check.yml`) does the same on a PR and also checks workflow security; `deploy.yml` publishes to GitHub Pages after a merge into `main`, and also syncs the player reports every hour, publishing only when something changed. After changing the report rules or the sync, also run `node --test scripts/test_players.mjs`.
 
 ## Chinese and English
 

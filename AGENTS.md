@@ -22,7 +22,7 @@
 
 - 本地：`npm ci --ignore-scripts`，然后 `npm run build`（有死链会失败）、`python scripts/i18n.py`、`python scripts/privacy.py .`。改了 `scripts/i18n.py` 再跑 `python -I -X utf8 scripts/test_i18n.py`。
 - 按本站的[PR 模板](.github/pull_request_template.md)说明核对过哪些中英文页面、链接或操作步骤，哪些还没测。需要等代码发布的，关联配套 PR，写明生效版本和合并顺序。
-- CI（`.github/workflows/check.yml`）在 PR 上做同样的事，并检查 workflow 安全；`deploy.yml` 在合进 `main` 后发布到 GitHub Pages。
+- CI（`.github/workflows/check.yml`）在 PR 上做同样的事，并检查 workflow 安全；`deploy.yml` 在合进 `main` 后发布到 GitHub Pages，另外每小时同步一次玩家上报，有变化才发布。改了上报的规则或同步，再跑 `node --test scripts/test_players.mjs`。
 
 ## 中英两种语言
 
