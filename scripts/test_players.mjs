@@ -1,7 +1,7 @@
 // Node.js 24: node --test scripts/test_players.mjs
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { cleanCpu, cleanGpu, cleanOs, formLink, lowest, parseConfig, publicReports } from '../docs/.vitepress/theme/players.ts'
+import { cleanCpu, cleanGpu, cleanOs, formLink, GAMES, lowest, parseConfig, publicReports, UNSUPPORTED } from '../docs/.vitepress/theme/players.ts'
 import { sync } from './sync_players.mjs'
 
 const CONFIG = `【ModAVD 试用配置】
@@ -120,6 +120,17 @@ test('勾了公开就都上，勾了不公开就都不上', () => {
   const [r] = publicReports([row(values, { approved: true })])
   assert.deepEqual([r.game, r.gpu, r.note], ['新游戏', 'Moore Threads S80', '很流畅'])
   assert.deepEqual(publicReports([row(values, { approved: true, hidden: true })]), [])
+})
+
+test('游戏名单不重名，不支持的游戏不在名单里，没勾公开就不上', () => {
+  for (const key of ['zh', 'en']) {
+    const names = [...GAMES, ...UNSUPPORTED].map(g => g[key])
+    assert.deepEqual(names.filter((n, i) => names.indexOf(n) !== i), [])
+  }
+  for (const g of UNSUPPORTED) {
+    assert.deepEqual(publicReports([row({ game: g.zh })]), [])
+    assert.equal(publicReports([row({ game: g.zh }, { approved: true })]).length, 1)
+  }
 })
 
 test('没有实例配置或超出范围的不上', () => {

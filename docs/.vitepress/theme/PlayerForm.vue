@@ -1,13 +1,13 @@
 <script setup lang="ts">
 import { computed, reactive, ref, watch } from 'vue'
 import { useData } from 'vitepress'
-import { CORES, FORM_URL, formLink, GAMES, MEMORY, parseConfig, RESULTS, type Config } from './players'
+import { CORES, FORM_URL, formLink, GAME_GROUPS, MEMORY, parseConfig, RESULTS, UNSUPPORTED, type Config } from './players'
 
 // 「游戏最低配置」页的上报表。填好后打开预填的飞书表单，规则在 players.ts。
 const { lang } = useData()
 const zh = computed(() => lang.value.startsWith('zh'))
 const t = computed(() => zh.value ? {
-  game: '游戏', choose: '请选择', other: '其他游戏', otherName: '游戏名字', result: '玩起来怎么样',
+  game: '游戏', choose: '请选择', other: '其他游戏（名单里没有）', unsupported: '目前不支持', otherName: '游戏名字', result: '玩起来怎么样',
   cores: '实例给了几核', core: (n: number) => `${n} 核`, mem: '实例给了多少内存', fps: '帧率（选填）', note: '备注（选填）',
   pc: '电脑配置（选填）', paste: '粘贴配置信息', pasteHint: '在管理器「问题反馈」里点「复制配置信息」，粘到这里会自动填好下面几项。',
   noMatch: '没认出配置，请检查是不是完整粘贴，或者在下面手填。',
@@ -15,7 +15,7 @@ const t = computed(() => zh.value ? {
   submit: '去提交', need: '先选游戏、结果、核数和内存', range: '帧率填 1–240，电脑内存填 1–1024',
   after: '会打开飞书表单，内容已经填好，点「匿名提交」就行，不用登录。',
 } : {
-  game: 'Game', choose: 'Choose', other: 'Another game', otherName: 'Name of the game', result: 'How does it run?',
+  game: 'Game', choose: 'Choose', other: 'Another game (not listed)', unsupported: 'Not supported yet', otherName: 'Name of the game', result: 'How does it run?',
   cores: 'Cores given to the instance', core: (n: number) => `${n} ${n === 1 ? 'core' : 'cores'}`, mem: 'Memory given to the instance',
   fps: 'Frame rate (optional)', note: 'Notes (optional)',
   pc: 'Your computer (optional)', paste: 'Paste your configuration info',
@@ -66,8 +66,13 @@ const href = computed(() => formLink({ ...form, game: game.value, fps: String(fo
       <span>{{ t.game }}</span>
       <select v-model="form.game">
         <option value="" disabled>{{ t.choose }}</option>
-        <option v-for="g in GAMES" :key="g.zh" :value="g.zh">{{ zh ? g.zh : g.en }}</option>
         <option :value="OTHER">{{ t.other }}</option>
+        <optgroup v-for="group in GAME_GROUPS" :key="group.zh" :label="zh ? group.zh : group.en">
+          <option v-for="g in group.games" :key="g.zh" :value="g.zh">{{ zh ? g.zh : g.en }}</option>
+        </optgroup>
+        <optgroup :label="t.unsupported">
+          <option v-for="g in UNSUPPORTED" :key="g.zh" disabled>{{ zh ? g.zh : g.en }}</option>
+        </optgroup>
       </select>
     </label>
     <label v-if="form.game === OTHER">
