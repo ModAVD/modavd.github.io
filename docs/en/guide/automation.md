@@ -18,7 +18,7 @@ Whatever the tool, it asks for the same few things:
 
 - **Connection address** (also called ADB address or serial): `127.0.0.1:<port>`. Click the **A** mark on the instance card in the manager to copy it. The default is `20001 + 10 × number`: instance 0 is `127.0.0.1:20001`, instance 1 is `127.0.0.1:20011`.
 - **ADB path**: `<ModAVD root>\sdk\platform-tools\adb.exe`. The root is the folder that holds `ModAVD.exe`.
-- **Resolution**: change it in the instance settings; it applies from the next boot. New instances are 1080p landscape; the ALAS family only accepts 1280×720, so set 720p for it.
+- **Resolution**: change it in the instance settings; it applies from the next boot. New instances are 1080p landscape; the ALAS family only accepts 1280×720, so choose that for it.
 
 Start the instance first, or the tool has nothing to connect to.
 

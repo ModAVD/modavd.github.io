@@ -25,6 +25,9 @@ A game that has an automation script and tasks that do not consume resources can
 
 | Release | Date | Frame rate | Resource use | Notes |
 |---|---|---|---|---|
+| 0.64.3 | 2027-01-02 | None | None | No full regression; only the manager changed, with the new engine and window program of 0.64.0. The portrait change was tested on a PC with AMD integrated graphics: an older 1080p portrait instance is upright after the update and keeps its files; screenshots and taps through MaaFramework 6.0.0 are right in landscape and portrait; "Rotate screen" in the window menu works; updating from 0.64.2 works. No real portrait game was tested |
+| 0.64.2 | 2027-01-01 | None | None | No regression run; only the Digitalis translator changed in the standard package, with the new engine and window program of 0.64.0 |
+| 0.64.1 | 2027-01-01 | None | None | No regression run; only the manager, the capture library and the input method changed, with the new engine and window program of 0.64.0 |
 | 0.64.0 | 2026-12-31 | Home screen only | None | Functions tested on a PC with AMD integrated graphics, with the window and textures also tested on an NVIDIA PC; no full regression. New engine and window program rebuilt, more ASTC textures stored as BC7, wheel bindings, directional skills, looping macros and operation recordings in the window, new manager and Digitalis translator. Comes with a Linux x64 package, which was not tested here |
 | 0.63.1 | 2026-12-30 | None | None | No regression run; only the manager changed, with the new engine and window program of 0.63.0 |
 | 0.63.0 | 2026-12-30 | Yes | Yes | Arknights dailies only; new engine and window program rebuilt, textures stored as BC7 by default, touch screens work in the window, new manager |
