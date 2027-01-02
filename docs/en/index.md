@@ -66,3 +66,7 @@ features:
 </div>
 
 [Explore the app grid and change the background](/en/guide/install#home-screen)
+
+## Acknowledgements {#acknowledgements}
+
+ModAVD would not exist without open-source projects such as Android Emulator, QEMU and Digitalis, or without its contributors. [See the acknowledgements](https://github.com/ModAVD/ModAVD/blob/main/README.en.md#acknowledgements)
