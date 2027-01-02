@@ -83,4 +83,5 @@ adb and the system images are not in the Release. **Download** (under **Componen
 ## Icon and artwork
 
 - The images under `assets/` in the ModAVD repository (banner, avatar, social preview image), and the icons compiled into the programs (the program and window icons of the emulator, the window program and `ModAVD.exe`, and the images in the manager's pages), are ModAVD's own icon and artwork and **are not covered by the grant of any code or document license**.
+- The game icons on the home page, [Lowest settings per game](./players) and other pages come from each game's app store page. They belong to their publishers and are used only to identify the games.
 - If you have a copyright concern, please contact us through [Issues](https://github.com/ModAVD/ModAVD/issues) or by email at qiyinxi@foxmail.com, and we will deal with it immediately.

@@ -96,7 +96,8 @@ const machine = (r: Report) => [r.gpu, r.cpu, r.ram && `${r.ram} GB`, r.os].filt
       </details>
       <details v-for="g in unsupported" :key="g.zh" class="card">
         <summary>
-          <span class="letter" aria-hidden="true">{{ (zh ? g.zh : g.en).slice(0, 1) }}</span>
+          <img v-if="g.icon" :src="`/images/games/${g.icon}.jpg`" alt="" width="48" height="48">
+          <span v-else class="letter" aria-hidden="true">{{ (zh ? g.zh : g.en).slice(0, 1) }}</span>
           <span class="name"><strong>{{ zh ? g.zh : g.en }}</strong><small v-if="zh">{{ g.en }}</small></span>
           <span class="low"><span class="result broken">{{ t.unsupported }}</span></span>
         </summary>
