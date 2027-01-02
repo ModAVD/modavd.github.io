@@ -8,13 +8,13 @@ Look up the fewest cores and the least memory a game needs on ModAVD. Players re
 
 ## Add yours {#report}
 
-You need no GitHub account and no sign-in. You can see the cores and memory in this instance's settings in the manager.
+Report whatever settings you normally use. You do not have to look for the lowest; this page works that out. You need no GitHub account and no sign-in. You can see the cores and memory in this instance's settings in the manager.
 
 <PlayerForm />
 
 ## After you submit {#after}
 
-- Games in the list usually show up on this page within an hour or two. The list is only there to make choosing easier and does not mean every game has been tested. Reports of games that do not run are welcome too: choose "Does not run" as the result.
+- Games in the list usually show up on this page the same day. The list is only there to make choosing easier and does not mean every game has been tested. Reports of games that do not run are welcome too: choose "Does not run" as the result.
 - Notes, games not in the list and hardware names we do not recognize are shown only after a maintainer has looked at them.
 - When reports are identical (same game, result, instance settings, frame rate, version and computer configuration), only the latest one is shown. Reports without a recognized CPU and GPU are all counted.
 

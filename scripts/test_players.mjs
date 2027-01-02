@@ -1,5 +1,6 @@
 // Node.js 24: node --test scripts/test_players.mjs
 import assert from 'node:assert/strict'
+import { existsSync } from 'node:fs'
 import test from 'node:test'
 import { cleanCpu, cleanGpu, cleanOs, formLink, GAMES, lowest, parseConfig, publicReports, UNSUPPORTED } from '../docs/.vitepress/theme/players.ts'
 import { sync } from './sync_players.mjs'
@@ -131,6 +132,12 @@ test('游戏名单不重名，不支持的游戏不在名单里，没勾公开�
     assert.deepEqual(publicReports([row({ game: g.zh })]), [])
     assert.equal(publicReports([row({ game: g.zh }, { approved: true })]).length, 1)
   }
+})
+
+test('游戏图标都在，不重复用', () => {
+  const icons = [...GAMES, ...UNSUPPORTED].map(g => g.icon).filter(Boolean)
+  assert.equal(new Set(icons).size, icons.length)
+  for (const icon of icons) assert.ok(existsSync(new URL(`../docs/public/images/games/${icon}.jpg`, import.meta.url)), icon)
 })
 
 test('没有实例配置或超出范围的不上', () => {
