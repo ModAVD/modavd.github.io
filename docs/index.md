@@ -66,3 +66,7 @@ features:
 </div>
 
 [了解应用列表和桌面背景](/guide/install#home-screen)
+
+## 致谢 {#acknowledgements}
+
+ModAVD 离不开 Android Emulator、QEMU、Digitalis 等开源项目，也离不开每一位贡献者。[查看致谢名单](https://github.com/ModAVD/ModAVD#致谢)
