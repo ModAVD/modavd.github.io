@@ -11,12 +11,12 @@ A separate window program shows the screen. You can start an instance with a win
 
 Before the first one you need to download the Android 17 system image, about 2.2 GB; see [Download the components](./install#_2-download-the-components). During creation the instance starts once to initialize itself and is then shut down. One root folder holds at most 9 instances.
 
-## Memory, cores and frame rate {#resources}
+## Cores, memory and frame rate {#resources}
 
 | Setting | Choices | Default |
 | --- | --- | --- |
-| Memory | 1024–8192 MB | 6144 MB |
 | Processor | 1–6 cores | 6 cores |
+| Memory | 1024–8192 MB | 6144 MB |
 | Frame rate | Common steps between 15 and 500 Hz | 60 Hz |
 | Resolution | 1920 × 1080, 1280 × 720, 1080 × 1920, 720 × 1280 or a custom size (even numbers from 160 to 4096). A height above the width is portrait | 1920 × 1080 |
 

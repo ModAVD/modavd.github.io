@@ -15,7 +15,7 @@ A game that has an automation script and tasks that do not consume resources can
 ## How to read this page
 
 - **Test machine**: a desktop PC with an AMD Ryzen 9 7950X3D (16 cores, 32 threads), an NVIDIA GeForce RTX 4070 SUPER, 63 GB of memory and Windows 11 25H2. The full regression always runs on this machine, and a section says so when a release was tested on another PC; the configuration was not recorded release by release for the earliest releases. Other programs were also running on it; each section states the load that was known at the time.
-- **Instance configuration**: from 2026-11-29 the permanent test instances are 720p, 60 Hz, with the in-game frame-rate limit set to 60; instance A has 6 GB of memory and 6 cores, instance B has 4 GB and 4 cores. Earlier releases differ (1080p, 45 Hz, a 30 fps limit and so on); each section says so at the top.
+- **Instance configuration**: from 2026-11-29 the permanent test instances are 720p, 60 Hz, with the in-game frame-rate limit set to 60; instance A has 6 cores and 6 GB of memory, instance B has 4 cores and 4 GB. Earlier releases differ (1080p, 45 Hz, a 30 fps limit and so on); each section says so at the top.
 - **Criterion**: two runs under the same conditions that differ by 5% or less count as the same.
 - **Numbers from different conditions are not compared directly**: resolution, refresh rate, in-game limit, graphics quality, one instance or several running at once, and the task that was run. If any of these differs, no conclusion is drawn between the numbers.
 - **Metrics**: frame rate is the game's frame rate sampled every 30 seconds; P10 is the 10th percentile of those samples; 1% low is the 1% low inside each sample, then the median of those. Under "resource use", qemu cores is the CPU use of the emulator process expressed in cores, and private commit is the memory it holds.
@@ -51,8 +51,8 @@ A game that has an automation script and tasks that do not consume resources can
 
 No daily tasks were run for this release. Functions were tested on two PCs, with Android 17 Google Play instances on both:
 
-- **AMD PC**: AMD Ryzen AI MAX+ 395 (integrated Radeon 8060S), 128 GB of memory, Windows 11 (26300). The instance ran at 1080p, 60 Hz with 6 GB / 6 cores. Unless noted otherwise, results are from this PC;
-- **NVIDIA PC**: RTX 4070 SUPER, driver 610.88, a 2560×1440 screen at 100% scaling. The instance ran at 720p with 6 GB / 6 cores. The window was tested with the released package. Textures, creating, starting and stopping were tested with the candidate package before it, which has the same new engine, manager and Digitalis.
+- **AMD PC**: AMD Ryzen AI MAX+ 395 (integrated Radeon 8060S), 128 GB of memory, Windows 11 (26300). The instance ran at 1080p, 60 Hz with 6 cores / 6 GB. Unless noted otherwise, results are from this PC;
+- **NVIDIA PC**: RTX 4070 SUPER, driver 610.88, a 2560×1440 screen at 100% scaling. The instance ran at 720p with 6 cores / 6 GB. The window was tested with the released package. Textures, creating, starting and stopping were tested with the candidate package before it, which has the same new engine, manager and Digitalis.
 
 ### Functional regression (0.64.0)
 
@@ -86,11 +86,11 @@ This release had no regression run (Windows x64 ZIP SHA-256 prefix `edde797c` fo
 
 ## 0.63.0 (2026-12-30) {#v0-63-0}
 
-**Conditions**: the released 0.63.0 Windows x64 packages (ZIP SHA-256 prefix `2d2557bf` for the standard package, `81bef90e` for the `-full` package). This release rebuilt the new engine and the window program and has manager 1.11.0. The ZIPs tested are the ones that were released. The game ran on a new-engine instance (Android 17 Google Play) at 720p, 60 Hz, with 4 GB of memory and 4 cores. In the game, graphics quality was low and the frame-rate limit 30, which is why sanity farming runs at about 30 fps.
+**Conditions**: the released 0.63.0 Windows x64 packages (ZIP SHA-256 prefix `2d2557bf` for the standard package, `81bef90e` for the `-full` package). This release rebuilt the new engine and the window program and has manager 1.11.0. The ZIPs tested are the ones that were released. The game ran on a new-engine instance (Android 17 Google Play) at 720p, 60 Hz, with 4 cores and 4 GB of memory. In the game, graphics quality was low and the frame-rate limit 30, which is why sanity farming runs at about 30 fps.
 
 **Load**: one other emulator was running all the time, and total CPU use was about 12% during the dailies. No other emulator was running for 0.61.0, so the resource use of the two releases cannot be compared directly. 0.62.0 had no full regression on this test machine, so frame rates are compared with 0.61.0.
 
-Some items were also tested on a PC with AMD graphics (integrated Radeon 8060S, Windows 11 26300, an instance with 6 GB / 6 cores), called "the AMD PC" below.
+Some items were also tested on a PC with AMD graphics (integrated Radeon 8060S, Windows 11 26300, an instance with 6 cores / 6 GB), called "the AMD PC" below.
 
 ### Frame rate and resource use by phase (0.63.0)
 
@@ -150,7 +150,7 @@ No frames were dropped. It keeps working after the window is minimized and resto
 
 **Conditions**: the released 0.62.0 Windows x64 packages (ZIP SHA-256 prefix `d2f8b21e` for the standard package, `26543145` for the `-full` package). This release rebuilt the new engine and the window program and has manager 1.10.0. The ZIPs tested are the ones that were released.
 
-The full regression was not run on the usual test machine. This release was tested on another PC: AMD Ryzen AI MAX+ 395 (integrated Radeon 8060S), 128 GB of memory, Windows 11 (26300). The instance was Android 17 Google Play at 1080p and 60 Hz with 6 GB / 6 cores. The frame rate was only read on the Arknights home screen and cannot be compared with the releases below.
+The full regression was not run on the usual test machine. This release was tested on another PC: AMD Ryzen AI MAX+ 395 (integrated Radeon 8060S), 128 GB of memory, Windows 11 (26300). The instance was Android 17 Google Play at 1080p and 60 Hz with 6 cores / 6 GB. The frame rate was only read on the Arknights home screen and cannot be compared with the releases below.
 
 ### Functions (0.62.0)
 
@@ -193,7 +193,7 @@ This release had no regression run (Windows x64 ZIP SHA-256 prefix `d0450603` fo
 
 ## 0.61.0 (2026-12-27) {#v0-61-0}
 
-**Conditions**: the released 0.61.0 Windows x64 packages (ZIP SHA-256 prefix `ec97f530` for the standard package, `c43fd602` for the `-full` package). This release rebuilt the new engine and moved to manager 1.7.1; the window program is the one released with 0.60.0, with no file changed. The tests ran on the very ZIP files that were released. The game ran on a new-engine instance (Android 17 Google Play) at 720p, 60 Hz, with 4 GB of memory and 4 cores. In the game, graphics quality was low and the frame-rate limit 30, which is why sanity farming runs at about 30 fps.
+**Conditions**: the released 0.61.0 Windows x64 packages (ZIP SHA-256 prefix `ec97f530` for the standard package, `c43fd602` for the `-full` package). This release rebuilt the new engine and moved to manager 1.7.1; the window program is the one released with 0.60.0, with no file changed. The tests ran on the very ZIP files that were released. The game ran on a new-engine instance (Android 17 Google Play) at 720p, 60 Hz, with 4 cores and 4 GB of memory. In the game, graphics quality was low and the frame-rate limit 30, which is why sanity farming runs at about 30 fps.
 
 **Load**: total CPU use was about 7% during the dailies and 10–12% while startup was timed, with no other emulator running.
 
@@ -235,7 +235,7 @@ Arknights dailies (MAA 6.23.5, translated by Digitalis). Phases with five or few
 
 This release had no regression run (Windows x64 ZIP SHA-256 prefix `a6ec7249` for the standard package, `f27b11a3` for the `-full` package). It only moved to manager 1.7.0 and Digitalis 1.2.5; the new engine and window program are the files released with 0.60.0, so see [0.60.0](#v0-60-0) for frame rate and resource use.
 
-Digitalis 1.2.5 was compared with 1.2.4 on its own before it was released. On a 0.60.0 new-engine instance (720p, 60 Hz, 4 GB of memory and 4 cores), each version cold-started Arknights 5 times, and CPU use was measured on the home screen. The game ran at low quality with a 30 fps limit.
+Digitalis 1.2.5 was compared with 1.2.4 on its own before it was released. On a 0.60.0 new-engine instance (720p, 60 Hz, 4 cores and 4 GB of memory), each version cold-started Arknights 5 times, and CPU use was measured on the home screen. The game ran at low quality with a 30 fps limit.
 
 | Metric (median of 5 rounds) | 1.2.4 | 1.2.5 |
 |---|---|---|
@@ -248,7 +248,7 @@ Digitalis 1.2.5 was compared with 1.2.4 on its own before it was released. On a 
 
 ## 0.60.0 (2026-12-26) {#v0-60-0}
 
-**Conditions**: the released 0.60.0 Windows x64 packages (ZIP SHA-256 prefix `c515afad` for the standard package, `1084d008` for the `-full` package). This release rebuilt the new engine and the window program and moved to manager 1.6.1; the Android picture in the window is now shown directly by the graphics card. The tests ran on the very ZIP files that were released. The game ran on a new-engine instance (Android 17 Google Play) at 720p, 60 Hz, with 4 GB of memory and 4 cores. The in-game graphics quality and frame-rate limit were not checked this time and had not been changed; in the 0.59.1 run they were low quality and 30 fps.
+**Conditions**: the released 0.60.0 Windows x64 packages (ZIP SHA-256 prefix `c515afad` for the standard package, `1084d008` for the `-full` package). This release rebuilt the new engine and the window program and moved to manager 1.6.1; the Android picture in the window is now shown directly by the graphics card. The tests ran on the very ZIP files that were released. The game ran on a new-engine instance (Android 17 Google Play) at 720p, 60 Hz, with 4 cores and 4 GB of memory. The in-game graphics quality and frame-rate limit were not checked this time and had not been changed; in the 0.59.1 run they were low quality and 30 fps.
 
 **Load**: total CPU use was about 5% during the dailies and 8–15% while startup was timed, with no other emulator running. The test machine got a new disk between the two releases, so startup times cannot be compared directly with earlier ones.
 
@@ -289,7 +289,7 @@ Arknights dailies (MAA 6.23.5, translated by Digitalis). Phases with five or few
 
 ## 0.59.1 (2026-12-26)
 
-**Conditions**: the released 0.59.1 Windows x64 packages (ZIP SHA-256 prefix `66f8571b` for the standard package, `4cfc4cb4` for the `-full` package). This release moves to manager 1.6.0, capture library 1.0.2 and Digitalis 1.2.3. The new engine and window program are those of 0.59.0, and no engine or window file differs from the 0.59.0 package. It is the first release assembled on GitHub, and the first split into a standard and a `-full` package. The tests ran on the very ZIP files that were released. The game ran on a new-engine instance (Android 17 Google Play) at 720p, 60 Hz, with 4 GB of memory and 4 cores. In the game, graphics quality was low and the frame-rate limit 30, which is why sanity farming runs at about 30 fps; the home screen and the base are not held to that limit. This in-game setting was not checked in the 0.59.0 run.
+**Conditions**: the released 0.59.1 Windows x64 packages (ZIP SHA-256 prefix `66f8571b` for the standard package, `4cfc4cb4` for the `-full` package). This release moves to manager 1.6.0, capture library 1.0.2 and Digitalis 1.2.3. The new engine and window program are those of 0.59.0, and no engine or window file differs from the 0.59.0 package. It is the first release assembled on GitHub, and the first split into a standard and a `-full` package. The tests ran on the very ZIP files that were released. The game ran on a new-engine instance (Android 17 Google Play) at 720p, 60 Hz, with 4 cores and 4 GB of memory. In the game, graphics quality was low and the frame-rate limit 30, which is why sanity farming runs at about 30 fps; the home screen and the base are not held to that limit. This in-game setting was not checked in the 0.59.0 run.
 
 **Load**: the host was busier than in the 0.59.0 run. Total CPU use was about 6% during the dailies (about 4% last time) and 12–32% while startup was timed (about 10% last time). Another emulator was running while performance was measured. Compare the two releases only roughly.
 
@@ -328,7 +328,7 @@ Arknights dailies (MAA 6.23.5, translated by Digitalis). Phases with five or few
 
 ## 0.59.0 (2026-12-25)
 
-**Conditions**: the released 0.59.0 Windows x64 package (ZIP SHA-256 prefix `0447a3ee`). This release rebuilt the new engine and the window program and moved to manager 1.5.0 and Digitalis 1.2.2. The tests ran on the package built before the release, whose files are all identical to the released ones. The game ran on a new-engine instance (Android 17 Google Play) at 720p, 60 Hz, with 4 GB of memory and 4 cores. Total host CPU use was around 4%, less than in the 0.58.0 run (around 18%), so compare frame rates only roughly.
+**Conditions**: the released 0.59.0 Windows x64 package (ZIP SHA-256 prefix `0447a3ee`). This release rebuilt the new engine and the window program and moved to manager 1.5.0 and Digitalis 1.2.2. The tests ran on the package built before the release, whose files are all identical to the released ones. The game ran on a new-engine instance (Android 17 Google Play) at 720p, 60 Hz, with 4 cores and 4 GB of memory. Total host CPU use was around 4%, less than in the 0.58.0 run (around 18%), so compare frame rates only roughly.
 
 ### Frame rate and resource use by phase (0.59.0)
 
@@ -361,7 +361,7 @@ Arknights dailies (MAA 6.23.5, translated by Digitalis). Phases with four or few
 
 ## 0.58.1 (2026-12-25)
 
-**Conditions**: the released 0.58.1 Windows x64 package (ZIP SHA-256 prefix `f66fd815`). This release moves to manager 1.4.0 and Digitalis 1.1.0. The new engine and window program are those of 0.58.0, and only 11 of the 422 files differ from the 0.58.0 package. The dailies were not run again and performance was not measured. The game ran on a new-engine instance (Android 17 Google Play) at 720p, 60 Hz, with 4 GB of memory and 4 cores, booted in the background.
+**Conditions**: the released 0.58.1 Windows x64 package (ZIP SHA-256 prefix `f66fd815`). This release moves to manager 1.4.0 and Digitalis 1.1.0. The new engine and window program are those of 0.58.0, and only 11 of the 422 files differ from the 0.58.0 package. The dailies were not run again and performance was not measured. The game ran on a new-engine instance (Android 17 Google Play) at 720p, 60 Hz, with 4 cores and 4 GB of memory, booted in the background.
 
 - **Update**: after updating from 0.58.0, 421 files match the new package, and the settings and the game login are still there. The update went through the manager's own process, with only the download address pointed at the local machine;
 - **Translator**: the first boot after the update uses Google's translator, and Digitalis 1.1.0 is used from the second boot on. Both boots were normal;
@@ -372,7 +372,7 @@ Arknights dailies (MAA 6.23.5, translated by Digitalis). Phases with four or few
 
 ## 0.58.0 (2026-12-24)
 
-**Conditions**: the released 0.58.0 Windows x64 package (ZIP SHA-256 prefix `9cff649c`). This release rebuilt the new engine and the window program and moved to manager 1.3.0 with its new interface; the translator is still Digitalis 1.0.2. The tests ran on the package built before the release, whose 422 files are identical to the released ones. The game ran on a new-engine instance (Android 17 Google Play) at 720p, 60 Hz, with 4 GB of memory and 4 cores. Total host CPU use was around 18%, less than in the 0.57.0 run (around 32%), so the frame rates of the two releases are not directly comparable.
+**Conditions**: the released 0.58.0 Windows x64 package (ZIP SHA-256 prefix `9cff649c`). This release rebuilt the new engine and the window program and moved to manager 1.3.0 with its new interface; the translator is still Digitalis 1.0.2. The tests ran on the package built before the release, whose 422 files are identical to the released ones. The game ran on a new-engine instance (Android 17 Google Play) at 720p, 60 Hz, with 4 cores and 4 GB of memory. Total host CPU use was around 18%, less than in the 0.57.0 run (around 32%), so the frame rates of the two releases are not directly comparable.
 
 ### Frame rate and resource use by phase (0.58.0)
 
@@ -404,7 +404,7 @@ Arknights dailies (MAA 6.23.5, translated by Digitalis). Phases with four or few
 
 ## 0.57.0 (2026-12-23)
 
-**Conditions**: the released 0.57.0 Windows x64 package (ZIP SHA-256 prefix `ac473acf`). This release rebuilt the new engine, moved to manager 1.2.2, and is the first to include the Digitalis translator (1.0.2), which is on by default; the window program is the one from 0.56.0. The tests ran on the package built before the release, whose 422 files are identical to the released ones. The game ran on a new-engine instance (Android 17 Google Play) at 720p, 60 Hz, with 4 GB of memory and 4 cores. Other programs were running on the host, with total CPU use around 32%, more than in the 0.56.0 run, so the two releases are not directly comparable.
+**Conditions**: the released 0.57.0 Windows x64 package (ZIP SHA-256 prefix `ac473acf`). This release rebuilt the new engine, moved to manager 1.2.2, and is the first to include the Digitalis translator (1.0.2), which is on by default; the window program is the one from 0.56.0. The tests ran on the package built before the release, whose 422 files are identical to the released ones. The game ran on a new-engine instance (Android 17 Google Play) at 720p, 60 Hz, with 4 cores and 4 GB of memory. Other programs were running on the host, with total CPU use around 32%, more than in the 0.56.0 run, so the two releases are not directly comparable.
 
 ### Frame rate and resource use by phase (0.57.0)
 
@@ -443,7 +443,7 @@ The game process was also measured for 60 seconds on the idle account login page
 
 ## 0.56.0 (2026-12-22)
 
-**Conditions**: the released 0.56.0 Windows x64 package (ZIP SHA-256 prefix `0048ff0d`). This release rebuilt the window program and moved to manager 1.1.0; the new engine is the one built for 0.55.0. The game ran on a new-engine instance (Android 17 Google Play) at 720p, 60 Hz, with 4 GB of memory and 4 cores. Arknights was set to low graphics and 30 fps in the game, so the frame rates below are not compared with other releases.
+**Conditions**: the released 0.56.0 Windows x64 package (ZIP SHA-256 prefix `0048ff0d`). This release rebuilt the window program and moved to manager 1.1.0; the new engine is the one built for 0.55.0. The game ran on a new-engine instance (Android 17 Google Play) at 720p, 60 Hz, with 4 cores and 4 GB of memory. Arknights was set to low graphics and 30 fps in the game, so the frame rates below are not compared with other releases.
 
 ### Frame rate and resource use by phase (0.56.0)
 
