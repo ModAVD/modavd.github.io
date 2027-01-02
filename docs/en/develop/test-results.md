@@ -25,6 +25,7 @@ A game that has an automation script and tasks that do not consume resources can
 
 | Release | Date | Frame rate | Resource use | Notes |
 |---|---|---|---|---|
+| 0.64.4 | 2027-01-02 | None | None | No regression on a device; the standard package only changes the Digitalis translator, with the new engine and window program of 0.64.0. The crash fixed here was checked on its own: the Xiaomi edition of Plants vs. Zombies 2 4.3.42 starts and reaches its login page; nothing past the login was tested |
 | 0.64.3 | 2027-01-02 | None | None | No full regression; only the manager changed, with the new engine and window program of 0.64.0. The portrait change was tested on a PC with AMD integrated graphics: an older 1080p portrait instance is upright after the update and keeps its files; screenshots and taps through MaaFramework 6.0.0 are right in landscape and portrait; "Rotate screen" in the window menu works; updating from 0.64.2 works. No real portrait game was tested |
 | 0.64.2 | 2027-01-01 | None | None | No regression run; only the Digitalis translator changed in the standard package, with the new engine and window program of 0.64.0 |
 | 0.64.1 | 2027-01-01 | None | None | No regression run; only the manager, the capture library and the input method changed, with the new engine and window program of 0.64.0 |
