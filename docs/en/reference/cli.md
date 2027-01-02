@@ -62,9 +62,9 @@ These do not work on Linux:
 | `--memory` | 1024–8192 MB, written as `6144`, `6144M` or `6G` | 6144 MB |
 | `--cpu` | 1–6 | 6 |
 | `--fps` | 15, 30, 60, 75, 90, 100, 120, 144, 165, 180, 200, 240, 280, 300, 360, 480, 500 | 60 |
-| `--resolution` | `1080` (1920×1080), `720` (1280×720), or your own size such as `1600x900` (even numbers from 160 to 4096, width not below height) | `1080` |
+| `--resolution` | `1080` (1920×1080), `720` (1280×720), or your own size such as `1600x900`, or `720x1280` for portrait (even numbers from 160 to 4096) | `1080` |
 | `--dpi` | `auto`, or 160, 240, 280, 320, 400, 480 | `auto`: 280 at 1080p, 240 at 720p |
-| `--orientation` | `landscape` or `portrait` | `landscape` |
+| `--orientation` | `landscape` or `portrait`, which swaps width and height. Not needed with a tall size | `landscape` |
 | `--data-gb` | `auto` (grows with what is written, up to 256 GB), or 16–512 | `auto` |
 
 Changes made with `set` take effect at the next start; the boss key changes at once. `set` also changes the sound (`--sound always|window|off`), [keeping background apps](../guide/apps#keep-background-apps) (`--app-keepalive on|off`), the [translator](../guide/next-engine#translator) (`--next-translator auto|google|digitalis`), the [package installer](../guide/apps#installerx) (`--next-installer installerx|stock`), the device profile (`--device-profile`) and the [boss key](../guide/manager#boss-keys-and-the-tray) (`--boss-key`).

@@ -9,7 +9,7 @@ ALAS 系是指 [ALAS](https://github.com/LmeSzinc/AzurLaneAutoScript)（碧蓝�
 
 ## 准备 {#prepare}
 
-1. 实例设成 1280×720 横屏：在管理器的实例设置里把分辨率改成 720p，方向用横屏，下次开机生效。这些脚本只认这个分辨率，别的会报「Resolution not supported」后停下。
+1. 实例设成 1280×720 横屏：在管理器的实例设置里把分辨率改成 1280 × 720，下次开机生效。这些脚本只认这个分辨率，别的会报「Resolution not supported」后停下。
 2. 在管理器里点实例卡片上的「A」标记，复制连接地址，例如 0 号实例是 `127.0.0.1:20001`。下面的「Serial」都填它。
 
 ## AzurPilot {#azurpilot}

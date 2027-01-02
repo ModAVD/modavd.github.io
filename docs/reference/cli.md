@@ -62,9 +62,9 @@ Linux x64 整包的命令行是根目录里的 `./modavd`，例如 `./modavd lis
 | `--memory` | 1024–8192 MB，写成 `6144`、`6144M` 或 `6G` | 6144 MB |
 | `--cpu` | 1–6 | 6 |
 | `--fps` | 15、30、60、75、90、100、120、144、165、180、200、240、280、300、360、480、500 | 60 |
-| `--resolution` | `1080`（1920×1080）、`720`（1280×720），或自己定宽高，如 `1600x900`（160–4096 的偶数，宽不小于高） | `1080` |
+| `--resolution` | `1080`（1920×1080）、`720`（1280×720），或自己定宽高，如 `1600x900`、竖屏 `720x1280`（160–4096 的偶数） | `1080` |
 | `--dpi` | `auto`，或 160、240、280、320、400、480 | `auto`：1080p 是 280，720p 是 240 |
-| `--orientation` | `landscape`（横屏）或 `portrait`（竖屏） | `landscape` |
+| `--orientation` | `landscape`（横屏）或 `portrait`（竖屏），等于把宽高对调。写了竖的宽高就不用再写 | `landscape` |
 | `--data-gb` | `auto`（按实际写入增长，最多 256 GB），或 16–512 | `auto` |
 
 `set` 改的设置下次开机生效，老板键马上生效。`set` 还能改声音（`--sound always|window|off`）、[应用保活](../guide/apps#应用保活)（`--app-keepalive on|off`）、[转译层](../guide/next-engine#translator)（`--next-translator auto|google|digitalis`）、[应用安装器](../guide/apps#installerx)（`--next-installer installerx|stock`）、机型（`--device-profile`）和[老板键](../guide/manager#老板键和托盘)（`--boss-key`）。

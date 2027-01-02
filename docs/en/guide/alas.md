@@ -9,7 +9,7 @@ The ALAS family means [ALAS](https://github.com/LmeSzinc/AzurLaneAutoScript) (Az
 
 ## Before you start {#prepare}
 
-1. Set the instance to 1280×720 landscape: in the instance settings in the manager, set the resolution to 720p and the orientation to landscape. It applies from the next boot. These scripts accept no other resolution; anything else stops them with "Resolution not supported".
+1. Set the instance to 1280×720 landscape: in the instance settings in the manager, set the resolution to 1280 × 720. It applies from the next boot. These scripts accept no other resolution; anything else stops them with "Resolution not supported".
 2. In the manager, click the **A** mark on the instance card to copy the connection address, for example `127.0.0.1:20001` for instance 0. That is what goes into the serial field below.
 
 ## AzurPilot {#azurpilot}

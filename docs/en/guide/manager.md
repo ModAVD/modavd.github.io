@@ -45,7 +45,7 @@ A card shows a thumbnail of the live screen, the status, and the current step, p
 
 Click **Create instance** and an empty card appears among the others: enter a name, choose memory and processor, and click **Create**.
 
-- **All options** opens the rest on the right side of the window: number, frame rate, resolution, display size (DPI), orientation, storage size and data encryption. A storage limit can only be raised afterwards, and encryption cannot be changed. Several instances are created one after another, with a number after the name.
+- **All options** opens the rest on the right side of the window: number, frame rate, resolution, display size (DPI), storage size and data encryption. The resolution decides between landscape and portrait: 720 × 1280 is portrait. A storage limit can only be raised afterwards, and encryption cannot be changed. Several instances are created one after another, with a number after the name.
 - When several instances are being created, the status line shows them as one item, and its **Cancel** cancels the whole batch: completed instances are kept, the setup under way is stopped safely, and queued ones are not started. Unfold it to cancel just one.
 - While components are missing or virtualization is off, the button says **Download** or **Get help** instead of **Create**.
 - Closing the manager window does not stop the creation. If it is interrupted during the first start, you can **Resume** it or delete the instance.

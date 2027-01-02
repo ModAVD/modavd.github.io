@@ -6,7 +6,9 @@ MaaFramework knows ModAVD by itself: while the instance is running, searching fo
 
 ## Connect
 
-1. Start the instance in the manager. Use landscape; 720p and 1080p both work. If the project asks for something else, follow its instructions.
+1. Start the instance in the manager. Choose the resolution the project asks for; if it names none, 720p and 1080p both work. For a portrait game choose a tall one, such as 720 × 1280.
+
+   Before 0.64.3, a portrait instance on Windows lay on its side in the tool. After updating, shut the instance down and start it again. Linux and macOS have not changed, so use landscape there.
 2. Search for devices in the tool and pick the one named `emu-<number>-ModAVD`, for example `emu-1-ModAVD` for instance 1:
 
    | Interface | Where to search |

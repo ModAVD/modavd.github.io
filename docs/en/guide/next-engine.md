@@ -18,10 +18,11 @@ Before the first one you need to download the Android 17 system image, about 2.2
 | Memory | 1024–8192 MB | 6144 MB |
 | Processor | 1–6 cores | 6 cores |
 | Frame rate | Common steps between 15 and 500 Hz | 60 Hz |
-| Resolution | 1080p, 720p or a custom size (even numbers from 160 to 4096, width not below height), landscape or portrait | 1080p landscape |
+| Resolution | 1920 × 1080, 1280 × 720, 1080 × 1920, 720 × 1280 or a custom size (even numbers from 160 to 4096). A height above the width is portrait | 1920 × 1080 |
 
 - The frame rate is the refresh rate of Android's screen. If a game locks its own frame rate, choose a multiple of it, for example 60 or 120 for a game locked at 60.
-- 720p uses fewer resources. Automation tools such as MAA need landscape, and the resolution set in the tool has to match.
+- 720p uses fewer resources. MAA needs landscape. After changing the resolution, set the same one in the automation tool.
+- Since 0.64.3, portrait is a tall resolution instead of a separate orientation setting. Older portrait instances change over the next time they are shut down and started, and keep their apps, data and key mapping profiles.
 - Memory that Android no longer uses goes back to Windows. To save more, turn on **Smart memory optimization** in the instance settings; games may stutter a little.
 - By default the data disk grows with what is written to it, up to 256 GB. You can also set a limit of 16–512 GB, which can only be raised afterwards.
 

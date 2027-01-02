@@ -80,7 +80,7 @@ flowchart TD
 - **Who opens it**: `-share-vid` in the start arguments. It is on from the start, headless instances included.
 - **Format**:
   - The shared memory is called `SHM_videmulator<console port>`; the first 24 bytes are width, height, fps and frame number (4 bytes each) and a timestamp (8 bytes), followed immediately by width × height × 4 bytes of BGRA pixels, rows from top to bottom;
-  - The picture is not rotated; it has the virtual display's own orientation;
+  - The picture is not rotated; it has the virtual display's own orientation. Since 0.64.3 the virtual display of a portrait instance is itself upright on the new engine on Windows. On Linux and macOS it is still wide and Android rotates it, so the picture lies on its side. When an app turns the screen, the picture lies on its side on every system;
   - When the resolution changes the memory is rebuilt; the capture library returns "the size changed", and it has to be reopened.
 - **How a frame is written in**: the frame number is incremented by 1 (to odd) before the pixels are written, and by 1 again (to even) after writing; that is, a seqlock. When the picture changes faster than 30 times a second, frames in between are skipped, but the last one is always written, so after an animation stops you get the picture it stopped at.
 - **How it is read**:
