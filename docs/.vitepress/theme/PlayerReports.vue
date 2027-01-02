@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, onMounted, ref } from 'vue'
 import { useData } from 'vitepress'
-import { GAMES, lowest, RESULTS, type Report, type Setting } from './players'
+import { GAMES, lowest, RESULTS, UNSUPPORTED, type Report, type Setting } from './players'
 
 // 「游戏最低配置」页的查询部分：每个游戏一张卡，最显眼的是最低几核几 GB 能跑，点开按配置列出每一份上报。
 // 数据由 scripts/sync_players.mjs 在发布时生成，规则在 players.ts。
@@ -11,13 +11,13 @@ const t = computed(() => zh.value ? {
   search: '找游戏', loading: '正在读取……', failed: '没读到数据，请刷新重试。',
   empty: '还没有人报过，来当第一个吧。', none: '没有找到这个游戏的上报，你可以在下面报一份。',
   setting: (s: Setting) => `${s.cores} 核 ${s.mem} GB`, or: ' 或 ',
-  good: '最低流畅', issues: '更低也能玩，但有问题', issuesOnly: '最低能玩，但有问题', broken: '还没有人报过能玩',
+  good: '最低流畅', issues: '更低也能玩，但有问题', issuesOnly: '最低能玩，但有问题', broken: '有人报打不开', unsupported: '目前不支持',
   count: (n: number) => `${n} 份上报`, fps: '帧', unknown: '没写电脑配置',
 } : {
   search: 'Find a game', loading: 'Loading…', failed: 'Could not load the reports. Please refresh the page.',
   empty: 'No reports yet. Be the first!', none: 'No reports for this game. You can add one below.',
   setting: (s: Setting) => `${s.cores} ${s.cores === 1 ? 'core' : 'cores'}, ${s.mem} GB`, or: ' or ',
-  good: 'Runs well from', issues: 'Playable with problems from', issuesOnly: 'Playable with problems from', broken: 'Nobody has reported it as playable yet',
+  good: 'Runs well from', issues: 'Playable with problems from', issuesOnly: 'Playable with problems from', broken: 'Reported as not running', unsupported: 'Not supported yet',
   count: (n: number) => `${n} ${n === 1 ? 'report' : 'reports'}`, fps: 'fps', unknown: 'Computer not given',
 })
 
@@ -51,7 +51,11 @@ const games = computed(() => [...new Set((reports.value ?? []).map(r => r.game))
 }).sort((a, b) => b.count - a.count))
 
 const query = ref('')
-const shown = computed(() => games.value.filter(g => g.words.includes(query.value.trim().toLowerCase())))
+const wanted = computed(() => query.value.trim().toLowerCase())
+const shown = computed(() => games.value.filter(g => g.words.includes(wanted.value)))
+// 有人报过、维护者又放出来的，以上报为准，不再列成不支持
+const unsupported = computed(() => UNSUPPORTED.filter(g => !games.value.some(x => x.name === g.zh)
+  && `${g.zh} ${g.alias} ${g.en}`.toLowerCase().includes(wanted.value)))
 
 const result = (id: string) => RESULTS.find(r => r.id === id)!
 const names = (list: Setting[]) => list.map(s => t.value.setting(s)).join(t.value.or)
@@ -62,10 +66,10 @@ const machine = (r: Report) => [r.gpu, r.cpu, r.ram && `${r.ram} GB`, r.os].filt
   <div class="players">
     <p v-if="failed">{{ t.failed }}</p>
     <p v-else-if="!reports">{{ t.loading }}</p>
-    <p v-else-if="!reports.length">{{ t.empty }}</p>
     <template v-else>
       <input v-model="query" class="search" type="search" :placeholder="t.search" :aria-label="t.search">
-      <p v-if="!shown.length">{{ t.none }}</p>
+      <p v-if="!reports.length && !wanted">{{ t.empty }}</p>
+      <p v-else-if="!shown.length && !unsupported.length">{{ t.none }}</p>
       <details v-for="g in shown" :key="g.name" class="card">
         <summary>
           <img v-if="g.icon" :src="`/images/games/${g.icon}.jpg`" alt="" width="48" height="48">
@@ -74,7 +78,7 @@ const machine = (r: Report) => [r.gpu, r.cpu, r.ram && `${r.ram} GB`, r.os].filt
           <span class="low">
             <template v-if="g.low.good.length"><small>{{ t.good }}</small><strong>{{ names(g.low.good) }}</strong></template>
             <template v-else-if="g.low.issues.length"><small>{{ t.issuesOnly }}</small><strong>{{ names(g.low.issues) }}</strong></template>
-            <small v-else>{{ t.broken }}</small>
+            <span v-else class="result broken">{{ t.broken }}</span>
             <small v-if="g.low.good.length && g.low.issues.length">{{ t.issues }}{{ zh ? '：' : ' ' }}{{ names(g.low.issues) }}</small>
           </span>
         </summary>
@@ -89,6 +93,14 @@ const machine = (r: Report) => [r.gpu, r.cpu, r.ram && `${r.ram} GB`, r.os].filt
             </li>
           </ul>
         </section>
+      </details>
+      <details v-for="g in unsupported" :key="g.zh" class="card">
+        <summary>
+          <span class="letter" aria-hidden="true">{{ (zh ? g.zh : g.en).slice(0, 1) }}</span>
+          <span class="name"><strong>{{ zh ? g.zh : g.en }}</strong><small v-if="zh">{{ g.en }}</small></span>
+          <span class="low"><span class="result broken">{{ t.unsupported }}</span></span>
+        </summary>
+        <section>{{ zh ? g.why.zh : g.why.en }}</section>
       </details>
     </template>
   </div>
@@ -118,6 +130,8 @@ const machine = (r: Report) => [r.gpu, r.cpu, r.ram && `${r.ram} GB`, r.os].filt
 .low { text-align: right; }
 .low strong { display: block; color: var(--vp-c-brand-1); font-size: 18px; line-height: 1.4; }
 .card section { padding: 10px 16px; border-top: 1px solid var(--vp-c-divider); }
+.card section { font-size: 14px; }
+.low .result { margin-right: 0; }
 .setting { font-size: 15px; }
 .card ul { margin: 0; padding: 0; list-style: none; }
 .card li { margin: 6px 0 0; font-size: 14px; overflow-wrap: anywhere; }

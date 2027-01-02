@@ -24,23 +24,98 @@ export const REVIEW = { approve: '公开', hide: '不公开' } as const
 export type Key = keyof typeof FIELD
 export type Values = Partial<Record<Key, string>>
 
-// 名单里的游戏提交后直接上官网，别的要维护者勾了才上。icon 在 docs/public/images/games/
-export const GAMES: { zh: string; en: string; icon?: string }[] = [
-  { zh: '明日方舟', en: 'Arknights', icon: 'arknights' },
-  { zh: '明日方舟：终末地', en: 'Arknights: Endfield', icon: 'endfield' },
-  { zh: '重返未来：1999', en: 'Reverse: 1999', icon: 'reverse1999' },
-  { zh: '碧蓝航线', en: 'Azur Lane', icon: 'azurlane' },
-  { zh: '崩坏学园2', en: 'Houkai Gakuen 2', icon: 'houkai2' },
-  { zh: '崩坏：星穹铁道', en: 'Honkai: Star Rail' },
-  { zh: '崩坏3', en: 'Honkai Impact 3rd' },
-  { zh: '原神', en: 'Genshin Impact' },
-  { zh: '绝区零', en: 'Zenless Zone Zero' },
-  { zh: '鸣潮', en: 'Wuthering Waves' },
-  { zh: '阴阳师', en: 'Onmyoji' },
-  { zh: '蔚蓝档案', en: 'Blue Archive' },
-  { zh: '如鸢', en: 'Ruyuan' },
-  { zh: '命运-冠位指定', en: 'Fate/Grand Order' },
-  { zh: '植物大战僵尸2', en: 'Plants vs. Zombies 2' },
+// 名单里的游戏提交后直接上官网，别的要维护者勾了才上。在名单里只表示能选，不表示测过。
+// 中文名要和管理器「复制配置信息」里的一样，粘贴时才认得出。icon 在 docs/public/images/games/
+export interface Game { zh: string; en: string; icon?: string }
+export const GAME_GROUPS: { zh: string; en: string; games: Game[] }[] = [
+  {
+    zh: '二次元', en: 'Anime and gacha', games: [
+      { zh: '明日方舟', en: 'Arknights', icon: 'arknights' },
+      { zh: '明日方舟：终末地', en: 'Arknights: Endfield', icon: 'endfield' },
+      { zh: '重返未来：1999', en: 'Reverse: 1999', icon: 'reverse1999' },
+      { zh: '碧蓝航线', en: 'Azur Lane', icon: 'azurlane' },
+      { zh: '蔚蓝档案', en: 'Blue Archive' },
+      { zh: '原神', en: 'Genshin Impact' },
+      { zh: '崩坏：星穹铁道', en: 'Honkai: Star Rail' },
+      { zh: '绝区零', en: 'Zenless Zone Zero' },
+      { zh: '崩坏3', en: 'Honkai Impact 3rd' },
+      { zh: '崩坏学园2', en: 'Houkai Gakuen 2', icon: 'houkai2' },
+      { zh: '鸣潮', en: 'Wuthering Waves' },
+      { zh: '战双帕弥什', en: 'Punishing: Gray Raven' },
+      { zh: '异环', en: 'Neverness to Everness' },
+      { zh: '幻塔', en: 'Tower of Fantasy' },
+      { zh: '阴阳师', en: 'Onmyoji' },
+      { zh: '如鸢', en: 'Ruyuan' },
+      { zh: '命运-冠位指定', en: 'Fate/Grand Order' },
+      { zh: '公主连结Re:Dive', en: 'Princess Connect! Re:Dive' },
+      { zh: '赛马娘', en: 'Umamusume: Pretty Derby' },
+      { zh: '胜利女神：妮姬', en: 'GODDESS OF VICTORY: NIKKE' },
+      { zh: '少女前线', en: "Girls' Frontline" },
+      { zh: '少女前线2：追放', en: "Girls' Frontline 2: Exilium" },
+      { zh: '无期迷途', en: 'Path to Nowhere' },
+      { zh: '尘白禁区', en: 'Snowbreak: Containment Zone' },
+      { zh: '深空之眼', en: 'Aether Gazer' },
+      { zh: '恋与深空', en: 'Love and Deepspace' },
+      { zh: '未定事件簿', en: 'Tears of Themis' },
+      { zh: '世界计划', en: 'Project SEKAI' },
+      { zh: '学园偶像大师', en: 'Gakuen Idolmaster' },
+    ],
+  },
+  {
+    zh: '射击、动作和对战', en: 'Shooters, action and versus', games: [
+      { zh: '王者荣耀', en: 'Honor of Kings' },
+      { zh: '和平精英', en: 'Peacekeeper Elite' },
+      { zh: 'PUBG Mobile', en: 'PUBG Mobile' },
+      { zh: '三角洲行动', en: 'Delta Force' },
+      { zh: '使命召唤手游', en: 'Call of Duty: Mobile' },
+      { zh: '穿越火线：枪战王者', en: 'CrossFire: Legends' },
+      { zh: '暗区突围', en: 'Arena Breakout' },
+      { zh: '英雄联盟手游', en: 'League of Legends: Wild Rift' },
+      { zh: '火影忍者', en: 'Naruto Mobile' },
+      { zh: '永劫无间手游', en: 'Naraka: Bladepoint Mobile' },
+      { zh: '第五人格', en: 'Identity V' },
+      { zh: '荒野乱斗', en: 'Brawl Stars' },
+      { zh: '宝可梦大集结', en: 'Pokémon UNITE' },
+    ],
+  },
+  {
+    zh: '策略、卡牌和塔防', en: 'Strategy, cards and tower defense', games: [
+      { zh: '植物大战僵尸2', en: 'Plants vs. Zombies 2' },
+      { zh: '金铲铲之战', en: 'Golden Spatula' },
+      { zh: '部落冲突', en: 'Clash of Clans' },
+      { zh: '皇室战争', en: 'Clash Royale' },
+      { zh: '率土之滨', en: 'Infinite Borders' },
+      { zh: '三国志·战略版', en: 'Three Kingdoms Tactics' },
+      { zh: '三国杀', en: 'Legends of the Three Kingdoms' },
+      { zh: '炉石传说', en: 'Hearthstone' },
+      { zh: '魔灵召唤', en: 'Summoners War' },
+    ],
+  },
+  {
+    zh: '角色扮演、休闲和模拟', en: 'RPG, casual and simulation', games: [
+      { zh: '燕云十六声', en: 'Where Winds Meet' },
+      { zh: '逆水寒手游', en: 'Justice Mobile' },
+      { zh: '梦幻西游', en: 'Fantasy Westward Journey' },
+      { zh: '我的世界', en: 'Minecraft' },
+      { zh: '光·遇', en: 'Sky: Children of the Light' },
+      { zh: '蛋仔派对', en: 'Eggy Party' },
+      { zh: '开心消消乐', en: 'Anipop' },
+      { zh: 'World of Airports', en: 'World of Airports' },
+    ],
+  },
+]
+export const GAMES = GAME_GROUPS.flatMap(g => g.games)
+
+// 维护者测过、确定玩不了的游戏。只放有实测依据的，以后能玩了就挪到上面的名单里。
+// 表单里选不了；有人用「其他游戏」报上来，和名单外的游戏一样要维护者勾了才上。
+export const UNSUPPORTED: (Game & { alias: string; why: { zh: string; en: string } })[] = [
+  {
+    zh: '边狱巴士', en: 'Limbus Company', alias: '边狱公司',
+    why: {
+      zh: '打开就退出：游戏自带的防篡改程序（AppSealing）会把 ModAVD 当成 root 过的手机。Google 官方的安卓模拟器也一样。维护者 2026 年 12 月实测。',
+      en: 'Closes right after launch: its anti-tamper software (AppSealing) treats ModAVD as a rooted phone. Google\'s own Android Emulator has the same problem. Tested by the maintainer in December 2026.',
+    },
+  },
 ]
 
 export const RESULTS = [
