@@ -10,12 +10,12 @@ These games start and play normally on Android 17 instances. Some were tested by
 
 These are the games the maintainer has actually run on Android 17 instances. The main test computer has Windows 11, an AMD CPU and an NVIDIA discrete GPU, and the instances in the table were 720p at 60 Hz. A second test computer has an integrated AMD GPU. Full data for every release is in [Test results](./test-results).
 
-| Game | Last tested | What was tested and the frame rate | Instance (memory / cores) | Resource use (median / max) |
+| Game | Last tested | What was tested and the frame rate | Instance (cores / memory) | Resource use (median / max) |
 |---|---|---|---|---|
-| *Arknights* dailies | 0.63.0 | MAA ran the dailies with the Digitalis translator; median 61.7 fps (61.9 in base, 30.3 in sanity stages); low graphics quality and a 30 fps limit in the game | 4 GB / 4 cores | qemu 0.76 / 1.32 cores (with one other emulator running); private commit 5.4 / 5.6 GB; lowest guest available memory 807 MB |
+| *Arknights* dailies | 0.63.0 | MAA ran the dailies with the Digitalis translator; median 61.7 fps (61.9 in base, 30.3 in sanity stages); low graphics quality and a 30 fps limit in the game | 4 cores / 4 GB | qemu 0.76 / 1.32 cores (with one other emulator running); private commit 5.4 / 5.6 GB; lowest guest available memory 807 MB |
 | *Reverse: 1999* | 0.52.0 | Starts; dailies not run | — | — |
 
-*Reverse: 1999* reaches its main screen after sign-in without crashing. *Arknights: Endfield* was tested on 0.58.1 with a 6 GB / 4-core instance: after sign-in the game loads and you can walk around, and it started 6 times without a crash. Combat was not tested.
+*Reverse: 1999* reaches its main screen after sign-in without crashing. *Arknights: Endfield* was tested on 0.58.1 with a 4-core / 6 GB instance: after sign-in the game loads and you can walk around, and it started 6 times without a crash. Combat was not tested.
 
 With the default Digitalis translator (1.2.6), the mainland Chinese releases of *Onmyoji* (2.8.97) and *Blue Archive* (3.0.2) start without crashing: *Onmyoji* reaches the NetEase sign-in window and *Blue Archive* its sign-in box. Nothing after sign-in was tested. On a very busy computer, *Blue Archive* sometimes stops at "游戏数据初始化中" (initializing game data); starting the game again gets past it ([ModAVD#1092](https://github.com/ModAVD/ModAVD/issues/1092)).
 
@@ -25,10 +25,10 @@ With the default Digitalis translator (1.2.6), the mainland Chinese releases of 
 
 Users ran these on their own computers and reported the results. The maintainer has not retested them.
 
-| Game | ModAVD | Result | Computer | Instance (memory / cores) | Source |
+| Game | ModAVD | Result | Computer | Instance (cores / memory) | Source |
 |---|---|---|---|---|---|
-| *Azur Lane* 9.8.3 | 0.59.0, Android 17 | Playable: automated with AzurPilot | Windows 10 22H2, Intel Core i7-5960X, 64 GB RAM, NVIDIA TITAN V | 6 GB / 6 cores | [ModAVD#889](https://github.com/ModAVD/ModAVD/issues/889) |
-| *Houkai Gakuen 2* 13.5.8 | 0.59.0, Android 17 | Playable: manual play and the in-game auto-run both work | Windows 10 22H2, Intel Core i7-5960X, 64 GB RAM, NVIDIA TITAN V | 6 GB / 6 cores; the reporter noted "9G used" | [ModAVD#891](https://github.com/ModAVD/ModAVD/issues/891) |
+| *Azur Lane* 9.8.3 | 0.59.0, Android 17 | Playable: automated with AzurPilot | Windows 10 22H2, Intel Core i7-5960X, 64 GB RAM, NVIDIA TITAN V | 6 cores / 6 GB | [ModAVD#889](https://github.com/ModAVD/ModAVD/issues/889) |
+| *Houkai Gakuen 2* 13.5.8 | 0.59.0, Android 17 | Playable: manual play and the in-game auto-run both work | Windows 10 22H2, Intel Core i7-5960X, 64 GB RAM, NVIDIA TITAN V | 6 cores / 6 GB; the reporter noted "9G used" | [ModAVD#891](https://github.com/ModAVD/ModAVD/issues/891) |
 
 For the fewest cores and least memory each game runs on, as reported by players, see [Lowest settings per game](../guide/players). You can add yours on the page without opening an issue.
 

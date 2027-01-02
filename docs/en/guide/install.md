@@ -84,7 +84,7 @@ While virtualization is off, the manager's **Components** page lists these steps
 
 ## 4. Create and start an instance
 
-Double-click `ModAVD.exe` in the extracted folder and click the plus button in the middle of the window (**Create the first instance**), or **Create instance** at the top right if you already have one. On the new card, enter a name, choose memory and processor, and click **Create**. When it is ready, click **Start** on its card. For the command line, see [Creating one](./next-engine#create).
+Double-click `ModAVD.exe` in the extracted folder and click the plus button in the middle of the window (**Create the first instance**), or **Create instance** at the top right if you already have one. On the new card, enter a name, choose processor and memory, and click **Create**. When it is ready, click **Start** on its card. For the command line, see [Creating one](./next-engine#create).
 
 <a id="connect-auto-mas-optional"></a>To connect automation tools such as AUTO-MAS, see [Connecting automation tools](./automation).
 
